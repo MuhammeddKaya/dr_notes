@@ -1,0 +1,164 @@
+{
+  "id": "blg-isl-silb9-u04-k",
+  "tur": "konu",
+  "baslik": "İplikler",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u04",
+  "surum": 1,
+  "durum": "yayinda",
+  "bolumler": [
+    {
+      "id": "iplik",
+      "baslik": "İplik nedir, prosesten farkı ne?",
+      "bloklar": [
+        {
+          "metin": "**İplik** (thread), CPU'yu kullanan temel birimdir. Bir proses bir veya daha çok iplik içerir. Aynı prosesin iplikleri belleği paylaşır ama ayrı ayrı ilerler."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-paylasim.svg",
+            "alt": "Solda tek iplikli proses: kod, veri ve dosyalar, bir register kümesi ve bir yığın. Sağda üç iplikli proses: kod, veri ve dosyalar ortak, üç ayrı register kümesi ve üç ayrı yığın."
+          }
+        },
+        {
+          "metin": "| | Prosesler arasında | Aynı prosesin iplikleri arasında |\n|---|---|---|\n| Kod, global veri, öbek | Ayrı | **Ortak** |\n| Açık dosyalar | Ayrı kayıt | **Ortak** |\n| Yığın, register, program sayacı | Ayrı | Ayrı |\n| Oluşturma ve geçiş | Pahalı | Ucuz |\n| İletişim | IPC gerekir | Ortak değişken yeter |\n| Yalıtım | Var | **Yok** |\n\nSon satır önemlidir: bir ipliğin bellek hatası aynı prosesteki bütün iplikleri etkileyebilir. Yalıtım satırı slaytta yazmaz; paylaşımdan çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.3-4.5, 4.10",
+        "sayfa": "198-201, 208"
+      }
+    },
+    {
+      "id": "yarar",
+      "baslik": "Çok iplikli programın yararları",
+      "bloklar": [
+        {
+          "metin": "| Yarar | Ne demek? | Birden çok çekirdek gerekir mi? |\n|---|---|---|\n| **Yanıt verebilirlik** | Bir iplik beklerken öteki kullanıcıya yanıt verir | Hayır |\n| **Kaynak paylaşımı** | İplikler aynı veriye doğrudan ulaşır | Hayır |\n| **Ekonomi** | Oluşturmak ve geçiş yapmak ucuzdur | Hayır |\n| **Ölçeklenebilirlik** | İş parçaları aynı anda çalışır | **Evet** |\n\n**Sunucu örneği.** Tek iplikli sunucu bir isteği işlerken ötekiler bekler. Çok iplikli sunucuda ana iplik isteği alır, işi yeni bir ipliğe verir ve hemen dinlemeye döner.\n\n**Ne zaman proses seçilir?** Parçalar birbirine güvenmiyorsa ya da birinin çökmesi ötekini durdurmamalıysa. Son sütun ve bu paragraf slaytta yazmaz; yararların tanımından çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.4-4.5, 4.8",
+        "sayfa": "199-201, 206"
+      }
+    },
+    {
+      "id": "cokcekirdek",
+      "baslik": "Eşzamanlılık, paralellik ve çok çekirdek",
+      "bloklar": [
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-esz.svg",
+            "alt": "Zaman çizelgesi. Tek çekirdekte iki renkli iplik birim birim dönüşümlü çalışıp 8. birimde bitiyor. İki çekirdekte her iplik kendi çekirdeğinde kesintisiz çalışıp 4. birimde bitiyor."
+          }
+        },
+        {
+          "metin": "- **Eşzamanlılık** (concurrency): birden çok iş ilerler. Tek çekirdek işler arasında hızla geçiş yaparak bunu sağlar.\n- **Paralellik** (parallelism): işler gerçekten aynı anda yürür. Birden çok çekirdek ister.\n\nParalel iş iki yolla bölünür:\n\n| | Veri paralelliği | Görev paralelliği |\n|---|---|---|\n| Bölünen | Veri | İşin kendisi |\n| İplikler | Aynı işlemi yapar | Farklı işlemler yapar |\n| Örnek | Dizinin dört çeyreğini ayrı ayrı toplamak | Biri okur, biri sıkıştırır, biri gönderir |\n\nÇok çekirdekli programlamanın beş güçlüğü:\n\n1. **Etkinlikleri bölme:** Hangi işler ayrılabilir?\n2. **Denge:** Parçalar benzer sürede bitmeli. Süreyi en uzun parça belirler.\n3. **Veriyi bölme:** Her çekirdeğin verisi ayrılmalı.\n4. **Veri bağımlılığı:** Bir parça ötekinin sonucunu bekliyorsa eşgüdüm gerekir.\n5. **Sınama:** Çalışma sırası her seferinde değişebilir; hatayı yinelemek zordur.\n\nSlayt bu güçlüklerin yalnızca adını verir; açıklamalar ve tablodaki örnekler anlatım için eklenmiştir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.6-4.9",
+        "sayfa": "203-207"
+      }
+    },
+    {
+      "id": "amdahl",
+      "baslik": "Amdahl yasası",
+      "bloklar": [
+        {
+          "metin": "Programın seri bölümü $S$, çekirdek sayısı $N$ ise hızlanma en çok şudur:\n\n$$\n\\text{hızlanma} \\le \\frac{1}{S + \\dfrac{1 - S}{N}}\n$$\n\nSeri bölüm hiç kısalmaz; yalnızca kalan bölüm $N$'ye bölünür. $S = 0{,}10$ için:\n\n| Çekirdek | Hızlanma |\n|---|---|\n| 2 | 1,82 |\n| 8 | 4,71 |\n| 16 | 6,40 |\n| Sonsuz | 10 |\n\n**İki sonuç:**\n\n- Üst sınır $1/S$'dir. %10 seri bölüm, kaç çekirdek eklenirse eklensin 10 katı aştırmaz.\n- Kazanç giderek azalır. 8'den 16'ya çıkmak çekirdeği iki katına, hızı yalnızca yaklaşık 1,36 katına çıkarır.\n\nYasa **üst sınır** verir. Eşgüdüm, bellek ve önbellek yükleri gerçek hızlanmayı daha da düşürür. Son cümle slaytta yazmaz; slayt yalnızca yasanın günümüz sistemlerini hesaba katıp katmadığını sorar."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.11",
+        "sayfa": "209"
+      }
+    },
+    {
+      "id": "gerceklenme",
+      "baslik": "İplikler nerede gerçeklenir?",
+      "bloklar": [
+        {
+          "metin": "**Kullanıcı uzayında:** İplikleri kullanıcı alanındaki bir kütüphane yönetir. Çekirdek yalnızca prosesi görür.\n\n**Çekirdek uzayında:** İplikleri çekirdek oluşturur ve çizelgeler. Windows, Linux, Solaris ve Mac OS X bunu destekler.\n\n**Hibrit:** Kütüphane kullanıcı ipliklerini, çekirdek onların altındaki çekirdek ipliklerini yönetir.\n\n| | Kullanıcı uzayı | Çekirdek uzayı | Hibrit |\n|---|---|---|---|\n| Geçiş maliyeti | Düşük, mod değişmez | Daha yüksek | İkisinin arası |\n| Biri engellenirse | Hepsi durabilir | Ötekiler sürer | Boşta çekirdek ipliği varsa sürer |\n| Çok çekirdek | Yararlanamaz | Yararlanır | Çekirdek ipliği sayısı kadar |\n| Karmaşıklık | Çekirdek değişmez | Çekirdek desteği gerekir | En karmaşık |\n\nHibrit gerçeklemede kullanıcı ipliği ile çekirdek ipliği arasında çoğu zaman **hafif proses** (lightweight process, LWP) bulunur. Kütüphaneye, üzerinde iplik çalıştırabileceği **sanal bir işlemci** gibi görünür. Her LWP bir çekirdek ipliğine bağlıdır.\n\n**Kaç LWP gerekir?** Az olursa engellenen iplikler ötekileri bekletir. **Çizelgeleyici etkinleştirmesi** (scheduler activation) bunun için bir iletişim yolu kurar: çekirdek, bir ipliğin engelleneceği gibi olayları kütüphaneye bildirir (upcall). Böylece uygulama uygun sayıda çekirdek ipliğini korur; kütüphane hazır bir ipliği yeni sağlanan çekirdek ipliğinde çalıştırır.\n\nTablodaki maliyet ve karmaşıklık değerlendirmeleri slaytta yazmaz; yönetimin yapıldığı yerden çıkarılmıştır. Upcall'ın hangi olayda geldiği ve sonra ne yapıldığı da slaytta yazmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.12, 4.16-4.18, 4.42",
+        "sayfa": "210, 215-217, 242"
+      }
+    },
+    {
+      "id": "modeller",
+      "baslik": "Çoklu iplik modelleri",
+      "bloklar": [
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-model.svg",
+            "alt": "Üç eşleme. Çoğa bir: üç kullanıcı ipliği tek çekirdek ipliğine bağlı. Bire bir: her kullanıcı ipliğinin kendi çekirdek ipliği var. Çoğa çok: üç kullanıcı ipliği iki çekirdek ipliğini paylaşıyor."
+          }
+        },
+        {
+          "metin": "Model, kullanıcı ipliklerinin çekirdek ipliklerine nasıl **eşlendiğini** söyler.\n\n| | Çoğa bir | Bire bir | Çoğa çok |\n|---|---|---|---|\n| Biri engellenince | Hepsi durur | Yalnızca o durur | Boşta çekirdek ipliği varsa ötekiler sürer |\n| Paralel çalışma | Yok | Var | Var, çekirdek ipliği sayısıyla sınırlı |\n| İplik oluşturma | Ucuz | Her biri çekirdek ipliği doğurur | Kullanıcı ipliği bol, çekirdek ipliği sınırlı |\n| Zayıf yanı | Engelleme | Ek yük yüzünden sayı sınırlanabilir | Eşgüdüm karmaşık |\n| Örnek | Solaris Green Threads | Linux, Windows | Solaris'in 9'dan önceki sürümleri |\n\n**İki düzeyli model**, çoğa çok modele benzer; ek olarak bir kullanıcı ipliğinin tek bir çekirdek ipliğine **bağlanmasına** izin verir. Gecikmemesi gereken bir iş için kullanışlıdır (bu örnek ve çoğa çok modelin zayıf yanı slaytta yazmaz).\n\n**Hesaplarken üç soru sor:**\n\n1. Çekirdek kaç iplik görüyor?\n2. Kaç çekirdek var? Aynı anda çalışan sayı ikisinin küçüğünü aşamaz.\n3. Engellenen iplik hangi çekirdek ipliğini tutuyor?"
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.13-4.17",
+        "sayfa": "212-216"
+      }
+    },
+    {
+      "id": "kutuphane",
+      "baslik": "İplik kütüphaneleri ve Pthreads",
+      "bloklar": [
+        {
+          "metin": "**İplik kütüphanesi**, iplik oluşturma ve yönetme işlevlerini sunar. Bütünüyle kullanıcı alanında olabilir ya da çekirdek desteğiyle çalışabilir. Yaygın üç kütüphane Pthreads, Windows ve Java iplikleridir.\n\n**Pthreads** bir POSIX standardıdır. Davranışı **belirtir**, nasıl gerçekleneceğini söylemez. Bu yüzden bir sistemde kullanıcı, başka birinde çekirdek düzeyinde olabilir.\n\n```c\nint kare[4];                         // ortak\nvoid *hesapla(void *p) {\n  int i = *(int *)p;                 // yerel: her iplikte ayrı\n  kare[i] = i * i;\n  return NULL;\n}\nint main(void) {\n  pthread_t t[4]; int no[4];\n  for (int i = 0; i < 4; i++) {\n    no[i] = i;\n    pthread_create(&t[i], NULL, hesapla, &no[i]);\n  }\n  for (int i = 0; i < 4; i++)\n    pthread_join(t[i], NULL);        // hepsini bekle\n}\n```\n\n- **`pthread_create()`** ipliği başlatır ve beklemeden dönebilir. Hangi ipliğin önce çalışacağı belli değildir.\n- **`pthread_join()`** o ipliğin bitmesini bekler. Sonuç ancak bundan sonra güvenle okunur.\n- `&i` yerine `&no[i]` verilmesi bilinçlidir. `&i` verilseydi iplikler, döngü ilerledikçe değişen aynı değişkeni okurdu.\n- `main` dönerse proses, dolayısıyla bütün iplikler sonlanır.\n\nSon iki madde slaytta yazmaz; bellek paylaşımı ve proses sonlanmasından çıkarılmıştır.\n\n**Java'da** iplikler sanal makinece yönetilir ve çoğunlukla alttaki işletim sisteminin modelini kullanır. `Thread` sınıfı genişletilerek ya da `Runnable` arayüzü gerçekleştirilerek oluşturulur."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.12, 4.18-4.22, 4.27",
+        "sayfa": "210, 217-222, 227"
+      }
+    },
+    {
+      "id": "ortuk",
+      "baslik": "Örtük iplik kullanımı: havuz ve OpenMP",
+      "bloklar": [
+        {
+          "metin": "İplik sayısı arttıkça elle yönetmek zorlaşır. **Örtük iplik kullanımında** (implicit threading) iplikleri derleyici veya kütüphane yönetir; programcı yalnızca paralel işi belirtir.\n\n**İplik havuzu** (thread pool): Baştan birkaç iplik oluşturulur. İş gelince boştaki bir iplik alır, bitince havuza döner.\n\n- Var olan ipliği kullanmak, yenisini oluşturmaktan çoğunlukla hızlıdır.\n- İplik sayısı havuz boyuyla sınırlanır; yoğunlukta sistem boğulmaz.\n- İş ile onu çalıştırma biçimi ayrılır; örneğin iş belirli aralıklarla çalıştırılabilir.\n\n**OpenMP**: C, C++ ve FORTRAN için derleyici yönergeleri ve bir API kümesidir. `#pragma omp parallel` çekirdek sayısı kadar iplik oluşturur. `#pragma omp parallel for` döngünün adımlarını dağıtır. Adımların **bağımsız** olduğunu bilmek programcının işidir (4.6'daki veri bağımlılığından çıkarım).\n\n**Grand Central Dispatch**: Apple sistemlerinde iş blokları kuyruğa konur, sistem bunları havuzdaki ipliklere verir. Seri kuyruktan bloklar birer birer, eşzamanlı kuyruktan birkaçı birden alınır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.30-4.34",
+        "sayfa": "230-234"
+      }
+    },
+    {
+      "id": "ornek",
+      "baslik": "Çözümlü örnek",
+      "bloklar": [
+        {
+          "metin": "**Soru.** Bir program 120 ms hesap yapıyor; %20'si seri. Seri bölüm bitince dört iplik açılıp kalan hesap eşit bölünüyor. Sonra her iplik 10 ms'lik engelleyici bir yazma yapıyor; yazmalar aynı anda sürebiliyor. Bilgisayar dört çekirdekli. Bire bir ve çoğa bir modelde toplam süreleri bulalım.\n\n**1. Bölümleri ayır.** Seri: $120 \\times 0{,}20 = 24$ ms. Kalan: 96 ms, iplik başına 24 ms.\n\n**2. Bire bir model.** Dört iplik dört çekirdekte aynı anda çalışır, sonra aynı anda bekler.\n\n$$\n24 + 24 + 10 = 58 \\text{ ms}\n$$\n\n**3. Çoğa bir model.** Çekirdek tek iplik görür. Hesaplar sırayla yapılır; her yazma bütün prosesi durdurur.\n\n$$\n24 + 4 \\times (24 + 10) = 160 \\text{ ms}\n$$\n\n**4. Amdahl ile karşılaştır.** Yalnızca hesap için hızlanma $120 / 48 = 2{,}5$'tir; formül de $1 / (0{,}2 + 0{,}8/4) = 2{,}5$ verir.\n\n**Yorum.** Fark iki ayrı nedenden doğar: çoğa bir modelde hesap paralel yürümez (72 ms kayıp) ve beklemeler üst üste binmez (30 ms kayıp). Tek çekirdekli bilgisayarda birinci kazanç yok olur, ikincisi kalırdı: bire bir modelde hesaplar 120 ms sürer, yalnızca son yazma açıkta kalır ve toplam 130 ms olur."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.11, 4.14-4.15",
+        "sayfa": "209, 213-214"
+      }
+    },
+    {
+      "id": "hatalar",
+      "baslik": "Sık yapılan hatalar",
+      "bloklar": [
+        {
+          "metin": "- **\"Çok iplikli program her zaman daha hızlıdır.\"** Tek çekirdekte salt hesap kısalmaz; eşgüdüm yükü yavaşlatabilir.\n- **\"Eşzamanlılık ile paralellik aynıdır.\"** Biri ilerlemeyi, öteki aynı anda yürümeyi anlatır.\n- **\"Her ipliğin global değişkeni ayrıdır.\"** Global veri ortaktır; ayrı olan yığın ve register'lardır.\n- **\"`pthread_create()` ipliğin bitmesini bekler.\"** Bekleyen `pthread_join()` işlevidir.\n- **\"Çekirdek sayısını iki katına çıkarmak hızı iki katına çıkarır.\"** Seri bölüm bunu önler.\n- **\"Çoğa çok modelde istenildiği kadar iplik aynı anda çalışır.\"** Sınır, çekirdek ipliği ve CPU çekirdeği sayısıdır.\n- **\"Pthreads bir kütüphane kodudur.\"** Bir standarttır; kodu sistem geliştiricisi yazar.\n- **\"OpenMP veri bağımlılığını çözer.\"** Yönergeyi verirken bağımsızlığı programcı güvence altına alır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.5-4.32",
+        "sayfa": "201-232"
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "id": "blg-isl-silb9-u02-a",
+  "tur": "acik-uclu",
+  "baslik": "İşletim Sistemi Yapıları",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u02",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u02-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "karşılaştır ve seç",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Yoğun bakımda kullanılacak bir izleme cihazı için işletim sistemi yapısı seçilecektir. Cihaza farklı üreticilerin aygıt sürücüleri yüklenecektir. Bir sürücünün hatası, hastanın alarmını üreten bölümü **durdurmamalıdır**.\n\nBir ölçüm isteğinin asıl işi 40 µs sürüyor. Kullanıcı ile çekirdek arasındaki her gidiş-dönüş 0,8 µs ek yük getiriyor. İstek başına gidiş-dönüş sayısı monolitik yapıda 1, mikroçekirdekte 8'dir. Saniyede 12.000 istek geliyor ve ölçümler için CPU'nun en çok %60'ı ayrılabiliyor.\n\n1. Monolitik, yüklenebilir modüllü ve mikroçekirdek yapılarını hata yalıtımı ve iletişim yükü bakımından karşılaştırınız.\n2. Monolitik yapı ile mikroçekirdek için CPU kullanımını hesaplayınız.\n3. Cihaz için bir yapı seçip gerekçelendiriniz.\n4. \"Modüler çekirdek de bileşenleri ayırdığı için aynı güvenceyi verir\" görüşünü eleştiriniz.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Karşılaştırma.**\n\n| | Monolitik | Yüklenebilir modül | Mikroçekirdek |\n|---|---|---|---|\n| Sürücünün yeri | Çekirdek | Çekirdeğin içine yüklenir | Kullanıcı modunda proses |\n| Sürücü hatası | Bütün çekirdeği bozabilir | Bütün çekirdeği bozabilir | Çekirdek verisine yazamaz |\n| İletişim | Doğrudan çağrı | Arayüz üzerinden doğrudan çağrı | Mesaj, ek mod geçişleri |\n\n**2. Hesap.**\n\n- Monolitik: $40 + 0{,}8 = 40{,}8$ µs; saniyede $12.000 \\times 40{,}8 = 489.600$ µs, yani yaklaşık %49.\n- Mikroçekirdek: $40 + 8 \\times 0{,}8 = 46{,}4$ µs; saniyede $556.800$ µs, yani yaklaşık %55,7.\n\nİkisi de %60 sınırının altındadır. Mikroçekirdeğin payı yaklaşık 6,7 puan daha fazladır ve %60 sınırına yaklaşık 4,3 puan kalır; istek sayısı %8 kadar artarsa sınıra dayanılır.\n\n**3. Seçim.** Mikroçekirdeği seçerim. Belirleyici gereksinim, sürücü hatasının alarmı durdurmamasıdır. Sürücü kullanıcı modunda ayrı bir proses olunca hatası çekirdeği bozamaz, proses yeniden başlatılabilir. Performans bedeli hesaplanmıştır ve sınırın içindedir. Alarm bölümünün de sürücüden ayrı bir proses olması ve ondan yanıt gelmediğinde süresiz beklememesi gerekir.\n\n**4. Eleştiri.** Modüllerin ayrılığı **kodun düzeniyle** ilgilidir: tanımlı arayüzler, ayrı yükleme. Modül yine çekirdek adres alanında ve çekirdek modunda çalışır. Hatalı bir işaretçi, arayüze uymadan çekirdeğin herhangi bir verisini bozabilir. Bellek yalıtımını sağlayan modülerlik değil, ayrı adres alanı ve kullanıcı modudur."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* sürücünün yeniden başlatılması, alarmın süresiz beklememesi ve hata yalıtımı ayrıntıları slaytta yazmaz; yapı tanımlarından çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Üç yapı, sürücünün çalıştığı yer ve iletişim biçimiyle karşılaştırılmış",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "İki CPU kullanımı doğru hesaplanmış ve %60 ile karşılaştırılmış",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "Seçim, hata yalıtımı gereksinimine ve hesaba dayandırılmış",
+          "puan": 7
+        },
+        {
+          "id": "o4",
+          "metin": "Modülerlik ile bellek yalıtımı arasındaki fark açıklanmış",
+          "puan": 6
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Asıl iş 40 µs yerine 4 µs olsaydı kararın değişir miydi?",
+          "yon": "Ek yükün göreli payının nasıl büyüdüğünü hesapla; istek birleştirme gibi seçenekleri düşün."
+        },
+        {
+          "soru": "Mikroçekirdeğin kendisinde hata varsa ne olur?",
+          "yon": "Çekirdek modundaki kodun küçük olmasının hata olasılığını azalttığını, ama yok etmediğini tartış."
+        },
+        {
+          "soru": "Hibrit bir yapı bu cihazda nasıl kurulabilirdi?",
+          "yon": "Güvenilen, sık kullanılan bileşenleri çekirdekte; dışarıdan gelen sürücüleri kullanıcı modunda tutmayı değerlendir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.37, 2.40-2.44",
+        "sayfa": "97, 100-104"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "hesapla ve yorumla",
+      "mufredatKonusu": "Sistem Çağrıları ve İşletim Sistemi Arasındaki İlişki",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Bir program 1.536.000 baytlık bir dosyayı `read()` ve `write()` ile kopyalıyor. `read()` en çok istenen kadar bayt okur ve dosya sonunda 0 döndürür. Her sistem çağrısının sabit maliyeti 0,6 µs'dir; diskin süresini ihmal ediniz.\n\n1. Program `read()` işlevini çağırdığında veri gelene kadar olanları, kütüphaneden başlayarak adım adım açıklayınız.\n2. 1.024 baytlık ve 65.536 baytlık tamponlar için toplam `read()` ve `write()` sayısını ve sabit maliyeti hesaplayınız.\n3. `read()` üç parametre alır. Parametreleri çekirdeğe aktarmanın iki yolunu karşılaştırınız.\n4. Çekirdek hangi parametreleri neden denetlemelidir?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Adımlar.** Program kütüphanedeki `read()` işlevini çağırır. Kütüphane çağrı numarasını ve parametreleri yerleştirir, trap ile çekirdek moduna geçer. Sistem çağrısı arayüzü numarayı tabloda sıra numarası olarak kullanıp okuma kodunu bulur. Çekirdek parametreleri denetler, veriyi okuyup programın verdiği adrese yazar. Dönüş değeri olarak okunan bayt sayısını verir ve kullanıcı moduna dönülür. Program içeride ne yapıldığını bilmez; yalnızca API'yi bilir.\n\n**2. Hesap.**\n\n| Tampon | Veri okuyan `read()` | 0 dönen `read()` | `write()` | Toplam | Maliyet |\n|---|---|---|---|---|---|\n| 1.024 | 1.500 | 1 | 1.500 | 3.001 | yaklaşık 1.801 µs |\n| 65.536 | 24 | 1 | 24 | 49 | yaklaşık 29 µs |\n\nBüyük tamponda $1.536.000 / 65.536 \\approx 23{,}4$ olduğundan 24. okuma tamponu tam doldurmaz. Program `write()` çağrısına tampon boyunu değil, dönen bayt sayısını vermelidir; yoksa dosyanın sonuna fazladan veri yazılır.\n\n**3. Aktarma yolları.** Register yöntemi en basitidir ve üç parametre rahatça sığar. Blok yönteminde parametreler bellektedir, register'da yalnızca bloğun adresi bulunur; sayı ve uzunluk sınırı yoktur ama ek bellek erişimi gerekir. `read()` için register yeterlidir. Parametre sayısı register sayısını aşan çağrılarda blok ya da yığın gerekir.\n\n**4. Denetim.** Dosya numarası programın açtığı ve okuma izni olan bir dosyayı göstermelidir. Hedef adresten başlayan `count` baytlık alan programa ait ve yazılabilir olmalıdır. Adres denetlenmezse program, çekirdeğe başka bir prosesin veya çekirdeğin belleğine yazdırabilir. Çağrı numarası da tablo sınırları içinde olmalıdır."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* parametre denetiminin ayrıntıları slaytta yazmaz; koruma hizmeti ve çağrı düzeninden çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Kütüphane, trap, numaralı tablo, hizmet kodu ve dönüş sırayla açıklanmış",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Çağrı sayıları doğru; 0 dönen okuma ve eksik kalan son blok hesaba katılmış",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "Register ve blok yöntemi yer, sınır ve maliyet açısından karşılaştırılmış",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Dosya, adres ve numara denetimleri nedenleriyle verilmiş",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Tamponu sürekli büyütmek neden aynı oranda kazanç sağlamaz?",
+          "yon": "Çağrı maliyeti çok küçülünce kopyalama ve diskin baskın hâle geldiğini, belleğin de sınırlı olduğunu düşün."
+        },
+        {
+          "soru": "`write()` istenenden az bayt yazarsa program ne yapmalıdır?",
+          "yon": "Dönüş değerine bakıp kalan bölümü yeniden yazmayı anlat."
+        },
+        {
+          "soru": "Aynı programı POSIX destekleyen başka bir sisteme taşımak için ne gerekir?",
+          "yon": "API ile derlenmiş kod arasındaki farktan başla."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.6, 2.13-2.18",
+        "sayfa": "66, 73-78"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarla",
+      "mufredatKonusu": "Sistem Çağrısı Türleri",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "UNIX benzeri bir sistem için basit bir komut kabuğu tasarlıyorsunuz.\n\n1. Kullanıcı `derle prog.c` yazdığında kabuğun yapacağı işleri `fork()`, `exec()` ve `wait()` kullanarak sıralayınız.\n2. Komut sonuna `&` konunca arka planda çalışması isteniyor. Tasarımda ne değişir?\n3. Kabuk iki komutu, yalnızca ilki başarılıysa ikincisini çalıştıracak biçimde bağlayabilmelidir. Bunu nasıl sağlarsınız?\n4. Çalışma dizinini değiştiren `cd` komutu neden ayrı bir program olarak değil, kabuğun içinde yapılmalıdır? (Her proses kendi çalışma dizinini tutar.)\n5. Aynı işi MS-DOS yaklaşımıyla yapmanın sonuçlarını karşılaştırınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Ön planda çalıştırma.**\n\n1. Satırı oku; komut adını ve parametreleri ayır.\n2. `fork()` ile yeni bir proses oluştur.\n3. Yeni proseste `exec()` ile `derle` programını yükle; parametre olarak `prog.c` ver. Program bulunamazsa hata koduyla sonlan.\n4. Kabuğun kendisinde `wait()` ile yeni prosesin bitmesini bekle ve çıkış kodunu al.\n5. Yeni komut bekle.\n\n`exec()` çağıran prosesin programını değiştirir. Bu yüzden kabuğun kendisinde değil, yeni proseste yapılır.\n\n**2. Arka plan.** İlk üç adım aynıdır. Kabuk hemen `wait()` yapmaz, yeni komut alır. Biten arka plan proseslerinin çıkış kodlarını daha sonra toplaması gerekir.\n\n**3. Koşullu çalıştırma.** Kabuk ilk komutu ön planda çalıştırır ve çıkış koduna bakar. Kod 0 ise hata yoktur, ikinci komutu başlatır. 0'dan büyükse başlatmaz ve hatayı bildirir.\n\n**4. `cd` neden yerleşiktir?** Ayrı bir program olsaydı `fork()` ile oluşturulan yeni proseste çalışırdı. Yalnızca o prosesin dizini değişir ve proses hemen sonlanırdı; kabuğun dizini aynı kalırdı. Kabuğun kendi durumunu değiştiren komutlar bu nedenle kabuğun içinde olmalıdır. Öteki komutların ayrı program olması ise yeni komut eklemeyi kolaylaştırır.\n\n**5. MS-DOS yaklaşımı.** Yeni proses oluşturulmaz. Program belleğe yüklenirken kabuğun bir bölümünün üzerine yazılır, bitince kabuk yeniden yüklenir. Yapı basittir ve az bellek ister. Buna karşılık arka planda çalıştırma yapılamaz, çünkü aynı anda tek program bulunur."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* `cd` komutunun gerekçesi ve arka plan proseslerinin sonradan toplanması slaytta yazmaz; proses ve çağrı tanımlarından çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "fork, exec ve wait doğru proseste ve doğru sırada kullanılmış",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Arka planda beklemenin kaldırılacağı ve çıkış kodunun sonra toplanacağı belirtilmiş",
+          "puan": 3
+        },
+        {
+          "id": "o3",
+          "metin": "Koşullu çalıştırma çıkış koduna dayandırılmış",
+          "puan": 3
+        },
+        {
+          "id": "o4",
+          "metin": "cd komutunun kabuğun kendi durumunu değiştirdiği açıklanmış",
+          "puan": 5
+        },
+        {
+          "id": "o5",
+          "metin": "MS-DOS yaklaşımı bellek ve çok görevlilik açısından karşılaştırılmış",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "`fork()` başarısız olursa kabuk ne yapmalıdır?",
+          "yon": "Çağrının dönüş değerini denetleme ve kullanıcıya hata bildirme üzerinden yanıtla."
+        },
+        {
+          "soru": "Bir komutun çıktısını ötekinin girdisine bağlamak için hangi tür çağrılar gerekir?",
+          "yon": "İletişim çağrılarını, özellikle kanalı düşün; iki prosesin aynı anda çalıştığını belirt."
+        },
+        {
+          "soru": "Kabuk çekirdeğin içinde olsaydı ne kazanılır, ne kaybedilirdi?",
+          "yon": "Mod geçişini, hatanın etkisini ve kabuk seçebilme esnekliğini tart."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.8, 2.24, 2.26-2.27",
+        "sayfa": "68, 84, 86-87"
+      }
+    }
+  ]
+}

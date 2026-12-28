@@ -1,0 +1,254 @@
+{
+  "id": "blg-isl-silb9-u01-k",
+  "tur": "konu",
+  "baslik": "Giriş",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u01",
+  "surum": 1,
+  "durum": "yayinda",
+  "bolumler": [
+    {
+      "id": "rol",
+      "baslik": "İşletim sistemi ne yapar?",
+      "bloklar": [
+        {
+          "metin": "Bilgisayar sistemi dört parçadır: **donanım**, **işletim sistemi**, **uygulama programları** ve **kullanıcılar**. İşletim sistemi donanım ile kullanıcı arasında aracılık eder. İki ana rolü vardır:\n\n- **Kaynak dağıtıcısı:** CPU, bellek ve aygıtlar için çakışan istekler arasında verimli ve adil biçimde karar verir.\n- **Denetim programı:** Programları gözetim altında çalıştırır; hatalı bir programın sisteme zarar vermesini engeller.\n\n\"İyi\" bir işletim sisteminin ne olduğu bakış açısına göre değişir:\n\n| Ortam | Öncelik |\n|---|---|\n| Kişisel bilgisayar | Kullanım kolaylığı ve iyi performans |\n| Paylaşılan büyük sistem | Bütün kullanıcıları memnun etmek, kaynakları verimli kullanmak |\n| El cihazı | Kullanılabilirlik ve pil ömrü |\n| Gömülü bilgisayar | Verilen görevi yapmak; arayüz çok az olabilir ya da hiç olmayabilir |\n\nİşletim sisteminin herkesçe kabul edilen tek bir tanımı yoktur. Sık kullanılan ayrım şudur: her zaman çalışan program **çekirdektir** (kernel). Geri kalanı ya işletim sistemiyle gelen **sistem programı** ya da **uygulama programıdır**."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.4-1.10",
+        "sayfa": "4-11"
+      }
+    },
+    {
+      "id": "organizasyon",
+      "baslik": "Bilgisayar nasıl açılır ve çalışır?",
+      "bloklar": [
+        {
+          "metin": "Ana bellek (main memory) genellikle uçucudur; güç kesilince boşalır. Bu yüzden ilk çalışan kod olan **bootstrap** programı ROM veya EPROM gibi kalıcı bir yerde durur. Sistemi hazırlar, çekirdeği belleğe yükler ve çalıştırır.\n\nÇalışan sistemde CPU'lar ve **aygıt denetleyicileri** (device controller) ortak bir veri yolu (bus) üzerinden aynı belleğe bağlanır. Buradan üç sonuç çıkar:\n\n- Her denetleyici belirli bir aygıt türünden sorumludur ve kendi **yerel tamponu** (buffer) vardır.\n- CPU ile aygıtlar aynı anda çalışabilir. Buna karşılık bellek erişimi için birbirleriyle yarışırlar.\n- Denetleyici işini bitirince CPU'ya bir **interrupt** (kesme) ile haber verir.\n\nHer denetleyici türü için bir **aygıt sürücüsü** (device driver) bulunur. Sürücü, denetleyicinin ayrıntılarını bilir ve çekirdeğe tek tip bir arayüz sunar."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.11-1.13, 1.19-1.20",
+        "sayfa": "12-14, 20-21"
+      }
+    },
+    {
+      "id": "interrupt",
+      "baslik": "Interrupt",
+      "bloklar": [
+        {
+          "metin": "Interrupt, CPU'nun yaptığı işi durdurup ilgili hizmet rutinine geçmesini sağlar. Rutin bitince kesilen program kaldığı yerden sürer."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-interrupt.svg",
+            "alt": "Üç satırlı zaman çizelgesi, 0-10 ms. Program 0-6 ve 7-10 arasında çalışır. Aygıt 1-6 arasında veri aktarır. Hizmet rutini 6-7 arasında çalışır."
+          }
+        },
+        {
+          "metin": "Şekilde aygıt 1-6 ms arasında aktarım yaparken program çalışmayı sürdürür. Aktarım bitince 1 ms'lik hizmet rutini araya girer.\n\nAdımlar şöyledir:\n\n1. Kesilen komutun adresi ve register'lar saklanır.\n2. Interrupt'ın türü belirlenir. **Yoklamada** (polling) genel bir rutin aygıtlara tek tek sorar. **Vektörlü** düzende rutinin adresi **interrupt vektöründen** bulunur.\n3. O türe ait hizmet rutini çalışır.\n4. Saklanan durum geri yüklenir ve kesilen program sürer.\n\n| | Donanım interrupt'ı | Trap (exception) |\n|---|---|---|\n| Kaynağı | Aygıt veya zamanlayıcı | Yürütülen komut |\n| Örnek | Diskin aktarımı bitirmesi | Sıfıra bölme, sistem çağrısı |\n| Programla ilişkisi | Programın o an ne yaptığından bağımsız | Doğrudan programın komutundan doğar |\n\nİşletim sistemi **interrupt güdümlüdür** (interrupt-driven): denetimi ona geri getiren şey bu olaylardır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.14-1.16, 1.32",
+        "sayfa": "15-17, 33"
+      }
+    },
+    {
+      "id": "io",
+      "baslik": "I/O yöntemleri ve DMA",
+      "bloklar": [
+        {
+          "metin": "Program bir I/O başlattığında denetim iki biçimde geri dönebilir:\n\n| | Senkron | Asenkron |\n|---|---|---|\n| Denetim ne zaman döner? | I/O bitince | I/O başlayınca, hemen |\n| Aynı anda süren istek | En çok bir | Birden çok olabilir |\n| Programın yapabileceği | Beklemek | I/O sonucuna bağlı olmayan işi yürütmek |\n\nAsenkron düzende hangi aygıtın ne durumda olduğunu izlemek gerekir. İşletim sistemi bunun için **aygıt durum tablosu** tutar: her aygıtın türü, adresi ve durumu burada yazar.\n\n**DMA (doğrudan bellek erişimi).** Hızlı aygıtlarda her bayt için interrupt üretmek CPU'yu boğar. DMA'da denetleyici, bir veri bloğunu tamponundan ana belleğe CPU'nun yardımı olmadan aktarır. Interrupt bayt başına değil **blok başına** bir kez gelir.\n\nDMA'nın kazancı olay sayısını azaltmasıdır; aktarımın kendisi yine zaman alır. Üstelik denetleyici de bellek yolunu kullanır, bu yüzden CPU ile bellek için yarışabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.12, 1.17, 1.23-1.24",
+        "sayfa": "13, 18, 24-25"
+      }
+    },
+    {
+      "id": "depolama",
+      "baslik": "Depolama hiyerarşisi ve önbellek",
+      "bloklar": [
+        {
+          "metin": "Depolama düzeyleri hız, maliyet ve uçuculuğa göre sıralanır. Yukarı çıkıldıkça hız artar, kapasite küçülür."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-hiyerarsi.svg",
+            "alt": "Yukarıdan aşağıya yedi düzey: register, önbellek, ana bellek, SSD, sabit disk, optik disk, manyetik teyp. Yukarısı hızlı ve küçük, aşağısı yavaş ve büyük."
+          }
+        },
+        {
+          "metin": "Ana bellek, CPU'nun doğrudan erişebildiği tek büyük depolamadır. SSD ve disk kalıcıdır (nonvolatile).\n\n**Önbellekleme** (caching), kullanılan verinin kopyasını geçici olarak daha hızlı bir düzeye almaktır. Önce hızlı düzeye bakılır; veri oradaysa kullanılır, yoksa alttan kopyalanır. Önbellek daha küçük olduğu için **boyutu** ve **hangi verinin çıkarılacağı** önemli tasarım kararlarıdır.\n\n"
+        },
+        {
+          "metin": "Bulunma oranı $h$, önbellek süresi $c$, ana bellek süresi $m$ ise ve her erişim önce önbelleği denetliyorsa:\n\n$$\n\\text{ortalama süre} = c + (1 - h) \\cdot m\n$$\n\nÖrneğin $c = 4$ ns, $m = 80$ ns ve $h = 0{,}9$ ise ortalama $4 + 0{,}1 \\times 80 = 12$ ns olur.",
+          "ekBilgi": {
+            "kaynak": "R. H. Arpaci-Dusseau, A. C. Arpaci-Dusseau, \"Operating Systems: Three Easy Pieces\", bölüm 22.1 (formül orada bellek ve disk için verilir)",
+            "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+          }
+        },
+        {
+          "metin": "**Aynı verinin birden çok kopyası olunca** en güncel değeri kullanmak gerekir:\n\n- *Tek CPU, çok görev:* prosesler arasında geçilirken hiyerarşideki en güncel değer kullanılmalıdır.\n- *Çok işlemci:* bir işlemci değeri değiştirince öteki önbelleklerdeki kopyalar eskir. **Önbellek tutarlılığı** (cache coherency) donanımda sağlanır.\n- *Dağıtık sistem:* kopyalar ayrı makinelerdedir; sorun daha karmaşıktır.\n\n**Birimlere dikkat.** Depolamada 1 KB = 1024 bayt, 1 MB = $1024^2$ bayttır; üreticiler çoğu kez $10^6$ gibi yuvarlar. Ağ hızı ise **bit** ile verilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.18-1.22, 1.40-1.41",
+        "sayfa": "19-23, 41-42"
+      }
+    },
+    {
+      "id": "mimari",
+      "baslik": "Çok işlemcili sistemler",
+      "bloklar": [
+        {
+          "metin": "Çok işlemcili (multiprocessor) sistemde birden çok CPU aynı bilgisayarda çalışır ve ana belleği paylaşır. Üç yararı vardır:\n\n- **Throughput** artar: birim zamanda daha çok iş biter.\n- **Ölçek ekonomisi** sağlanır: ortak donanım ayrı ayrı alınmaz.\n- **Güvenilirlik** artar: bir işlemci bozulunca sistem yavaşlayarak sürebilir (kademeli bozulma) ya da arızayı tolere edebilir.\n\n| | Asimetrik | Simetrik (SMP) |\n|---|---|---|\n| Görev dağılımı | Her işlemciye belirli bir görev atanır | Her işlemci bütün görevleri yapar |\n| Bir görev yoğunlaşınca | Öteki işlemciler boş kalabilir | Yük boş işlemciye verilebilir |\n\nSMP'de her işlemcinin kendi register'ları ve önbelleği vardır, ana bellek ortaktır. **Çok çekirdekli** (multicore) tasarımda aynı düzen tek yonga üzerinde kurulur.\n\nİşlemci sayısını dörde çıkarmak işi dört kat hızlandırmayabilir, çünkü işlemciler ortak belleğe erişmek için yarışır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.12, 1.25-1.27",
+        "sayfa": "13, 26-28"
+      }
+    },
+    {
+      "id": "kume",
+      "baslik": "Kümelenmiş sistemler",
+      "bloklar": [
+        {
+          "metin": "Kümelenmiş sistem (clustered system), birlikte çalışan **ayrı bilgisayarlardan** oluşur. Genellikle depolamayı bir depolama ağı (storage-area network, SAN) üzerinden paylaşırlar. Temel amaç yüksek erişilebilirliktir: bir bilgisayar bozulsa da hizmet sürer.\n\n| | Asimetrik kümeleme | Simetrik kümeleme |\n|---|---|---|\n| Normal çalışma | Bir makine sıcak yedekte (hot-standby) bekler | Bütün makineler uygulama çalıştırır ve birbirini izler |\n| Donanım kullanımı | Yedek makine boşta | Bütün makineler kullanılır |\n| Arızada | Yedek görevi devralır | Kalanlar yükü üstlenir |\n\nSimetrik düzende kapasite planı arıza anına göre yapılmalıdır. Örneğin iki makine de %80 dolu çalışıyorsa, biri bozulunca kalan makineye %160 yük düşer.\n\n- **Yüksek başarımlı hesaplama** (HPC) için kurulan kümelerde uygulamanın paralel çalışacak biçimde yazılmış olması gerekir.\n- Birkaç makine aynı veriye erişiyorsa çakışan işlemleri önlemek için **dağıtık kilit yöneticisi** (distributed lock manager, DLM) kullanılabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.28-1.29",
+        "sayfa": "29-30"
+      }
+    },
+    {
+      "id": "coklu",
+      "baslik": "Çoklu programlama ve zaman paylaşımı",
+      "bloklar": [
+        {
+          "metin": "Tek bir iş, CPU'yu ve aygıtları her zaman meşgul tutamaz. **Çoklu programlama** (multiprogramming) bellekte birkaç iş bulundurur. Çalışan iş I/O beklemeye geçince CPU başka bir işe verilir.\n\n**Zaman paylaşımı** (time-sharing, multitasking) bunun uzantısıdır: CPU işler arasında o kadar sık geçer ki kullanıcı çalışan programla etkileşebilir.\n\n| | Çoklu programlama | Zaman paylaşımı |\n|---|---|---|\n| Amaç | CPU'yu boş bırakmamak | Hızlı yanıt vermek |\n| Geçiş | İş beklemek zorunda kalınca | Çok sık, kısa aralıklarla |\n| Ölçüt | CPU kullanımı | Yanıt süresi (1 saniyenin altı) |\n\nBu düzen başka düzenekleri gerekli kılar:\n\n- Aynı anda birden çok iş hazırsa hangisinin çalışacağını **CPU çizelgeleme** belirler.\n- Bellek bütün prosesler için yetmeyince bazıları geçici olarak bellekten çıkarılır, sırası gelince geri getirilir. Buna **takaslama** (swapping) denir.\n- **Sanal bellek** (virtual memory) sayesinde bir proses, yalnızca gereken bölümleri bellekteyken de çalışabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.30-1.31",
+        "sayfa": "31-32"
+      }
+    },
+    {
+      "id": "mod",
+      "baslik": "İkili mod, sistem çağrısı ve zamanlayıcı",
+      "bloklar": [
+        {
+          "metin": "İşletim sistemi kendisini ve öteki programları hatalı koddan korumalıdır. Donanım bunun için bir **mod biti** sağlar: slayttaki düzende kullanıcı modunda 1, çekirdek modunda 0'dır. Zarar verebilecek komutlar **ayrıcalıklıdır** (privileged) ve yalnızca çekirdek modunda yürütülür.\n\nProgram böyle bir işe gerek duyunca **sistem çağrısı** (system call) yapar."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-mod.svg",
+            "alt": "Mod geçişi. Kullanıcı modundaki (bit = 1) program trap ile çekirdek modundaki (bit = 0) hizmet koduna geçer; hizmet kodu bitince dönüş ile kullanıcı modundaki programa dönülür."
+          }
+        },
+        {
+          "metin": "Trap iki şeyi birlikte yapar: modu değiştirir ve denetimi **işletim sisteminin** koduna verir. Program yetki kazanmaz, yalnızca hizmet ister.\n\n**Zamanlayıcı** (timer), CPU'yu bırakmayan programa karşı güvencedir:\n\n1. İşletim sistemi programı başlatmadan önce sayacı kurar. Bu komut ayrıcalıklıdır.\n2. Donanım saati sayacı azaltır.\n3. Sayaç sıfıra inince interrupt oluşur ve denetim işletim sistemine döner.\n\nBazı CPU'lar ikiden çok mod destekler. Örneğin sanal makine yöneticisi için ayrı bir mod bulunabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.32-1.34",
+        "sayfa": "33-35"
+      }
+    },
+    {
+      "id": "kaynak",
+      "baslik": "Kaynakların paylaşılması",
+      "bloklar": [
+        {
+          "metin": "Çok kullanıcılı ve çok prosesli sistemde CPU, bellek, dosya ve aygıtlar paylaşılır. İşletim sistemi bunları verir, izler ve proses sonlanınca yeniden kullanılabilir olanları geri alır.\n\nI/O kaynaklarını paylaşırken veri üç ayrı amaçla bekletilir:\n\n| Yöntem | Ne yapar? | Örnek |\n|---|---|---|\n| **Tamponlama** (buffering) | Veriyi aktarım sırasında geçici tutar | Ağdan gelen verinin diske yazılmadan önce bellekte birikmesi |\n| **Önbellekleme** (caching) | Verinin bir kopyasını daha hızlı yerde tutar | Sık okunan disk bloğunun bellekteki kopyası |\n| **Biriktirme** (spooling) | Bir işin çıktısı işlenirken öteki işlerin girdisinin de alınabilmesini sağlar | Yazıcı çıktılarının diskte sıraya girmesi |\n\nAyırt etmek için \"Veri neden bekliyor?\" diye sor. Aktarım sürüyorsa tamponlama, yeniden kullanılacaksa önbellekleme, aygıt başka işle meşgulse biriktirmedir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.9, 1.35, 1.42",
+        "sayfa": "10, 36, 43"
+      }
+    },
+    {
+      "id": "sanal",
+      "baslik": "Sanal makineler",
+      "bloklar": [
+        {
+          "metin": "Sanallaştırma (virtualization), bir işletim sisteminin içinde başka işletim sistemlerini çalıştırmaya olanak verir. İçeride çalışan sisteme **konuk** (guest), bunu yöneten yazılıma **sanal makine yöneticisi** (virtual machine manager, VMM) denir.\n\n| | Emülasyon | Sanallaştırma |\n|---|---|---|\n| CPU türü | Kaynak ile hedef farklı | Konuk aynı CPU için derlenmiş |\n| Yürütme | Komutlar çevrilir | Komutlar CPU'ya uygundur |\n| Hız | Genellikle en yavaş yöntem | Daha hızlı |\n\nVMM iki yerde durabilir:\n\n- **Ana işletim sisteminin üzerinde:** Kişisel bilgisayarda başka bir sistemi denemek veya uygulamayı birkaç sistemde sınamak için uygundur.\n- **Doğrudan donanımın üzerinde:** Genel amaçlı bir ana sistem yoktur, onun görevini VMM üstlenir. Veri merkezlerinde kullanılır.\n\nİki düzende de her konuğun kendi çekirdeği vardır. Çekirdekler ortak donanımı paylaştığı için aralarındaki dağıtımı VMM yapar."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.33, 1.52-1.54",
+        "sayfa": "34, 53-55"
+      }
+    },
+    {
+      "id": "dagitik",
+      "baslik": "Dağıtık sistemler, istemci-sunucu ve P2P",
+      "bloklar": [
+        {
+          "metin": "**Dağıtık sistem**, ağla bağlı ayrı bilgisayarlardan oluşur. Bilgisayarlar farklı türde olabilir. Ana belleği paylaşmazlar, bu yüzden bilgiyi ağ üzerinden **mesajla** iletirler. Ağlar kapsadıkları alana göre kişisel (PAN), yerel (LAN), kentsel (MAN) ve geniş (WAN) diye ayrılır.\n\n| | Çok işlemcili | Kümelenmiş | Dağıtık |\n|---|---|---|---|\n| Yapı | Tek bilgisayar, çok CPU | Birlikte çalışan bilgisayarlar | Ağla bağlı ayrı sistemler |\n| Ortak kaynak | Ana bellek | Çoğunlukla depolama | Ağ |\n\nDağıtık sistemde iş iki temel biçimde paylaşılır:\n\n| | İstemci-sunucu | Eşler arası (P2P) |\n|---|---|---|\n| Roller | İstemci ister, sunucu yanıtlar | Her düğüm ikisini de yapabilir |\n| Hizmeti bulma | Sunucu bellidir | Merkezî arama hizmeti ya da ağa yayın ve keşif protokolü |\n\nBuradan iki sonuç çıkarılabilir (slaytta yazmaz): bütün istekler sunucuda toplandığı için sunucu darboğaz olabilir; P2P'de arama merkezîyse yeni aramalar o hizmete bağımlıdır.\n\nİstemci-sunucu düzeninde **hesaplama sunucusu** işi kendisi yapar ve sonucu gönderir (örneğin veritabanı). **Dosya sunucusu** ise dosyaları saklama ve alma arayüzü sunar."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.41, 1.49-1.51",
+        "sayfa": "42, 50-52"
+      }
+    },
+    {
+      "id": "ortam",
+      "baslik": "Bilgisayar ortamları ve bulut",
+      "bloklar": [
+        {
+          "metin": "**Geleneksel, mobil ve gömülü.** Bağımsız bilgisayarların sınırı ağlarla belirsizleşti; ince istemciler (thin client) web terminali gibi çalışır. Mobil cihazlar GPS ve jiroskop gibi donanımlarla yeni uygulama türleri sağlar. **Gerçek zamanlı gömülü** sistemlerin sabit zaman kısıtları vardır: sonuç doğru olsa da geç gelirse sistem doğru çalışmamış sayılır.\n\n**Bulut bilişim** (cloud computing) hesaplama, depolama ve uygulamaları ağ üzerinden hizmet olarak sunar. Temelinde sanallaştırma vardır. İki ayrı soruya göre sınıflandırılır.\n\n*Kim kullanabilir?* Genel bulut ödeyen herkese açıktır. Özel bulutu bir şirket kendisi için işletir. Hibrit bulut ikisini birleştirir.\n\n*Ne hazır geliyor?*\n\n| Hizmet | Hazır gelen | Örnek |\n|---|---|---|\n| SaaS | Uygulama | Kelime işlemci |\n| PaaS | Uygulamaya hazır yazılım yığını | Veritabanı sunucusu |\n| IaaS | Sunucu ve depolama | Yedekleme alanı |\n\n**Yük dengeleyici** (load balancer), gelen trafiği birden çok uygulamaya dağıtır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.47-1.48, 1.55-1.57",
+        "sayfa": "48-49, 56-58"
+      }
+    },
+    {
+      "id": "ornek",
+      "baslik": "Çözümlü örnek",
+      "bloklar": [
+        {
+          "metin": "**Soru.** Tek CPU'da 0 anında iki iş hazır. X: 3 ms CPU, 5 ms I/O, 2 ms CPU. Y: 4 ms CPU, 3 ms I/O, 2 ms CPU. Aygıtlar ayrıdır, X önce başlar ve CPU ancak çalışan iş beklemeye geçince el değiştirir. Çoklu programlama ne kazandırır?\n\n**1. Art arda çalışma.** X 10 ms, Y 9 ms sürer: toplam 19 ms. CPU işi $5 + 6 = 11$ ms olduğundan kullanım $11/19 \\approx$ %58'dir.\n\n**2. Çoklu programlama.** X 3. anda I/O'ya geçer, CPU'yu Y alır."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-coklu.svg",
+            "alt": "Dört satırlı zaman çizelgesi, 0-12 ms. CPU: X 0-3 ve 8-10, Y 3-7 ve 10-12. I/O: X 3-8, Y 7-10."
+          }
+        },
+        {
+          "metin": "Bütün iş 12 ms'de biter; CPU yalnızca 7-8 arasında boştur. Kullanım $11/12 \\approx$ %92'dir.\n\n**3. Yorum.** Yapılan CPU işi değişmedi; değişen, bir işin beklemesinin öteki işin hesabıyla örtüşmesidir. Y'nin ikinci hesabı için de CPU gerekir: Y'nin I/O'su 10. anda bittiğinde X de o anda bitirdiği için bekleme olmamıştır. Süreler başka olsaydı Y beklerdi."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.30",
+        "sayfa": "31"
+      }
+    },
+    {
+      "id": "hatalar",
+      "baslik": "Sık yapılan hatalar",
+      "bloklar": [
+        {
+          "metin": "- **\"Interrupt her zaman donanımdan gelir.\"** Trap, yazılım kaynaklıdır: hata veya hizmet isteği üretir.\n- **\"DMA varsa CPU hiç karışmaz.\"** CPU aktarımı başlatır ve blok sonundaki interrupt'ı işler.\n- **\"Sistem çağrısı programa çekirdek yetkisi verir.\"** Çekirdek modunda programın değil, işletim sisteminin kodu çalışır.\n- **\"Çoklu programlama hızlı yanıt sağlar.\"** Amacı CPU'yu boş bırakmamaktır. Hızlı yanıt için zaman paylaşımı gerekir.\n- **\"Asimetrik çoklu işlem ile asimetrik kümeleme aynıdır.\"** İlkinde işlemciler farklı görev yapar, ikincisinde bir makine yedekte bekler.\n- **\"Küme, tek bir çok işlemcili bilgisayardır.\"** Küme ayrı bilgisayarlardan oluşur.\n- **\"Sanallaştırma her CPU'nun programını çalıştırır.\"** CPU türü farklıysa emülasyon gerekir.\n- **\"P2P'de hiç merkez olmaz.\"** Aktarım düğümler arasındadır, ama arama hizmeti merkezî olabilir.\n- **Bit ile baytı karıştırmak.** Ağ hızı bit, dosya boyutu bayt ile verilir; arada 8 kat fark vardır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.14-1.52",
+        "sayfa": "15-53"
+      }
+    }
+  ]
+}

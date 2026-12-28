@@ -1,0 +1,4322 @@
+{
+  "tur": "terimler",
+  "alan": "bilgisayar",
+  "surum": 1,
+  "terimler": [
+    {
+      "id": "proses",
+      "tr": "proses",
+      "en": "process",
+      "esYazimlar": [
+        "süreç"
+      ],
+      "aciklama": "Çalışmakta olan program. Program diskte duran bir dosyadır; çalıştırılınca kendi durumu ve kaynakları olan bir proses olur.",
+      "ornek": "Aynı metin düzenleyiciyi iki kez açarsan tek programdan iki proses oluşur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "neden"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.4",
+        "sayfa": "119"
+      }
+    },
+    {
+      "id": "iplik",
+      "tr": "iplik",
+      "en": "thread",
+      "esYazimlar": [
+        "iş parçacığı"
+      ],
+      "aciklama": "Bir prosesin içinde CPU'da yürütülebilen akış. Aynı prosesin iplikleri kodu ve veriyi paylaşır. Çekirdek iplikleri destekliyorsa çizelgelenen birim ipliktir.",
+      "ornek": "Tarayıcıda bir iplik sayfayı çizerken diğeri veriyi indirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "iplik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.3, 4.10",
+        "sayfa": "198, 208"
+      }
+    },
+    {
+      "id": "cpu-patlamasi",
+      "tr": "CPU patlaması",
+      "en": "CPU burst",
+      "esYazimlar": [
+        "patlama süresi"
+      ],
+      "aciklama": "Prosesin bir sonraki I/O isteğine kadar kesintisiz hesap yaptığı dilim. Proses ömrü boyunca CPU patlaması ile I/O beklemesi arasında gidip gelir.",
+      "ornek": "Klavye bekleyen bir programın patlamaları birkaç milisaniye sürer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "neden"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.4-6.5",
+        "sayfa": "322-323"
+      }
+    },
+    {
+      "id": "io-bagimli",
+      "tr": "I/O'ya bağımlı proses",
+      "en": "I/O-bound process",
+      "esYazimlar": [
+        "I/O'ya bağımlı"
+      ],
+      "aciklama": "Zamanının çoğunu I/O bekleyerek geçiren, CPU'yu kısa ama sık kullanan proses.",
+      "ornek": "Dosya kopyalama programı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "neden"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.17",
+        "sayfa": "136"
+      }
+    },
+    {
+      "id": "cpu-bagimli",
+      "tr": "CPU'ya bağımlı proses",
+      "en": "CPU-bound process",
+      "esYazimlar": [
+        "CPU'ya bağımlı"
+      ],
+      "aciklama": "Zamanının çoğunu hesap yaparak geçiren, az sayıda uzun CPU patlaması olan proses.",
+      "ornek": "Video dönüştürme programı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "neden"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.17",
+        "sayfa": "136"
+      }
+    },
+    {
+      "id": "cizelgeleme",
+      "tr": "çizelgeleme",
+      "en": "scheduling",
+      "esYazimlar": [
+        "CPU çizelgeleme"
+      ],
+      "aciklama": "Hazır bekleyen prosesler arasından CPU'yu sıradaki kimin alacağına karar verme işi.",
+      "ornek": "Üç proses hazırken önce en kısasının seçilmesi bir çizelgeleme kararıdır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "neden"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.6",
+        "sayfa": "324"
+      }
+    },
+    {
+      "id": "cizelgeleyici",
+      "tr": "çizelgeleyici",
+      "en": "scheduler",
+      "esYazimlar": [
+        "kısa vadeli çizelgeleyici",
+        "short-term scheduler"
+      ],
+      "aciklama": "Hazır kuyruğundan sıradaki prosesi seçen işletim sistemi bileşeni. Seçimi yapar; CPU'yu devretme işini dispatcher üstlenir.",
+      "ornek": "Çalışan proses I/O'ya geçince çizelgeleyici yeni bir proses seçer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.6",
+        "sayfa": "324"
+      }
+    },
+    {
+      "id": "uzun-vadeli",
+      "tr": "uzun vadeli çizelgeleyici",
+      "en": "long-term scheduler",
+      "esYazimlar": [
+        "iş çizelgeleyicisi"
+      ],
+      "aciklama": "Hangi proseslerin belleğe alınıp hazır kuyruğuna gireceğini seçer. Kısa vadeli olandan çok daha seyrek çalışır.",
+      "ornek": "Toplu iş sisteminde bekleyen işlerden birkaçının belleğe alınması.",
+      "durum": "yayinda",
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.17",
+        "sayfa": "136"
+      }
+    },
+    {
+      "id": "dispatcher",
+      "tr": "dispatcher",
+      "en": "dispatcher",
+      "esYazimlar": [],
+      "aciklama": "CPU'nun denetimini seçilen prosese veren bileşen. Bağlamı değiştirir, kullanıcı moduna geçer ve prosesi kaldığı yerden başlatır.",
+      "ornek": "Çizelgeleyici P2'yi seçer, dispatcher P2'nin yazmaçlarını yükleyip onu başlatır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.7",
+        "sayfa": "325"
+      }
+    },
+    {
+      "id": "dispatch-gecikmesi",
+      "tr": "dispatch gecikmesi",
+      "en": "dispatch latency",
+      "esYazimlar": [],
+      "aciklama": "Bir prosesin durdurulup diğerinin başlatılması arasında geçen süre. Bu sürede yararlı iş yapılmaz.",
+      "ornek": "Her geçiş 0,1 ms sürüyorsa saniyede 100 geçiş 10 ms'ye mal olur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.7, 6.37",
+        "sayfa": "325, 357"
+      }
+    },
+    {
+      "id": "baglam-degistirme",
+      "tr": "bağlam değiştirme",
+      "en": "context switch",
+      "esYazimlar": [
+        "bağlam geçişi"
+      ],
+      "aciklama": "CPU başka bir prosese geçerken eskisinin durumunun saklanıp yenisinin durumunun yüklenmesi.",
+      "ornek": "P1'in yazmaçları kaydedilir, P2'ninkiler yüklenir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.20",
+        "sayfa": "140"
+      }
+    },
+    {
+      "id": "preemptive",
+      "tr": "preemptive",
+      "en": "preemptive",
+      "esYazimlar": [
+        "preemption",
+        "kesintili çizelgeleme"
+      ],
+      "aciklama": "Çalışan prosesin CPU'sunun, kendisi bırakmadan geri alınabildiği düzen.",
+      "ornek": "Round-robin'de dilimi dolan proses kesilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.6",
+        "sayfa": "324"
+      }
+    },
+    {
+      "id": "nonpreemptive",
+      "tr": "nonpreemptive",
+      "en": "nonpreemptive",
+      "esYazimlar": [
+        "non-preemptive",
+        "kesintisiz çizelgeleme"
+      ],
+      "aciklama": "CPU'yu alan prosesin, işini bitirene ya da beklemeye geçene kadar onu elinde tuttuğu düzen.",
+      "ornek": "FCFS'de uzun iş bitmeden sıradaki başlamaz.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.6",
+        "sayfa": "324"
+      }
+    },
+    {
+      "id": "hazir-kuyrugu",
+      "tr": "hazır kuyruğu",
+      "en": "ready queue",
+      "esYazimlar": [
+        "hazır kuyruk"
+      ],
+      "aciklama": "Bellekte olup çalışmaya hazır duran ve yalnızca CPU'yu bekleyen proseslerin tutulduğu yapı.",
+      "ornek": "I/O'su biten proses hazır kuyruğuna döner.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "karar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.14",
+        "sayfa": "133"
+      }
+    },
+    {
+      "id": "cpu-kullanimi",
+      "tr": "CPU kullanımı",
+      "en": "CPU utilization",
+      "esYazimlar": [
+        "CPU kullanım oranı"
+      ],
+      "aciklama": "CPU'nun dolu olduğu zamanın toplam zamana oranı. Yüksek olması istenir.",
+      "ornek": "CPU 100 ms'nin 90'ında çalıştıysa kullanım %90'dır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "olcut"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.8",
+        "sayfa": "327"
+      }
+    },
+    {
+      "id": "is-cikarma",
+      "tr": "iş çıkarma hızı",
+      "en": "throughput",
+      "esYazimlar": [
+        "iş çıkarma"
+      ],
+      "aciklama": "Birim zamanda tamamlanan proses sayısı.",
+      "ornek": "10 saniyede 50 proses bitiyorsa saniyede 5 prosestir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "olcut"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.8",
+        "sayfa": "327"
+      }
+    },
+    {
+      "id": "tamamlanma",
+      "tr": "tamamlanma süresi",
+      "en": "turnaround time",
+      "esYazimlar": [
+        "tamamlanma süreleri"
+      ],
+      "aciklama": "Prosesin gelişinden bitişine kadar geçen toplam süre. Bekleme ve çalışma birlikte sayılır.",
+      "ornek": "2. anda gelip 12. anda biten prosesin tamamlanma süresi 10 ms'dir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "olcut"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.8",
+        "sayfa": "327"
+      }
+    },
+    {
+      "id": "bekleme",
+      "tr": "bekleme süresi",
+      "en": "waiting time",
+      "esYazimlar": [
+        "bekleme süreleri"
+      ],
+      "aciklama": "Prosesin hazır kuyruğunda geçirdiği sürelerin toplamı. I/O beklemesi buna girmez.",
+      "ornek": "Tamamlanma süresi 10, CPU süresi 4 ms ise ve I/O yoksa bekleme 6 ms'dir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "olcut"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.8",
+        "sayfa": "327"
+      }
+    },
+    {
+      "id": "yanit",
+      "tr": "yanıt süresi",
+      "en": "response time",
+      "esYazimlar": [
+        "yanıt süreleri"
+      ],
+      "aciklama": "İsteğin verilmesinden ilk yanıtın üretilmesine kadar geçen süre. İşin bitmesi beklenmez.",
+      "ornek": "Düğmeye bastıktan sonra ekranda ilk değişikliği görene kadar geçen süre.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "olcut"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.8",
+        "sayfa": "327"
+      }
+    },
+    {
+      "id": "gantt",
+      "tr": "Gantt şeması",
+      "en": "Gantt chart",
+      "esYazimlar": [],
+      "aciklama": "Hangi prosesin hangi zaman aralığında çalıştığını gösteren çizelge.",
+      "ornek": "P1 0-3, P2 3-5 biçiminde yan yana çubuklar.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "ornek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.10",
+        "sayfa": "329"
+      }
+    },
+    {
+      "id": "fcfs",
+      "tr": "FCFS",
+      "en": "first-come, first-served",
+      "esYazimlar": [
+        "FIFO",
+        "ilk gelen ilk çalışır"
+      ],
+      "aciklama": "CPU'yu hazır kuyruğuna giriş sırasına göre veren, nonpreemptive algoritma.",
+      "ornek": "Kasada sıraya girmek gibi: önce gelen önce işini bitirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.10-6.11",
+        "sayfa": "329-330"
+      }
+    },
+    {
+      "id": "konvoy",
+      "tr": "konvoy etkisi",
+      "en": "convoy effect",
+      "esYazimlar": [],
+      "aciklama": "FCFS'de kısa işlerin, önlerindeki uzun bir işin arkasında birikmesi. Ortalama bekleme uzar, aygıtlar boş kalabilir.",
+      "ornek": "24 ms'lik işin arkasında bekleyen 3 ms'lik iki iş.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.11",
+        "sayfa": "330"
+      }
+    },
+    {
+      "id": "sjf",
+      "tr": "SJF",
+      "en": "shortest-job-first",
+      "esYazimlar": [
+        "en kısa iş önce"
+      ],
+      "aciklama": "Sonraki CPU patlaması en kısa olan prosesi seçen algoritma. Bütün işler baştan hazırsa ortalama beklemeyi en aza indirir.",
+      "ornek": "Süreler 6, 2 ve 4 ms ise sıra 2, 4, 6 olur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.12-6.13",
+        "sayfa": "331-332"
+      }
+    },
+    {
+      "id": "srtf",
+      "tr": "SRTF",
+      "en": "shortest-remaining-time-first",
+      "esYazimlar": [
+        "en kısa kalan süre önce",
+        "en kısa kalan iş önce"
+      ],
+      "aciklama": "SJF'nin preemptive biçimi. Yeni gelen prosesin süresi, çalışanın kalan süresinden kısaysa çalışan kesilir.",
+      "ornek": "Kalan 5 ms iken 2 ms'lik iş gelirse önce o çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.17",
+        "sayfa": "336"
+      }
+    },
+    {
+      "id": "ustel-ortalama",
+      "tr": "üstel ortalama",
+      "en": "exponential averaging",
+      "esYazimlar": [],
+      "aciklama": "Son ölçümle eski tahmini belirli bir ağırlıkla karıştırarak sonraki CPU patlamasını tahmin etme yöntemi.",
+      "ornek": "Ağırlık 0,5, tahmin 8, ölçüm 4 ms ise yeni tahmin 6 ms'dir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "tahmin"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.14-6.16",
+        "sayfa": "333-335"
+      }
+    },
+    {
+      "id": "oncelikli",
+      "tr": "öncelikli çizelgeleme",
+      "en": "priority scheduling",
+      "esYazimlar": [
+        "öncelik tabanlı çizelgeleme"
+      ],
+      "aciklama": "CPU'yu önceliği en yüksek prosese veren düzen. Küçük sayının mı büyük sayının mı yüksek öncelik olduğu sistemden sisteme değişir.",
+      "ornek": "Küçük sayı yüksek öncelikse 1 numaralı iş 5 numaralıdan önce çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.18-6.19",
+        "sayfa": "337-338"
+      }
+    },
+    {
+      "id": "aclik",
+      "tr": "açlık",
+      "en": "starvation",
+      "esYazimlar": [
+        "aç kalma"
+      ],
+      "aciklama": "Bir prosesin, hep başkaları öne geçtiği için CPU'yu belirsiz süre alamaması.",
+      "ornek": "Sürekli yüksek öncelikli iş gelirken düşük öncelikli işin hiç başlamaması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.18",
+        "sayfa": "337"
+      }
+    },
+    {
+      "id": "yaslandirma",
+      "tr": "yaşlandırma",
+      "en": "aging",
+      "esYazimlar": [],
+      "aciklama": "Uzun bekleyen prosesin önceliğini zamanla yükselterek açlığı önleme yöntemi.",
+      "ornek": "Her dakika beklemede önceliğin bir basamak artması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.18",
+        "sayfa": "337"
+      }
+    },
+    {
+      "id": "round-robin",
+      "tr": "round-robin",
+      "en": "round-robin",
+      "esYazimlar": [
+        "RR"
+      ],
+      "aciklama": "Her hazır prosese sırayla en çok bir zaman dilimi kadar CPU veren preemptive algoritma. Dilimi biten kuyruğun sonuna geçer.",
+      "ornek": "Dilim 4 ms ise 10 ms'lik iş üç turda biter: 4, 4 ve 2 ms.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.20-6.21",
+        "sayfa": "339-341"
+      }
+    },
+    {
+      "id": "zaman-dilimi",
+      "tr": "zaman dilimi",
+      "en": "time quantum",
+      "esYazimlar": [
+        "time slice"
+      ],
+      "aciklama": "Round-robin'de bir prosesin kesilmeden çalışabileceği en uzun süre. Çok büyürse düzen FCFS'ye benzer, çok küçülürse geçiş yükü artar.",
+      "ornek": "Dilim 10 ms ise 25 ms'lik iş en az iki kez kesilebilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "algoritma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.20-6.23",
+        "sayfa": "339-343"
+      }
+    },
+    {
+      "id": "mlq",
+      "tr": "çok düzeyli kuyruk",
+      "en": "multilevel queue",
+      "esYazimlar": [],
+      "aciklama": "Hazır kuyruğunu iş türlerine göre bölen düzen. Her kuyruğun kendi algoritması vardır ve proses kuyruğunu değiştirmez.",
+      "ornek": "Etkileşimli işler round-robin, toplu işler FCFS kuyruğunda.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "kuyruk"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.24-6.25",
+        "sayfa": "344-345"
+      }
+    },
+    {
+      "id": "mlfq",
+      "tr": "çok düzeyli geri beslemeli kuyruk",
+      "en": "multilevel feedback queue",
+      "esYazimlar": [
+        "geri beslemeli kuyruk",
+        "MLFQ"
+      ],
+      "aciklama": "Prosesin davranışına göre kuyruk değiştirebildiği düzen. Dilimine sığmayan iş aşağı iner, uzun bekleyen iş yukarı alınabilir.",
+      "ornek": "8 ms'de bitmeyen iş, dilimi 16 ms olan alt kuyruğa geçer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "kuyruk"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.26-6.27",
+        "sayfa": "346-347"
+      }
+    },
+    {
+      "id": "pcs",
+      "tr": "PCS",
+      "en": "process-contention scope",
+      "esYazimlar": [
+        "proses kapsamı"
+      ],
+      "aciklama": "Bir prosesin kullanıcı düzeyi ipliklerinin yalnızca kendi aralarında yarıştığı kapsam. Seçimi iplik kütüphanesi yapar.",
+      "ornek": "İki iplikten hangisinin eldeki çekirdek ipliğini kullanacağına kütüphane karar verir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.28",
+        "sayfa": "348"
+      }
+    },
+    {
+      "id": "scs",
+      "tr": "SCS",
+      "en": "system-contention scope",
+      "esYazimlar": [
+        "sistem kapsamı"
+      ],
+      "aciklama": "Çekirdek ipliklerinin sistemdeki bütün ipliklerle CPU için yarıştığı kapsam. Seçimi çekirdek yapar.",
+      "ornek": "Linux'ta her Pthreads ipliği bu kapsamda yarışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.28-6.29",
+        "sayfa": "348-349"
+      }
+    },
+    {
+      "id": "sched-fifo",
+      "tr": "SCHED_FIFO",
+      "en": "SCHED_FIFO",
+      "esYazimlar": [],
+      "aciklama": "POSIX'in gerçek zamanlı iplik politikalarından biri. Eşit öncelikli iplikler geliş sırasıyla ve zaman dilimi olmadan çalışır.",
+      "ornek": "Önce başlayan iplik beklemeye geçene kadar, eşit öncelikli diğeri çalışamaz.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "posix"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.45",
+        "sayfa": "365"
+      }
+    },
+    {
+      "id": "sched-rr",
+      "tr": "SCHED_RR",
+      "en": "SCHED_RR",
+      "esYazimlar": [],
+      "aciklama": "SCHED_FIFO'nun zaman dilimi eklenmiş biçimi. Eşit öncelikli iplikler CPU'yu sırayla kullanır.",
+      "ornek": "İki eşit iplik birer dilim dönüşümlü çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "posix"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.45",
+        "sayfa": "365"
+      }
+    },
+    {
+      "id": "smp",
+      "tr": "SMP",
+      "en": "symmetric multiprocessing",
+      "esYazimlar": [
+        "simetrik çoklu işlem"
+      ],
+      "aciklama": "Her işlemcinin kendi çizelgelemesini yaptığı çok işlemcili düzen.",
+      "ornek": "Dört işlemcinin her biri sıradaki işini kendi seçer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.32",
+        "sayfa": "352"
+      }
+    },
+    {
+      "id": "amp",
+      "tr": "asimetrik çoklu işlem",
+      "en": "asymmetric multiprocessing",
+      "esYazimlar": [],
+      "aciklama": "Sistem veri yapılarına yalnızca bir işlemcinin eriştiği düzen. Veri paylaşımı ihtiyacını azaltır.",
+      "ornek": "Bir işlemci çizelgelemeyi yapar, ötekiler kendilerine verilen işi çalıştırır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.32",
+        "sayfa": "352"
+      }
+    },
+    {
+      "id": "yakinlik",
+      "tr": "işlemci yakınlığı",
+      "en": "processor affinity",
+      "esYazimlar": [
+        "soft affinity",
+        "hard affinity",
+        "yumuşak affinity",
+        "katı affinity",
+        "affinity"
+      ],
+      "aciklama": "Prosesi daha önce çalıştığı işlemcide tutma eğilimi. Yumuşak biçimi bir tercihtir, katı biçimi kesin kısıttır.",
+      "ornek": "Proses 2. çekirdekte çalıştıysa yeniden orada başlatılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.32-6.33",
+        "sayfa": "352-353"
+      }
+    },
+    {
+      "id": "numa",
+      "tr": "NUMA",
+      "en": "non-uniform memory access",
+      "esYazimlar": [],
+      "aciklama": "İşlemcinin kendine yakın belleğe, uzaktakinden daha hızlı eriştiği mimari.",
+      "ornek": "Proses başka karta taşınınca belleği uzakta kalır ve yavaşlar.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.33",
+        "sayfa": "353"
+      }
+    },
+    {
+      "id": "yuk-dengeleme",
+      "tr": "yük dengeleme",
+      "en": "load balancing",
+      "esYazimlar": [],
+      "aciklama": "Çok işlemcili sistemde işi işlemcilere eşit dağıtma çabası.",
+      "ornek": "Bir kuyrukta sekiz, diğerinde sıfır iş varsa bir bölümü taşınır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.34",
+        "sayfa": "354"
+      }
+    },
+    {
+      "id": "push",
+      "tr": "push migration",
+      "en": "push migration",
+      "esYazimlar": [],
+      "aciklama": "Yükü düzenli denetleyen bir görevin, aşırı yüklü işlemciden diğerlerine iş aktarması.",
+      "ornek": "Denetçi görev CPU 0'daki fazlayı CPU 1'e verir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.34",
+        "sayfa": "354"
+      }
+    },
+    {
+      "id": "pull",
+      "tr": "pull migration",
+      "en": "pull migration",
+      "esYazimlar": [],
+      "aciklama": "Boş kalan işlemcinin, meşgul bir işlemcide bekleyen işi kendine çekmesi.",
+      "ornek": "Kuyruğu boşalan CPU 1, CPU 0'dan iş alır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.34",
+        "sayfa": "354"
+      }
+    },
+    {
+      "id": "donanim-ipligi",
+      "tr": "donanım ipliği",
+      "en": "hardware thread",
+      "esYazimlar": [
+        "donanım iplikleri",
+        "çok iş parçacıklı çekirdek"
+      ],
+      "aciklama": "Bir çekirdeğin, biri bellek beklerken diğerini yürütebildiği donanım düzeyindeki iplik.",
+      "ornek": "İki donanım ipliği olan çekirdek, işletim sistemine iki işlemci gibi görünebilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.35-6.36",
+        "sayfa": "355-356"
+      }
+    },
+    {
+      "id": "yumusak-gz",
+      "tr": "yumuşak gerçek zamanlı",
+      "en": "soft real-time",
+      "esYazimlar": [],
+      "aciklama": "Kritik işe öncelik tanıyan ama zamanında çalışacağına güvence vermeyen sistem.",
+      "ornek": "Video oynatıcıda ara sıra bir karenin gecikmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.37",
+        "sayfa": "357"
+      }
+    },
+    {
+      "id": "kati-gz",
+      "tr": "katı gerçek zamanlı",
+      "en": "hard real-time",
+      "esYazimlar": [],
+      "aciklama": "İşin deadline'a kadar bitmek zorunda olduğu sistem. Geç gelen sonuç başarısızlık sayılır.",
+      "ornek": "Hava yastığı denetimi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.37",
+        "sayfa": "357"
+      }
+    },
+    {
+      "id": "kesme-gecikmesi",
+      "tr": "kesme gecikmesi",
+      "en": "interrupt latency",
+      "esYazimlar": [],
+      "aciklama": "Kesmenin gelmesinden, ona hizmet eden yordamın başlamasına kadar geçen süre.",
+      "ornek": "Algılayıcı sinyalinden 2 ms sonra yordamın başlaması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.37",
+        "sayfa": "357"
+      }
+    },
+    {
+      "id": "deadline",
+      "tr": "deadline",
+      "en": "deadline",
+      "esYazimlar": [
+        "son teslim zamanı"
+      ],
+      "aciklama": "Bir işin en geç bitmesi gereken an.",
+      "ornek": "10 ms'de bir gelen işin, sonraki iş gelmeden bitmesi istenir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.39",
+        "sayfa": "359"
+      }
+    },
+    {
+      "id": "rm",
+      "tr": "RM",
+      "en": "rate-monotonic scheduling",
+      "esYazimlar": [
+        "rate-monotonic"
+      ],
+      "aciklama": "Periyodik görevlere, periyotlarının tersine göre sabit öncelik veren gerçek zamanlı algoritma. Periyodu kısa olan öndedir.",
+      "ornek": "5 ms'de bir gelen görev, 7 ms'de bir geleni keser.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.41-6.42",
+        "sayfa": "361-362"
+      }
+    },
+    {
+      "id": "edf",
+      "tr": "EDF",
+      "en": "earliest-deadline-first",
+      "esYazimlar": [
+        "en erken deadline önce"
+      ],
+      "aciklama": "O anda deadline'ı en yakın olan işi seçen gerçek zamanlı algoritma. Öncelikler çalışırken değişebilir.",
+      "ornek": "Deadline'ı 7 olan iş, 10 olandan önce çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "gercek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.43",
+        "sayfa": "363"
+      }
+    },
+    {
+      "id": "cfs",
+      "tr": "CFS",
+      "en": "Completely Fair Scheduler",
+      "esYazimlar": [
+        "tamamen adil çizelgeleyici"
+      ],
+      "aciklama": "Linux'un, sabit dilim yerine CPU zamanının oranına dayanan çizelgeleyicisi. En küçük vruntime değerine sahip görevi seçer.",
+      "ornek": "Az çalışmış görevin değeri küçük kalır ve sıra ona gelir.",
+      "durum": "yayinda",
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.50",
+        "sayfa": "370"
+      }
+    },
+    {
+      "id": "vruntime",
+      "tr": "vruntime",
+      "en": "virtual run time",
+      "esYazimlar": [
+        "sanal çalışma süresi"
+      ],
+      "aciklama": "CFS'nin görev başına tuttuğu sanal çalışma süresi. Düşük öncelikli görevde gerçek süreden daha hızlı artar.",
+      "ornek": "Normal öncelikte 10 ms çalışmak değeri 10 artırır.",
+      "durum": "yayinda",
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.50",
+        "sayfa": "370"
+      }
+    },
+    {
+      "id": "deterministik",
+      "tr": "deterministik modelleme",
+      "en": "deterministic modeling",
+      "esYazimlar": [],
+      "aciklama": "Belirli bir iş listesini alıp her algoritmanın o listedeki sonucunu hesaplama yöntemi. Sonuç yalnızca o liste için geçerlidir.",
+      "ornek": "Beş prosesle FCFS ve SJF'nin ortalama beklemesini hesaplamak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "degerlendirme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.61-6.62",
+        "sayfa": "381-382"
+      }
+    },
+    {
+      "id": "kuyruk-modeli",
+      "tr": "kuyruk modeli",
+      "en": "queueing model",
+      "esYazimlar": [
+        "kuyruk modelleri"
+      ],
+      "aciklama": "Geliş ve hizmet sürelerini olasılık dağılımlarıyla tanımlayıp ortalama değerleri hesaplama yaklaşımı.",
+      "ornek": "Geliş hızından ortalama kuyruk uzunluğunu bulmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "degerlendirme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.63",
+        "sayfa": "383"
+      }
+    },
+    {
+      "id": "little",
+      "tr": "Little formülü",
+      "en": "Little's law",
+      "esYazimlar": [
+        "Little yasası"
+      ],
+      "aciklama": "Kararlı durumda ortalama kuyruk uzunluğunun, varış hızı ile ortalama beklemenin çarpımına eşit olması.",
+      "ornek": "Saniyede 5 geliş ve 2 saniye bekleme varsa kuyrukta ortalama 10 proses durur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "degerlendirme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.64",
+        "sayfa": "384"
+      }
+    },
+    {
+      "id": "benzetim",
+      "tr": "benzetim",
+      "en": "simulation",
+      "esYazimlar": [],
+      "aciklama": "Sistemin programla canlandırılıp algoritmaların yapay veya gerçek verilerle denenmesi.",
+      "ornek": "Bir günlük iş listesini iki algoritmayla çalıştırıp beklemeleri karşılaştırmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "degerlendirme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.65-6.66",
+        "sayfa": "385-386"
+      }
+    },
+    {
+      "id": "iz-kaydi",
+      "tr": "iz kaydı",
+      "en": "trace",
+      "esYazimlar": [
+        "iz kayıtları"
+      ],
+      "aciklama": "Gerçek sistemdeki olayların sırasıyla tutulmuş kaydı. Benzetime gerçekçi girdi sağlar.",
+      "ornek": "Sunucudaki bir saatlik geliş ve çalışma sürelerinin listesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u06",
+        "bolum": "degerlendirme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "6.65",
+        "sayfa": "385"
+      }
+    },
+    {
+      "id": "cekirdek",
+      "tr": "işletim sistemi çekirdeği",
+      "en": "kernel",
+      "esYazimlar": [
+        "çekirdek kodu",
+        "kernel kodu"
+      ],
+      "aciklama": "İşletim sisteminin her zaman çalışan ana bölümü. Donanımı yönetir ve programlara hizmet verir.",
+      "ornek": "Dosya gezgini kapansa da çekirdek çalışmayı sürdürür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "rol"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.10",
+        "sayfa": "11"
+      }
+    },
+    {
+      "id": "bootstrap",
+      "tr": "bootstrap programı",
+      "en": "bootstrap program",
+      "esYazimlar": [
+        "bootstrap",
+        "açılış programı"
+      ],
+      "aciklama": "Bilgisayar açılınca ilk çalışan program. Sistemi hazırlar ve işletim sistemini başlatır.",
+      "ornek": "Bilgisayarın açılış ekranı görünürken bu program çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "organizasyon"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.11",
+        "sayfa": "12"
+      }
+    },
+    {
+      "id": "denetleyici",
+      "tr": "aygıt denetleyicisi",
+      "en": "device controller",
+      "esYazimlar": [
+        "disk denetleyicisi",
+        "ağ denetleyicisi",
+        "klavye denetleyicisi"
+      ],
+      "aciklama": "Belirli bir aygıt türünü yöneten donanım birimi. Kendi küçük veri tamponu vardır.",
+      "ornek": "USB denetleyicisi, takılan USB aygıtlarıyla konuşur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "organizasyon"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.12-1.13",
+        "sayfa": "13-14"
+      }
+    },
+    {
+      "id": "surucu",
+      "tr": "aygıt sürücüsü",
+      "en": "device driver",
+      "esYazimlar": [],
+      "aciklama": "Bir aygıt denetleyicisiyle konuşmayı bilen işletim sistemi yazılımı.",
+      "ornek": "Yeni bir yazıcı için üreticinin sürücüsünü kurarsın.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "organizasyon"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.20",
+        "sayfa": "21"
+      }
+    },
+    {
+      "id": "interrupt",
+      "tr": "interrupt",
+      "en": "interrupt",
+      "esYazimlar": [
+        "donanım interrupt'ı"
+      ],
+      "aciklama": "CPU'ya \"şimdi ilgilenilmesi gereken bir olay var\" diyen sinyal. Türkçede kesme de denir. CPU işini bırakır, olayı işler ve geri döner.",
+      "ornek": "Kapı zili çalınca kitabı bırakıp kapıya bakar, sonra okumaya dönersin.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "interrupt"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.13-1.15",
+        "sayfa": "14-16"
+      }
+    },
+    {
+      "id": "hizmet-rutini",
+      "tr": "interrupt hizmet rutini",
+      "en": "interrupt service routine",
+      "esYazimlar": [
+        "hizmet rutini",
+        "ISR"
+      ],
+      "aciklama": "Belirli bir interrupt türü geldiğinde çalışan işletim sistemi kodu.",
+      "ornek": "Tuşa basınca çalışan rutin, tuşun kodunu okur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "interrupt"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.14-1.15",
+        "sayfa": "15-16"
+      }
+    },
+    {
+      "id": "interrupt-vektoru",
+      "tr": "interrupt vektörü",
+      "en": "interrupt vector",
+      "esYazimlar": [
+        "vektörlü interrupt"
+      ],
+      "aciklama": "Hangi interrupt türü için hangi rutinin çalışacağını gösteren adres listesi.",
+      "ornek": "Telefon rehberi gibidir: türü bulur, gidilecek adresi okursun.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "interrupt"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.14",
+        "sayfa": "15"
+      }
+    },
+    {
+      "id": "trap",
+      "tr": "trap",
+      "en": "trap",
+      "esYazimlar": [
+        "exception"
+      ],
+      "aciklama": "Çalışan programın kendisinden doğan, yazılım kaynaklı interrupt.",
+      "ornek": "Geçersiz bir bellek adresini okumaya çalışan program trap oluşturur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "interrupt"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.14, 1.32",
+        "sayfa": "15, 33"
+      }
+    },
+    {
+      "id": "yoklama",
+      "tr": "yoklama",
+      "en": "polling",
+      "esYazimlar": [],
+      "aciklama": "Bir olayın olup olmadığını aygıtlara tek tek sorarak anlama yöntemi.",
+      "ornek": "Posta geldi mi diye kutuya her saat bakmak yoklamadır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "interrupt"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.15",
+        "sayfa": "16"
+      }
+    },
+    {
+      "id": "senkron-io",
+      "tr": "senkron I/O",
+      "en": "synchronous I/O",
+      "esYazimlar": [],
+      "aciklama": "Programın, başlattığı I/O bitene kadar beklediği yöntem.",
+      "ornek": "Çayın demlenmesini başında durarak beklemek gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "io"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.17",
+        "sayfa": "18"
+      }
+    },
+    {
+      "id": "asenkron-io",
+      "tr": "asenkron I/O",
+      "en": "asynchronous I/O",
+      "esYazimlar": [],
+      "aciklama": "Denetimin I/O'nun bitmesi beklenmeden programa döndüğü yöntem.",
+      "ornek": "Çamaşır makinesi çalışırken başka iş yapmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "io"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.17",
+        "sayfa": "18"
+      }
+    },
+    {
+      "id": "durum-tablosu",
+      "tr": "aygıt durum tablosu",
+      "en": "device-status table",
+      "esYazimlar": [],
+      "aciklama": "İşletim sisteminin I/O aygıtlarını izlemek için tuttuğu tablo.",
+      "ornek": "Kargo takip listesinde her gönderinin durumunun yazması gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "io"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.17",
+        "sayfa": "18"
+      }
+    },
+    {
+      "id": "dma",
+      "tr": "DMA",
+      "en": "direct memory access",
+      "esYazimlar": [
+        "doğrudan bellek erişimi"
+      ],
+      "aciklama": "Aygıtın, veriyi CPU'ya taşıtmadan ana bellekle doğrudan alıp vermesi.",
+      "ornek": "SSD'den büyük bir film dosyası okunurken veri belleğe bu yolla taşınır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "io"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.23",
+        "sayfa": "24"
+      }
+    },
+    {
+      "id": "ana-bellek",
+      "tr": "ana bellek",
+      "en": "main memory",
+      "esYazimlar": [
+        "RAM"
+      ],
+      "aciklama": "CPU'nun doğrudan erişebildiği büyük depolama alanı. Genellikle güç kesilince içeriği silinir.",
+      "ornek": "Kaydetmediğin belge elektrik gidince kaybolur, çünkü ana bellektedir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "depolama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.19",
+        "sayfa": "20"
+      }
+    },
+    {
+      "id": "onbellek",
+      "tr": "önbellek",
+      "en": "cache",
+      "esYazimlar": [],
+      "aciklama": "Sık kullanılan verinin kopyasını tutan küçük ve hızlı depolama.",
+      "ornek": "Sık aradığın numaraları masadaki kâğıda yazmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "depolama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.22",
+        "sayfa": "23"
+      }
+    },
+    {
+      "id": "onbellekleme",
+      "tr": "önbellekleme",
+      "en": "caching",
+      "esYazimlar": [],
+      "aciklama": "Verinin kopyasını daha hızlı bir depolama düzeyinde bulundurma.",
+      "ornek": "Tarayıcı, sitenin logosunu her seferinde yeniden indirmez.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "depolama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.22",
+        "sayfa": "23"
+      }
+    },
+    {
+      "id": "tutarlilik",
+      "tr": "önbellek tutarlılığı",
+      "en": "cache coherency",
+      "esYazimlar": [],
+      "aciklama": "Aynı verinin farklı önbelleklerdeki kopyalarının birbirini tutması.",
+      "ornek": "Aynı takvimin iki kopyasından biri değişince ötekinin de güncellenmesi gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "depolama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.41",
+        "sayfa": "42"
+      }
+    },
+    {
+      "id": "kademeli",
+      "tr": "kademeli bozulma",
+      "en": "graceful degradation",
+      "esYazimlar": [],
+      "aciklama": "Bir parçası bozulan sistemin durmayıp daha düşük kapasiteyle çalışmayı sürdürmesi.",
+      "ornek": "Dört asansörden biri bozulunca binanın daha yavaş ama hizmet vermeye devam etmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mimari"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.25",
+        "sayfa": "26"
+      }
+    },
+    {
+      "id": "kume",
+      "tr": "kümelenmiş sistem",
+      "en": "clustered system",
+      "esYazimlar": [
+        "bilgisayar kümesi",
+        "simetrik küme",
+        "asimetrik küme",
+        "kümeleme"
+      ],
+      "aciklama": "Tek bir hizmet için birlikte çalışan ayrı bilgisayarlar.",
+      "ornek": "Bir web sitesinin birkaç bilgisayarla birlikte sunulması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kume"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.28",
+        "sayfa": "29"
+      }
+    },
+    {
+      "id": "sicak-yedek",
+      "tr": "sıcak yedek",
+      "en": "hot standby",
+      "esYazimlar": [
+        "hot-standby"
+      ],
+      "aciklama": "Açık ve hazır bekleyen, asıl makine bozulunca görevi devralan makine.",
+      "ornek": "Hastanede sürekli hazır bekleyen jeneratör gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kume"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.28",
+        "sayfa": "29"
+      }
+    },
+    {
+      "id": "san",
+      "tr": "depolama ağı",
+      "en": "storage-area network",
+      "esYazimlar": [
+        "SAN"
+      ],
+      "aciklama": "Birden çok bilgisayarın ortak depolamaya erişmesini sağlayan ağ.",
+      "ornek": "Birkaç sunucunun aynı disk dolabını kullanması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kume"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.28-1.29",
+        "sayfa": "29-30"
+      }
+    },
+    {
+      "id": "dlm",
+      "tr": "dağıtık kilit yöneticisi",
+      "en": "distributed lock manager",
+      "esYazimlar": [
+        "DLM"
+      ],
+      "aciklama": "Ayrı bilgisayarların ortak veriye çakışan erişimlerini sıraya koyan düzenek.",
+      "ornek": "Ortak bir odanın tek anahtarını sırayla vermek gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kume"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.28",
+        "sayfa": "29"
+      }
+    },
+    {
+      "id": "coklu-programlama",
+      "tr": "çoklu programlama",
+      "en": "multiprogramming",
+      "esYazimlar": [],
+      "aciklama": "Bellekte birkaç iş bulundurup çalışan iş bekleyince CPU'yu başka işe verme.",
+      "ornek": "Fırındaki yemek pişerken salatayı hazırlamak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.30",
+        "sayfa": "31"
+      }
+    },
+    {
+      "id": "zaman-paylasimi",
+      "tr": "zaman paylaşımı",
+      "en": "time-sharing",
+      "esYazimlar": [
+        "multitasking"
+      ],
+      "aciklama": "CPU'nun işler arasında çok sık geçerek kullanıcıların programlarla etkileşmesini sağlaması.",
+      "ornek": "Müzik çalarken yazı yazabilmen.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.30",
+        "sayfa": "31"
+      }
+    },
+    {
+      "id": "takaslama",
+      "tr": "takaslama",
+      "en": "swapping",
+      "esYazimlar": [],
+      "aciklama": "Prosesleri çalıştırmak için belleğe alma ve bellekten çıkarma.",
+      "ornek": "Dar bir masada çalıştığın dosyayı koymak için ötekini rafa kaldırmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.30",
+        "sayfa": "31"
+      }
+    },
+    {
+      "id": "sanal-bellek",
+      "tr": "sanal bellek",
+      "en": "virtual memory",
+      "esYazimlar": [],
+      "aciklama": "Tamamı ana bellekte olmayan bir prosesin çalışabilmesini sağlayan yöntem.",
+      "ornek": "Kalın bir kitabın yalnızca okuduğun sayfalarını masada tutmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "coklu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.30",
+        "sayfa": "31"
+      }
+    },
+    {
+      "id": "kullanici-modu",
+      "tr": "kullanıcı modu",
+      "en": "user mode",
+      "esYazimlar": [],
+      "aciklama": "Uygulama kodunun kısıtlı yetkiyle çalıştığı donanım modu.",
+      "ornek": "Hesap makinesi uygulaması bu modda çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.33",
+        "sayfa": "34"
+      }
+    },
+    {
+      "id": "cekirdek-modu",
+      "tr": "çekirdek modu",
+      "en": "kernel mode",
+      "esYazimlar": [],
+      "aciklama": "İşletim sistemi kodunun bütün komutları yürütebildiği donanım modu.",
+      "ornek": "Diskten veri okuyan işletim sistemi kodu bu modda çalışır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.33",
+        "sayfa": "34"
+      }
+    },
+    {
+      "id": "mod-biti",
+      "tr": "mod biti",
+      "en": "mode bit",
+      "esYazimlar": [],
+      "aciklama": "CPU'nun o anda hangi modda çalıştığını gösteren donanım biti.",
+      "ornek": "Personel ve ziyaretçi kartını ayıran işaret gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.33",
+        "sayfa": "34"
+      }
+    },
+    {
+      "id": "ayricalikli",
+      "tr": "ayrıcalıklı komut",
+      "en": "privileged instruction",
+      "esYazimlar": [],
+      "aciklama": "Yanlış kullanılınca sisteme zarar verebileceği için kullanıcı modunda yürütülemeyen komut.",
+      "ornek": "Bilgisayarı durduran komut.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.33",
+        "sayfa": "34"
+      }
+    },
+    {
+      "id": "sistem-cagrisi",
+      "tr": "sistem çağrısı",
+      "en": "system call",
+      "esYazimlar": [],
+      "aciklama": "Bir programın işletim sisteminden hizmet isteme yolu.",
+      "ornek": "Bir programın yeni dosya oluşturmak için işletim sistemine başvurması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.17, 1.33",
+        "sayfa": "18, 34"
+      }
+    },
+    {
+      "id": "zamanlayici",
+      "tr": "zamanlayıcı",
+      "en": "timer",
+      "esYazimlar": [],
+      "aciklama": "Belirli bir süre sonunda interrupt üreten donanım sayacı.",
+      "ornek": "Mutfaktaki çalar saat gibi: kurarsın, süre dolunca uyarır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "mod"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.34",
+        "sayfa": "35"
+      }
+    },
+    {
+      "id": "tamponlama",
+      "tr": "tamponlama",
+      "en": "buffering",
+      "esYazimlar": [],
+      "aciklama": "Veriyi bir yerden ötekine aktarılırken geçici olarak bekletme.",
+      "ornek": "İnternetten izlenen videonun birkaç saniye önceden yüklenmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kaynak"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.42",
+        "sayfa": "43"
+      }
+    },
+    {
+      "id": "spooling",
+      "tr": "biriktirme",
+      "en": "spooling",
+      "esYazimlar": [],
+      "aciklama": "Bir aygıta gidecek işleri sıraya koyup programları bekletmeden sırayla işleme.",
+      "ornek": "Belgeyi yazıcıya gönderip hemen başka işe geçebilmen.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "kaynak"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.42",
+        "sayfa": "43"
+      }
+    },
+    {
+      "id": "sanallastirma",
+      "tr": "sanallaştırma",
+      "en": "virtualization",
+      "esYazimlar": [],
+      "aciklama": "Tek bir bilgisayarda birden çok işletim sistemini aynı anda çalıştırma yöntemi.",
+      "ornek": "Mac üzerinde bir pencere içinde Windows kullanmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "sanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.52",
+        "sayfa": "53"
+      }
+    },
+    {
+      "id": "vmm",
+      "tr": "sanal makine yöneticisi",
+      "en": "virtual machine manager",
+      "esYazimlar": [
+        "VMM"
+      ],
+      "aciklama": "Sanal makineleri çalıştıran ve donanımı aralarında paylaştıran yazılım.",
+      "ornek": "VMware bu tür yazılımlardandır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "sanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.52-1.53",
+        "sayfa": "53-54"
+      }
+    },
+    {
+      "id": "konuk",
+      "tr": "konuk işletim sistemi",
+      "en": "guest operating system",
+      "esYazimlar": [
+        "konuk sistem"
+      ],
+      "aciklama": "Sanal makinenin içinde çalışan işletim sistemi.",
+      "ornek": "Windows bilgisayarda sanal makine içinde açılan Linux.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "sanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.52",
+        "sayfa": "53"
+      }
+    },
+    {
+      "id": "emulasyon",
+      "tr": "emülasyon",
+      "en": "emulation",
+      "esYazimlar": [],
+      "aciklama": "Bir işlemci için yazılmış programı, komutlarını çevirerek başka türde işlemcide çalıştırma.",
+      "ornek": "Eski bir oyun konsolunun oyunlarını bilgisayarda çalıştıran program.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "sanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.52",
+        "sayfa": "53"
+      }
+    },
+    {
+      "id": "dagitik",
+      "tr": "dağıtık sistem",
+      "en": "distributed system",
+      "esYazimlar": [],
+      "aciklama": "Ağla bağlanıp birlikte iş gören ayrı bilgisayarlar.",
+      "ornek": "Bir bankanın farklı şehirlerdeki bilgisayarlarının birlikte çalışması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "dagitik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.49",
+        "sayfa": "50"
+      }
+    },
+    {
+      "id": "istemci-sunucu",
+      "tr": "istemci-sunucu",
+      "en": "client-server",
+      "esYazimlar": [
+        "istemci-sunucu düzeni"
+      ],
+      "aciklama": "Hizmet isteyen bilgisayarlar ile hizmeti veren bilgisayarı ayıran düzen.",
+      "ornek": "Tarayıcın istemci, sitenin yayınlandığı bilgisayar sunucudur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "dagitik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.50",
+        "sayfa": "51"
+      }
+    },
+    {
+      "id": "p2p",
+      "tr": "eşler arası",
+      "en": "peer-to-peer",
+      "esYazimlar": [
+        "P2P"
+      ],
+      "aciklama": "Her bilgisayarın hem hizmet isteyip hem hizmet verebildiği düzen.",
+      "ornek": "Dosyayı indirirken aynı anda başkalarına da göndermek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "dagitik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.51",
+        "sayfa": "52"
+      }
+    },
+    {
+      "id": "bulut",
+      "tr": "bulut bilişim",
+      "en": "cloud computing",
+      "esYazimlar": [
+        "genel bulut",
+        "özel bulut",
+        "hibrit bulut"
+      ],
+      "aciklama": "Hesaplama, depolama veya uygulamaların ağ üzerinden hizmet olarak sunulması.",
+      "ornek": "Fotoğraflarını telefonda değil çevrim içi depolamada tutmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "ortam"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.55",
+        "sayfa": "56"
+      }
+    },
+    {
+      "id": "iaas",
+      "tr": "IaaS",
+      "en": "infrastructure as a service",
+      "esYazimlar": [
+        "altyapı hizmeti"
+      ],
+      "aciklama": "Sunucu ve depolama gibi altyapının hizmet olarak sunulması.",
+      "ornek": "Boş bir arsa kiralayıp evi kendin kurmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "ortam"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.55",
+        "sayfa": "56"
+      }
+    },
+    {
+      "id": "paas",
+      "tr": "PaaS",
+      "en": "platform as a service",
+      "esYazimlar": [
+        "platform hizmeti"
+      ],
+      "aciklama": "Uygulama geliştirmeye hazır yazılım ortamının hizmet olarak sunulması.",
+      "ornek": "Donanımlı bir mutfak kiralayıp yemeği kendin yapmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "ortam"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.55",
+        "sayfa": "56"
+      }
+    },
+    {
+      "id": "saas",
+      "tr": "SaaS",
+      "en": "software as a service",
+      "esYazimlar": [
+        "yazılım hizmeti"
+      ],
+      "aciklama": "Hazır bir uygulamanın internet üzerinden kullanıma sunulması.",
+      "ornek": "Tarayıcıda açılan e-posta uygulaması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "ortam"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.55",
+        "sayfa": "56"
+      }
+    },
+    {
+      "id": "gercek-zamanli",
+      "tr": "gerçek zamanlı sistem",
+      "en": "real-time system",
+      "esYazimlar": [
+        "gerçek zamanlı işletim sistemi"
+      ],
+      "aciklama": "İşin belirli bir zaman sınırı içinde bitmesi gereken sistem.",
+      "ornek": "Hava yastığının çarpışmadan hemen sonra açılması gerekir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "ortam"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.57",
+        "sayfa": "58"
+      }
+    },
+    {
+      "id": "sanal-makine",
+      "tr": "sanal makine",
+      "en": "virtual machine",
+      "esYazimlar": [],
+      "aciklama": "Bir işletim sistemine ayrı bir bilgisayar gibi görünen, yazılımla kurulmuş ortam.",
+      "ornek": "Tek dizüstünde yan yana çalışan iki sanal makine, iki ayrı bilgisayar gibi davranır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u01",
+        "bolum": "sanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "1.53-1.54",
+        "sayfa": "54-55"
+      }
+    },
+    {
+      "id": "kabuk",
+      "tr": "kabuk",
+      "en": "shell",
+      "esYazimlar": [
+        "komut yorumlayıcısı",
+        "komut kabuğu"
+      ],
+      "aciklama": "Kullanıcının yazdığı komutları okuyup çalıştıran program.",
+      "ornek": "Terminal penceresini açınca karşına çıkan komut satırını kabuk yönetir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "arayuz"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.8",
+        "sayfa": "68"
+      }
+    },
+    {
+      "id": "cli",
+      "tr": "komut satırı",
+      "en": "command-line interface",
+      "esYazimlar": [
+        "CLI"
+      ],
+      "aciklama": "Bilgisayarı komut yazarak kullanma arayüzü.",
+      "ornek": "Terminale bir komut yazıp Enter'a basmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "arayuz"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.8",
+        "sayfa": "68"
+      }
+    },
+    {
+      "id": "gui",
+      "tr": "grafik arayüz",
+      "en": "graphical user interface",
+      "esYazimlar": [
+        "GUI",
+        "grafik kullanıcı arayüzü"
+      ],
+      "aciklama": "Bilgisayarı pencere, simge ve fareyle kullanma arayüzü.",
+      "ornek": "Masaüstündeki klasöre çift tıklamak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "arayuz"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.10",
+        "sayfa": "70"
+      }
+    },
+    {
+      "id": "api",
+      "tr": "API",
+      "en": "application programming interface",
+      "esYazimlar": [
+        "uygulama programlama arayüzü"
+      ],
+      "aciklama": "Programcının kullanabileceği işlevleri ve davranışlarını tanımlayan arayüz.",
+      "ornek": "Bir priz standardı gibi: arkasındaki tesisatı bilmeden fişi takarsın.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "cagri"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.13, 2.16",
+        "sayfa": "73, 76"
+      }
+    },
+    {
+      "id": "posix",
+      "tr": "POSIX",
+      "en": "portable operating system interface",
+      "esYazimlar": [
+        "POSIX API"
+      ],
+      "aciklama": "UNIX benzeri sistemlerin ortak programlama arayüzü.",
+      "ornek": "Linux ve macOS'ta dosya açan programlar aynı işlev adını kullanabilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "cagri"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.13",
+        "sayfa": "73"
+      }
+    },
+    {
+      "id": "kutuphane",
+      "tr": "kütüphane işlevi",
+      "en": "library function",
+      "esYazimlar": [
+        "kütüphane çağrısı"
+      ],
+      "aciklama": "Programa hazır olarak gelen ve kullanıcı modunda çalışan işlev.",
+      "ornek": "C dilindeki `printf()` işlevi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "cagri"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.16, 2.25",
+        "sayfa": "76, 85"
+      }
+    },
+    {
+      "id": "cagri-tablosu",
+      "tr": "sistem çağrısı tablosu",
+      "en": "system-call table",
+      "esYazimlar": [
+        "çağrı tablosu"
+      ],
+      "aciklama": "Çekirdekte, her çağrı numarasının hangi hizmete ait olduğunu gösteren tablo.",
+      "ornek": "Asansördeki kat düğmeleri gibi: numara seni doğru yere götürür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "cagri"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.16-2.17",
+        "sayfa": "76-77"
+      }
+    },
+    {
+      "id": "yigin",
+      "tr": "yığın",
+      "en": "stack",
+      "esYazimlar": [],
+      "aciklama": "Son konan değerin ilk alındığı bellek alanı.",
+      "ornek": "Üst üste dizilmiş tabaklardan hep en üsttekini alırsın.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "parametre"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.18",
+        "sayfa": "78"
+      }
+    },
+    {
+      "id": "fork",
+      "tr": "fork()",
+      "en": "fork",
+      "esYazimlar": [
+        "fork"
+      ],
+      "aciklama": "UNIX'te yeni bir proses oluşturan sistem çağrısı.",
+      "ornek": "Terminalde bir komut çalıştırınca kabuk önce bu çağrıyı yapar.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "calistirma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.24, 2.27",
+        "sayfa": "84, 87"
+      }
+    },
+    {
+      "id": "exec",
+      "tr": "exec()",
+      "en": "exec",
+      "esYazimlar": [
+        "exec"
+      ],
+      "aciklama": "UNIX'te bir prosesin içine yeni bir program yükleyen sistem çağrısı.",
+      "ornek": "Oyuncu aynı kalırken oynadığı rolün değişmesi gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "calistirma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.27",
+        "sayfa": "87"
+      }
+    },
+    {
+      "id": "cikis-kodu",
+      "tr": "çıkış kodu",
+      "en": "exit code",
+      "esYazimlar": [],
+      "aciklama": "Bir prosesin sonlanırken bıraktığı, işin nasıl bittiğini anlatan sayı.",
+      "ornek": "Derleyici hata bulunca bunu çıkış koduyla bildirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "calistirma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.27",
+        "sayfa": "87"
+      }
+    },
+    {
+      "id": "daemon",
+      "tr": "arka plan hizmeti",
+      "en": "daemon",
+      "esYazimlar": [
+        "service"
+      ],
+      "aciklama": "Kullanıcıyla doğrudan etkileşmeden arka planda çalışan program.",
+      "ornek": "Yazıcı kuyruğunu izleyen program.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "programlar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.31",
+        "sayfa": "91"
+      }
+    },
+    {
+      "id": "sistem-programi",
+      "tr": "sistem programı",
+      "en": "system program",
+      "esYazimlar": [],
+      "aciklama": "İşletim sistemiyle birlikte gelen, çekirdeğin parçası olmayan yardımcı program.",
+      "ornek": "Dosya yöneticisi veya disk alanını gösteren araç.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "programlar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.28",
+        "sayfa": "88"
+      }
+    },
+    {
+      "id": "politika",
+      "tr": "politika",
+      "en": "policy",
+      "esYazimlar": [],
+      "aciklama": "Bir sistemde ne yapılacağına ilişkin karar.",
+      "ornek": "Kütüphanenin \"bir kişi en çok üç kitap alır\" kuralı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "tasarim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.33",
+        "sayfa": "93"
+      }
+    },
+    {
+      "id": "mekanizma",
+      "tr": "mekanizma",
+      "en": "mechanism",
+      "esYazimlar": [],
+      "aciklama": "Bir kararın nasıl uygulanacağını sağlayan düzenek.",
+      "ornek": "Kütüphanede ödünç kitapları sayan ve sınırda uyaran program.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "tasarim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.33",
+        "sayfa": "93"
+      }
+    },
+    {
+      "id": "monolitik",
+      "tr": "monolitik çekirdek",
+      "en": "monolithic kernel",
+      "esYazimlar": [
+        "monolitik"
+      ],
+      "aciklama": "Hizmetlerinin çoğu tek bir çekirdek adres alanında çalışan yapı.",
+      "ornek": "Bütün bölümleri tek büyük salonda çalışan bir işyeri gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "yapi"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.37, 2.44",
+        "sayfa": "97, 104"
+      }
+    },
+    {
+      "id": "katmanli",
+      "tr": "katmanlı yapı",
+      "en": "layered approach",
+      "esYazimlar": [
+        "katmanlı tasarım"
+      ],
+      "aciklama": "İşletim sistemini üst üste kurulan düzeylere ayıran yapı.",
+      "ornek": "Temel, kolon ve çatı sırasıyla kurulan bir bina gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "yapi"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.39",
+        "sayfa": "99"
+      }
+    },
+    {
+      "id": "mikrocekirdek",
+      "tr": "mikroçekirdek",
+      "en": "microkernel",
+      "esYazimlar": [],
+      "aciklama": "Çekirdekte yalnızca en temel işleri bırakan işletim sistemi yapısı.",
+      "ornek": "Mach bu yapının bilinen örneğidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "mikro"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.40",
+        "sayfa": "100"
+      }
+    },
+    {
+      "id": "modul",
+      "tr": "çekirdek modülü",
+      "en": "kernel module",
+      "esYazimlar": [
+        "yüklenebilir modül",
+        "yüklenebilir çekirdek modülü"
+      ],
+      "aciklama": "Gerektiğinde çalışan çekirdeğe eklenebilen parça.",
+      "ornek": "Linux'ta yeni takılan aygıtın sürücüsünün sonradan yüklenmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "mikro"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.42",
+        "sayfa": "102"
+      }
+    },
+    {
+      "id": "hibrit",
+      "tr": "hibrit yapı",
+      "en": "hybrid system",
+      "esYazimlar": [
+        "hibrit çekirdek"
+      ],
+      "aciklama": "Birden çok işletim sistemi yapısını birleştiren tasarım.",
+      "ornek": "Mac OS X çekirdeğinin iki farklı kökenden parçalar taşıması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "mikro"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.44",
+        "sayfa": "104"
+      }
+    },
+    {
+      "id": "hesap-tutma",
+      "tr": "hesap tutma",
+      "en": "accounting",
+      "esYazimlar": [],
+      "aciklama": "İşletim sisteminin kullanım kayıtlarını tutma hizmeti.",
+      "ornek": "Ay sonunda gelen ayrıntılı telefon faturası gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u02",
+        "bolum": "hizmetler"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "2.6",
+        "sayfa": "66"
+      }
+    },
+    {
+      "id": "pcb",
+      "tr": "proses denetim bloğu",
+      "en": "process control block",
+      "esYazimlar": [
+        "PCB",
+        "task control block"
+      ],
+      "aciklama": "İşletim sisteminin her proses için tuttuğu kayıt.",
+      "ornek": "Hastanedeki hasta dosyası gibi: kişi başka odaya geçse de bilgileri dosyada durur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "pcb"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.9",
+        "sayfa": "124"
+      }
+    },
+    {
+      "id": "program-sayaci",
+      "tr": "program sayacı",
+      "en": "program counter",
+      "esYazimlar": [],
+      "aciklama": "Sıradaki komutun adresini tutan register.",
+      "ornek": "Kitapta kaldığın sayfayı gösteren ayraç gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.4, 3.9",
+        "sayfa": "119, 124"
+      }
+    },
+    {
+      "id": "obek",
+      "tr": "öbek",
+      "en": "heap",
+      "esYazimlar": [],
+      "aciklama": "Program çalışırken istenen belleğin ayrıldığı bölüm.",
+      "ornek": "Kullanıcı liste uzunluğunu girince diziye yer ayırmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.4",
+        "sayfa": "119"
+      }
+    },
+    {
+      "id": "proses-agaci",
+      "tr": "proses ağacı",
+      "en": "process tree",
+      "esYazimlar": [],
+      "aciklama": "Proseslerin ebeveyn-çocuk ilişkisiyle oluşturduğu yapı.",
+      "ornek": "Linux'ta en üstte kimliği 1 olan init bulunur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "olusturma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.22, 3.32",
+        "sayfa": "142, 152"
+      }
+    },
+    {
+      "id": "ebeveyn",
+      "tr": "ebeveyn proses",
+      "en": "parent process",
+      "esYazimlar": [
+        "ebeveyn",
+        "parent"
+      ],
+      "aciklama": "Başka bir prosesi oluşturan proses.",
+      "ornek": "Komut verdiğin kabuk, başlattığı programın ebeveynidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "olusturma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.22",
+        "sayfa": "142"
+      }
+    },
+    {
+      "id": "cocuk",
+      "tr": "çocuk proses",
+      "en": "child process",
+      "esYazimlar": [
+        "child"
+      ],
+      "aciklama": "Başka bir proses tarafından oluşturulan proses.",
+      "ornek": "Kabuktan başlatılan bir metin düzenleyicisi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "olusturma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.22",
+        "sayfa": "142"
+      }
+    },
+    {
+      "id": "pid",
+      "tr": "proses kimliği",
+      "en": "process identifier",
+      "esYazimlar": [
+        "pid"
+      ],
+      "aciklama": "Bir prosesi ötekilerden ayıran sayı.",
+      "ornek": "Banka kuyruğunda alınan sıra numarası gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "olusturma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.22",
+        "sayfa": "142"
+      }
+    },
+    {
+      "id": "wait",
+      "tr": "wait()",
+      "en": "wait",
+      "esYazimlar": [],
+      "aciklama": "Ebeveynin, bir çocuğun bitişini öğrenmek için kullandığı sistem çağrısı.",
+      "ornek": "Teslim aldığın kargo için imza atmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "sonlandirma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "zincirleme",
+      "tr": "zincirleme sonlandırma",
+      "en": "cascading termination",
+      "esYazimlar": [],
+      "aciklama": "Ebeveyn sonlanınca altındaki proseslerin de sonlandırılması.",
+      "ornek": "Ana şalter kapanınca ona bağlı bütün lambaların sönmesi gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "sonlandirma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "zombi",
+      "tr": "zombi proses",
+      "en": "zombie process",
+      "esYazimlar": [
+        "zombi",
+        "zombie"
+      ],
+      "aciklama": "Çalışması bittiği hâlde sistemdeki kaydı henüz silinmemiş proses.",
+      "ornek": "Kapanmış, ama dosyası arşive kaldırılmamış bir iş gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "zombi-yetim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "yetim",
+      "tr": "yetim proses",
+      "en": "orphan process",
+      "esYazimlar": [
+        "yetim",
+        "orphan"
+      ],
+      "aciklama": "Kendisini oluşturan proses artık var olmayan proses.",
+      "ornek": "Yöneticisi ayrılmış bir çalışan gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "zombi-yetim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "ipc",
+      "tr": "prosesler arası iletişim",
+      "en": "interprocess communication",
+      "esYazimlar": [
+        "IPC"
+      ],
+      "aciklama": "Proseslerin veri paylaşmasını ve birlikte çalışmasını sağlayan yollar.",
+      "ornek": "Kopyaladığın metni başka bir programa yapıştırmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ipc"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.39",
+        "sayfa": "159"
+      }
+    },
+    {
+      "id": "ortak-bellek",
+      "tr": "ortak bellek",
+      "en": "shared memory",
+      "esYazimlar": [],
+      "aciklama": "Birden çok prosesin adres alanına bağlanan bellek bölgesi.",
+      "ornek": "İki kişinin aynı beyaz tahtayı kullanması gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ipc"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.40, 3.51",
+        "sayfa": "160, 171"
+      }
+    },
+    {
+      "id": "mesajlasma",
+      "tr": "mesajlaşma",
+      "en": "message passing",
+      "esYazimlar": [],
+      "aciklama": "Proseslerin ortak değişken kullanmadan veri alıp vermesi.",
+      "ornek": "Not kâğıdı göndererek konuşmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "mesaj"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.47",
+        "sayfa": "167"
+      }
+    },
+    {
+      "id": "uretici-tuketici",
+      "tr": "üretici-tüketici problemi",
+      "en": "producer-consumer problem",
+      "esYazimlar": [
+        "üretici-tüketici"
+      ],
+      "aciklama": "Birinin ürettiği veriyi ötekinin kullandığı iki prosesi uyum içinde çalıştırma problemi.",
+      "ornek": "Aşçının tezgâha koyduğu tabağı garsonun alması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ortak-bellek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.43",
+        "sayfa": "163"
+      }
+    },
+    {
+      "id": "sinirli-tampon",
+      "tr": "sınırlı tampon",
+      "en": "bounded buffer",
+      "esYazimlar": [],
+      "aciklama": "Boyu sabit olan ortak saklama alanı.",
+      "ornek": "Belirli sayıda tabak alan servis tezgâhı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ortak-bellek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.43",
+        "sayfa": "163"
+      }
+    },
+    {
+      "id": "posta-kutusu",
+      "tr": "posta kutusu",
+      "en": "mailbox",
+      "esYazimlar": [],
+      "aciklama": "Mesajların bırakıldığı ve alındığı, kendi kimliği olan nesne.",
+      "ornek": "Ofisteki ortak evrak rafı gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "mesaj"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.53",
+        "sayfa": "173"
+      }
+    },
+    {
+      "id": "bulusma",
+      "tr": "buluşma",
+      "en": "rendezvous",
+      "esYazimlar": [],
+      "aciklama": "Gönderen ile alanın mesaj aktarımı için birbirini beklemesi.",
+      "ornek": "Paketi elden teslim etmek için iki kişinin aynı anda orada olması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "engelleme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.56",
+        "sayfa": "176"
+      }
+    },
+    {
+      "id": "soket",
+      "tr": "soket",
+      "en": "socket",
+      "esYazimlar": [],
+      "aciklama": "Ağ üzerinden iletişimin uç noktası; IP adresi ile portun birleşimi.",
+      "ornek": "Bir binanın adresi ile daire numarasını birlikte yazmak gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ag"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.66",
+        "sayfa": "186"
+      }
+    },
+    {
+      "id": "port",
+      "tr": "port",
+      "en": "port",
+      "esYazimlar": [],
+      "aciklama": "Bir makinedeki ağ hizmetlerini ayırt eden sayı.",
+      "ornek": "Web sunucuları genellikle 80 veya 443 numarayı kullanır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ag"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.66",
+        "sayfa": "186"
+      }
+    },
+    {
+      "id": "rpc",
+      "tr": "uzak yordam çağrısı",
+      "en": "remote procedure call",
+      "esYazimlar": [
+        "RPC"
+      ],
+      "aciklama": "Başka bir makinedeki yordamı yerel çağrı gibi kullanma yöntemi.",
+      "ornek": "Telefonda hava durumunu başka bir sunucudan isteyen işlev.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ag"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.69",
+        "sayfa": "189"
+      }
+    },
+    {
+      "id": "stub",
+      "tr": "vekil kod",
+      "en": "stub",
+      "esYazimlar": [],
+      "aciklama": "Uzak yordamın yerinde duran ve çağrıyı iletme işini üstlenen kod.",
+      "ornek": "Yurt dışındaki kişiye sözlerini ileten çevirmen gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ag"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.69",
+        "sayfa": "189"
+      }
+    },
+    {
+      "id": "marshalling",
+      "tr": "paketleme",
+      "en": "marshalling",
+      "esYazimlar": [],
+      "aciklama": "Parametreleri ağdan gönderilecek biçime getirme.",
+      "ornek": "Eşyaları kargoya uygun kutulara yerleştirmek gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "ag"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.69",
+        "sayfa": "189"
+      }
+    },
+    {
+      "id": "siradan-kanal",
+      "tr": "sıradan kanal",
+      "en": "ordinary pipe",
+      "esYazimlar": [
+        "anonim kanal",
+        "anonymous pipe"
+      ],
+      "aciklama": "Ad taşımayan, prosesler arasında veri akıtan yol.",
+      "ornek": "Kabukta `ls | sort` yazınca iki komut arasında kurulur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "kanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.72-3.73",
+        "sayfa": "192-193"
+      }
+    },
+    {
+      "id": "adli-kanal",
+      "tr": "adlandırılmış kanal",
+      "en": "named pipe",
+      "esYazimlar": [],
+      "aciklama": "Bir adı olan ve bu adla açılan kanal.",
+      "ornek": "UNIX'te `mkfifo` komutuyla oluşturulur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u03",
+        "bolum": "kanal"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "3.72, 3.74",
+        "sayfa": "192, 194"
+      }
+    },
+    {
+      "id": "cok-iplikli",
+      "tr": "çok iplikli",
+      "en": "multithreaded",
+      "esYazimlar": [
+        "multithreading",
+        "çoklu iplik"
+      ],
+      "aciklama": "İçinde birden çok iplik bulunan program veya proses.",
+      "ornek": "Tarayıcının sayfayı indirirken kaydırmaya yanıt vermesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "iplik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.3, 4.10",
+        "sayfa": "198, 208"
+      }
+    },
+    {
+      "id": "eszamanlilik",
+      "tr": "eşzamanlılık",
+      "en": "concurrency",
+      "esYazimlar": [],
+      "aciklama": "Birden çok işin aynı zaman aralığında ilerlemesi.",
+      "ornek": "Bir aşçının iki yemeği dönüşümlü pişirmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "cokcekirdek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.6, 4.9",
+        "sayfa": "203, 207"
+      }
+    },
+    {
+      "id": "paralellik",
+      "tr": "paralellik",
+      "en": "parallelism",
+      "esYazimlar": [],
+      "aciklama": "Birden çok işin aynı anda yürütülmesi.",
+      "ornek": "İki aşçının iki yemeği yan yana pişirmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "cokcekirdek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.6, 4.9",
+        "sayfa": "203, 207"
+      }
+    },
+    {
+      "id": "veri-paralelligi",
+      "tr": "veri paralelliği",
+      "en": "data parallelism",
+      "esYazimlar": [],
+      "aciklama": "Verinin parçalarına aynı işlemin ayrı ayrı uygulanması.",
+      "ornek": "Sınav kâğıtlarını aynı anahtarla puanlayan dört kişi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "cokcekirdek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.7",
+        "sayfa": "205"
+      }
+    },
+    {
+      "id": "gorev-paralelligi",
+      "tr": "görev paralelliği",
+      "en": "task parallelism",
+      "esYazimlar": [],
+      "aciklama": "İpliklerin farklı işlemler yapması.",
+      "ornek": "Aynı davet için birinin sofrayı kurması, birinin salata yapması, birinin servis etmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "cokcekirdek"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.7",
+        "sayfa": "205"
+      }
+    },
+    {
+      "id": "amdahl",
+      "tr": "Amdahl yasası",
+      "en": "Amdahl's law",
+      "esYazimlar": [],
+      "aciklama": "Seri bölümün, çekirdek eklemekle elde edilecek hızlanmayı nasıl sınırladığını gösteren bağıntı.",
+      "ornek": "Yolun bir bölümü tek şeritse öteki bölümü genişletmek süreyi ancak bir yere kadar kısaltır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "amdahl"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.11",
+        "sayfa": "209"
+      }
+    },
+    {
+      "id": "kullanici-ipligi",
+      "tr": "kullanıcı ipliği",
+      "en": "user thread",
+      "esYazimlar": [
+        "user-level thread"
+      ],
+      "aciklama": "Yönetimi kullanıcı alanındaki kütüphanenin yaptığı iplik.",
+      "ornek": "Solaris Green Threads kütüphanesinin iplikleri.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "gerceklenme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.12",
+        "sayfa": "210"
+      }
+    },
+    {
+      "id": "cekirdek-ipligi",
+      "tr": "çekirdek ipliği",
+      "en": "kernel thread",
+      "esYazimlar": [],
+      "aciklama": "İşletim sistemi çekirdeğinin tanıdığı ve çizelgelediği iplik.",
+      "ornek": "Linux'ta bir programın açtığı her ipliğin çekirdekçe ayrı ayrı çizelgelenmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "gerceklenme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.12",
+        "sayfa": "210"
+      }
+    },
+    {
+      "id": "coga-bir",
+      "tr": "çoğa bir model",
+      "en": "many-to-one model",
+      "esYazimlar": [],
+      "aciklama": "Bütün kullanıcı ipliklerinin tek çekirdek ipliğine eşlendiği model.",
+      "ornek": "Solaris Green Threads bu modeli kullanır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "modeller"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.14",
+        "sayfa": "213"
+      }
+    },
+    {
+      "id": "bire-bir",
+      "tr": "bire bir model",
+      "en": "one-to-one model",
+      "esYazimlar": [],
+      "aciklama": "Her kullanıcı ipliğinin ayrı bir çekirdek ipliğine eşlendiği model.",
+      "ornek": "Linux ve Windows bu modeli kullanır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "modeller"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.15",
+        "sayfa": "214"
+      }
+    },
+    {
+      "id": "coga-cok",
+      "tr": "çoğa çok model",
+      "en": "many-to-many model",
+      "esYazimlar": [],
+      "aciklama": "Kullanıcı ipliklerinin birden çok çekirdek ipliği üzerinde çalıştırıldığı model.",
+      "ornek": "Solaris'in 9'dan önceki sürümlerinde kullanılmıştır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "modeller"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.16",
+        "sayfa": "215"
+      }
+    },
+    {
+      "id": "lwp",
+      "tr": "hafif proses",
+      "en": "lightweight process",
+      "esYazimlar": [
+        "LWP"
+      ],
+      "aciklama": "Kullanıcı ipliği ile çekirdek ipliği arasındaki ara yapı; kütüphaneye sanal bir işlemci gibi görünür.",
+      "ornek": "Duraktaki taksi gibi: yolcu değişir, araç kalır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "gerceklenme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.42",
+        "sayfa": "242"
+      }
+    },
+    {
+      "id": "upcall",
+      "tr": "upcall",
+      "en": "upcall",
+      "esYazimlar": [],
+      "aciklama": "Çekirdeğin, iplik kütüphanesine bir olayı bildirmesi.",
+      "ornek": "Kapıcının siparişin geldiğini daireye haber vermesi gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "gerceklenme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.42",
+        "sayfa": "242"
+      }
+    },
+    {
+      "id": "pthreads",
+      "tr": "Pthreads",
+      "en": "Pthreads",
+      "esYazimlar": [
+        "POSIX threads"
+      ],
+      "aciklama": "İplik oluşturma ve eşgüdüm için POSIX'in tanımladığı standart arayüz.",
+      "ornek": "C programında pthread.h başlığıyla kullanılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "kutuphane"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.19",
+        "sayfa": "218"
+      }
+    },
+    {
+      "id": "join",
+      "tr": "iplik birleştirme",
+      "en": "join",
+      "esYazimlar": [
+        "pthread_join"
+      ],
+      "aciklama": "Bir ipliğin, başka bir ipliğin bitmesini beklemesi.",
+      "ornek": "Gezide herkes gelmeden otobüsün kalkmaması gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "kutuphane"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.21-4.22",
+        "sayfa": "221-222"
+      }
+    },
+    {
+      "id": "havuz",
+      "tr": "iplik havuzu",
+      "en": "thread pool",
+      "esYazimlar": [],
+      "aciklama": "İş bekleyen hazır ipliklerden oluşan küme.",
+      "ornek": "Durakta müşteri bekleyen taksiler gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "ortuk"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.31",
+        "sayfa": "231"
+      }
+    },
+    {
+      "id": "openmp",
+      "tr": "OpenMP",
+      "en": "OpenMP",
+      "esYazimlar": [],
+      "aciklama": "Paralel çalışacak bölümleri derleyici yönergeleriyle belirten arayüz.",
+      "ornek": "C kodunda döngünün üstüne bir `#pragma` satırı yazılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "ortuk"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.32",
+        "sayfa": "232"
+      }
+    },
+    {
+      "id": "etkinlestirme",
+      "tr": "çizelgeleyici etkinleştirmesi",
+      "en": "scheduler activation",
+      "esYazimlar": [],
+      "aciklama": "Çekirdek ile iplik kütüphanesinin çekirdek ipliği sayısı konusunda haberleşmesini sağlayan düzen.",
+      "ornek": "Şefin, bir çalışan izne çıkınca vardiya sorumlusunu araması gibi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "gerceklenme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.42",
+        "sayfa": "242"
+      }
+    },
+    {
+      "id": "ortuk-iplik",
+      "tr": "örtük iplik kullanımı",
+      "en": "implicit threading",
+      "esYazimlar": [],
+      "aciklama": "İplikleri programcı yerine derleyicinin veya kütüphanenin yönetmesi.",
+      "ornek": "OpenMP ve Grand Central Dispatch bu yaklaşımın örnekleridir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "ortuk"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.30",
+        "sayfa": "230"
+      }
+    },
+    {
+      "id": "iki-duzeyli",
+      "tr": "iki düzeyli model",
+      "en": "two-level model",
+      "esYazimlar": [],
+      "aciklama": "Çoğa çok modele, bir kullanıcı ipliğini tek bir çekirdek ipliğine bağlama olanağı ekleyen model.",
+      "ornek": "Solaris 8 ve öncesinde kullanılmıştır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u04",
+        "bolum": "modeller"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "4.17",
+        "sayfa": "216"
+      }
+    },
+    {
+      "id": "yaris",
+      "tr": "yarış durumu",
+      "en": "race condition",
+      "esYazimlar": [],
+      "aciklama": "Sonucun, proseslerin adımlarının hangi sırayla yürüdüğüne bağlı olması.",
+      "ornek": "İki kişinin aynı belgeyi açıp ayrı ayrı kaydetmesi; son kaydeden ötekini siler.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "yaris"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.7",
+        "sayfa": "255"
+      }
+    },
+    {
+      "id": "kritik-kisim",
+      "tr": "kritik kısım",
+      "en": "critical section",
+      "esYazimlar": [
+        "kritik bölge"
+      ],
+      "aciklama": "Ortak verinin değiştirildiği kod parçası.",
+      "ornek": "Hesap bakiyesini güncelleyen satırlar.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "kritik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.8-5.9",
+        "sayfa": "256-257"
+      }
+    },
+    {
+      "id": "dislama",
+      "tr": "karşılıklı dışlama",
+      "en": "mutual exclusion",
+      "esYazimlar": [],
+      "aciklama": "Bir proses kritik kısımdayken ötekilerin girememesi.",
+      "ornek": "Tek kişilik deneme kabininin kapısını kilitlemek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "kritik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.11",
+        "sayfa": "259"
+      }
+    },
+    {
+      "id": "sinirli-bekleme",
+      "tr": "sınırlı bekleme",
+      "en": "bounded waiting",
+      "esYazimlar": [],
+      "aciklama": "Kritik kısım çözümünden beklenen üç gereksinimden biri; tek tek proseslere verilen adalet güvencesidir.",
+      "ornek": "Sıra numarası verilen bir gişe.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "kritik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.11",
+        "sayfa": "259"
+      }
+    },
+    {
+      "id": "peterson",
+      "tr": "Peterson çözümü",
+      "en": "Peterson's solution",
+      "esYazimlar": [],
+      "aciklama": "İki proses için, ortak değişkenlerle kurulan kritik kısım çözümü.",
+      "ornek": "İki kişinin dar kapıda birbirine \"önce siz buyurun\" demesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "peterson"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.13",
+        "sayfa": "261"
+      }
+    },
+    {
+      "id": "atomik",
+      "tr": "bölünmez",
+      "en": "atomic",
+      "esYazimlar": [
+        "atomik"
+      ],
+      "aciklama": "Yarıda kesilemeyen, tek adım gibi görünen işlem.",
+      "ornek": "Banka havalesinde bir hesaptan düşüp ötekine eklemenin tek işlem sayılması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "donanim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.16",
+        "sayfa": "264"
+      }
+    },
+    {
+      "id": "tas",
+      "tr": "test_and_set",
+      "en": "test-and-set",
+      "esYazimlar": [
+        "test_and_set()"
+      ],
+      "aciklama": "Bir bellek değerini okuyup doğru yapan bölünmez donanım komutu.",
+      "ornek": "Boş koltuğa çanta bırakmak: baktığın anda koltuk senin olur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "donanim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.18",
+        "sayfa": "266"
+      }
+    },
+    {
+      "id": "cas",
+      "tr": "compare_and_swap",
+      "en": "compare-and-swap",
+      "esYazimlar": [
+        "compare_and_swap()"
+      ],
+      "aciklama": "Bir bellek değerini, yalnızca beklenen değere eşitse değiştiren bölünmez donanım komutu.",
+      "ornek": "Fiyat hâlâ gördüğün gibiyse satın al demek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "donanim"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.20",
+        "sayfa": "268"
+      }
+    },
+    {
+      "id": "mutex",
+      "tr": "mutex kilidi",
+      "en": "mutex lock",
+      "esYazimlar": [
+        "mutex"
+      ],
+      "aciklama": "Kritik kısma girmeden alınan, çıkarken bırakılan kilit.",
+      "ornek": "Tek anahtarlı bir oda.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "mutex"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.23",
+        "sayfa": "271"
+      }
+    },
+    {
+      "id": "mesgul-bekleme",
+      "tr": "meşgul bekleme",
+      "en": "busy waiting",
+      "esYazimlar": [],
+      "aciklama": "Beklenen koşulu bir döngüde sürekli denetleyerek CPU harcamak.",
+      "ornek": "Kargo geldi mi diye her dakika kapıya bakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "mutex"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.23",
+        "sayfa": "271"
+      }
+    },
+    {
+      "id": "spinlock",
+      "tr": "spinlock",
+      "en": "spinlock",
+      "esYazimlar": [],
+      "aciklama": "Bekleyenin uyumak yerine döngüde döndüğü kilit.",
+      "ornek": "Asansörün önünde ayakta beklemek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "mutex"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.23",
+        "sayfa": "271"
+      }
+    },
+    {
+      "id": "semafor",
+      "tr": "semafor",
+      "en": "semaphore",
+      "esYazimlar": [],
+      "aciklama": "Yalnızca wait ve signal işlemleriyle değiştirilen tamsayı eşgüdüm aracı.",
+      "ornek": "Otopark girişinde kalan boş yer sayısını gösteren tabela.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "semafor"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.25-5.26",
+        "sayfa": "273-274"
+      }
+    },
+    {
+      "id": "ikili-semafor",
+      "tr": "ikili semafor",
+      "en": "binary semaphore",
+      "esYazimlar": [],
+      "aciklama": "Değeri yalnızca 0 veya 1 olabilen semafor.",
+      "ornek": "Tek kişilik kabinin \"boş/dolu\" göstergesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "semafor"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.26",
+        "sayfa": "274"
+      }
+    },
+    {
+      "id": "sayan-semafor",
+      "tr": "sayan semafor",
+      "en": "counting semaphore",
+      "esYazimlar": [],
+      "aciklama": "Değeri birden büyük olabilen, özdeş kaynakları saymaya yarayan semafor.",
+      "ornek": "Spor salonunda kalan dolap anahtarları.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "semafor"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.26",
+        "sayfa": "274"
+      }
+    },
+    {
+      "id": "tersleme",
+      "tr": "öncelik terslemesi",
+      "en": "priority inversion",
+      "esYazimlar": [],
+      "aciklama": "Yüksek öncelikli prosesin, düşük öncelikli birinin tuttuğu kilit yüzünden beklemesi.",
+      "ornek": "Ambulansın, önündeki yavaş aracı geçememesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "tehlike"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.30",
+        "sayfa": "278"
+      }
+    },
+    {
+      "id": "kalitim",
+      "tr": "öncelik kalıtımı",
+      "en": "priority inheritance",
+      "esYazimlar": [],
+      "aciklama": "Kilidi tutan prosesin, onu bekleyen en öncelikli prosesin önceliğini geçici olarak alması.",
+      "ornek": "Ambulansın önündeki araca da yol verilmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "tehlike"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.30",
+        "sayfa": "278"
+      }
+    },
+    {
+      "id": "okuyucu-yazar",
+      "tr": "okuyucular-yazarlar problemi",
+      "en": "readers-writers problem",
+      "esYazimlar": [
+        "okuyucular-yazarlar",
+        "yazıcılar-okuyucular"
+      ],
+      "aciklama": "Çok okuyucuya birlikte izin verip yazarı tek başına çalıştırma problemi.",
+      "ornek": "Herkesin okuyabildiği, ama birinin düzelttiği duyuru panosu.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "okuyucu"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.35",
+        "sayfa": "285"
+      }
+    },
+    {
+      "id": "filozoflar",
+      "tr": "yemek yiyen filozoflar problemi",
+      "en": "dining-philosophers problem",
+      "esYazimlar": [
+        "yemek yiyen filozoflar"
+      ],
+      "aciklama": "Her prosesin birden çok ortak kaynağa aynı anda gerek duyduğu klasik eşgüdüm problemi.",
+      "ornek": "Herkesin iki aletle çalıştığı, aletlerin komşularla paylaşıldığı atölye.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "filozof"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.39",
+        "sayfa": "290"
+      }
+    },
+    {
+      "id": "monitor",
+      "tr": "monitör",
+      "en": "monitor",
+      "esYazimlar": [],
+      "aciklama": "Ortak veriyi ve yordamlarını birlikte tutan, içeride tek etkin prosese izin veren yapı.",
+      "ornek": "Tek danışmanlı, sırayla girilen bir ofis.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "monitor"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.43",
+        "sayfa": "295"
+      }
+    },
+    {
+      "id": "kosul-degiskeni",
+      "tr": "koşul değişkeni",
+      "en": "condition variable",
+      "esYazimlar": [],
+      "aciklama": "Monitör içinde bir koşul gerçekleşene kadar beklemek için kullanılan değişken.",
+      "ornek": "Masan hazır olunca seslenilmesini beklemek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u05",
+        "bolum": "monitor"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.45",
+        "sayfa": "297"
+      }
+    },
+    {
+      "id": "kilitlenme",
+      "tr": "ölümcül kilitlenme",
+      "en": "deadlock",
+      "esYazimlar": [
+        "kilitlenme"
+      ],
+      "aciklama": "Bir grup prosesin birbirini sonsuza dek beklemesi.",
+      "ornek": "Dar köprüde karşılaşan iki aracın birbirinin geri çekilmesini beklemesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "5.30",
+        "sayfa": "278"
+      }
+    },
+    {
+      "id": "tut-bekle",
+      "tr": "tut ve bekle",
+      "en": "hold and wait",
+      "esYazimlar": [],
+      "aciklama": "Kilitlenmenin dört koşulundan biri; prosesin yeni kaynak isterken eskilerini ne yaptığıyla ilgilidir.",
+      "ornek": "Bir koltuğa çantasını koyup başka koltuk aramak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kosullar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.5",
+        "sayfa": "393"
+      }
+    },
+    {
+      "id": "dairesel-bekleme",
+      "tr": "dairesel bekleme",
+      "en": "circular wait",
+      "esYazimlar": [],
+      "aciklama": "Beklemelerin zincirleme sürüp ilk prosese geri dönmesi.",
+      "ornek": "Kavşağa dört yönden giren araçların birbirini tıkaması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kosullar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.5",
+        "sayfa": "393"
+      }
+    },
+    {
+      "id": "kaynak-grafi",
+      "tr": "kaynak tahsisi grafı",
+      "en": "resource-allocation graph",
+      "esYazimlar": [],
+      "aciklama": "Prosesleri, kaynakları, istekleri ve tahsisleri oklarla gösteren çizim.",
+      "ornek": "Kimin hangi kitabı aldığını ve beklediğini gösteren kütüphane çizelgesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "graf"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.7",
+        "sayfa": "397"
+      }
+    },
+    {
+      "id": "onleme",
+      "tr": "kilitlenmeyi önleme",
+      "en": "deadlock prevention",
+      "esYazimlar": [
+        "ölümcül kilitlenmeyi önleme"
+      ],
+      "aciklama": "Kaynak isteme biçimine kural koyarak kilitlenmeyi baştan olanaksız kılmak.",
+      "ornek": "Dar sokağı tek yön yapmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "onleme"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.14",
+        "sayfa": "404"
+      }
+    },
+    {
+      "id": "kacinma",
+      "tr": "kilitlenmeden kaçınma",
+      "en": "deadlock avoidance",
+      "esYazimlar": [
+        "ölümcül kilitlenmeden kaçınma"
+      ],
+      "aciklama": "Her isteği, ileride doğurabileceği duruma bakarak kabul etmek veya bekletmek.",
+      "ornek": "Köprü görevlisinin karşıya bakıp araca izin vermesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "yollar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.13, 7.18",
+        "sayfa": "403, 408"
+      }
+    },
+    {
+      "id": "guvenli-durum",
+      "tr": "güvenli durum",
+      "en": "safe state",
+      "esYazimlar": [],
+      "aciklama": "Bütün proseslerin sırayla tamamlanabileceği en az bir yolun bulunduğu durum.",
+      "ornek": "Elindeki parayla borçları hangi sırada kapatacağını bilmek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "guvenli"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.19",
+        "sayfa": "409"
+      }
+    },
+    {
+      "id": "guvenli-sira",
+      "tr": "güvenli sıra",
+      "en": "safe sequence",
+      "esYazimlar": [],
+      "aciklama": "Proseslerin tamamlanabileceği bir diziliş.",
+      "ornek": "Dolaptaki kutuları birbirine takılmadan çıkarma sırası.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "guvenli"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.19",
+        "sayfa": "409"
+      }
+    },
+    {
+      "id": "talep-oku",
+      "tr": "talep oku",
+      "en": "claim edge",
+      "esYazimlar": [],
+      "aciklama": "Prosesin bir kaynağı ileride isteyebileceğini bildiren kesikli ok.",
+      "ornek": "Restorana \"belki akşam geliriz\" demek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "talep"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.23",
+        "sayfa": "413"
+      }
+    },
+    {
+      "id": "banker",
+      "tr": "Banker algoritması",
+      "en": "banker's algorithm",
+      "esYazimlar": [
+        "banker"
+      ],
+      "aciklama": "Çok örnekli kaynaklarda bir isteği, ancak verildikten sonra durum güvenli kalacaksa karşılayan kaçınma yöntemi.",
+      "ornek": "Bankanın, bütün müşterilerine verdiği sözü tutabilecek kadar parayı elde tutması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "banker"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.27",
+        "sayfa": "417"
+      }
+    },
+    {
+      "id": "bekleme-grafi",
+      "tr": "bekleme grafı",
+      "en": "wait-for graph",
+      "esYazimlar": [],
+      "aciklama": "Yalnızca prosesleri ve kimin kimi beklediğini gösteren çizim.",
+      "ornek": "\"Ali Ayşe'yi, Ayşe Can'ı bekliyor\" listesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "tespit"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.35",
+        "sayfa": "425"
+      }
+    },
+    {
+      "id": "kurban",
+      "tr": "kurban seçimi",
+      "en": "victim selection",
+      "esYazimlar": [],
+      "aciklama": "Kilitlenmeyi çözmek için sonlandırılacak ya da kaynağı alınacak prosesin belirlenmesi.",
+      "ornek": "Tıkanan kavşakta geri çekilecek aracın seçilmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kurtarma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.43-7.44",
+        "sayfa": "433-434"
+      }
+    },
+    {
+      "id": "geri-dondurme",
+      "tr": "geri döndürme",
+      "en": "rollback",
+      "esYazimlar": [],
+      "aciklama": "Bir prosesi daha önceki sağlam bir durumundan yeniden sürdürmek.",
+      "ornek": "Oyunda son kayıt noktasına dönmek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kurtarma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.44",
+        "sayfa": "434"
+      }
+    },
+    {
+      "id": "geri-alamama",
+      "tr": "zorla geri alamama",
+      "en": "no preemption",
+      "esYazimlar": [],
+      "aciklama": "Bir kaynağın, onu tutan proses kendisi bırakmadan alınamaması.",
+      "ornek": "Kütüphaneden alınan kitabın, okuyan geri getirene kadar beklenmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "kosullar"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.5",
+        "sayfa": "393"
+      }
+    },
+    {
+      "id": "guvensiz-durum",
+      "tr": "güvensiz durum",
+      "en": "unsafe state",
+      "esYazimlar": [],
+      "aciklama": "Bütün proseslerin tamamlanacağı bir sıranın güvence altında olmadığı durum.",
+      "ornek": "Herkes parasını aynı gün isterse ödeyemeyecek bir kasa.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u07",
+        "bolum": "guvenli"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "7.20",
+        "sayfa": "410"
+      }
+    }
+  ]
+}

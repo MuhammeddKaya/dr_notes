@@ -1,0 +1,202 @@
+{
+  "id": "blg-isl-silb9-u01-a",
+  "tur": "acik-uclu",
+  "baslik": "Giriş",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u01",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u01-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "hesapla ve yorumla",
+      "mufredatKonusu": "Bilgisayar-Sistem Organizasyonu",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Bir aygıt saniyede 1 MB veri üretiyor (1 MB = $1024^2$ bayt). İki düzen düşünülüyor:\n\n- **Bayt başına interrupt:** her interrupt CPU'nun 0,8 µs'sini alıyor.\n- **DMA:** veri 4 KB'lık bloklarla aktarılıyor; blok başına kurulum ve bitiş işlemleri toplam 6 µs sürüyor.\n\n1. Her düzen için CPU zamanının yüzde kaçının bu aygıta gittiğini hesaplayınız.\n2. Aygıt dört kat hızlanırsa ne olur? İki düzeni karşılaştırınız.\n3. Saniyede en çok 10 karakter üreten bir klavye için hangi düzeni seçersiniz? Gerekçelendiriniz.\n4. \"DMA kullanılınca aygıtın CPU'ya hiçbir etkisi kalmaz\" görüşünü değerlendiriniz.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Yük.** Bayt başına düzende saniyede $1.048.576$ interrupt gelir: $1.048.576 \\times 0{,}8$ µs $\\approx 0{,}839$ s, yani CPU'nun yaklaşık %83,9'u. DMA'da saniyede $1.048.576 / 4.096 = 256$ blok vardır: $256 \\times 6$ µs $= 1.536$ µs, yani yaklaşık %0,15.\n\n**2. Dört kat hızlı aygıt.**\n\n| Düzen | 1 MB/s | 4 MB/s |\n|---|---|---|\n| Bayt başına interrupt | %83,9 | yaklaşık %336 |\n| DMA | %0,15 | yaklaşık %0,61 |\n\n%100'ü aşan değer, CPU'nun başka hiçbir iş yapmasa bile interrupt'lara yetişemeyeceğini gösterir; veri kaybolabilir. DMA'nın yükü de dört kat artar ama çok küçük kalır.\n\n**3. Klavye.** Bayt başına interrupt yeterlidir: saniyede $10 \\times 0{,}8 = 8$ µs. DMA ile 4 KB'lık bloğun dolması beklenseydi, saniyede 10 karakterle bu yaklaşık 410 s sürerdi ve kullanıcı yazdığını göremezdi. DMA, bilgiyi bellek hızına yakın aktarabilen hızlı aygıtlar içindir.\n\n**4. Görüşün değerlendirilmesi.** Görüş yanlıştır. CPU aktarımı başlatır ve blok sonundaki interrupt'ı işler. Ayrıca denetleyici ile CPU aynı belleğe erişir ve bellek döngüleri için yarışır; aktarım sırasında CPU'nun bellek erişimleri gecikebilir."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* veri kaybı ve klavyede blok bekleme sonucu slaytta yazmaz; hesaptan ve yöntemin işleyişinden çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Bayt başına yük doğru hesaplanmış ve yol gösterilmiş",
+          "puan": 4
+        },
+        {
+          "id": "o2",
+          "metin": "Blok sayısı ve DMA yükü doğru hesaplanmış",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Hızlanınca %100'ün aşılmasının anlamı yorumlanmış",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Klavye için seçim, hem yük hem gecikme açısından gerekçelendirilmiş",
+          "puan": 4
+        },
+        {
+          "id": "o5",
+          "metin": "DMA'da CPU'nun kalan işi ve bellek için yarışma belirtilmiş",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Blok boyutunu 4 KB'tan 64 KB'a çıkarmanın yararı ve sakıncası nedir?",
+          "yon": "Interrupt sayısı 16 kat azalır; buna karşılık verinin hazır olması gecikir ve tampon gereksinimi büyür."
+        },
+        {
+          "soru": "Yavaş ama önemli bir aygıtı interrupt yerine yoklamayla izlemek ne zaman kabul edilebilir?",
+          "yon": "Yoklama sıklığını, boşa giden CPU süresini ve olayın ne kadar geç fark edilebileceğini tart."
+        },
+        {
+          "soru": "DMA aktarımı sürerken aynı bellek bölgesi önbellekte de varsa ne tür bir sorun çıkabilir?",
+          "yon": "Bellekteki yeni veri ile önbellekteki eski kopyanın ayrışmasını, yani tutarlılığı düşün."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.12-1.14, 1.18, 1.23-1.24",
+        "sayfa": "13-15, 19, 24-25"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u01-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarla",
+      "mufredatKonusu": "Bilgisayar-Sistem Mimarisi",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Bir hastanenin bilgi sistemi yoğun saatte saniyede 1.400 istek alıyor. Kullanılacak bilgisayarların her biri saniyede en çok 1.000 istek karşılıyor ve yük bilgisayarlar arasında istenen oranda bölünebiliyor. **Bir bilgisayar tümüyle bozulsa bile** yoğun saat yükü karşılanmalıdır.\n\n1. Kapasitesi yeterli, tek bir çok işlemcili (SMP) sunucu bu gereksinimi karşılar mı? Tartışınız.\n2. İki bilgisayarlı simetrik küme ile iki bilgisayarlı asimetrik kümeyi normal çalışmada ve arızada sayısal olarak karşılaştırınız.\n3. Gereksinimi karşılayan en az sayıda bilgisayarlı bir küme tasarlayınız ve doğrulayınız.\n4. Bilgisayarlar aynı hasta kaydını ortak depolamada güncellediğinde hangi sorun çıkar, nasıl önlenir?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Tek SMP sunucu.** Kapasite yetse de gereksinimi karşılamaz. SMP bir işlemci arızasında kademeli bozulmayla sürebilir, ama bütün işlemciler aynı bilgisayardadır. Bilgisayar bozulunca hizmet durur. Gereksinim ayrı bilgisayarlar ister, yani küme gerekir.\n\n**2. İki bilgisayarlı kümeler.**\n\n| | Normalde çalışan | Normalde yük | Arızada kalan kapasite | Sonuç |\n|---|---|---|---|---|\n| Simetrik | 2 | bilgisayar başına 700 | 1.000 < 1.400 | Normalde yeter, arızada yetmez |\n| Asimetrik | 1 | 1.400 > 1.000 | 1.000 < 1.400 | Normalde de yetmez |\n\nSimetrik düzen eldeki donanımın tamamını kullanır. Yine de arızada saniyede 400 istek karşılanamaz.\n\n**3. Tasarım.** Bir arızadan sonra kalan $n - 1$ bilgisayar 1.400 isteği karşılamalıdır: $(n - 1) \\times 1.000 \\ge 1.400$, yani en az $n = 3$. Üç bilgisayarlı simetrik kümede normalde bilgisayar başına yaklaşık 467, arızada 700 istek düşer. İki değer de 1.000'in altındadır. Bilgisayarlar birbirini izler ve depolamayı bir SAN üzerinden paylaşır.\n\nİki bilgisayarın çalışıp üçüncünün sıcak yedekte beklediği düzen de sayısal olarak yeter: çalışan başına 700 istek. Simetrik düzende normal yük daha düşüktür ve boşta duran donanım yoktur; bu nedenle onu seçerim.\n\n**4. Ortak kayıt.** İki bilgisayar aynı kaydı aynı anda okuyup değiştirirse birinin güncellemesi ötekini ezebilir. Donanımdaki önbellek tutarlılığı ayrı bilgisayarları kapsamaz. Dağıtık kilit yöneticisi (DLM) çakışan işlemleri sıraya koyar: kaydı güncelleyecek bilgisayar önce kilidi alır."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* sayısal kapasite kuralı ve üç bilgisayarlı yedekli düzen, slayttaki asimetrik ve simetrik kümeleme tanımlarından türetilmiştir. Tasarım depolama ağının kendisinin bozulmadığını varsayar."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "SMP'nin tek bilgisayar olduğu, işlemci arızası ile bilgisayar arızası ayrılarak açıklanmış",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "İki küme düzeni normal çalışma ve arıza için sayısal olarak karşılaştırılmış",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "En az üç bilgisayar gerektiği koşulla gösterilmiş ve yükler doğrulanmış",
+          "puan": 6
+        },
+        {
+          "id": "o4",
+          "metin": "Seçilen düzen gerekçelendirilmiş",
+          "puan": 3
+        },
+        {
+          "id": "o5",
+          "metin": "Çakışan güncelleme sorunu ve dağıtık kilit açıklanmış",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Ortak depolama biriminin kendisi bozulursa tasarımın ne olur?",
+          "yon": "Depolamanın tek arıza noktası olduğunu ve onun da yedeklenmesi gerektiğini tartış."
+        },
+        {
+          "soru": "Bilgisayar sayısını artırmak throughput'u her zaman aynı oranda artırır mı?",
+          "yon": "Kilit bekleme, ortak depolama ve uygulamanın paralelleşebilmesini düşün."
+        },
+        {
+          "soru": "Bilgisayarlar arasındaki bağlantı koparsa ve ikisi de ötekini bozuk sanırsa ne olabilir?",
+          "yon": "İkisinin de görevi üstlenip aynı veriyi denetimsiz değiştirmesi olasılığını değerlendir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.25-1.29, 1.41",
+        "sayfa": "26-30, 42"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u01-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "eleştir",
+      "mufredatKonusu": "Sanal Makineler",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Bir öğrenci sınav kâğıdına şunları yazıyor:\n\n> \"Sanal makinelerde konuk işletim sisteminin çekirdeği donanımın çekirdek modunda çalışır; çünkü o da bir çekirdektir. Kullanıcı modu ile çekirdek modu bu yüzden yeterlidir. Ayrıca sanallaştırma sayesinde her işlemci için yazılmış sistem, her bilgisayarda aynı hızda çalışır.\"\n\n1. İkili mod çalışmasının (dual-mode) ve zamanlayıcının, tek işletim sistemli bir bilgisayarda nasıl koruma sağladığını açıklayınız.\n2. Konuk çekirdek tam yetkiyle çalışsaydı ne olurdu? Bir örnekle gösteriniz ve doğru yetki sırasını yazınız.\n3. Öğrencinin \"her işlemci, aynı hız\" savını düzeltiniz.\n4. VMM'nin ana işletim sistemi üzerinde ve doğrudan donanımda çalıştığı düzenleri karşılaştırınız; bir veri merkezi için hangisini seçeceğinizi gerekçelendiriniz.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Tek sistemde koruma.** Mod biti, çalışan kodun kullanıcıya mı çekirdeğe mi ait olduğunu gösterir. Ayrıcalıklı komutlar yalnızca çekirdek modunda yürütülür. Program hizmet isteyince trap ile çekirdeğin koduna geçilir, dönüşte kullanıcı moduna inilir. Zamanlayıcı ise CPU'yu bırakmayan programa karşıdır: çekirdek sayacı kurar, süre dolunca interrupt denetimi geri getirir. Sayacı ayarlamak ayrıcalıklı olduğu için program bunu engelleyemez.\n\n**2. Tam yetkili konuk.** Aynı donanımda birkaç konuk vardır. Konuk 1'in çekirdeği zamanlayıcıyı istediği gibi değiştirebilseydi, CPU VMM'ye hiç dönmeyebilirdi ve Konuk 2 çalışamazdı. Doğru sıra şudur:\n\n$$\n\\text{VMM} > \\text{konuk çekirdek} > \\text{konuk uygulamalar}\n$$\n\nDemek ki mantıksal olarak üç yetki düzeyi vardır. Bazı CPU'lar bunu VMM'ye ayrı bir mod vererek donanımda destekler. Yalnızca iki mod varsa bu ayrımı VMM yazılımla sağlamalıdır.\n\n**3. \"Her işlemci, aynı hız\" savı.** Sanallaştırmada konuk sistem, bilgisayarın CPU'su için derlenmiş olmalıdır. CPU türü farklıysa emülasyon gerekir; komutlar çevrildiği için bu genellikle en yavaş yöntemdir. Yani sav hem kapsam hem hız bakımından yanlıştır.\n\n**4. İki düzen.**\n\n| | Ana sistem üzerinde VMM | Doğrudan donanımda VMM |\n|---|---|---|\n| Genel amaçlı ana sistem | Var | Yok, görevini VMM üstlenir |\n| Uygun kullanım | Kişisel bilgisayarda deneme, geliştirme, sınama | Veri merkezinde çok sayıda konuk |\n| Ana sistem çökerse | Bütün konuklar etkilenir | Böyle bir katman yoktur |\n\nVeri merkezi için ikinci düzeni seçerim. Arada fazladan bir genel amaçlı sistem yoktur; kaynaklar konuklara ayrılır ve konukları etkileyebilecek bir katman eksilir."
+        },
+        {
+          "metin": "*Kaynağın ötesine geçen çıkarım:* zamanlayıcı örneği, üç düzeyli yetki sırası, iki modlu CPU'da ayrımın yazılımla sağlanması ve ana sistemin çökmesinin etkisi slaytta açıkça yazmaz; VMM modu bilgisi ile katman şemasından çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Mod biti, ayrıcalıklı komut, trap ve zamanlayıcı birbirine bağlanarak açıklanmış",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Tam yetkili konuğun zararı somut örnekle gösterilmiş, yetki sırası doğru",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "Emülasyon ile sanallaştırma CPU türü ve hız açısından ayrılmış",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "İki VMM düzeni karşılaştırılmış ve seçim gerekçelendirilmiş",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "CPU yalnızca iki mod destekliyorsa konuk çekirdek hangi modda çalıştırılmalıdır?",
+          "yon": "Kullanıcı modunda çalıştırılıp ayrıcalıklı komutlarının VMM tarafından ele alınmasını düşün; bedeli ek geçişlerdir."
+        },
+        {
+          "soru": "Bulut bilişim neden sanallaştırmaya dayanır?",
+          "yon": "Tek donanımı birçok müşteriye bölme, yalıtma ve kullanıma göre ücretlendirme açısından yanıtla."
+        },
+        {
+          "soru": "VMM'nin kendisinde bir güvenlik açığı olursa ne olur?",
+          "yon": "En yetkili katman olduğu için bütün konukların etkileneceğini tartış."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "1.33-1.34, 1.52-1.55",
+        "sayfa": "34-35, 53-56"
+      }
+    }
+  ]
+}

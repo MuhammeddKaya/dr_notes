@@ -1,0 +1,92 @@
+{
+  "alanlar": [
+    {
+      "id": "bilgisayar",
+      "ad": "Bilgisayar",
+      "dersler": [
+        {
+          "id": "isletim-sistemleri",
+          "ad": "İşletim Sistemleri",
+          "kaynaklar": [
+            {
+              "id": "silberschatz9-slayt",
+              "ad": "Operating System Concepts, 9. baskı ders slaytları",
+              "yazar": "Silberschatz, Galvin, Gagne",
+              "uniteler": [
+                {
+                  "id": "u01",
+                  "ad": "Giriş",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u01/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u01/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u01/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u01/acik-uclu.json"
+                },
+                {
+                  "id": "u02",
+                  "ad": "İşletim Sistemi Yapıları",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u02/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u02/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u02/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u02/acik-uclu.json"
+                },
+                {
+                  "id": "u03",
+                  "ad": "Prosesler",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u03/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u03/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u03/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u03/acik-uclu.json"
+                },
+                {
+                  "id": "u04",
+                  "ad": "İplikler",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u04/test-01.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u04/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u04/acik-uclu.json"
+                },
+                {
+                  "id": "u05",
+                  "ad": "Senkronizasyon",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u05/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u05/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u05/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u05/acik-uclu.json"
+                },
+                {
+                  "id": "u06",
+                  "ad": "CPU Çizelgeleme",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u06/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u06/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u06/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u06/acik-uclu.json"
+                },
+                {
+                  "id": "u07",
+                  "ad": "Ölümcül Kilitlenme",
+                  "testler": [
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u07/test-01.json",
+                    "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u07/test-02.json"
+                  ],
+                  "konu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u07/konu.json",
+                  "acikUclu": "bilgisayar/isletim-sistemleri/silberschatz9-slayt/u07/acik-uclu.json"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

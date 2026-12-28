@@ -1,0 +1,876 @@
+{
+  "id": "blg-isl-silb9-u07-t02",
+  "tur": "test",
+  "baslik": "Ölümcül Kilitlenme - Test 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u07-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Birçok genel amaçlı işletim sistemi, uygulamalar arasındaki kilitlenmeleri ne önler ne de arar; sorunu görmezden gelir. Bu tercihin en olası gerekçesi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme, bellek yeterince büyükse kendiliğinden çözülür.",
+          "aciklama": "Kilitlenme dışarıdan bir müdahale olmadan sürer; belleğin boyu bunu değiştirmez."
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenen prosesler CPU kullanmadığı için sisteme zararı yoktur.",
+          "aciklama": "Tuttukları kaynaklar başkalarına kapanır; zarar vardır."
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenme yalnızca çok işlemcili sistemlerde oluşabilir.",
+          "aciklama": "Tek işlemcide de prosesler kaynakları çapraz bekleyebilir."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme seyrektir; önlemlerin sürekli maliyeti buna değmez.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Çekirdek, kilitlenen prosesleri zaman dilimi dolunca kendisi ayırır.",
+          "aciklama": "CPU'nun geri alınması, tutulan kilitleri bıraktırmaz."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Slayt, UNIX dâhil çoğu sistemin bu yolu seçtiğini söyler. Önleme kaynak kullanımını düşürür, kaçınma en fazla talebin bilinmesini ister, tespit düzenli hesap gerektirir. Seyrek bir sorun için bunlar pahalı bulunabilir; sorumluluk uygulamaya kalır. Gerekçe, slayttaki yöntemlerin bedellerinden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.13",
+        "sayfa": "403"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Kilitlenmeyi önlemek için \"bekleyen prosesin elindeki kaynaklar geri alınır\" kuralı düşünülüyor. Bu kural hangi kaynakta **en kolay** uygulanır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yazma için açılmış dosya; öteki proses üzerine yazar.",
+          "aciklama": "İki prosesin yazdıkları karışır; önceki durum kolayca geri gelmez."
+        },
+        {
+          "id": "b",
+          "metin": "CPU; register'lar saklanıp sonra geri yüklenir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "DVD yazıcı; disk başka prosese verilir.",
+          "aciklama": "Yarım yazılmış disk kullanılamaz duruma gelebilir."
+        },
+        {
+          "id": "d",
+          "metin": "Mutex kilidi; veri yarım değişmişken bırakılır.",
+          "aciklama": "Yarım değişmiş veri başkasına açılır ve tutarlılık bozulur."
+        },
+        {
+          "id": "e",
+          "metin": "Yazıcı; yarım kalan sayfa sonra sürdürülür.",
+          "aciklama": "Araya başka çıktı girerse sayfalar karışır; geri almak güvenli değildir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Zorla geri alma, durumu saklanıp sonra geri yüklenebilen kaynaklarda işler. CPU'nun durumu register'lardadır; bellek de diske yazılabilir. Yazıcı ve kilit gibi kaynaklarda iş yarıda kesilirse sonuç bozulur. Örnekler slaytta yazmaz, kuraldan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.5, 7.15",
+        "sayfa": "393, 405"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Her kaynak türünden **bir** örnek var. Kenarlar: $R_1 \\to P_1$, $P_1 \\to R_2$, $R_2 \\to P_2$, $P_2 \\to R_1$ ve $P_3 \\to R_1$. Hangi yorum doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$P_1$ ile $P_2$ kilitlidir; $P_3$ de $R_1$'i beklediği için ilerleyemez.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca $P_3$ kilitlidir; öteki ikisinin elinde kaynak vardır.",
+          "aciklama": "Kaynak tutmak ilerlemeye yetmez; $P_1$ ve $P_2$ birbirini bekler."
+        },
+        {
+          "id": "c",
+          "metin": "$P_1$ ile $P_2$ kilitlidir; $P_3$ ise $R_1$'i hemen alabilir.",
+          "aciklama": "$R_1$ kaynağının tek örneği $P_1$'dedir."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme yoktur; $P_3$ bitince $R_1$ boşalır.",
+          "aciklama": "$R_1$'i tutan $P_3$ değil $P_1$'dir."
+        },
+        {
+          "id": "e",
+          "metin": "Kilitlenme yoktur; döngü yalnızca bir olasılık gösterir.",
+          "aciklama": "Bu, türlerin birden çok örneği varsa geçerlidir; burada tek örnek vardır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Tek örnekli türlerde döngü, kilitlenme için hem gerekli hem yeterlidir. Döngü $P_1 \\to R_2 \\to P_2 \\to R_1 \\to P_1$ biçimindedir. $P_3$ döngüde değildir, ama beklediği kaynak döngüdeki bir prosestedir; kilitlenme çözülene kadar o da bekler.",
+      "kaynakYeri": {
+        "bolum": "7.7-7.12",
+        "sayfa": "397-402"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritmasının gerçek bir masaüstü sisteminde kullanılmasını zorlaştıran **temel** varsayım hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proseslerin kaynakları artan numarayla istemesi",
+          "aciklama": "Bu, dairesel beklemeyi önleme yönteminin kuralıdır."
+        },
+        {
+          "id": "b",
+          "metin": "Kaynakların tutulduğu sırada zorla geri alınması",
+          "aciklama": "Banker, verilmiş kaynağı geri almaz; yalnızca isteği bekletir."
+        },
+        {
+          "id": "c",
+          "metin": "Her prosesin en fazla kaynak ihtiyacını baştan bildirmesi",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Her kaynak türünden yalnızca bir örnek bulunması",
+          "aciklama": "Algoritma özellikle çok örnekli türler içindir."
+        },
+        {
+          "id": "e",
+          "metin": "Kilitlenen proseslerin sonradan sonlandırılması",
+          "aciklama": "Bu, tespit ve kurtarma yaklaşımıdır; Banker kilitlenmeye izin vermez."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Kaçınma, geleceğe ilişkin ön bilgi ister. Etkileşimli programlarda kullanıcının ne yapacağı ve ne kadar kaynak gerekeceği baştan bilinmez. Ayrıca proses sayısı değişir ve denetim her istekte yinelenir. Son iki gerekçe slaytta yazmaz.",
+      "kaynakYeri": {
+        "bolum": "7.18, 7.27",
+        "sayfa": "408, 417"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bir sistem kilitlenmeyi, her seferinde sonlandırma maliyeti en düşük prosesi kurban seçerek çözüyor. Aynı küçük proses defalarca geri alınıyor ve hiç bitemiyor. Bu sorunun adı ve uygun önlemi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dairesel bekleme; kaynaklara numara verilir.",
+          "aciklama": "Bekleme döngüsü değil, kurban seçimindeki adaletsizlik anlatılıyor."
+        },
+        {
+          "id": "b",
+          "metin": "Açlık; geri alınma sayısı maliyete eklenir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Güvensiz durum; en fazla talep yeniden bildirilir.",
+          "aciklama": "Bu, kaçınma yönteminin kavramıdır; burada tespit ve kurtarma kullanılıyor."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme; proses sayısı azaltılır.",
+          "aciklama": "Sistem her seferinde kilitlenmeden çıkıyor; sorun tek bir prosesin ilerleyememesidir."
+        },
+        {
+          "id": "e",
+          "metin": "Açlık; en pahalı proses kurban seçilir.",
+          "aciklama": "Bu, kaybı büyütür ve başka bir prosesi aynı duruma düşürebilir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kurban yalnızca maliyete göre seçilirse en ucuz proses hep kaybeder. Geri alınma sayısı maliyete katılırsa her kayıpta \"pahalılaşır\" ve sonunda başka bir proses seçilir. Bu, çizelgelemedeki yaşlandırmaya benzer.",
+      "kaynakYeri": {
+        "bolum": "7.44",
+        "sayfa": "434"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Yemek yiyen filozoflar için iki çözüm: **I:** Filozof iki çubuğu ancak ikisi de boşsa, birlikte alır. **II:** Tek numaralılar önce sol, çift numaralılar önce sağ çubuğu alır. Bu çözümler kilitlenmenin hangi koşullarını bozar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I karşılıklı dışlamayı, II dairesel beklemeyi",
+          "aciklama": "I'de de bir çubuğu aynı anda yalnızca bir filozof kullanır."
+        },
+        {
+          "id": "b",
+          "metin": "I tut ve bekleyi, II zorla geri alamamayı",
+          "aciklama": "II'de kimsenin elinden çubuk alınmaz."
+        },
+        {
+          "id": "c",
+          "metin": "I ve II dairesel beklemeyi",
+          "aciklama": "I daha önceki bir koşulu bozar: elinde çubukla bekleyen kimse yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "I dairesel beklemeyi, II tut ve bekleyi",
+          "aciklama": "II'de filozof hâlâ bir çubuğu tutarken ötekini bekler."
+        },
+        {
+          "id": "e",
+          "metin": "I tut ve bekleyi, II dairesel beklemeyi",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "I'de filozof ya iki çubuğu alır ya hiç almaz; elinde kaynakla beklemez. II'de bekleme sürer, ama komşular ortak çubuğu aynı sırayla istediği için halka kapanmaz. Dört koşuldan birini bozmak kilitlenmeyi önlemeye yeter. Eşleştirme, iki ünitenin slaytlarından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.41, 7.5, 7.14-7.15",
+        "sayfa": "293, 393, 404-405"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Bir sistem \"zorla geri alamama\" koşulunu şöyle bozuyor: Kaynak tutan bir proses hemen verilemeyen yeni bir kaynak isterse elindekilerin **hepsi** bırakılır. $P$, $A$ ve $B$ kaynaklarını tutarken başkasında olan $C$'yi istiyor. $P$ ne zaman yeniden çalışır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$A$, $B$ ve $C$ kaynaklarının üçünü birden alabildiğinde",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$C$ boşalır boşalmaz; $A$ ve $B$ kendisi için saklanır",
+          "aciklama": "Kaynaklar gerçekten bırakılır, başka prosesler onları alabilir."
+        },
+        {
+          "id": "c",
+          "metin": "$A$ ve $B$ yeniden boşalınca; $C$ sonradan yeniden istenir",
+          "aciklama": "$P$, istediği yeni kaynağı da almadan sürdürülmez."
+        },
+        {
+          "id": "d",
+          "metin": "Hemen; $C$ kaynağını tutan proses sonlandırılır",
+          "aciklama": "Bu kural kimseyi sonlandırmaz; isteyen prosesin kaynaklarını bıraktırır."
+        },
+        {
+          "id": "e",
+          "metin": "Yeniden çalışamaz; bırakılan kaynaklar bir daha istenemez",
+          "aciklama": "Bırakılanlar, prosesin beklediği kaynaklar listesine eklenir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bırakılan kaynaklar bekleme listesine eklenir; proses eskileri ve yeniyi birlikte alabildiğinde sürer. Böylece elinde kaynakla bekleyen proses kalmaz. Bedeli, yapılan işin yinelenmesi ve üç kaynağın aynı anda boş olmasını beklerken aç kalma olasılığıdır. Bedel, slayttaki kuraldan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.15",
+        "sayfa": "405"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "İki kaynak türünden toplam $(8, 6)$ örnek var.\n\n| Proses | Allocation | Max |\n|---|---|---|\n| $P_0$ | (1, 2) | (4, 3) |\n| $P_1$ | (2, 0) | (3, 2) |\n| $P_2$ | (3, 1) | (6, 4) |\n| $P_3$ | (0, 1) | (2, 3) |\n\nBu anda, en fazla talebinin tamamını isteyip **ilk** sırada bitebilecek prosesler hangileridir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca $P_1$",
+          "aciklama": "$P_3$'ün ihtiyacı $(2, 2)$'dir ve boştakilere tam eşittir; eşitlik yeterlidir."
+        },
+        {
+          "id": "b",
+          "metin": "$P_0$, $P_1$ ve $P_3$",
+          "aciklama": "$P_0$ ilk türden 3 örnek ister; boşta 2 vardır."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca $P_3$",
+          "aciklama": "$P_1$'in ihtiyacı $(1, 2)$ de karşılanabilir."
+        },
+        {
+          "id": "d",
+          "metin": "$P_1$ ve $P_3$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "İlk sırada bitebilecek proses yoktur",
+          "aciklama": "Boşta $(2, 2)$ örnek vardır; iki prosesin ihtiyacı buna sığar."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Dağıtılan toplam $(6, 4)$, boşta $(2, 2)$'dir. İhtiyaçlar $P_0 (3,1)$, $P_1 (1,2)$, $P_2 (3,3)$, $P_3 (2,2)$. Bir prosesin seçilebilmesi için ihtiyacının **her** türde boştakini aşmaması gerekir. Buna yalnızca $P_1$ ve $P_3$ uyar.",
+      "kaynakYeri": {
+        "bolum": "7.28-7.29",
+        "sayfa": "418-419"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Tek kaynak türünde üç prosesin elindekiler ve kalan ihtiyaçları şöyle:\n\n| Proses | Elinde | İhtiyaç |\n|---|---|---|\n| $P_0$ | 2 | 5 |\n| $P_1$ | 1 | 3 |\n| $P_2$ | 4 | 6 |\n\nDurumun güvenli olması için boşta **en az** kaç örnek bulunmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "14",
+          "aciklama": "Bütün ihtiyaçları toplar; prosesler sırayla bitebilir."
+        },
+        {
+          "id": "b",
+          "metin": "6",
+          "aciklama": "En büyük ihtiyacı esas alır; biten prosesler örnek bıraktığı için gerekmez."
+        },
+        {
+          "id": "c",
+          "metin": "5",
+          "aciklama": "Güvenlidir, ama 4 örnek de yeter: $P_1$ bitince boştakiler 5'e çıkar."
+        },
+        {
+          "id": "d",
+          "metin": "3",
+          "aciklama": "$P_1$ biter ve boşta 4 örnek olur; bu, $P_0$'ın 5 örneklik ihtiyacına yetmez."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "4 örnekle $P_1$ biter ve boşta 5 olur; $P_0$ biter ve 7 olur; $P_2$ de biter. 3 örnekle $P_1$'den sonra 4 örnek kalır ve ne $P_0$ ne $P_2$ tamamlanabilir. En küçük ihtiyacı karşılamak yetmez, sonraki adımlara da bakmak gerekir.",
+      "kaynakYeri": {
+        "bolum": "7.19",
+        "sayfa": "409"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Tek örnekli kaynaklar için bekleme grafında döngü arayan algoritma, $n$ proses için $n^2$ ile orantılı işlem yapıyor. 50 proseste bir çalıştırma 0,5 ms sürüyor. Proses sayısı 200'e çıkıyor ve algoritma saniyede 10 kez çalıştırılıyor. CPU'nun yüzde kaçı bu işe gider?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2",
+          "aciklama": "Süreyi proses sayısıyla doğru orantılı alır: 0,5 × 4 = 2 ms."
+        },
+        {
+          "id": "b",
+          "metin": "0,5",
+          "aciklama": "Proses artışını hesaba katmaz."
+        },
+        {
+          "id": "c",
+          "metin": "8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "32",
+          "aciklama": "Süreyi $n^3$ ile orantılı alır: 0,5 × 64 = 32 ms."
+        },
+        {
+          "id": "e",
+          "metin": "0,8",
+          "aciklama": "Çalıştırma sayısını 10 yerine 1 alır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Proses sayısı 4 katına çıkınca süre $4^2 = 16$ katına çıkar: $0{,}5 \\times 16 = 8$ ms. Saniyede 10 çalıştırma 80 ms, yani %8 eder. Bu yüzden tespit her istekte değil, belli aralıklarla ya da CPU kullanımı düşünce çalıştırılır. Son öneri slayttaki \"ne sıklıkla\" sorusundan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.35, 7.42",
+        "sayfa": "425, 432"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Tespit algoritması iki biçimde çalıştırılabilir: **her** karşılanamayan istekte ya da **günde bir kez**. Günde bir çalıştırmanın maliyeti düşüktür; buna karşılık hangi sakıncası vardır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kaynaklar gün boyunca hiç tahsis edilemez.",
+          "aciklama": "Tahsis sürer; yalnızca kilitli kaynaklar kullanılamaz."
+        },
+        {
+          "id": "b",
+          "metin": "Birçok döngü birikir; kilitlenmeye hangi prosesin yol açtığı anlaşılamaz.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Algoritma yanlış sonuç verir; eski kilitlenmeler artık görünmez.",
+          "aciklama": "Kilitlenme kendiliğinden çözülmez; algoritma onu yine bulur."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenen prosesler geri alınamaz; yalnızca yeniden başlatma kalır.",
+          "aciklama": "Sonlandırma ve geri alma yine kullanılabilir."
+        },
+        {
+          "id": "e",
+          "metin": "Prosesler en fazla taleplerini bildirmek zorunda kalır.",
+          "aciklama": "Tespit için ön bildirim gerekmez; bu kaçınmanın koşuludur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Her istekte çalıştırılırsa döngüyü kapatan istek bellidir ve kilitlenen proses azdır, ama maliyet yüksektir. Seyrek çalıştırılırsa kilitlenen kaynaklar uzun süre boşa bekler, proses sayısı büyür ve nedeni ayırt etmek zorlaşır. Sıklık, kilitlenmenin ne kadar olası olduğuna göre seçilir.",
+      "kaynakYeri": {
+        "bolum": "7.42",
+        "sayfa": "432"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Bir geliştirici, kaynak türlerinin birçok örneği bulunan bir sistemde kaçınma için talep oklu kaynak tahsisi grafını kullanıyor ve döngü oluşturan **her** isteği bekletiyor. Bu yaklaşımın sonucu nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Güvenli olan bazı istekler de gereksiz yere bekletilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "İstekler hiç karşılanmaz, çünkü çok örnekli türlerde her istek döngü oluşturur.",
+          "aciklama": "Birçok istek döngü oluşturmaz ve karşılanır."
+        },
+        {
+          "id": "c",
+          "metin": "Sonuç Banker algoritmasıyla her zaman aynı olur.",
+          "aciklama": "Çok örnekli türlerde döngü, güvensizlik demek değildir; sonuçlar ayrılabilir."
+        },
+        {
+          "id": "d",
+          "metin": "Prosesler en fazla taleplerini bildirmekten kurtulur.",
+          "aciklama": "Talep okları da önceden bildirim gerektirir."
+        },
+        {
+          "id": "e",
+          "metin": "Kilitlenmeye yol açan bazı istekler gözden kaçar.",
+          "aciklama": "Kilitlenme varsa grafta mutlaka döngü vardır; hiçbir kilitlenme kaçmaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Tek örnekte döngü kilitlenme tehlikesine karşılık gelir. Çok örnekte ise döngü dışındaki bir proses kaynağını bırakıp zinciri açabilir. Graf yöntemi bu durumda fazla temkinli kalır ve kaynak kullanımını düşürür. Slayt bu yüzden çok örnek için Banker algoritmasını önerir. Sonuç, bu öneriden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.12, 7.22, 7.26",
+        "sayfa": "402, 412, 416"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "görsel yorumlama",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Şekilde her türden bir örnek var; $P_2$ aynı anda hem $R_2$ hem $R_4$ kaynağını istemiş durumda. $P_4$ işini bitirip $R_4$ kaynağını bırakırsa ne olur?",
+      "gorsel": {
+        "dosya": "gorsel/s033-graf.svg",
+        "alt": "Kaynak tahsisi grafı. İstek okları: P1 R1 için, P2 R2 ve R4 için, P3 R3 için. Tahsis okları: R1 P2 prosesine, R2 P3 prosesine, R3 P1 prosesine, R4 P4 prosesine."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca $P_1$ ve $P_3$ kilitli kalır; $P_2$ zincirden çıkar.",
+          "aciklama": "$P_2$ ilerleyemez ve $R_1$'i tutmayı sürdürür."
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme zaten yoktu; $P_4$ hiçbir şey beklemiyordu.",
+          "aciklama": "$P_4$ beklemese de öteki üç proses bir döngü oluşturur."
+        },
+        {
+          "id": "c",
+          "metin": "$P_1$, $P_2$ ve $P_3$ kilitli kalır; $P_2$ hâlâ $R_2$'yi bekler.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Dört proses de kilitlenir; $R_4$ kaynağı $P_2$'ye geçer.",
+          "aciklama": "$P_4$ bitmiştir; biten proses kilitlenmez."
+        },
+        {
+          "id": "e",
+          "metin": "$P_2$ ilerler ve kilitlenme çözülür; beklediği kaynağı almıştır.",
+          "aciklama": "$P_2$ iki kaynağı birden bekliyordu; $R_2$ hâlâ $P_3$'tedir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bekleme grafı $P_1 \\to P_2$, $P_2 \\to P_3$, $P_3 \\to P_1$ ve $P_2 \\to P_4$ kenarlarından oluşur. $P_4$ bitince yalnızca son kenar kalkar; ilk üçünün döngüsü sürer. Kurtulmak için döngüdeki bir proses sonlandırılmalı ya da kaynağı geri alınmalıdır.",
+      "kaynakYeri": {
+        "bolum": "7.35-7.36",
+        "sayfa": "425-426"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Bir programda iplikler ikinci kilidi alamazsa ilk kilidi bırakıp baştan deniyor. Yoğunlukta iki iplik sürekli kilit alıp bırakıyor ve **hiçbiri işini bitiremiyor**. En uygun yorum hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Karşılıklı dışlama bozulmuştur; kilitler artık koruma sağlamamaktadır.",
+          "aciklama": "Her kilidi aynı anda yine yalnızca bir iplik tutar."
+        },
+        {
+          "id": "b",
+          "metin": "Dairesel bekleme sürmektedir; ilk kilidi hiç bırakmamak gerekir.",
+          "aciklama": "İlk kilidi bırakmamak gerçek bir kilitlenmeye yol açar."
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenme sürmektedir; dört koşulun hepsi hâlâ sağlanmaktadır.",
+          "aciklama": "İkinci kilidi alamayan iplik elindekini bırakıyor; koşulların hepsi sağlanmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme de ilerleme de yoktur; rastgele bekleme eklemek yinelenmeyi dağıtır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Kilitlenme yoktur; kilit bırakıldığı için ilerleme de güvence altındadır.",
+          "aciklama": "Kilitlenmenin önlenmesi, işin bitmesini garanti etmez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Alamayınca eldekini bırakmak, slayttaki zorla geri alamama koşulunu bozma yoludur; kilitlenmeyi önler. İplikler durmuş değil, birbirine uyarak aynı adımları yineliyor; buna canlı kilit (livelock) denir. Deneme aralarına rastgele süre koymak eşgüdümü bozar. Kilitleri ortak bir sıraya göre almak ise sorunu baştan önler. Canlı kilit slaytta geçmez; koşullardan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.5, 7.14-7.15",
+        "sayfa": "393, 404-405"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Tek kaynak türü ve üç proses ($P_0$, $P_1$, $P_2$) için beş durum veriliyor. Sayılar sırasıyla proseslerin elindekileri, en fazla taleplerini ve boştaki örnekleri gösteriyor. Hangi durum **güvenlidir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Elinde 5, 1, 3; en fazla 9, 4, 8; boşta 3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Elinde 2, 3, 3; en fazla 8, 5, 9; boşta 2",
+          "aciklama": "$P_1$ biter ve boşta 5 olur; kalan ihtiyaçlar 6 ve 6'dır."
+        },
+        {
+          "id": "c",
+          "metin": "Elinde 3, 4, 2; en fazla 7, 9, 8; boşta 1",
+          "aciklama": "İhtiyaçlar 4, 5 ve 6'dır; boştaki 1 örnek ilk adıma bile yetmez."
+        },
+        {
+          "id": "d",
+          "metin": "Elinde 4, 2, 3; en fazla 8, 5, 9; boşta 2",
+          "aciklama": "İhtiyaçlar 4, 3 ve 6'dır; boştaki 2 örnek ilk adıma bile yetmez."
+        },
+        {
+          "id": "e",
+          "metin": "Elinde 4, 1, 4; en fazla 9, 3, 10; boşta 2",
+          "aciklama": "$P_1$ biter ve boşta 3 olur; kalan ihtiyaçlar 5 ve 6'dır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Doğru durumda ihtiyaçlar 4, 3 ve 5'tir. 3 örnekle $P_1$ biter ve boşta 4 olur; $P_0$ biter ve 9 olur; $P_2$ de biter. İlk prosesin bitebilmesi yetmez; onun bıraktığıyla sıranın sonuna kadar gidilebilmelidir.",
+      "kaynakYeri": {
+        "bolum": "7.19-7.21",
+        "sayfa": "409-411"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritması kullanan bir sistemde bir proses, kaynak alma şansını artırmak için en fazla talebini gerçekte gerekenden **düşük** bildiriyor. Çalışırken bildirdiğinden fazlasına gerek duyuyor. Algoritma açısından ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sistem kilitlenir; çünkü Need matrisi eksi değer alır.",
+          "aciklama": "İlk denetim isteği durdurduğu için Need eksiye düşmez."
+        },
+        {
+          "id": "b",
+          "metin": "Fazla istek verilir; öteki proseslerin en fazla talebi azaltılır.",
+          "aciklama": "Bildirilen talepler algoritmaca değiştirilmez."
+        },
+        {
+          "id": "c",
+          "metin": "Fazla istek hata sayılıp reddedilir; önceki güvenlik kararları geçerliliğini korur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Fazla istek verilir; sistem güvensiz duruma geçtiğinde proses geri alınır.",
+          "aciklama": "Algoritma kaynağı önce verip sonra geri almaz."
+        },
+        {
+          "id": "e",
+          "metin": "Fazla istek bekletilir; boşta kaynak olunca kendiliğinden verilir.",
+          "aciklama": "Bekletme, boşta kaynak yoksa ya da durum güvensiz olacaksa yapılır; talebi aşmak hatadır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İlk adım isteği kalan ihtiyaçla karşılaştırır; aşıyorsa hata bildirir. Böylece güvence, bildirilen sınırlara uyulduğu için korunur. Yanlış bildirimin zararını prosesin kendisi görür: işini bitiremez. Elindeki kaynakları bırakmazsa ötekileri de bekletir. Son iki sonuç slayttaki adımlardan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.27, 7.30",
+        "sayfa": "417, 420"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Tespit algoritması için boştaki kaynaklar $(0, 1)$; türler sırasıyla $A$ ve $B$.\n\n| Proses | Allocation | Request |\n|---|---|---|\n| $P_0$ | (0, 1) | (3, 3) |\n| $P_1$ | (3, 0) | (0, 2) |\n| $P_2$ | (3, 1) | (2, 3) |\n| $P_3$ | (1, 1) | (0, 1) |\n| $P_4$ | (3, 0) | (0, 2) |\n\nKilitlenmeyi kimseyi sonlandırmadan ortadan kaldıracak **en az** ek kaynak nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ek kaynak gerekmez",
+          "aciklama": "$P_3$, $P_1$ ve $P_4$ bittikten sonra boşta $(7, 2)$ vardır; $P_0$ ve $P_2$ üçer $B$ ister."
+        },
+        {
+          "id": "b",
+          "metin": "Bir $B$ örneği",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "İki $B$ örneği",
+          "aciklama": "Yeterlidir ama en azı değildir; bir örnek boştakileri 3'e çıkarır."
+        },
+        {
+          "id": "d",
+          "metin": "Bir $A$ ve bir $B$ örneği",
+          "aciklama": "$B$ tek başına yeter; $A$ gereksizdir."
+        },
+        {
+          "id": "e",
+          "metin": "Bir $A$ örneği",
+          "aciklama": "Bitebilen prosesler boştaki $A$ sayısını 7'ye çıkarır; eksik olan $B$'dir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "$P_3$ biter: $(1,2)$. $P_1$ biter: $(4,2)$. $P_4$ biter: $(7,2)$. $P_0$ ve $P_2$ üçer $B$ istediği için kalır; $B$'lerin birer örneği ellerindedir. Bir $B$ eklenirse önce biri biter, onun bıraktığıyla öteki de biter. Hesap, algoritma çalıştırılarak doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.37-7.39",
+        "sayfa": "427-429"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumları",
+      "soru": "`A` ve `B` sayan semaforlardır; `B = 1` ile başlıyor. İki proses ($P_1$, $P_2$) `wait(A); wait(B); … signal(B); signal(A);`, bir proses ($P_3$) `wait(B); wait(A); … signal(A); signal(B);` yürütüyor. Kilitlenmenin **hiçbir** sırada oluşmaması için `A` en az kaçla başlamalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2",
+          "aciklama": "$P_1$ ve $P_2$ iki `A` iznini alır, $P_3$ `B` semaforunu alır; üçü de bekler."
+        },
+        {
+          "id": "b",
+          "metin": "Yeterli bir değer yoktur; sıra ters olduğu için kilitlenme önlenemez",
+          "aciklama": "Üç izin varken `A` hiçbir prosesi bekletmez; dairesel bekleme kapanamaz."
+        },
+        {
+          "id": "c",
+          "metin": "1",
+          "aciklama": "$P_1$ `A` iznini, $P_3$ `B` iznini alınca ikisi de ötekini bekler."
+        },
+        {
+          "id": "d",
+          "metin": "4",
+          "aciklama": "Yeterlidir ama en küçük değer değildir; `A` isteyen üç proses vardır."
+        },
+        {
+          "id": "e",
+          "metin": "3",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "`A` izni, onu isteyen proses sayısı kadar olursa kimse `A` için beklemez. O zaman yalnızca `B` beklenir; `B` semaforunu tutan da `A`'yı hemen alıp bitirir. 2 izinle ise iki izin de $P_1$ ve $P_2$'ye gidebilir. Bütün çalışma sıraları denenerek doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.5-7.6, 7.15",
+        "sayfa": "393, 396, 405"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s039",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "İki proses de $A$ ve $B$ kilitlerini kullanabileceğini baştan bildirmiştir. $P_1$ önce $A$'yı alıyor; bir süre sonra $B$'yi isteyecek. Bu arada $P_2$ **yalnızca** $B$'yi istiyor ve bu çalışmasında $A$'yı hiç istemeyecek, ama bunu sisteme bildirmemiştir. Sıralı kilitleme (önce $A$, sonra $B$) ile kaçınma (talep oklu graf) bu isteği nasıl karşılar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkisi de bekletir, çünkü $A$ doludur.",
+          "aciklama": "$P_2$ $A$'yı istememektedir; sıra kuralı yalnızca yapılan isteklere bakar."
+        },
+        {
+          "id": "b",
+          "metin": "İkisi de verir, çünkü $B$ boştadır.",
+          "aciklama": "Kaçınma, $P_2$'nin bildirdiği ama henüz istemediği $A$'yı da hesaba katar."
+        },
+        {
+          "id": "c",
+          "metin": "Sıralı kilitleme bekletir, kaçınma verir.",
+          "aciklama": "$P_2$ elinde kaynak tutmadan $B$ ister; artan sıra kuralı bunu engellemez."
+        },
+        {
+          "id": "d",
+          "metin": "Sıralı kilitleme verir, kaçınma $P_1$'den $A$'yı geri alır.",
+          "aciklama": "Kaçınma verilmiş kaynağı geri almaz, yeni isteği bekletir."
+        },
+        {
+          "id": "e",
+          "metin": "Sıralı kilitleme verir, kaçınma bekletir.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Sıralı kilitlemede $P_2$, $B$'yi alabilir; bundan sonra $A$'yı isteyemeyeceği için döngü olanaksızdır. Kaçınmada $B$ verilirse $B \\to P_2 \\to A \\to P_1 \\to B$ döngüsü talep oklarıyla oluşur ve istek bekletilir. Kaçınma en kötü bildirime göre davranır; önleme ise davranışı baştan kısıtlar. Sonuç, slayttaki iki kuraldan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.15, 7.23-7.26",
+        "sayfa": "405, 413-416"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u07-s040",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bekleme grafında üç döngü var: $P_1 \\to P_2 \\to P_3 \\to P_1$; $P_3 \\to P_4 \\to P_5 \\to P_3$; $P_5 \\to P_6 \\to P_5$. Sonlandırma maliyetleri:\n\n| $P_1$ | $P_2$ | $P_3$ | $P_4$ | $P_5$ | $P_6$ |\n|---|---|---|---|---|---|\n| 3 | 2 | 9 | 5 | 7 | 3 |\n\nBütün döngüleri **en az toplam maliyetle** kıran seçim hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca $P_5$",
+          "aciklama": "İkinci ve üçüncü döngüyü kırar; $P_1 \\to P_2 \\to P_3$ kalır."
+        },
+        {
+          "id": "b",
+          "metin": "$P_3$ ve $P_6$",
+          "aciklama": "Üç döngüyü de kırar, ama maliyeti $9 + 3 = 12$'dir."
+        },
+        {
+          "id": "c",
+          "metin": "$P_2$, $P_4$ ve $P_6$",
+          "aciklama": "Her döngünün en ucuzunu ayrı seçer; toplam $2 + 5 + 3 = 10$ olur."
+        },
+        {
+          "id": "d",
+          "metin": "$P_2$ ve $P_5$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "$P_2$ ve $P_6$",
+          "aciklama": "Maliyeti 5'tir, ama $P_3 \\to P_4 \\to P_5$ döngüsü kalır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$P_5$ iki döngüde ortaktır ve 7 maliyetle ikisini birden kırar; kalan döngünün en ucuz üyesi 2 maliyetli $P_2$'dir. Toplam 9 olur. Her döngüde en ucuzu seçmek yetmez, ortak prosesler hesaba katılmalıdır. Bütün seçimler denenerek doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "7.35, 7.43-7.44",
+        "sayfa": "425, 433-434"
+      }
+    }
+  ]
+}

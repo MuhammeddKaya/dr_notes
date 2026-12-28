@@ -1,0 +1,872 @@
+{
+  "id": "blg-isl-silb9-u05-t02",
+  "tur": "test",
+  "baslik": "Senkronizasyon - Test 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u05",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u05-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Bir kritik kısım çözümünde iki proses hiçbir zaman birlikte girmiyor ve boş kritik kısma isteyenlerden biri her zaman gecikmeden girebiliyor. Ancak $P_3$ giriş izni istedikten sonra, $P_1$ ile $P_2$ sürekli yeniden girdiği için $P_3$'ün sırası hiç gelmeyebiliyor. Hangi değerlendirme doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Üç gereksinim de sağlanır; kritik kısım hiç boş kalmamaktadır.",
+          "aciklama": "Kısmın dolu olması, tek tek proseslerin sıra bulduğunu göstermez."
+        },
+        {
+          "id": "b",
+          "metin": "Karşılıklı dışlama sağlanmaz; $P_1$ ile $P_2$ girişi paylaşmaktadır.",
+          "aciklama": "$P_1$ ile $P_2$ aynı anda değil, art arda giriyor."
+        },
+        {
+          "id": "c",
+          "metin": "İlerleme de sınırlı bekleme de sağlanmaz; ikisi aynı koşuldur.",
+          "aciklama": "İlerleme sistemin bütününe, sınırlı bekleme tek tek proseslere bakar."
+        },
+        {
+          "id": "d",
+          "metin": "Sınırlı bekleme sağlanmaz; öne geçme sayısının üst sınırı yoktur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "İlerleme sağlanmaz; $P_3$ kritik kısma hiç girememektedir.",
+          "aciklama": "İlerleme, boş kısma **birinin** girebilmesidir; bu sağlanıyor."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Sınırlı bekleme (bounded waiting), bir proses istekte bulunduktan sonra ötekilerin kaç kez öne geçebileceğine sınır koyar. İlerleme sistemin bütününe, sınırlı bekleme ise tek tek proseslere bakar. Bu yüzden biri sağlanırken öteki bozulabilir.",
+      "kaynakYeri": {
+        "bolum": "5.11",
+        "sayfa": "259"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod okuma",
+      "mufredatKonusu": "Peterson’ın Çözümü",
+      "soru": "Peterson çözümünde $P_0$, `while (flag[1] && turn == 1) ;` satırına geliyor. O anda `flag[0] = true`, `flag[1] = false`, `turn = 1`. $P_0$ ne yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bekler; sıra $P_1$'de görünmektedir.",
+          "aciklama": "Beklemek için iki koşulun birden sağlanması gerekir; `flag[1]` yanlıştır."
+        },
+        {
+          "id": "b",
+          "metin": "Girer; kendi bayrağı kalkık olduğu için sıra ondadır.",
+          "aciklama": "Kendi bayrağı girmeye yetmez; koşul $P_1$'in bayrağına ve `turn` değerine bakar."
+        },
+        {
+          "id": "c",
+          "metin": "Girer; `turn = 1` değeri $P_0$'ın sırasını gösterir.",
+          "aciklama": "`turn = 1`, önceliğin $P_1$'de olduğunu gösterir."
+        },
+        {
+          "id": "d",
+          "metin": "Girer; $P_1$ girmek istemediği için sıra önemsizdir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Bekler; $P_1$ önce bayrağını kaldırmalıdır.",
+          "aciklama": "$P_1$'in katılımı gerekseydi ilerleme bozulurdu."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Koşul `false && true`, yani yanlıştır; döngü sona erer. `flag` kimin girmek istediğini, `turn` ise ikisi de isterse kimin önce gireceğini belirler. Bu sayede girmek istemeyen proses ötekini engellemez.",
+      "kaynakYeri": {
+        "bolum": "5.13-5.15",
+        "sayfa": "261-263"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Monitörler",
+      "soru": "Bir monitörde `ekle()` ve `cikar()` adlı iki yordam var. $A$ `ekle()` içinde çalışırken $B$ `cikar()` çağırıyor. İki yordam da kilit veya semafor kullanmıyor. Ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$B$ hemen çalışır; iki yordam farklı olduğu için çakışma olmaz.",
+          "aciklama": "Dışlama yordam başına değil, monitörün bütünü içindir."
+        },
+        {
+          "id": "b",
+          "metin": "İkisi birlikte çalışır; korumayı programcı semaforla eklemelidir.",
+          "aciklama": "Monitör dışlamayı kendisi sağlar."
+        },
+        {
+          "id": "c",
+          "metin": "$B$, $A$ çıkana ya da bir koşulda bekleyene kadar girişte bekler.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$B$ hata alır; monitöre dışarıdan yordam çağrılamaz.",
+          "aciklama": "Dışarıdan erişim zaten yordamlar aracılığıyla yapılır."
+        },
+        {
+          "id": "e",
+          "metin": "$A$ kesilir ve $B$ bitene kadar monitörün dışında bekletilir.",
+          "aciklama": "Yeni gelen içeridekini çıkarmaz; giriş kuyruğunda bekler."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Monitör içinde bir anda yalnızca bir proses etkin olabilir. Koruma, programcının `wait` ve `signal` yazmasına bağlı olmadığından unutma ve sıra hataları azalır. Ortak değişkenlere de yalnızca yordamların içinden ulaşılır.",
+      "kaynakYeri": {
+        "bolum": "5.43-5.44",
+        "sayfa": "295-296"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Monitörler",
+      "soru": "Hiçbir proses beklemezken önce bir `signal` veriliyor, ardından bir proses `wait` çağırıyor. Bu, değeri 0 olan bir **semaforda** ve bir **koşul değişkeninde** (condition variable) nasıl sonuçlanır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Semaforda proses bekler, koşul değişkeninde geçer.",
+          "aciklama": "Haberi saklayan semafordur; koşul değişkeninin belleği yoktur."
+        },
+        {
+          "id": "b",
+          "metin": "İkisinde de proses bekler; haber beklemeden önce verilmiştir.",
+          "aciklama": "Semaforda `signal` değeri 1 yapar ve bu değer saklanır."
+        },
+        {
+          "id": "c",
+          "metin": "İkisinde de proses geçer; haber önceden verilmiştir.",
+          "aciklama": "Koşul değişkeninde bekleyen yoksa haber kaybolur."
+        },
+        {
+          "id": "d",
+          "metin": "Semaforda proses geçer, koşul değişkeninde hata oluşur.",
+          "aciklama": "Bekleyen yokken verilen `signal` hata değildir, yalnızca etkisizdir."
+        },
+        {
+          "id": "e",
+          "metin": "Semaforda proses geçer, koşul değişkeninde bekler.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Semaforun değeri 1 olur ve sonraki `wait` bunu kullanır. Koşul değişkeninde ise `signal`, o anda bekleyen biri varsa onu uyandırır; yoksa hiçbir etkisi olmaz. Bu yüzden monitörde beklemeden önce koşul bir değişkenle denetlenir.",
+      "kaynakYeri": {
+        "bolum": "5.25, 5.45",
+        "sayfa": "273, 297"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hesap",
+      "mufredatKonusu": "Üretici-Tüketici",
+      "soru": "Sınırlı tamponda 8 yer var; `mutex`, `empty` ve `full` semaforları kullanılıyor. Şu anda tamponda 3 öğe var ve hiçbir proses kod bölümlerinin içinde değil. Semaforların değerleri nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`mutex` = 1, `empty` = 5, `full` = 3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "`mutex` = 1, `empty` = 0, `full` = 1",
+          "aciklama": "`empty` ve `full` değerlerini evet-hayır bilgisi sanır."
+        },
+        {
+          "id": "c",
+          "metin": "`mutex` = 0, `empty` = 5, `full` = 3",
+          "aciklama": "İçeride kimse yok; `mutex` serbesttir."
+        },
+        {
+          "id": "d",
+          "metin": "`mutex` = 1, `empty` = 8, `full` = 3",
+          "aciklama": "`empty` değerinin tampon boyunda sabit kaldığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "`mutex` = 1, `empty` = 3, `full` = 5",
+          "aciklama": "`empty` boş, `full` dolu yerleri sayar; ikisi yer değiştirmiştir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "`empty` boş, `full` dolu yer sayısıdır; kimse içeride değilken toplamları 8'dir. `mutex` serbest olduğundan 1'dir. İşlem sırasında toplam geçici olarak 8'in altına inebilir, çünkü bir proses birini azaltıp ötekini henüz artırmamıştır.",
+      "kaynakYeri": {
+        "bolum": "5.32-5.34",
+        "sayfa": "281-284"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Birçok iplik aşağıdaki kodu yürütüyor; `toplam` ve `adet` ortak, ötekiler yereldir. Doğruluğu bozmadan **en kısa** kritik kısım hangi satırlardan oluşur?\n\n```c\n1  v = oku_algilayici();\n2  y = donustur(v);\n3  toplam = toplam + y;\n4  adet = adet + 1;\n5  yaz_ekrana(y);\n```\n\nBaşka bir iplik, ortalama için `toplam` ve `adet` değerlerini birlikte okuyor.",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3 ve 4, tek kritik kısımda",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "2, 3 ve 4, tek kritik kısımda",
+          "aciklama": "2. satır yalnızca yerel değişken kullanır."
+        },
+        {
+          "id": "c",
+          "metin": "3 ve 4, iki ayrı kritik kısımda",
+          "aciklama": "İki kısım arasında okuyan iplik, güncel `toplam` ile eski `adet` değerini görebilir."
+        },
+        {
+          "id": "d",
+          "metin": "1'den 5'e kadar hepsi",
+          "aciklama": "Doğrudur ama gereksiz uzundur; yerel işler de sıraya girer."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnızca 3, tek kritik kısımda",
+          "aciklama": "`adet` de ortaktır ve artırması kaybolabilir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Ortak veri yalnızca 3 ve 4. satırlarda değişir. İkisi birlikte bir tutarlılık koşulu oluşturur: ortalama için aynı anı göstermeleri gerekir. Uzun işleri dışarıda bırakmak, ipliklerin birbirini bekleme süresini azaltır.",
+      "kaynakYeri": {
+        "bolum": "5.4, 5.8-5.9",
+        "sayfa": "252, 256-257"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Senkronizasyon Donanımı",
+      "soru": "Basit `test_and_set` kilidinde (`while (test_and_set(&lock)) ;` … `lock = false;`) hangi gereksinim güvence altında **değildir** ve neden?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Karşılıklı dışlama; iki proses `false` değerini birlikte görebilir.",
+          "aciklama": "Komut bölünmezdir; yalnızca biri `false` alır."
+        },
+        {
+          "id": "b",
+          "metin": "Sınırlı bekleme; kilit bırakılınca kimin gireceği şansa bağlıdır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Sınırlı bekleme; kilit yalnızca iki proses arasında paylaşılır.",
+          "aciklama": "Kilidi ikiden çok proses kullanabilir; sorun seçim kuralının olmamasıdır."
+        },
+        {
+          "id": "d",
+          "metin": "İlerleme; kilidi bırakan proses hemen geri giremez.",
+          "aciklama": "Kilit boşken deneyen her proses girebilir; ilerleme sağlanır."
+        },
+        {
+          "id": "e",
+          "metin": "Karşılıklı dışlama; kilit iki işlemcide ayrı tutulur.",
+          "aciklama": "`lock` ortak bellekte tek bir değişkendir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kilit boşalınca bekleyenlerin hepsi yarışır ve seçim sırası yoktur. Bir proses kuramsal olarak her seferinde kaybedebilir. Slayttaki ikinci çözüm bu yüzden `waiting[]` dizisiyle sırayı dairesel dolaşır. Değerlendirme, iki kodun karşılaştırılmasından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.11, 5.19, 5.22",
+        "sayfa": "259, 267, 270"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "$P_3$, ancak $P_1$ **ve** $P_2$ hazırlık işlerini bitirince başlamalıdır; ikisinin bitiş sırası bilinmiyor. Tek semafor `s` kullanılacak. $P_1$ ve $P_2$ işleri bitince birer kez `signal(s)` çağırıyor. Doğru düzen hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`s` = 0; $P_3$ başta iki kez `wait(s)` çağırır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "`s` = 2; $P_3$ başta iki kez `wait(s)` çağırır.",
+          "aciklama": "İki izin baştan vardır; $P_3$ hiç beklemez."
+        },
+        {
+          "id": "c",
+          "metin": "`s` = 2; $P_3$ başta bir kez `wait(s)` çağırır.",
+          "aciklama": "Değer baştan 2 olduğu için bekleme gerçekleşmez."
+        },
+        {
+          "id": "d",
+          "metin": "`s` = 1; $P_3$ başta iki kez `wait(s)` çağırır.",
+          "aciklama": "Baştaki izin nedeniyle tek bir haber yeterli olur."
+        },
+        {
+          "id": "e",
+          "metin": "`s` = 0; $P_3$ başta bir kez `wait(s)` çağırır.",
+          "aciklama": "İlk biten proses $P_3$'ü serbest bırakır; ikincisi beklenmez."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Semafor 0 ile başlarsa her `wait(s)` bir haberi tüketir. $P_3$ iki haber toplamadan ilerleyemez ve haberlerin hangi sırayla geldiği önemli değildir. Genel olarak $n$ işi bekleyen proses $n$ kez `wait` çağırır. Slayttaki iki prosesli sıralama örneğinin genişletilmesidir.",
+      "kaynakYeri": {
+        "bolum": "5.26",
+        "sayfa": "274"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "`S` ve `Q` semaforları 1 ile başlıyor.\n\n| $P_0$ | $P_1$ |\n|---|---|\n| `wait(S); wait(Q);` | `wait(Q); wait(S);` |\n| kritik iş | kritik iş |\n| `signal(S); signal(Q);` | `signal(Q); signal(S);` |\n\nKilitlenme olasılığını ortadan kaldıran **en küçük** değişiklik hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kritik işin iki proseste de kısaltılması",
+          "aciklama": "Olasılığı azaltır ama ortadan kaldırmaz."
+        },
+        {
+          "id": "b",
+          "metin": "İki semaforun da 0 ile başlatılması",
+          "aciklama": "Bu durumda ilk `wait` çağrısında ikisi de sonsuza dek bekler."
+        },
+        {
+          "id": "c",
+          "metin": "$P_0$'ın önce `Q`, $P_1$'in önce `S` için beklemesi",
+          "aciklama": "İki sıra birlikte çevrilince çapraz bekleme aynen kalır."
+        },
+        {
+          "id": "d",
+          "metin": "$P_1$'in `signal` çağrılarının sırasını değiştirmesi",
+          "aciklama": "Kilitlenme beklemelerin sırasından doğar; bırakma sırası etkilemez."
+        },
+        {
+          "id": "e",
+          "metin": "$P_1$'in de önce `S`, sonra `Q` için beklemesi",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Sorun, birinin `S` tutup `Q` beklerken ötekinin `Q` tutup `S` beklemesidir. Bütün prosesler semaforları aynı sırayla isterse çapraz bekleme oluşamaz: `S` semaforunu alamayan, `Q` semaforunu da tutmaz. Çözüm, slayttaki örnekten çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.30",
+        "sayfa": "278"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Üretici-Tüketici",
+      "soru": "Doğru yazılmış bir üreticinin sonu `signal(mutex); signal(full);` biçimindedir. Bir öğrenci bu iki satırın yerini değiştirip `signal(full); signal(mutex);` yazıyor. Sonuç ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tüketici boş tampondan okur; `full` erken artırılmıştır.",
+          "aciklama": "`signal(full)` çağrısında öğe tampona eklenmiştir."
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme olur; tüketici `mutex` için sonsuza dek bekler.",
+          "aciklama": "Üretici hemen ardından `mutex` semaforunu bırakır; `signal` bekletmez."
+        },
+        {
+          "id": "c",
+          "metin": "Kod doğru kalır; uyanan tüketici kısa süre `mutex` bekleyebilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Tampon taşar; `empty` değeri yanlış hesaplanır.",
+          "aciklama": "`empty` bu değişiklikten etkilenmez."
+        },
+        {
+          "id": "e",
+          "metin": "Karşılıklı dışlama bozulur; tüketici üreticiyle birlikte girer.",
+          "aciklama": "Tüketici `mutex` alınmadan tampona ulaşamaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "`signal` çağrıları bekletmez, bu yüzden sıraları kilitlenme yaratmaz. Tüketici `full` ile uyanıp `mutex` üzerinde kısa süre bekleyebilir; bu yalnızca verim kaybıdır. `wait` çağrılarının sırası ise önemlidir: orada bir proses elinde semaforla uyuyabilir. Bütün çalışma sıraları denenerek doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.33-5.34",
+        "sayfa": "283-284"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Yazıcılar-Okuyucular",
+      "soru": "Okuyucular birer birer 0, 2, 4, 6 ve 8. ms'de geliyor; her okuma 3 ms sürüyor. Bir yazar 1. ms'de geliyor. **Birinci** varyasyonda yazar içeride değilse hiçbir okuyucu bekletilmiyor. **İkinci** varyasyonda yazar beklerken yeni okuyucu alınmıyor. Yazar bu iki varyasyonda sırasıyla kaçıncı ms'de başlar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "15 ve 3",
+          "aciklama": "Okumaların sırayla yapıldığını varsayar: $5 \\times 3$."
+        },
+        {
+          "id": "b",
+          "metin": "11 ve 1",
+          "aciklama": "İkinci varyasyonda da içerideki okuyucunun bitmesi beklenir."
+        },
+        {
+          "id": "c",
+          "metin": "3 ve 3",
+          "aciklama": "Birinci varyasyonda okumaların üst üste bindiğini, okuyucu sayısının sıfıra inmediğini görmez."
+        },
+        {
+          "id": "d",
+          "metin": "8 ve 3",
+          "aciklama": "Son okuyucunun geldiği anı alır; onun okuması 11'de biter."
+        },
+        {
+          "id": "e",
+          "metin": "11 ve 3",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Okumalar 0-3, 2-5, 4-7, 6-9 ve 8-11 aralıklarındadır; içeride hep bir okuyucu vardır ve son okuyucu 11'de çıkar. İkinci varyasyonda yazar yalnızca ilk okuyucuyu bekler. Birinci varyasyonda okuyucular kesilmezse yazar aç kalabilir; ikincide ise okuyucular bekler.",
+      "kaynakYeri": {
+        "bolum": "5.37-5.38",
+        "sayfa": "288-289"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Yemek Yiyen Filozoflar",
+      "soru": "Beş filozofun hepsi önce solundaki, sonra sağındaki çubuğu alıyor ve kilitlenme olabiliyor. Yalnızca **bir** filozof sırayı değiştirip önce sağdakini alırsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme olamaz; dairesel bekleme zinciri kırılır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme olabilir; çubuk sayısı hâlâ filozof sayısına eşittir.",
+          "aciklama": "Sayılar aynı olsa da alma sırası zinciri engeller."
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenme olabilir; tek ve çift numaralıların hepsi farklı davranmalıdır.",
+          "aciklama": "Slayttaki asimetrik çözüm yeterlidir ama gerekli değildir; tek bir kırılma zinciri bozar."
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme olamaz; böylece bütün filozoflar eşit sıklıkta yer.",
+          "aciklama": "Kilitlenmenin olmaması açlığın ya da eşitsizliğin olmayacağını göstermez."
+        },
+        {
+          "id": "e",
+          "metin": "Kilitlenme olamaz; o filozof iki çubuğunu aynı anda almış olur.",
+          "aciklama": "Çubuklar yine birer birer alınır; değişen yalnızca sıradır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kilitlenme için her filozofun bir çubuk tutup komşusununkini beklemesi gerekir. Sırası ters olan filozof, komşusuyla **aynı** çubuğu ilk olarak ister; bu yüzden ikisinden biri eli boş bekler. Zincir kapanamaz. Sonuç, slayttaki asimetrik çözümden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.40-5.41",
+        "sayfa": "292-293"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Bir çekirdek **nonpreemptive** tasarlanmıştır: çekirdek modundaki proses çıkana, engellenene veya CPU'yu kendisi bırakana kadar kesilmez. Bu, çekirdek verisini tek işlemcide ve çok işlemcide yarış durumundan korumaya yeter mi?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkisinde de yetmez; zaman dilimi dolan proses kesilir.",
+          "aciklama": "Nonpreemptive çekirdekte, çekirdek modundaki proses zaman dilimi dolduğu için kesilmez."
+        },
+        {
+          "id": "b",
+          "metin": "Tek işlemcide yeter; çok işlemcide `turn` değişkeni gerekir.",
+          "aciklama": "`turn` tek başına ilerlemeyi bozar; çekirdekte kilitler kullanılır."
+        },
+        {
+          "id": "c",
+          "metin": "Çok işlemcide yeter; tek işlemcide interrupt kapatmak gerekir.",
+          "aciklama": "Çok işlemcide aynı anda yürüyen kod vardır; durum tersidir."
+        },
+        {
+          "id": "d",
+          "metin": "İkisinde de yeter; çekirdek modunda kimse kesilemez.",
+          "aciklama": "Başka bir işlemcideki proses de çekirdek modunda olabilir ve aynı veriye erişebilir."
+        },
+        {
+          "id": "e",
+          "metin": "Tek işlemcide yeter; çok işlemcide ayrıca kilit gerekir.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Tek işlemcide çekirdek kodu kesilmezse aynı anda ikinci bir çekirdek kodu yürüyemez; veri bu yüzden esasen korunur. Çok işlemcide ise iki proses farklı işlemcilerde aynı anda çekirdek modunda olabilir. Çok işlemci yorumu slaytta yazmaz, tanımlardan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.12, 5.16",
+        "sayfa": "260, 264"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Yemek Yiyen Filozoflar",
+      "soru": "Monitörlü filozof çözümünde bir filozof ancak acıkmışsa ve iki komşusu da yemiyorsa yer; yemeyi bitiren, komşularını yeniden sınar. Başta yalnızca $F_0$ yiyor. Sırayla $F_1$, $F_2$ ve $F_4$ acıkıyor, sonra $F_0$ bitiriyor. Şimdi kimler yiyor? (Masa daireseldir: $F_0$'ın komşuları $F_4$ ve $F_1$.)",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$F_1$ ve $F_4$",
+          "aciklama": "$F_1$'in komşusu $F_2$ yemektedir; $F_1$ beklemeyi sürdürür."
+        },
+        {
+          "id": "b",
+          "metin": "$F_2$ ve $F_4$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$F_1$, $F_2$ ve $F_4$",
+          "aciklama": "Komşu olan $F_1$ ile $F_2$ aynı anda yiyemez."
+        },
+        {
+          "id": "d",
+          "metin": "Yalnızca $F_2$",
+          "aciklama": "$F_0$ bitince $F_4$ yeniden sınanır ve iki komşusu da yemediği için başlar."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnızca $F_1$",
+          "aciklama": "İlk acıkanın önce yediğini varsayar; kural sıraya değil komşulara bakar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "$F_1$ acıkır ama $F_0$ yediği için bekler. $F_2$'nin komşuları $F_1$ ve $F_3$ yemediğinden hemen başlar. $F_4$, $F_0$ yüzünden bekler. $F_0$ bitince $F_4$ başlar; $F_1$ ise $F_2$ yüzünden bekler. $F_1$'in sonra gelenlerin ardında kalması, bu çözümde açlığın olabildiğini gösterir.",
+      "kaynakYeri": {
+        "bolum": "5.48-5.50",
+        "sayfa": "300-302"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Monitörler",
+      "soru": "Bir kaynağı dağıtan monitörde prosesler `x.wait(t)` ile bekliyor; `t` kaynağı kullanacakları en uzun süredir ve **küçük sayı yüksek öncelik** demektir. Kaynak meşgulken sırayla $t = 8$, $t = 3$, $t = 5$ isteyen prosesler geliyor. Sonra kaynak iki kez bırakılıyor; ikisinin arasında $t = 2$ isteyen yeni bir proses bekleme kuyruğuna giriyor. Kaynak bu iki bırakmada kimlere verilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$t = 8$, sonra $t = 5$",
+          "aciklama": "Büyük sayıyı yüksek öncelik sayar."
+        },
+        {
+          "id": "b",
+          "metin": "$t = 3$, sonra $t = 2$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$t = 8$, sonra $t = 3$",
+          "aciklama": "Geliş sırasını izler; koşullu bekleme önceliğe göre seçer."
+        },
+        {
+          "id": "d",
+          "metin": "$t = 2$, sonra $t = 3$",
+          "aciklama": "İlk bırakmada $t = 2$ henüz gelmemiştir."
+        },
+        {
+          "id": "e",
+          "metin": "$t = 3$, sonra $t = 5$",
+          "aciklama": "İkinci bırakmadan önce gelen $t = 2$ isteğini atlar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`x.signal()`, bekleyenlerden numarası en küçük olanı devam ettirir. İlk bırakmada $\\{8, 3, 5\\}$ içinden 3, ikincide $\\{8, 5, 2\\}$ içinden 2 seçilir. Kısa istekler gelmeyi sürdürürse $t = 8$ hiç seçilmeyebilir. Bu açlık sonucu slayttaki kuraldan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.54-5.56",
+        "sayfa": "306-308"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Ortak `x` 0'dır. İki proses de `x = x + 1` satırını **üçer** kez yürütüyor. Her satır ayrı ayrı \"oku, artır, yaz\" adımlarından oluşuyor ve prosesler adımların arasında kesilebiliyor. Son değer **en az** kaç olabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3",
+          "aciklama": "Her turda bir artırmanın kaybolduğunu varsayar; daha kötü bir sıra vardır."
+        },
+        {
+          "id": "b",
+          "metin": "6",
+          "aciklama": "Hiç artırma kaybolmazsa çıkan en büyük değerdir."
+        },
+        {
+          "id": "c",
+          "metin": "2",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "1",
+          "aciklama": "Son yazan proses, son okumasını en az bir artırmadan sonra yapar."
+        },
+        {
+          "id": "e",
+          "metin": "0",
+          "aciklama": "Her yazma en az 1 yazar; sonuç 0 olamaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "$P$ 0 okur ve durur; $Q$ iki tur bitirir (`x` = 2). $P$ 1 yazar. $Q$ son turunda 1 okur ve durur; $P$ kalan iki turunu bitirir (`x` = 3). $Q$ 2 yazar ve sonuç 2 olur. Bütün çalışma sıraları denenerek 2-6 arası değerlerin çıkabildiği, 1'in çıkamadığı görülmüştür.",
+      "kaynakYeri": {
+        "bolum": "5.7",
+        "sayfa": "255"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "Bekleme kuyruklu semaforda bir programcı `signal()` içindeki koşulu yanlış yazıyor (doğrusu `<= 0`):\n\n```c\nwait:   S--;  if (S < 0) { kuyruğa gir; block(); }\nsignal: S++;  if (S < 0) { birini çıkar; wakeup(); }\n```\n\n`S = 1` ile başlanıyor. $P$ `wait` ile giriyor, sonra $Q$ `wait` çağırıyor, ardından $P$ `signal` çağırıyor. Ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$Q$ uyandırılır; ama değer -1 kaldığı için yeniden uyur.",
+          "aciklama": "`signal` değeri artırır ve bu durumda uyandırma yapmaz."
+        },
+        {
+          "id": "b",
+          "metin": "$Q$ hiç beklemez; $P$ ile birlikte kritik kısma girer.",
+          "aciklama": "`wait` doğrudur; değer -1 olduğu için $Q$ bekler."
+        },
+        {
+          "id": "c",
+          "metin": "$Q$ uyandırılmaz; değer 1 olur ve yeni gelen proses girebilir.",
+          "aciklama": "Değer $-1 + 1 = 0$ olur; yeni gelen de beklemeye girer."
+        },
+        {
+          "id": "d",
+          "metin": "$Q$ uyandırılmaz; değer 0 olur ve $Q$ kuyrukta kalır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "$Q$ uyandırılır; değer 0 olur ve kod doğru çalışır.",
+          "aciklama": "`signal` sonrasında değer 0'dır; `0 < 0` yanlış olduğu için uyandırma yapılmaz."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$P$ girince değer 0, $Q$ bekleyince -1 olur. `signal` değeri 0 yapar; 0, \"tam bir bekleyen vardı\" demektir ve uyandırma gerekir. Hatalı koşul bu durumu atlar. Bundan sonra gelen de değeri -1 yapıp uyur; kritik kısım boşken bütün prosesler bekler.",
+      "kaynakYeri": {
+        "bolum": "5.29",
+        "sayfa": "277"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "`s` ve `t` semaforları 0 ile başlıyor. Prosesler birer kez çalışıyor.\n\n| $P$ | $Q$ |\n|---|---|\n| `A` yaz | `C` yaz |\n| `signal(s)` | `signal(t)` |\n| `wait(t)` | `wait(s)` |\n| `B` yaz | `D` yaz |\n\nHangi çıktı **oluşamaz**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "ACBD",
+          "aciklama": "İki proses ilk harflerini yazar, haberleşir; önce $P$ ilerler."
+        },
+        {
+          "id": "b",
+          "metin": "CADB",
+          "aciklama": "$Q$ önce yazar; haberleşmeden sonra $Q$ önce ilerler."
+        },
+        {
+          "id": "c",
+          "metin": "ACDB",
+          "aciklama": "İlk harflerden sonra $Q$ önce ilerlemiştir."
+        },
+        {
+          "id": "d",
+          "metin": "ABCD",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "CABD",
+          "aciklama": "$Q$ önce yazar, sonra $P$ önce ilerler."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "B yazılabilmesi için `signal(t)`, o da C yazıldıktan sonra gerekir; bu yüzden B, C'den önce gelemez. Aynı biçimde D, A'dan önce gelemez. İki proses birbirini bu noktada bekler, buna buluşma denir. İki `wait` çağrısı `signal` çağrılarından önce yazılsaydı kilitlenme olurdu.",
+      "kaynakYeri": {
+        "bolum": "5.26",
+        "sayfa": "274"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s039",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Peterson’ın Çözümü",
+      "soru": "Bir öğrenci Peterson çözümünde iki atamanın sırasını değiştiriyor: $P_i$ önce `turn = j`, sonra `flag[i] = true` yazıyor. Bekleme satırı aynı: `while (flag[j] && turn == j) ;`. Ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Değişen bir şey olmaz; iki atama birbirinden bağımsızdır.",
+          "aciklama": "Öteki proses iki atamanın arasına girip bayrağı inik görebilir."
+        },
+        {
+          "id": "b",
+          "metin": "Karşılıklı dışlama bozulabilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca bekleme süresi uzar; `turn` erken yazılmıştır.",
+          "aciklama": "Sorun hız değildir; iki proses aynı anda içeride bulunabilir."
+        },
+        {
+          "id": "d",
+          "metin": "Karşılıklı dışlama korunur, ama ikisi birden kilitlenebilir.",
+          "aciklama": "`turn` tek değer taşıdığından iki bekleme koşulu birlikte sağlanamaz; bozulan, dışlamadır."
+        },
+        {
+          "id": "e",
+          "metin": "Karşılıklı dışlama korunur, ama girişler zorunlu olarak dönüşümlü olur.",
+          "aciklama": "Dönüşüm zorunluluğu, bayrakların hiç kullanılmadığı çözümde ortaya çıkar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Örnek sıra: $P_0$ `turn = 1` yazar. $P_1$ `turn = 0` ve `flag[1] = true` yazar, `flag[0]` inik olduğu için girer. $P_0$ `flag[0] = true` yazar; `turn` 0 olduğu için o da girer. Bayrak, sıra bırakılmadan **önce** kaldırılmalıdır. Bütün çalışma sıraları denenerek doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "5.13-5.15",
+        "sayfa": "261-263"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u05-s040",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Yazıcılar-Okuyucular",
+      "soru": "Bir programcı okuyucu girişinde `signal(mutex)` satırını yukarı taşıyor:\n\n```c\nwait(mutex);\nread_count++;\nilk = (read_count == 1);   // yerel\nsignal(mutex);\nif (ilk)\n  wait(rw_mutex);\n/* oku */\n```\n\nBir yazar içerideyken art arda iki okuyucu geliyor. Ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İki okuyucu ile yazar karşılıklı kilitlenir.",
+          "aciklama": "Yazar hiçbir okuyucuyu beklemez; işini bitirip çıkar."
+        },
+        {
+          "id": "b",
+          "metin": "İkisi de `rw_mutex` üzerinde bekler; kod doğru kalır.",
+          "aciklama": "İkinci okuyucunun `ilk` değeri yanlıştır; `rw_mutex` için hiç beklemez."
+        },
+        {
+          "id": "c",
+          "metin": "İkinci okuyucu, yazar içerideyken okumaya başlar.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "`read_count` bozulur; artırmalardan biri kaybolur.",
+          "aciklama": "Artırma hâlâ `mutex` altındadır."
+        },
+        {
+          "id": "e",
+          "metin": "İkinci okuyucu `mutex` üzerinde bekler; kod doğru kalır.",
+          "aciklama": "Bu, özgün kodun davranışıdır; burada `mutex` hemen bırakılmıştır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İlk okuyucu sayacı 1 yapar, `mutex` semaforunu bırakır ve `rw_mutex` üzerinde bekler. İkinci okuyucu sayacı 2 bulur, okumaya izin verildiğini sanıp girer. Özgün kodda ilk okuyucunun `mutex` elindeyken beklemesi bilinçlidir: ötekileri yazar çıkana kadar kapıda tutar.",
+      "kaynakYeri": {
+        "bolum": "5.35-5.37",
+        "sayfa": "285, 287-288"
+      }
+    }
+  ]
+}

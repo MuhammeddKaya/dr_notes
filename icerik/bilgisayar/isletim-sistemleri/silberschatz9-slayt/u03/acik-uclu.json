@@ -1,0 +1,180 @@
+{
+  "id": "blg-isl-silb9-u03-a",
+  "tur": "acik-uclu",
+  "baslik": "Prosesler",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u03",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u03-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarla ve eleştir",
+      "mufredatKonusu": "Zombi Proses",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Bir görüntü işleme sunucusu gelen her istek için aşağıdaki kodu çalıştırıyor. Sunucu hiç kapanmıyor. Birkaç saat sonra yeni istekler işlenemiyor, oysa CPU ve bellek kullanımı düşük görünüyor.\n\n```c\nvoid istek(int no) {\n  if (fork() == 0)\n    execlp(\"./isle\", \"isle\", NULL);\n  printf(\"istek %d baslatildi\\n\", no);\n}\n```\n\n1. `fork()` ve `execlp()` çağrılarından sonra ebeveyn ile çocuğun adres alanında ne olduğunu açıklayınız.\n2. Yeni isteklerin neden işlenemediğini açıklayınız. Sistem en çok 20.000 proses kaydı tutuyor ve saniyede 2 istek geliyorsa bu durum yaklaşık ne zaman ortaya çıkar?\n3. `./isle` dosyası yanlışlıkla silinirse kod nasıl davranır?\n4. Kodu; biten çocukların kayıtları birikmeyecek, `fork()` ve `exec()` hataları da ele alınacak biçimde yeniden tasarlayınız. Ebeveyn, uzun süren bir isteği beklerken yeni istek alamaz duruma düşmemelidir.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Adres alanı.** `fork()` çocuğa ebeveynin adres alanının bir kopyasını verir; ikisi de aynı satırdan sürer. Ebeveyn çocuğun kimliğini, çocuk 0 alır. Çocukta `execlp()` başarılı olursa kod, veri, öbek ve yığın `isle` programınınkiyle değişir ve çağrı geri dönmez. Çocuğun kimliği aynı kalır, ebeveynin belleği etkilenmez.\n\n**2. Neden.** Çocuklar bitiyor ama ebeveyn `wait()` çağırmıyor. Her biten çocuk zombi olarak bir kayıt tutuyor. Zombi CPU kullanmaz ve belleği geri alınmıştır; bu yüzden ölçümler düşük görünür. Kayıtlar dolunca `fork()` başarısız olur.\n\n$$\n20.000 / 2 = 10.000 \\text{ s} \\approx 2{,}8 \\text{ saat}\n$$\n\nÖteki prosesler de kayıt kullandığı için gerçek süre biraz daha kısadır. Kod `fork()` hatasını denetlemediğinden sorun sessizce geçer: ebeveyn yine \"başlatıldı\" yazar.\n\n**3. `isle` yoksa.** `execlp()` hata verip geri döner. Çocuk eski kodla sürer: \"başlatıldı\" yazar ve işlevden çıkıp **sunucunun ana döngüsüne** girer. Artık iki proses sunucu gibi davranır. Her istekte bu yinelenebileceği için sunucu kopyaları hızla çoğalır."
+        },
+        {
+          "metin": "**4. Tasarım.**\n\n```c\nvoid istek(int no) {\n  pid_t p = fork();\n  if (p < 0) { perror(\"fork\"); return; }\n  if (p == 0) {\n    execlp(\"./isle\", \"isle\", NULL);\n    perror(\"exec\");\n    _exit(127);\n  }\n  printf(\"istek %d baslatildi\\n\", no);\n}\nvoid bitenleri_topla(void) {\n  while (waitpid(-1, NULL, WNOHANG) > 0)\n    ;\n}\n```\n\n`bitenleri_topla()` ana döngünün her turunda çağrılır. `WNOHANG` biten çocuk yoksa beklemeden döner; böylece uzun bir istek sunucuyu durdurmaz. Doğrudan `wait()` koymak zombiyi önlerdi, ama istekleri birer birer işlemek anlamına gelirdi.\n\nAyrıca aynı anda çalışan çocuk sayısına bir üst sınır konmalıdır; yoksa yoğunlukta zombi olmayan prosesler de kayıtları ve belleği doldurur.\n\n*Kaynağın ötesine geçen çıkarım:* `waitpid()`, `WNOHANG`, `_exit()` ve çocuk sayısı sınırı slaytta yer almaz. Slayt `fork`, `exec`, `wait` ve zombi kavramlarını verir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "`fork()` kopyası ve `exec()` değişimi, dönüş değerleriyle birlikte açıklanmış",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Zombi birikimi teşhis edilmiş, düşük kullanım açıklanmış ve süre hesaplanmış",
+          "puan": 7
+        },
+        {
+          "id": "o3",
+          "metin": "Başarısız `exec()` sonrasında çocuğun sunucu kodunu sürdürdüğü gösterilmiş",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Tasarım hata denetimini, çocuğun çıkışını ve sunucuyu durdurmadan toplamayı içeriyor",
+          "puan": 7
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Sunucu yeniden başlatılınca eski zombilere ne olur?",
+          "yon": "Ebeveyn sonlanınca çocukların yetim kaldığını ve yeni ebeveynin durumlarını topladığını düşün."
+        },
+        {
+          "soru": "Her istekte proses yerine iplik kullanılsaydı ne değişirdi?",
+          "yon": "Oluşturma maliyeti ve paylaşım kazancını, yalıtımın kaybıyla karşılaştır."
+        },
+        {
+          "soru": "Çocuklardan sonuç verisi almak için ne eklerdin?",
+          "yon": "Çıkış kodunun çok küçük bilgi taşıdığını belirt; `fork()` öncesi açılan bir kanalı anlat."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.24-3.29, 3.33-3.34",
+        "sayfa": "144-149, 153-154"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "karşılaştır ve hesapla",
+      "mufredatKonusu": "Paylaşılan Bellek",
+      "puan": 20,
+      "sureDk": 30,
+      "soru": "Bir kamera prosesi saniyede 60 kare üretiyor, bir çözümleme prosesi bu kareleri işliyor. İkisi aynı makinededir. Her kare $1920 \\times 1080$ pikseldir ve piksel başına 3 bayt tutar. Bellek kopyalama hızı $8 \\times 10^9$ bayt/s'dir.\n\nMesajlaşmada her kare önce çekirdeğe, sonra alıcıya kopyalanıyor ve kare başına toplam 20 µs çağrı maliyeti var. Ortak bellekte kamera kareyi bölgeye bir kez kopyalıyor, çözümleme prosesi yerinde okuyor.\n\n1. İki model için kare başına süreyi ve saniyede harcanan toplam CPU süresini hesaplayınız.\n2. Ortak bellek için dairesel tamponlu bir düzen kurunuz. Dolu ve boş koşullarını, en çok kaç karenin saklanabildiğini belirtiniz.\n3. Çözümleme zaman zaman 100 ms duraklıyor. Hiç kare kaybetmemek için tampon dizisi en az kaç elemanlı olmalıdır? Duraklama başında tamponun boş olduğunu varsayınız.\n4. Çözümleme prosesi başka bir makineye taşınırsa hangi modeli seçersiniz? Yeni sorunlar nelerdir?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Süreler.** Bir kare $1920 \\times 1080 \\times 3 = 6.220.800$ bayttır.\n\n| | Kare başına | Saniyede (60 kare) |\n|---|---|---|\n| Mesajlaşma | $2 \\times 0{,}778 + 0{,}020 \\approx 1{,}575$ ms | yaklaşık 94,5 ms (%9,5) |\n| Ortak bellek | yaklaşık 0,778 ms | yaklaşık 46,7 ms (%4,7) |\n\nFarkın neredeyse tamamı ikinci kopyadan gelir; 20 µs çağrı maliyeti büyük mesajda önemsiz kalır.\n\n**2. Düzen.** `BOYUT` elemanlı bir kare dizisi, `in` ve `out` ortak bölgededir.\n\n- Kamera `(in + 1) % BOYUT == out` iken bekler; değilse kareyi `buffer[in]` yerine **önce yazar, sonra** `in` değerini ilerletir.\n- Çözümleme `in == out` iken bekler; değilse `buffer[out]` karesini işler, **iş bitince** `out` değerini ilerletir. Erken ilerletirse kamera okunan karenin üzerine yazabilir.\n- En çok `BOYUT - 1` kare saklanır. `in` değerini yalnızca kamera, `out` değerini yalnızca çözümleme yazar.\n\n**3. Boyut.** 100 ms içinde $60 \\times 0{,}1 = 6$ kare gelir. $BOYUT - 1 \\ge 6$ olması gerektiğinden dizi en az **7** elemanlıdır. Duraklama sırasında işlenmekte olan bir kare de tamponda tutuluyorsa 8 gerekir. Ayrıca çözümlemenin ortalama hızı 60 kare/s'nin üzerinde olmalıdır; değilse hiçbir tampon yetmez."
+        },
+        {
+          "metin": "**4. Ayrı makineler.** İki makinenin ortak belleği yoktur; mesajlaşma gerekir. Soket kullanılır. Yeni sorunlar:\n\n- **Bant genişliği:** Saniyede yaklaşık 373 MB sıkıştırılmamış veri gider; ağın bunu taşıması ya da karenin sıkıştırılması gerekir.\n- **Kayıp ve gecikme:** Mesaj kaybolabilir, geç gelebilir. Her karenin ulaşması mı, güncel kare mi önemli, buna karar verilir.\n- **Veri gösterimi:** Çok baytlı alanlar için ortak bir bayt sırası gerekir.\n\n*Kaynağın ötesine geçen çıkarım:* süre karşılaştırması, \"iş bitince ilerletme\" kuralı ve bant genişliği tartışması slaytta yazmaz. İletişim modelleri, tampon kodu ve soket kavramı slayttadır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Kare boyutu, iki modelin süreleri ve farkın kaynağı doğru verilmiş",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Tampon düzeni koşulları, sırası ve kapasitesiyle eksiksiz kurulmuş",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "En küçük dizi boyu, boş bırakılan yer hesaba katılarak bulunmuş",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Ayrı makineler için mesajlaşma seçilmiş ve en az iki yeni sorun açıklanmış",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Kare 100 bayt olsaydı seçim değişir miydi?",
+          "yon": "Kopyalamanın çağrı maliyetine göre çok küçüldüğünü, yalınlığın öne çıktığını tartış."
+        },
+        {
+          "soru": "İkinci bir kamera eklenirse düzen neden bozulur?",
+          "yon": "`in` değerini iki prosesin değiştirdiğini göster; kilit ya da kamera başına ayrı tampon öner."
+        },
+        {
+          "soru": "Bekleme döngüsünün CPU'ya etkisi nedir?",
+          "yon": "Boş dönen döngünün zaman harcadığını, olay gelince uyandırmanın daha verimli olduğunu anlat."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.40-3.46, 3.51, 3.66, 3.70",
+        "sayfa": "160-166, 171, 186, 190"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "izle ve yorumla",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "puan": 15,
+      "sureDk": 20,
+      "soru": "Tek işlemcili bir sistemde $P_1$ ve $P_2$ 0 anında hazırdır ve sıra $P_1, P_2$'dir. $P_1$ 3 ms çalışıp 5 ms'lik I/O istiyor, sonra 2 ms daha çalışıp bitiyor. $P_2$ toplam 9 ms çalışıyor ve I/O istemiyor. Zaman dilimi 4 ms'dir. I/O'su biten proses hazır kuyruğunun **sonuna** girer ve çalışan prosesi kesmez. Dilimi dolan proses, bekleyen yoksa çalışmayı sürdürür. Bağlam değiştirme süresi ihmal ediliyor.\n\n1. İki prosesin durum geçişlerini zamanlarıyla çizelge hâlinde gösteriniz.\n2. $P_1$'in PCB'sinde 3. ve 8. ms'de hangi bilgilerin değiştiğini açıklayınız.\n3. $P_1$'in 8. ms'de neden hemen çalışmadığını açıklayınız. Hangi koşulda hemen çalışırdı?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Durumlar.**\n\n| Zaman (ms) | $P_1$ | $P_2$ |\n|---|---|---|\n| 0-3 | Çalışıyor | Hazır |\n| 3-7 | Bekliyor (I/O) | Çalışıyor |\n| 7-8 | Bekliyor (I/O) | Çalışıyor; dilimi doldu, bekleyen yok |\n| 8-11 | Hazır | Çalışıyor |\n| 11-13 | Çalışıyor, 13'te sonlanıyor | Hazır |\n| 13-14 | Sonlandı | Çalışıyor, 14'te sonlanıyor |\n\n$P_2$ 3-11 arasında 8 ms çalışır; kalan 1 ms'yi 13-14 arasında tamamlar. İkinci dilimi 7. ms'de başlar ve 11. ms'de dolar.\n\n**2. PCB.** 3. ms'de program sayacı ve register'lar kaydedilir, durum \"çalışıyor\"dan \"bekliyor\"a geçer, I/O bilgisine istek yazılır ve kullanılan CPU süresi 3 ms artar. PCB, istenen aygıtın kuyruğuna bağlanır. 8. ms'de durum \"hazır\" olur ve PCB hazır kuyruğuna geçer. Register değerleri değişmez, çünkü proses o arada hiç komut yürütmemiştir.\n\n**3. Neden hemen çalışmaz?** I/O'nun bitmesi yalnızca beklenen olayı sağlar. CPU o anda $P_2$'dedir ve kurala göre kesilmez; $P_2$'nin dilimi 11. ms'de dolar. CPU 8. ms'de boş olsaydı ya da $P_1$'in önceliği yüksek ve çizelgeleme preemptive olsaydı $P_1$ hemen çalışırdı.\n\n*Kaynağın ötesine geçen çıkarım:* PCB alanlarının hangi anda değiştiği slaytta adım adım yazmaz; alanların tanımından çıkarılmıştır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Çizelge iki proses için de bütün geçiş zamanlarını doğru veriyor",
+          "puan": 7
+        },
+        {
+          "id": "o2",
+          "metin": "PCB'de değişen alanlar ve kuyruk değişimi iki an için de açıklanmış",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Hazır ile çalışıyor farkı ve hemen çalışma koşulu gösterilmiş",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Bağlam değiştirme 1 ms sürseydi toplam süre nasıl değişirdi?",
+          "yon": "Prosesler arasındaki geçişleri say; $P_2$'nin kesilmeden sürdüğü anı sayma."
+        },
+        {
+          "soru": "$P_1$ 5. ms'de askıya alınıp diske yazılsaydı 8. ms'de durumu ne olurdu?",
+          "yon": "Olayın gerçekleştiğini, ama prosesin bellekte olmadığını birlikte düşün."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.7-3.10, 3.15-3.16",
+        "sayfa": "122-125, 134-135"
+      }
+    }
+  ]
+}

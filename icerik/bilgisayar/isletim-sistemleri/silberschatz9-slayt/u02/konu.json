@@ -1,0 +1,215 @@
+{
+  "id": "blg-isl-silb9-u02-k",
+  "tur": "konu",
+  "baslik": "İşletim Sistemi Yapıları",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u02",
+  "surum": 1,
+  "durum": "yayinda",
+  "bolumler": [
+    {
+      "id": "hizmetler",
+      "baslik": "İşletim sistemi hangi hizmetleri verir?",
+      "bloklar": [
+        {
+          "metin": "İşletim sistemi programların çalışacağı ortamı kurar. Sunduğu hizmetler iki amaca ayrılır.\n\n| Kullanıcıya ve programa yardım | Sistemin verimli paylaşılması |\n|---|---|\n| Kullanıcı arayüzü | Kaynak tahsisi |\n| Program yükleme, çalıştırma, sonlandırma | Hesap tutma: kim, neyi, ne kadar kullandı? |\n| I/O ve dosya işlemleri | Koruma: kaynaklara erişimi denetleme |\n| Prosesler arası iletişim | Güvenlik: kullanıcının kimliğini doğrulama |\n| Hata algılama | |\n\nProgram sonlanması iki türlüdür: iş biterek **normal** ya da hata bildirerek **anormal**. Hata CPU'da, bellekte, aygıtta veya programın kendisinde olabilir; işletim sistemi türüne uygun karşılığı vermelidir.\n\nİletişim için iki yol vardır: **ortak bellek** ve **mesajlaşma**. Ayrıntısı prosesler ünitesindedir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.4-2.7",
+        "sayfa": "64-67"
+      }
+    },
+    {
+      "id": "arayuz",
+      "baslik": "Kullanıcı arayüzleri",
+      "bloklar": [
+        {
+          "metin": "| | Komut satırı (CLI) | Grafik arayüz (GUI) | Dokunmatik |\n|---|---|---|---|\n| Etkileşim | Komut yazma | Fare, simge, pencere | Hareketler, sanal klavye, ses |\n| Güçlü yanı | Yinelenen iş betiğe yazılabilir | Öğrenmesi kolaydır | Fare gerekmeyen cihazlara uygundur |\n| Zayıf yanı | Komutları bilmek gerekir | Aynı işi yüzlerce kez yinelemek zahmetlidir | Uzun metin girişi zordur |\n\nKomut satırını yorumlayan programa **kabuk** (shell) denir. Kabuk bazen çekirdekte, çoğunlukla ayrı bir sistem programıdır. İkinci durumda her kullanıcı başka bir kabuk seçebilir.\n\nKabuk komutları iki biçimde ele alır:\n\n- **Yerleşik komut:** Kodu kabuğun içindedir. Yeni komut eklemek kabuğu değiştirmeyi gerektirir.\n- **Program adı olan komut:** Kabuk o adda bir program bulup çalıştırır. Yeni komut için yeni bir program eklemek yeter.\n\nHangi arayüz kullanılırsa kullanılsın işi yapan çekirdektir. Arayüzler aynı **sistem çağrılarına** varır. Tablodaki zayıf yanlar ve betik örneği slaytta yazmaz; arayüzlerin işleyişinden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.4, 2.8-2.12",
+        "sayfa": "64, 68-72"
+      }
+    },
+    {
+      "id": "cagri",
+      "baslik": "API, kütüphane ve sistem çağrısı",
+      "bloklar": [
+        {
+          "metin": "**Sistem çağrısı** (system call), işletim sisteminin hizmetlerine açılan programlama arayüzüdür. Programlar onu çoğu zaman doğrudan değil, bir **API** üzerinden kullanır. Yaygın üç API vardır: Windows için Win32, UNIX benzeri sistemler için POSIX, Java sanal makinesi için Java API."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-cagri.svg",
+            "alt": "Program kütüphaneyi çağırır. Kütüphane çekirdek modundaki çağrı arayüzüne geçer. Arayüz numaralı tabloda 2 numaralı open girdisini bulur ve open kodunu çalıştırır."
+          }
+        },
+        {
+          "metin": "Adımlar:\n\n1. Program, kütüphanedeki `open()` işlevini çağırır.\n2. Kütüphane çağrının **numarasını** ve parametreleri hazırlayıp trap ile çekirdeğe geçer.\n3. Çağrı arayüzü numarayı tabloda **sıra numarası** olarak kullanır ve hizmet kodunu çalıştırır.\n4. Durum ve dönüş değeri programa verilir, kullanıcı moduna dönülür.\n\nProgramcının içeride olanı bilmesi gerekmez. API'ye uyması ve çağrının ne yapacağını bilmesi yeter. Buradan şu sonuçlar çıkar (slayttaki numaralı tablo ve API düzeninden çıkarılmıştır):\n\n| Değişen şey | Ne yapmak gerekir? |\n|---|---|\n| Çekirdeğin iç kodu | Hiçbir şey |\n| Çağrı numaraları | Numaraları içinde taşıyan programı yeni kütüphaneyle derlemek |\n| API'deki işlev | Kaynak kodu değiştirmek |\n\nKütüphane işlevi ile sistem çağrısı aynı şey değildir. `printf()` bir kütüphane işlevidir ve yazmak için `write()` çağrısını kullanır. Yalnızca bellekteki veriyle çalışan bir işlev ise hiç sistem çağrısı yapmayabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.13-2.17, 2.25",
+        "sayfa": "73-77, 85"
+      }
+    },
+    {
+      "id": "dosya-kopya",
+      "baslik": "Bir işin arkasındaki çağrılar",
+      "bloklar": [
+        {
+          "metin": "Dosya kopyalayan basit bir program bile çok sayıda çağrı yapar:\n\n1. Dosya adlarını sormak ve almak için ekrana yazar, klavyeden okur.\n2. Kaynak dosyayı açar; dosya yoksa hata bildirip sonlanır.\n3. Hedef dosyayı oluşturur.\n4. Okuma bitene kadar döngüde okur ve yazar.\n5. Dosyayı kapatır, bittiğini bildirir ve sonlanır.\n\nPOSIX'te okuma işlevi şöyledir:\n\n```c\nssize_t read(int fd, void *buf, size_t count);\n```\n\n`count` bir **üst sınırdır**. Dönüş değeri gerçekten okunan bayt sayısıdır; 0 dosya sonunu, -1 hatayı gösterir. İstenenden az bayt dönmesi hata değildir.\n\nHer çağrının mod geçişi maliyeti vardır. Aynı veriyi büyük parçalarla taşımak çağrı sayısını azaltır. Bu sonuç slaytta yazmaz; mod geçişinden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.14-2.15",
+        "sayfa": "74-75"
+      }
+    },
+    {
+      "id": "parametre",
+      "baslik": "Parametre aktarma yöntemleri",
+      "bloklar": [
+        {
+          "metin": "Çağrı numarası çoğu zaman yetmez; hangi dosya, hangi adres, kaç bayt gibi bilgiler de gerekir."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-param.svg",
+            "alt": "Register'larda çağrı numarası ve blok adresi bulunur. Blok adresi, program belleğindeki birinci, ikinci ve üçüncü parametrenin durduğu bloğu gösterir."
+          }
+        },
+        {
+          "metin": "| Yöntem | Nasıl çalışır? | Sınırı |\n|---|---|---|\n| **Register** | Değerler doğrudan register'lara konur | Register sayısı kadar parametre |\n| **Blok veya tablo** | Değerler bellektedir, adresi register'da verilir | Sayı ve uzunluk sınırlanmaz |\n| **Yığın** (stack) | Program koyar (push), işletim sistemi çeker (pop) | Sayı ve uzunluk sınırlanmaz |\n\nHangi yöntemin seçileceği işletim sistemine ve donanıma bağlıdır.\n\n**Güvenlik açısından** (slayttan çıkarım): Parametreler programdan gelir, çekirdek onlara güvenemez.\n\n- Çağrı numarasının tablo sınırları içinde olduğu denetlenir.\n- Verilen adresin programa ait olduğu denetlenir. Yoksa program, kendisinin yazamadığı bir yere çekirdeğe yazdırabilir.\n- Bloktaki değer önce çekirdeğe kopyalanır, sonra denetlenir. Yoksa başka bir iplik değeri denetimden sonra değiştirebilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.6, 2.18-2.19",
+        "sayfa": "66, 78-79"
+      }
+    },
+    {
+      "id": "turler",
+      "baslik": "Sistem çağrısı türleri",
+      "bloklar": [
+        {
+          "metin": "| Tür | Örnek işler | UNIX örnekleri |\n|---|---|---|\n| Proses denetimi | Oluşturma, bitirme, bekleme, bellek ayırma | `fork`, `exit`, `wait` |\n| Dosya yönetimi | Açma, okuma, yazma, kapatma, öznitelik alma | `open`, `read`, `write`, `close` |\n| Aygıt yönetimi | Aygıtı isteme, bırakma, ayarlama | `ioctl`, `read`, `write` |\n| Bilgi bakımı | Saat, sistem verisi, proses kimliği | `getpid`, `alarm`, `sleep` |\n| İletişim | Bağlantı kurma, mesaj, ortak bellek | `pipe`, `shmget`, `mmap` |\n| Koruma | İzin alma ve ayarlama | `chmod`, `umask`, `chown` |\n\n`read` ve `write` iki satırda geçer: UNIX'te aynı çağrılar hem dosya hem aygıt için kullanılabilir. Türü belirleyen, çağrının adı değil o anda gördüğü iştir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.20-2.24",
+        "sayfa": "80-84"
+      }
+    },
+    {
+      "id": "calistirma",
+      "baslik": "Program nasıl çalıştırılır?",
+      "bloklar": [
+        {
+          "metin": "İki sistem, aynı işi yapmanın iki farklı yolunu gösterir.\n\n| | MS-DOS | FreeBSD |\n|---|---|---|\n| Aynı anda çalışan program | Tek | Çok |\n| Çalıştırma | Program belleğe, kabuğun bir bölümünün de üzerine yüklenir | Kabuk yeni proses oluşturur, programı ona yükler |\n| Program bitince | Kabuk yeniden yüklenir | Kabuk zaten bellektedir |\n\nFreeBSD'de kabuk şu çağrıları kullanır:\n\n1. `fork()`: yeni bir proses oluşturur.\n2. `exec()`: o prosesin içine yeni programı yükler. Yeni proses **oluşturmaz**.\n3. `wait()`: ön planda çalışan komutun bitmesini bekler. Arka plandaki komut için beklemez.\n\nProses bir **çıkış koduyla** sonlanır. 0 hata olmadığını, 0'dan büyük değer bir hatayı gösterir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.24, 2.26-2.27",
+        "sayfa": "84, 86-87"
+      }
+    },
+    {
+      "id": "programlar",
+      "baslik": "Sistem programları ve arka plan hizmetleri",
+      "bloklar": [
+        {
+          "metin": "**Sistem programları**, işletim sistemiyle gelen ama çekirdek olmayan programlardır: dosya yöneticileri, metin düzenleyicileri, derleyiciler, durum bilgisi araçları. Kimi bir sistem çağrısının ince bir önyüzüdür, kimi çok daha karmaşıktır. Kullanıcıların çoğu işletim sistemini sistem çağrılarından değil bu programlardan tanır.\n\n**Arka plan hizmetleri** (service, daemon) açılışta başlatılır. Bazıları işini bitirip sonlanır, bazıları kapanışa kadar çalışır. Yazdırma ve hata günlüğü tutma buna örnektir. Çekirdek bağlamında değil **kullanıcı bağlamında** çalışırlar. Bu yüzden biri durduğunda çekirdek çalışmayı sürdürebilir.\n\n**Uygulama programları** ise sistemin kendisiyle ilgili değildir ve genellikle işletim sisteminin parçası sayılmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.28-2.31",
+        "sayfa": "88-91"
+      }
+    },
+    {
+      "id": "tasarim",
+      "baslik": "Tasarım: politika ve mekanizma",
+      "bloklar": [
+        {
+          "metin": "Tasarım hedefleri iki gözle görülür. Kullanıcı kolay, güvenilir ve hızlı bir sistem ister. Tasarımcı ise yapması ve bakımı kolay, esnek ve verimli bir sistem ister.\n\nEn önemli ilke şu iki soruyu ayırmaktır:\n\n| | Politika | Mekanizma |\n|---|---|---|\n| Soru | **Ne** yapılacak? | **Nasıl** yapılacak? |\n| Zamanlayıcı örneği | Bir proses en çok kaç ms çalışsın? | Sayacı kurma ve interrupt ile geri alma |\n| Çizelgeleme örneği | Kim önce çalışsın? | Kuyruğu tutma, bağlamı değiştirme |\n\nPolitika sık değişir. Mekanizma ondan ayrıysa politika bir ayarla değiştirilebilir, kod aynı kalır.\n\n**Gerçekleştirme dili.** İlk sistemler assembly ile yazılmıştı. Bugün gövde çoğunlukla C, en alt düzey assembly'dir. Yüksek düzeyli dil taşımayı kolaylaştırır, bedeli bir miktar yavaşlıktır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.32-2.34",
+        "sayfa": "92-94"
+      }
+    },
+    {
+      "id": "yapi",
+      "baslik": "Basit, monolitik ve katmanlı yapı",
+      "bloklar": [
+        {
+          "metin": "**Basit yapı (MS-DOS).** Az yere çok işlev sığdırmak için yazılmıştır. Modüllere ayrılmamıştır; uygulama alttaki aygıt sürücülerine doğrudan ulaşabilir. Bu yüzden bir uygulamanın hatası bütün sistemi etkileyebilir.\n\n**Geleneksel UNIX.** İki bölümdür: sistem programları ve çekirdek. Sistem çağrısı arayüzünün altında ve donanımın üstünde kalan her şey çekirdektedir. Tek düzeyde çok sayıda işlev bulunur. Bu düzene **monolitik** denir.\n\n**Katmanlı yapı.** En altta donanım, en üstte kullanıcı arayüzü vardır. Her katman yalnızca daha **alttaki** katmanların işlevlerini kullanır.\n\nŞekildeki ara katmanlar örnek olarak seçilmiştir; slayt yalnızca en alt ve en üst katmanı belirtir."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-katman.svg",
+            "alt": "Alttan üste beş katman: 0 donanım, 1 CPU çizelgeleme, 2 disk sürücüsü, 3 bellek yönetimi, 4 kullanıcı arayüzü."
+          }
+        },
+        {
+          "metin": "Slayttaki kuraldan iki sonuç çıkar:\n\n- **Yararı:** Alttan başlayarak sınanır. Alt katmanlar doğruysa yeni hata, eklenen katmanda aranır.\n- **Güçlüğü:** Sıralama dikkat ister. Bellek yönetimi sayfaları diske yazacaksa disk sürücüsü onun **altında** olmalıdır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.35-2.39, 2.44",
+        "sayfa": "95-99, 104"
+      }
+    },
+    {
+      "id": "mikro",
+      "baslik": "Mikroçekirdek, modüller ve hibrit yapı",
+      "bloklar": [
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-yapi.svg",
+            "alt": "İki yapı yan yana, kesikli çizginin üstü kullanıcı modu, altı çekirdek modu. Monolitik: üstte uygulama; altta dosya sistemi, sürücü, bellek ve çizelgeleme. Mikroçekirdek: üstte uygulama, dosya sistemi ve sürücü; altta mesajlaşma, bellek ve çizelgeleme."
+          }
+        },
+        {
+          "metin": "**Mikroçekirdek** (microkernel), çekirdekten olabildiğince çok şeyi kullanıcı alanına taşır. Bileşenler **mesajla** haberleşir. Mach buna örnektir.\n\n**Yüklenebilir modüller** ise ayrı bileşenlerdir ve gerektiğinde çekirdeğin **içine** yüklenir. Tanımlı arayüzlerle konuşurlar, ama katmanlardaki gibi bir sıraya uymak zorunda değildirler.\n\n| | Monolitik | Modüler | Mikroçekirdek |\n|---|---|---|---|\n| Dosya sistemi nerede? | Çekirdekte | Çekirdeğe yüklenen modülde | Kullanıcı modunda proseste |\n| Bileşenler nasıl konuşur? | Doğrudan çağrı | Arayüz üzerinden doğrudan çağrı | Mesaj |\n| Dosya sistemi hatası | Çekirdeği bozabilir | Çekirdeği bozabilir | Çekirdek verisinden yalıtılmıştır |\n| Genişletme | Çekirdek değişir | Modül eklenir | Hizmet eklenir |\n| Başlıca bedel | Tek düzeyde çok işlev | Hatalı modül çekirdeği etkiler | Mesaj ve mod geçişi yükü |\n\nTablodaki hata yalıtımı ve doğrudan çağrı satırları slaytta yazmaz; bileşenlerin çalıştığı mod ve adres alanından çıkarılmıştır.\n\nGerçek sistemler çoğunlukla **hibrittir**. Linux ve Solaris monolitiktir ama modüllerle genişler. Windows çoğunlukla monolitiktir, bazı bölümlerinde mikroçekirdek yaklaşımını kullanır. Mac OS X çekirdeği Mach ile BSD parçalarını birleştirir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.37, 2.40-2.45",
+        "sayfa": "97, 100-105"
+      }
+    },
+    {
+      "id": "ornek",
+      "baslik": "Çözümlü örnek",
+      "bloklar": [
+        {
+          "metin": "**Soru.** Bir dosya isteğinin asıl işi 30 µs sürüyor. Çekirdek sınırını her geçiş (gidiş-dönüş) 1 µs ek yük getiriyor. Monolitik yapıda istek başına 1, mikroçekirdekte 6 geçiş var. Saniyede 8.000 istek geliyor. Yapıları karşılaştıralım.\n\n**1. İstek başına süre.** Monolitik: $30 + 1 = 31$ µs. Mikroçekirdek: $30 + 6 = 36$ µs.\n\n**2. CPU kullanımı.**\n\n- Monolitik: $8.000 \\times 31 = 248.000$ µs, yani saniyenin %24,8'i.\n- Mikroçekirdek: $8.000 \\times 36 = 288.000$ µs, yani %28,8'i.\n\n**3. Yorum.** Mikroçekirdek bu yükte CPU'nun 4 puan fazlasını kullanır. Karşılığında dosya sistemi hatası çekirdekten yalıtılır. Asıl iş 30 µs yerine 2 µs olsaydı süreler 3 ve 8 µs olurdu; yani kısa isteklerde aynı ek yük çok daha belirgindir. Karar, yalnızca geçiş sayısına değil **işin uzunluğuna** ve güvenilirlik gereksinimine bakarak verilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.40",
+        "sayfa": "100"
+      }
+    },
+    {
+      "id": "hatalar",
+      "baslik": "Sık yapılan hatalar",
+      "bloklar": [
+        {
+          "metin": "- **\"Kütüphane işlevi ile sistem çağrısı aynıdır.\"** Kütüphane işlevi kullanıcı modundadır; gerekirse sistem çağrısı yapar.\n- **\"API aynıysa derlenmiş program her sistemde çalışır.\"** API kaynak kodun taşınmasını sağlar. Derlenmiş program işlemciye ve çağrı düzenine bağlıdır.\n- **\"`exec()` yeni proses oluşturur.\"** Var olan prosesin programını değiştirir. Yeni prosesi `fork()` oluşturur.\n- **\"Kabuk çekirdeğin parçasıdır.\"** Çoğunlukla değiştirilebilir bir sistem programıdır.\n- **\"Arka plan hizmeti çekirdek modunda çalışır.\"** Kullanıcı bağlamında çalışır.\n- **\"Modüler çekirdek, mikroçekirdektir.\"** Modül çekirdeğin içine yüklenir; mikroçekirdekte hizmet dışarıdadır.\n- **\"Katman, üstündeki katmanı da kullanabilir.\"** Yalnızca alttakileri kullanır.\n- **\"Zaman dilimini kısaltmak mekanizma değişikliğidir.\"** Ne kadar süre verileceği politikadır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "2.8-2.44",
+        "sayfa": "68-104"
+      }
+    }
+  ]
+}

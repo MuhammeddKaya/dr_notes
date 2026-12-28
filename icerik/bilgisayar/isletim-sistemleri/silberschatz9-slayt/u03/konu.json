@@ -1,0 +1,285 @@
+{
+  "id": "blg-isl-silb9-u03-k",
+  "tur": "konu",
+  "baslik": "Prosesler",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u03",
+  "surum": 1,
+  "durum": "yayinda",
+  "bolumler": [
+    {
+      "id": "kavram",
+      "baslik": "Program ve proses",
+      "bloklar": [
+        {
+          "metin": "**Program** diskte duran, kendi başına bir şey yapmayan dosyadır. Belleğe yüklenip çalışmaya başlayınca **proses** (process) olur. Aynı programı iki kez açarsan iki ayrı proses oluşur.\n\nProsesin belleği bölümlere ayrılır:"
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-bellek.svg",
+            "alt": "Yukarıdan aşağıya yığın, boş alan, öbek, veri ve kod bölümleri. Yığın aşağıya, öbek yukarıya doğru, aradaki boş alana büyür."
+          }
+        },
+        {
+          "metin": "| Bölüm | İçinde ne var? | Ne zaman değişir? |\n|---|---|---|\n| **Yığın** (stack) | Parametreler, dönüş adresleri, yerel değişkenler | İşlev çağrılınca ve dönünce |\n| **Öbek** (heap) | Çalışırken istenen bellek | `malloc()` ile ayrılınca, `free()` ile bırakılınca |\n| **Veri** (data) | Global değişkenler | Değerleri değişir |\n| **Kod** (text) | Komutlar | Genellikle değişmez |\n\nBu bölümlere **program sayacı** (program counter) ve register değerleri de eklenir: proses yalnızca bellek değil, o anki çalışma durumudur.\n\n**Neden önemli?** Bölümler her proses için ayrıdır. Bir prosesteki global değişkeni başka proses göremez. Veri paylaşmak için özel bir yol gerekir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.4-3.6",
+        "sayfa": "119-121"
+      }
+    },
+    {
+      "id": "durum",
+      "baslik": "Prosesin durumları",
+      "bloklar": [
+        {
+          "metin": "Proses yaşamı boyunca beş durum arasında geçiş yapar."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-durum.svg",
+            "alt": "Beş durum ve geçişleri. Yeni proses hazır durumuna geçer. Hazır proses seçilince çalışıyor olur. Çalışan proses; dilimi dolunca hazır, I/O isteyince bekliyor, exit ile sonlandı durumuna geçer. Bekleyen proses I/O bitince hazır olur."
+          }
+        },
+        {
+          "metin": "**Hazır ile bekliyor farkı.** Hazır prosesin tek eksiği CPU'dur. Bekleyen prosese CPU verilse bile ilerleyemez, çünkü bir olayı beklemektedir.\n\nŞekilde **olmayan** oklara da dikkat et:\n\n- *Bekliyor → çalışıyor* yoktur. Olay gerçekleşince proses önce hazır olur, sonra seçilmeyi bekler.\n- *Hazır → bekliyor* yoktur. I/O istemek için komut yürütmek, yani çalışıyor olmak gerekir.\n\nTek işlemcide aynı anda bir proses çalışır; hazır ve bekleyen proses sayısı ise çok olabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.7-3.8",
+        "sayfa": "122-123"
+      }
+    },
+    {
+      "id": "pcb",
+      "baslik": "Proses denetim bloğu ve bağlam değiştirme",
+      "bloklar": [
+        {
+          "metin": "İşletim sistemi her proses için bir kayıt tutar: **proses denetim bloğu** (process control block, PCB).\n\n| Alan | Ne işe yarar? |\n|---|---|\n| Durum | Çalışıyor mu, hazır mı, bekliyor mu? |\n| Program sayacı ve register'lar | Kaldığı yerden sürdürmek |\n| Çizelgeleme bilgisi | Öncelik, kuyruk işaretçileri |\n| Bellek bilgisi | Hangi bellek bu prosesin? |\n| Hesap bilgisi | Ne kadar CPU kullandı? |\n| I/O bilgisi | Açık dosyalar, ayrılan aygıtlar |\n\n**Bağlam değiştirme** (context switch) şöyle olur:\n\n1. Çalışan prosesin register'ları ve program sayacı kendi PCB'sine yazılır.\n2. Sıradaki prosesin kaydedilmiş değerleri PCB'sinden yüklenir.\n3. CPU yeni prosesin kaldığı komuttan sürer.\n\nBu süre **ek yüktür**: o sırada hiçbir proses ilerlemez. PCB karmaşıklaştıkça süre uzar. Bazı işlemcilerde birden çok register kümesi vardır; bağlam kümede hazırsa bellekten yüklemek gerekmez.\n\n**Sayıyla:** Geçiş 4 µs sürüyor ve saniyede 500 kez yapılıyorsa $500 \\times 4 = 2.000$ µs, yani CPU'nun %0,2'si geçişlere gider."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.9-3.10, 3.20",
+        "sayfa": "124-125, 140"
+      }
+    },
+    {
+      "id": "kuyruk",
+      "baslik": "Kuyruklar ve çizelgeleyiciler",
+      "bloklar": [
+        {
+          "metin": "Prosesler bekledikleri şeye göre kuyruklarda durur."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-kuyruk.svg",
+            "alt": "Hazır kuyruğundan seçilen proses CPU'ya geçer. CPU'dan üç yol çıkar: dilim doldu, I/O isteği ve wait. I/O isteği aygıt kuyruğuna gider. Üç yol da sonunda hazır kuyruğuna döner."
+          }
+        },
+        {
+          "metin": "- **İş kuyruğu:** sistemdeki bütün prosesler.\n- **Hazır kuyruğu:** bellekte olup CPU bekleyenler.\n- **Aygıt kuyrukları:** her aygıt için ayrı; o aygıtı bekleyenler.\n\nSeçim yapan üç çizelgeleyici vardır:\n\n| | Kısa vadeli | Orta vadeli | Uzun vadeli |\n|---|---|---|---|\n| Neyi seçer? | CPU'yu alacak prosesi | Bellekten çıkarılacak ve geri alınacak prosesi | Hazır kuyruğuna alınacak işi |\n| Ne sıklıkta? | Çok sık (milisaniye) | Bellek sıkışınca | Seyrek (saniye, dakika) |\n| Hız gereği | Çok hızlı olmalı | Takaslama disk ister | Yavaş olabilir |\n| Çoklu programlama derecesi | Etkilemez | Düşürür, geri yükseltir | Belirler |\n\nUzun vadeli çizelgeleyici **iyi bir karışım** arar. Hesap ağırlıklı (CPU'ya bağımlı) prosesler CPU'yu, I/O ağırlıklı prosesler aygıtları doldurur. Yalnızca bir tür seçilirse öteki kaynak boş kalır.\n\nOrta vadeli çizelgeleyicinin sıklığı ve hız gereği slaytta yazmaz; görevinden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.12-3.18",
+        "sayfa": "130-138"
+      }
+    },
+    {
+      "id": "aski",
+      "baslik": "Prosesi askıya alma",
+      "bloklar": [
+        {
+          "metin": "Bellek yetmediğinde bir proses geçici olarak bellekten çıkarılıp diske yazılabilir. Buna **takaslama** (swapping) denir. Proses sonlanmaz; durumu saklanır, sonra geri getirilip kaldığı yerden sürer.\n\nAskıya alma ile bekleme farklı sorulara yanıt verir:\n\n| | Bellekte | Bellekte değil (askıda) |\n|---|---|---|\n| **Olay beklemiyor** | Hazır: seçilirse çalışır | Önce belleğe alınmalı |\n| **Olay bekliyor** | Bekliyor: olay gelince hazır olur | Hem olay hem bellek gerekir |\n\nOlay, proses diskteyken de gerçekleşebilir. O zaman proses bekleme koşulundan kurtulur ama hâlâ bellekte değildir.\n\n**Kazanç:** Bellekteki proses sayısı azalır, kalanlara daha çok bellek düşer. **Bedel:** Diske yazma ve geri okuma zamanı.\n\nDört durumlu bu ayrım slaytta tablo olarak yer almaz; takaslama ve durum bilgisinin birleştirilmesinden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.8, 3.18",
+        "sayfa": "123, 138"
+      }
+    },
+    {
+      "id": "olusturma",
+      "baslik": "Proses oluşturma: fork ve exec",
+      "bloklar": [
+        {
+          "metin": "Bir proses başka prosesler oluşturabilir. Oluşturana **ebeveyn** (parent), oluşana **çocuk** (child) denir. Böylece bir proses ağacı doğar. Her prosesin kimliği **pid** ile gösterilir.\n\nUNIX iki ayrı çağrı kullanır:\n\n- **`fork()`** ebeveynin adres alanının **kopyası** olan yeni bir proses oluşturur. Bir kez çağrılır, **iki kez** döner: ebeveyne çocuğun kimliğini, çocuğa 0 verir. Hata olursa eksi bir değer döner ve çocuk oluşmaz.\n- **`exec()`** çağıran prosesin belleğini yeni programla değiştirir. Yeni proses oluşturmaz. **Başarılıysa geri dönmez.**\n\n```c\npid_t p = fork();\nif (p < 0) {            // çocuk oluşmadı\n  perror(\"fork\");\n} else if (p == 0) {    // çocuk\n  execlp(\"date\", \"date\", NULL);\n  perror(\"exec\");       // yalnızca exec başarısızsa\n  _exit(1);\n} else {                // ebeveyn\n  wait(NULL);\n}\n```\n\n**Değişkenler ortak değildir.** Çocuk kopyayı değiştirir; ebeveyndeki değer aynı kalır.\n\n**Kaç proses oluşur?** Her `fork()` satırında, o satırı yürüten proses sayısı kadar yeni proses doğar. Koşula veya döngüye bağlı kodda önce \"bu satıra kaç proses geliyor?\" diye sor."
+        },
+        {
+          "metin": "Tasarımda iki seçenek daha belirlenir:\n\n| Karar | Seçenekler |\n|---|---|\n| Kaynak | Hepsi ortak · çocuk bir alt kümesini kullanır · hiçbiri ortak değil |\n| Çalışma | Birlikte çalışırlar · ebeveyn çocukları bekler |\n\n`exec()` çağrısının başarılıysa geri dönmemesi slaytta yazmaz; belleğin yeni programla değiştirilmesinden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.22-3.31",
+        "sayfa": "142-151"
+      }
+    },
+    {
+      "id": "sonlandirma",
+      "baslik": "Proses sonlandırma",
+      "bloklar": [
+        {
+          "metin": "Proses işini bitirince **`exit()`** ile silinmesini ister. İşletim sistemi kaynaklarını geri alır; çıkış kodu ebeveyn için saklanır.\n\nEbeveyn **`wait(&durum)`** ile bir çocuğun bitmesini bekler. Çağrı iki bilgi verir:\n\n- **Dönüş değeri:** hangi çocuk bitti (pid).\n- **`durum`:** nasıl bitti. Çıkış kodu buradan ayrılır, örneğin `WEXITSTATUS(durum)`.\n\nBirden çok çocuk varsa `wait()` belirli birini değil, biten bir çocuğu bildirir. Bu yüzden çocuk sayısı kadar çağrılır.\n\nEbeveyn bir çocuğu kendisi de sonlandırabilir. Nedenler: çocuk kaynak sınırını aşmıştır, görevine gerek kalmamıştır ya da ebeveyn çıkmaktadır.\n\n**Zincirleme sonlandırma** (cascading termination): Bazı sistemler ebeveyni bitmiş bir çocuğun sürmesine izin vermez. Bir proses bitince altındaki bütün prosesler de sonlandırılır. Bunu işletim sistemi başlatır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.33-3.34, 3.37",
+        "sayfa": "153-154, 157"
+      }
+    },
+    {
+      "id": "zombi-yetim",
+      "baslik": "Zombi ve yetim proses",
+      "bloklar": [
+        {
+          "metin": "İkisi de ebeveyn ile çocuğun bitiş sırasından doğar.\n\n| | Zombi (zombie) | Yetim (orphan) |\n|---|---|---|\n| Kim sonlandı? | Çocuk | Ebeveyn |\n| Kim çalışıyor? | Ebeveyn, ama `wait()` çağırmadı | Çocuk çalışabilir |\n| Kalan | Çıkış bilgisini taşıyan kayıt | Tam bir proses |\n| Sorun | Kayıtlar birikir | Çıkış bilgisini alacak ebeveyn kalmaz |\n| Çözüm | Ebeveyn `wait()` çağırır | İşletim sistemi yeni ebeveyn atar (aşağıdaki ek bilgi) |\n\nÖrnek: ebeveyn 3. saniyede bir kez `wait()` çağırıyor ve 5. saniyede bitiyor."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-zombi.svg",
+            "alt": "Zaman çizelgesi, 0-8 saniye. Ebeveyn 0-5 arası çalışıyor. Çocuk A 0-2 arası çalışıyor, 2-3 arası kesikli kutuyla gösteriliyor. Çocuk B 0-8 arası çalışıyor."
+          }
+        },
+        {
+          "metin": "- **A** 2. saniyede bitiyor. 2-3 arasında (kesikli kutu) **zombidir**; `wait()` ile kaydı siliniyor.\n- **B** 5. saniyeden sonra **yetimdir** ve çalışmayı sürdürüyor.\n\nZombi öldürülemez, çünkü zaten sonlanmıştır. Tek tek küçük olsalar da sürekli oluşan zombiler proses kayıtlarını tüketir ve yeni proses oluşturulamaz."
+        },
+        {
+          "metin": "Linux'ta ebeveyni sonlanan çocuklar `init` prosesine ya da en yakın \"subreaper\" prosesine bağlanır. `init`, zombi olanlar için bekleme çağrısı yaparak kayıtlarını sildirir. Silinmeyen zombiler çekirdeğin proses tablosunda yer tutar; tablo dolarsa yeni proses oluşturulamaz.",
+          "ekBilgi": {
+            "kaynak": "Linux man-pages, wait(2) ve _exit(2)",
+            "url": "https://man7.org/linux/man-pages/man2/wait.2.html"
+          }
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "ipc",
+      "baslik": "Prosesler neden ve nasıl haberleşir?",
+      "bloklar": [
+        {
+          "metin": "**Bağımsız** proses ötekileri etkilemez. **İş birliği yapan** proses etkiler ve etkilenir. İş birliğinin nedenleri: bilgi paylaşma, hesabı hızlandırma, modülerlik ve kolaylık.\n\nAyrı proses kullanmak yalıtım da sağlar. Chrome tarayıcısı arayüzü, sayfaları ve eklentileri ayrı proseslere böler. Sayfayı işleyen proses çökerse tarayıcı ayakta kalır; bu prosesin disk ve ağ erişimi de kısıtlıdır.\n\nProsesler arası iletişimin (interprocess communication, IPC) iki modeli vardır:"
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-ipc.svg",
+            "alt": "Solda mesajlaşma: P'den çekirdekteki kuyruğa, oradan Q'ya ok. Sağda ortak bellek: P ortak bölgeye yazar, Q oradan okur; çekirdek yalnızca kurulumda yer alır."
+          }
+        },
+        {
+          "metin": "| | Ortak bellek | Mesajlaşma |\n|---|---|---|\n| Veri yolu | Doğrudan bellek erişimi | Çekirdek üzerinden `send` ve `receive` |\n| Sistem çağrısı | Kurulurken | Her mesajda |\n| Eşgüdüm | Prosesler sağlar | Alma ve gönderme düzeni yardımcı olur |\n| Güçlü yanı | Büyük veride hızlı | Az veride yalın, ağa uygun |\n| Zayıf yanı | Yarış durumu tehlikesi | Kopyalama ve çağrı yükü |\n\nTablodaki hız ve uygunluk karşılaştırmaları slaytta yazmaz; veri yolundan çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.38-3.42, 3.51",
+        "sayfa": "158-162, 171"
+      }
+    },
+    {
+      "id": "ortak-bellek",
+      "baslik": "Ortak bellek ve üretici-tüketici",
+      "bloklar": [
+        {
+          "metin": "**Üretici** (producer) veri üretir, **tüketici** (consumer) kullanır. Aralarında bir tampon bulunur. Boyu sabitse **sınırlı tampon** (bounded buffer) denir: üretici doluyken, tüketici boşken beklemelidir.\n\nTampon dairesel bir dizidir. `in` sıradaki **boş**, `out` sıradaki **dolu** yeri gösterir."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-tampon.svg",
+            "alt": "Altı elemanlı tampon. 1, 2 ve 3 numaralı yerlerde k, m, n öğeleri var; 0, 4 ve 5 boş. out 1 numarayı, in 4 numarayı gösteriyor."
+          }
+        },
+        {
+          "metin": "```c\n/* üretici */\nwhile ((in + 1) % BOYUT == out)\n  ;                       // dolu: bekle\nbuffer[in] = yeni;\nin = (in + 1) % BOYUT;\n\n/* tüketici */\nwhile (in == out)\n  ;                       // boş: bekle\noge = buffer[out];\nout = (out + 1) % BOYUT;\n```\n\n- **Öğe sayısı:** $(in - out + BOYUT) \\bmod BOYUT$. Şekilde $(4 - 1 + 6) \\bmod 6 = 3$.\n- **En çok öğe:** `BOYUT - 1`. Bütün yerler dolsaydı `in == out` olurdu; bu koşul \"boş\" anlamına da geldiği için iki durum ayrılamazdı.\n\nÇözüm **tek üretici ve tek tüketici** içindir: `in` değerini yalnızca üretici, `out` değerini yalnızca tüketici yazar. İkinci bir üretici eklenirse ikisi aynı yeri seçebilir; senkronizasyon gerekir.\n\n**POSIX adımları:** Oluşturan proses `shm_open()` ile bölgeyi açar, `ftruncate()` ile boyunu belirler ve `mmap()` ile adres alanına bağlar. Öteki proses aynı adla açıp bağlar. `O_CREAT` verilmezse yalnızca var olan bölge açılır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.43-3.46, 3.51, 3.59-3.62",
+        "sayfa": "163-166, 171, 179-182"
+      }
+    },
+    {
+      "id": "mesaj",
+      "baslik": "Mesajlaşma: adresleme",
+      "bloklar": [
+        {
+          "metin": "Mesajlaşmada ortak değişken yoktur. İki işlem yeter: `send(mesaj)` ve `receive(mesaj)`. Önce prosesler arasında bir bağlantı kurulur.\n\n| | Doğrudan iletişim | Dolaylı iletişim |\n|---|---|---|\n| Adres | Prosesin adı | **Posta kutusu** (mailbox) |\n| Çağrı | `send(P, m)` | `send(A, m)`, A bir kutudur |\n| Bağlantı | Her çift için tam bir tane | Kutuyu paylaşanlar arasında; ikiden çok proses olabilir |\n| Yön | Genellikle çift | Tek veya çift |\n| Alıcı değişirse | Göndereni de değiştirmek gerekir | Gönderen etkilenmez |\n\n$n$ proses ikişer ikişer doğrudan haberleşirse $n(n-1)/2$ bağlantı gerekir. 4 proses için 6'dır.\n\n**Kutuyu birden çok alıcı paylaşırsa** mesajı kim alır? Üç kural seçilebilir:\n\n1. Bir kutuyu en çok iki prosese açmak.\n2. Aynı anda yalnızca bir prosesin alma işlemi yapmasına izin vermek.\n3. Alıcıyı sisteme seçtirmek ve göndereni bilgilendirmek.\n\n\"Alıcı değişirse\" satırı slaytta yazmaz; adresleme biçiminden çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.47-3.55",
+        "sayfa": "167-175"
+      }
+    },
+    {
+      "id": "engelleme",
+      "baslik": "Mesajlaşma: bekleme ve kuyruk",
+      "bloklar": [
+        {
+          "metin": "**Gönderme ve alma beklemeli mi?**\n\n| | Engelleyici (senkron) | Engelleyici olmayan (asenkron) |\n|---|---|---|\n| Gönderme | Mesaj alınana kadar bekler | Gönderir ve sürer |\n| Alma | Mesaj gelene kadar bekler | Mesaj ya da boş (null) döner |\n\nİkisi de engelleyiciyse taraflar **buluşur** (rendezvous). Üretici-tüketici problemi böylece çok kolaylaşır: üretici `send`, tüketici `receive` döngüsü yazar; bekleme kendiliğinden olur.\n\n**Bağlantının kuyruğu ne kadar?**\n\n| Kapasite | Gönderen ne zaman bekler? |\n|---|---|\n| Sıfır | Her zaman: alıcı hazır olana kadar |\n| Sınırlı ($n$ mesaj) | Yalnızca kuyruk doluyken |\n| Sınırsız | Hiçbir zaman |\n\n**Kuyruk neyi çözer, neyi çözmez?** Üretici kısa süre hızlanırsa kuyruk farkı saklar. Üretici **sürekli** hızlıysa kuyruk eninde sonunda dolar ve hızı tüketici belirler. Kuyruğu büyütmek yalnızca dolma anını geciktirir.\n\n**Dikkat:** Sıfır kapasitede iki proses de önce gönderirse ikisi de ötekinin almasını bekler ve kilitlenir. Birinin önce alma yapması gerekir. Son iki paragraf, slayttaki tanımlardan çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.56-3.58",
+        "sayfa": "176-178"
+      }
+    },
+    {
+      "id": "ag",
+      "baslik": "Soket ve uzak yordam çağrısı",
+      "bloklar": [
+        {
+          "metin": "**Soket** (socket), iletişimin uç noktasıdır: IP adresi ile **port** numarasının birleşimi, örneğin `161.25.19.8:1625`. İletişim iki soket arasındadır.\n\n- Port, bir makinedeki hizmetleri ayırt eder. 1024'ün altındakiler bilinen hizmetlere ayrılmıştır.\n- `127.0.0.1` prosesin çalıştığı makinenin kendisidir (loopback).\n- Bağlantı yönelimli (TCP) ve bağlantısız (UDP) türleri vardır.\n\n**Uzak yordam çağrısı** (remote procedure call, RPC), başka makinedeki bir yordamı yerel çağrı gibi gösterir:\n\n1. Program istemcideki **vekil kodu** (stub) çağırır.\n2. Vekil sunucuyu bulur ve parametreleri **paketler** (marshalling).\n3. Sunucudaki vekil paketi açar, asıl yordamı çalıştırır.\n4. Sonuç aynı yoldan döner.\n\nYerel çağrıda olmayan iki sorun çıkar:\n\n| Sorun | Çözüm |\n|---|---|\n| Makineler sayıları farklı bayt sırasıyla saklar (big-endian, little-endian) | Ortak bir dış veri gösterimi |\n| İstek veya yanıt kaybolabilir, yinelenebilir | \"En çok bir kez\" ya da \"tam olarak bir kez\" teslim kuralı |\n\nİstemci sunucunun portunu bilmiyorsa bir **eşleştirici** (matchmaker) hizmetine sorabilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.65-3.71",
+        "sayfa": "185-191"
+      }
+    },
+    {
+      "id": "kanal",
+      "baslik": "Kanallar (pipe)",
+      "bloklar": [
+        {
+          "metin": "**Kanal** (pipe), bir prosesin yazdığını ötekinin okuduğu yoldur.\n\n| | Sıradan (ordinary) | Adlandırılmış (named) |\n|---|---|---|\n| Yön | Tek | Çift |\n| Proses ilişkisi | Ebeveyn-çocuk gerekir | Gerekmez |\n| Kimler kullanır? | Oluşturan ve çocukları | Birkaç proses |\n| Nasıl bulunur? | `fork()` ile çocuğa geçer | Adıyla |\n\nSıradan kanalın iki ucu vardır: `fd[1]` yazma, `fd[0]` okuma ucudur. Ebeveyn kanalı **önce** oluşturur, sonra `fork()` çağırır; çocuk uçları böyle devralır. İki yönlü iletişim için iki kanal açılır.\n\nWindows sıradan kanala \"anonim kanal\" der."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.72-3.74",
+        "sayfa": "192-194"
+      }
+    },
+    {
+      "id": "ornek",
+      "baslik": "Çözümlü örnek",
+      "bloklar": [
+        {
+          "metin": "**Soru.** `fork()` başarılıdır ve çıktılar yazıldığı anda görünür. Ne yazılır, hangi proses ne zaman hangi durumdadır?\n\n```c\nint n = 2;\nif (fork() == 0) {\n  n = n * 5;\n  printf(\"%d \", n);\n  sleep(1);\n  exit(4);\n}\nsleep(3);\nint d;\nwait(&d);\nprintf(\"%d %d\", n, WEXITSTATUS(d));\n```\n\n**1. Kopyayı ayır.** `fork()` sonrasında iki ayrı `n` vardır; ikisi de 2'dir. Çocuk kendi `n` değerini 10 yapar ve yazar.\n\n**2. Zaman çizgisini kur.**\n\n| Zaman | Ebeveyn | Çocuk |\n|---|---|---|\n| 0-1 s | `sleep`: bekliyor | 10 yazar, `sleep`: bekliyor |\n| 1-3 s | `sleep`: bekliyor | Sonlandı, durumu alınmadı: **zombi** |\n| 3 s | `wait()` hemen döner | Kaydı silinir |\n\n**3. Ebeveynin çıktısını bul.** Ebeveynin `n` değeri hâlâ 2'dir. Çıkış kodu 4'tür.\n\n**Çıktı:** `10 2 4`\n\n**Yorum.** `wait()` çağrıldığında çocuk zaten bitmişti; bilgi kayıtta saklandığı için kaybolmadı. Zombi durumu bu saklamanın sonucudur. Çocuğun hesapladığı 10 değeri ise ebeveyne geçmedi: `wait()` yalnızca çıkış durumunu taşır, veri için IPC gerekir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.24, 3.27, 3.33-3.34",
+        "sayfa": "144, 147, 153-154"
+      }
+    },
+    {
+      "id": "hatalar",
+      "baslik": "Sık yapılan hatalar",
+      "bloklar": [
+        {
+          "metin": "- **\"I/O biten proses hemen çalışır.\"** Önce hazır olur, seçilmeyi bekler.\n- **\"`fork()` sonrasında değişkenler ortaktır.\"** Çocuk bir kopya alır.\n- **\"`fork()` çocuğa kendi kimliğini döndürür.\"** Çocuğa 0, ebeveyne çocuğun kimliği döner.\n- **\"`exec()` yeni proses oluşturur.\"** Var olan prosesin programını değiştirir; pid aynı kalır.\n- **\"Zombi CPU ve bellek harcayan bozuk bir prosestir.\"** Sonlanmıştır; yalnızca kaydı durur.\n- **\"Yetim ile zombi aynıdır.\"** Yetimin ebeveyni, zombinin kendisi sonlanmıştır.\n- **\"Askıya alınan proses sonlanır.\"** Diskte saklanır, sonra sürer.\n- **\"Ortak bellekte sırayı çekirdek sağlar.\"** Çekirdek bölgeyi kurar; sırayı prosesler sağlar.\n- **\"BOYUT elemanlı tampon BOYUT öğe tutar.\"** Bu çözümde bir eksik tutar.\n- **\"Kuyruğu büyütmek yavaş tüketiciyi hızlandırır.\"** Yalnızca göndereni daha geç bekletir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "3.4-3.74",
+        "sayfa": "119-194"
+      }
+    }
+  ]
+}

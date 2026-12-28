@@ -1,0 +1,39 @@
+{
+  "dosyalar": [
+    {
+      "yol": "kaynaklar/bilgisayar/isletim-sistemleri/Isletim_Sistemi_Kavramlari_TR_v2_202612281205_25153.pdf",
+      "sha256": "3b9e6b2862822fb0444d0051a6361cde676791ba90e5881503c87146ecb979a3",
+      "kaynak": "silberschatz9-slayt",
+      "islenenUniteler": [
+        {
+          "unite": "u01",
+          "sayfa": "1-60"
+        },
+        {
+          "unite": "u02",
+          "sayfa": "61-115"
+        },
+        {
+          "unite": "u03",
+          "sayfa": "116-195"
+        },
+        {
+          "unite": "u04",
+          "sayfa": "196-248"
+        },
+        {
+          "unite": "u05",
+          "sayfa": "249-318"
+        },
+        {
+          "unite": "u06",
+          "sayfa": "319-388"
+        },
+        {
+          "unite": "u07",
+          "sayfa": "389-435"
+        }
+      ]
+    }
+  ]
+}

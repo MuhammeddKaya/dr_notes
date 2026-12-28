@@ -1,0 +1,179 @@
+{
+  "id": "blg-isl-silb9-u04-a",
+  "tur": "acik-uclu",
+  "baslik": "İplikler",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u04",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u04-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "karşılaştır ve seç",
+      "mufredatKonusu": "Çoğa Çok Model (Many-to-Many)",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Bir ölçüm sunucusu için iplik düzeni tasarlanacaktır. Sunucu 4 çekirdeklidir. Her istek 2 ms CPU işi, ardından 18 ms **engelleyici** disk okuması gerektiriyor. Disk, okumaları aynı anda yapabiliyor. Bağlam değiştirme süresi ihmal edilecektir.\n\n1. Kullanıcı uzayında, çekirdek uzayında ve hibrit gerçeklemeyi engelleme, paralellik ve maliyet bakımından karşılaştırınız.\n2. Çoğa bir modelde sunucu saniyede en çok kaç istek işler?\n3. Bire bir modelde CPU'ların sınırladığı en yüksek istek hızını bulunuz. Bu hıza ulaşmak için aynı anda en az kaç iplik gerekir?\n4. Yoğunlukta her istek için yeni iplik açmak yerine nasıl bir düzen kurarsınız?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Karşılaştırma.**\n\n| | Kullanıcı uzayı | Çekirdek uzayı | Hibrit |\n|---|---|---|---|\n| Engelleme | Biri beklerse hepsi durur | Yalnızca bekleyen durur | Boşta çekirdek ipliği varsa ötekiler sürer |\n| Paralellik | Yok | Çekirdek sayısı kadar | Çekirdek ipliği ve CPU çekirdeği sayısı kadar |\n| Maliyet | Geçiş ucuz | Her iplik çekirdek kaynağı tutar | Kaynak sınırlı, yönetim karmaşık |\n\n**2. Çoğa bir.** İstek boyunca bütün proses meşgul ya da beklemededir. Bir istek $2 + 18 = 20$ ms sürer: saniyede en çok $1.000 / 20 = 50$ istek. Dört çekirdekten yalnızca biri, onun da %10'u kullanılır.\n\n**3. Bire bir.** Her istek 2 ms CPU ister. Dört çekirdek saniyede 4.000 ms CPU süresi sunar: $4.000 / 2 = 2.000$ istek/s.\n\nBir çekirdeği dolu tutmak için, bir iplik 20 ms'lik çevriminin 2 ms'sini CPU'da geçirdiğinden 10 iplik gerekir. Dört çekirdek için en az $4 \\times 10 = 40$ iplik gerekir. Little formülü de aynı sonucu verir: $2.000 \\times 0{,}020 = 40$."
+        },
+        {
+          "metin": "**4. Düzen.** İplik havuzu kurarım.\n\n- **Boy:** Hesap 40 diyor. İstekler düzensiz geldiği için biraz üstünü, örneğin 50 seçer, ölçerek ayarlarım. Yalnızca 4 iplik seçmek yanlış olurdu: hepsi diski beklerken CPU'lar boş kalır.\n- **Kuyruk:** Boşta iplik yoksa istek sınırlı bir kuyrukta bekler. Kuyruk dolarsa sunucu isteği erken geri çevirir; böylece bellek dolmaz.\n- **Neden her istekte yeni iplik değil?** Bire bir modelde her iplik çekirdek ipliği doğurur. Yoğunlukta sayı sınırsız büyür, oluşturma maliyeti her istekte yinelenir.\n\nHibrit bir sistemde de aynı anda işlenen 40 istek (ortalama 36'sı diskte, 4'ü CPU'da) için yaklaşık o kadar çekirdek ipliği gerekirdi; engelleyici çağrılar çoğa çok modelin kazancını azaltır.\n\n*Kaynağın ötesine geçen çıkarım:* havuz boyunun hesabı, bu ünitede geçmeyen Little formülü, sınırlı kuyruk ve erken geri çevirme slaytta yazmaz. Modeller ve havuzun yararları slayttadır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Üç gerçekleme, üç ölçüte göre doğru karşılaştırılmış",
+          "puan": 7
+        },
+        {
+          "id": "o2",
+          "metin": "Çoğa bir modelin hızı doğru bulunmuş ve boş kalan CPU yorumlanmış",
+          "puan": 5
+        },
+        {
+          "id": "o3",
+          "metin": "Bire bir modelde hız ve en az iplik sayısı doğru hesaplanmış",
+          "puan": 7
+        },
+        {
+          "id": "o4",
+          "metin": "Havuz, boyu ve kuyruğuyla gerekçelendirilmiş",
+          "puan": 6
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Disk okuması 2 ms'ye inseydi havuzun boyu ne olurdu?",
+          "yon": "Çevrim süresinin ve CPU payının nasıl değiştiğini hesapla."
+        },
+        {
+          "soru": "Engelleyici olmayan I/O kullanılırsa çoğa bir model yeterli olur mu?",
+          "yon": "Engellemenin kalktığını, ama tek çekirdek sınırının sürdüğünü ayır."
+        },
+        {
+          "soru": "İplikler ortak bir istatistik sayacını artırıyorsa ne olur?",
+          "yon": "Ortak veriye aynı anda yazma sorununu ve kilidin seri bölüm yarattığını tartış."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.12-4.18, 4.31, 4.42",
+        "sayfa": "210-217, 231, 242"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "hesapla ve yorumla",
+      "mufredatKonusu": "Multicore Programlama",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Bir araştırma programı tek çekirdekte 400 s sürüyor. Bunun 20 s'si dosya okuma, 360 s'si bağımsız satırlar üzerinde hesap, 20 s'si sonuç birleştirmedir. Yalnızca hesap bölümü paralelleştirilebiliyor.\n\n1. 8 ve 36 çekirdek için süreyi ve hızlanmayı hesaplayınız. Ulaşılabilecek üst sınır nedir?\n2. 8 çekirdekte satırlar eşit sayıda bölünüyor, ama satırların zorluğu farklı: toplam hesap yine 360 s iken bir ipliğin payı öteki yedisinin her birinden **iki kat** uzun sürüyor. Toplam süre ne olur? Nasıl düzeltirsiniz?\n3. İki geliştirme seçeneği var: (A) 8 yerine 16 çekirdek, (B) 8 çekirdekte kalıp okuma ve birleştirmeyi toplam 40 s'den 15 s'ye indirmek. Hangisi daha iyidir?\n4. \"Okumayı, hesabı ve birleştirmeyi üç ayrı ipliğe verelim, üç kat hızlanır\" önerisini değerlendiriniz.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Amdahl.** Seri bölüm 40 s, yani $S = 0{,}10$.\n\n| Çekirdek | Süre | Hızlanma |\n|---|---|---|\n| 8 | $40 + 360/8 = 85$ s | yaklaşık 4,71 |\n| 36 | $40 + 360/36 = 50$ s | 8 |\n| Sonsuz | 40 s | 10 |\n\n8'den 36'ya çıkmak çekirdeği 4,5 katına, hızı yalnızca 1,7 katına çıkarır.\n\n**2. Dengesizlik.** Yedi iplik $x$, biri $2x$ sürsün: $9x = 360$, $x = 40$ s. En uzun iplik 80 s sürer.\n\n$$\n40 + 80 = 120 \\text{ s}\n$$\n\nHızlanma yaklaşık 3,33'e düşer; yedi çekirdek 40 s boş bekler. Çözüm, satırları küçük parçalara ayırıp boşalan ipliğe yeni parça vermektir (iplik havuzu gibi). Parça çok küçük olursa dağıtma yükü artar.\n\n**3. Seçenekler.** A: $40 + 360/16 = 62{,}5$ s. B: $15 + 360/8 = 60$ s. B biraz daha iyidir ve donanım gerektirmez. Üst sınırı da yükseltir: sonsuz çekirdekte A için 40 s, B için 15 s kalır."
+        },
+        {
+          "metin": "**4. Öneri.** Bu bir görev paralelliği önerisidir. İki nedenle üç kat hızlanma vermez:\n\n- **Bağımlılık:** Hesap okunan veriyi, birleştirme hesabın sonucunu bekler. İşler tek veri kümesinde sırayla yürür.\n- **Dengesizlik:** Okuma ve birleştirme tümüyle üst üste binse bile 360 s'lik hesap tek iplikte kalır. Hızlanma en çok $400 / 360 \\approx 1{,}11$ olur.\n\nDoğru bölünme hesabın içindedir: satırlar bağımsız olduğu için veri paralelliği uygundur.\n\n*Kaynağın ötesine geçen çıkarım:* küçük parçalarla dağıtma ve üst üste bindirme hesabı slaytta yazmaz. Amdahl yasası, denge ve veri bağımlılığı slayttadır."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Seri pay, iki süre, hızlanmalar ve üst sınır doğru",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Dengesiz durumda süre bulunmuş ve düzeltme önerilmiş",
+          "puan": 5
+        },
+        {
+          "id": "o3",
+          "metin": "İki seçenek hesaplanıp karşılaştırılmış",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Görev paralelliği önerisi bağımlılık ve dengeyle çürütülmüş",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Veri 10 kat büyür, okuma süresi az artarsa Amdahl sonucu nasıl değişir?",
+          "yon": "Problem büyüyünce seri payın küçüldüğünü anlat."
+        },
+        {
+          "soru": "Birleştirme de paralelleştirilebilir mi?",
+          "yon": "İkişer ikişer birleştiren bir ağaç düşün; adım sayısının logaritmik azaldığını göster."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.6-4.7, 4.11",
+        "sayfa": "203-205, 209"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "kodu incele ve düzelt",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "puan": 15,
+      "sureDk": 20,
+      "soru": "Bir öğrenci, bir dizinin toplamını dört iplikle bulmak için şu kodu yazıyor. Dizide 1.000.000 eleman vardır.\n\n```c\nlong toplam = 0;\nint a[1000000];\nvoid *topla(void *p) {\n  int no = *(int *)p;\n  for (int i = no * 250000; i < (no + 1) * 250000; i++)\n    toplam += a[i];\n  return NULL;\n}\nint main(void) {\n  pthread_t t[4];\n  for (int i = 0; i < 4; i++)\n    pthread_create(&t[i], NULL, topla, &i);\n  printf(\"%ld\", toplam);\n}\n```\n\n1. Koddaki **üç** eşgüdüm hatasını bulup her birinin hangi yanlış sonuca yol açabileceğini açıklayınız.\n2. Kodu, kilit kullanmadan düzeltiniz.\n3. Aynı iş `fork()` ile dört çocuk prosese verilseydi hangi hatalar ortadan kalkar, hangi yeni sorun çıkardı?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Hatalar.**\n\n- **Bekleme yok.** `main`, iplikler bitmeden yazdırır ve döner. Çıktı 0 veya eksik bir toplam olabilir; `main` dönünce iplikler de sonlanır.\n- **`&i` paylaşılıyor.** Dört iplik aynı `i` değişkeninin adresini alır. İplik okuyana kadar döngü ilerlemiş olabilir: iki iplik aynı bölümü toplar, bir bölüm atlanır. `i` 4 olduğunda okunursa dizinin dışına çıkılır.\n- **`toplam` ortak ve korumasız.** `toplam += a[i]` oku, topla, yaz adımlarından oluşur. İki iplik aynı eski değeri okursa eklemelerden biri kaybolur; sonuç çalıştırmadan çalıştırmaya değişebilir.\n\n**2. Düzeltme.** Her iplik kendi bölümünü yerel değişkende toplar, sonucu kendi elemanına yazar. Birleştirmeyi `main`, bütün iplikler bitince yapar.\n\n```c\nint a[1000000];   // değişmedi\nlong parca[4];\nvoid *topla(void *p) {\n  int no = *(int *)p;\n  long s = 0;\n  for (int i = no * 250000; i < (no + 1) * 250000; i++)\n    s += a[i];\n  parca[no] = s;\n  return NULL;\n}\nint main(void) {\n  pthread_t t[4]; int no[4]; long toplam = 0;\n  for (int i = 0; i < 4; i++) {\n    no[i] = i;\n    pthread_create(&t[i], NULL, topla, &no[i]);\n  }\n  for (int i = 0; i < 4; i++) {\n    pthread_join(t[i], NULL);\n    toplam += parca[i];\n  }\n  printf(\"%ld\", toplam);\n}\n```\n\nHiçbir değişkene iki iplik yazmadığı için kilit gerekmez."
+        },
+        {
+          "metin": "**3. `fork()` ile.** Her çocuk adres alanının kopyasını alır. `i` ve `toplam` paylaşılmadığından ikinci ve üçüncü hata kalkar. Bekleme yine gerekir (`wait()`). Yeni sorun, çocukların bulduğu toplamların ebeveyne **ulaşmamasıdır**; ortak bellek veya kanal gerekir. Proses oluşturmak da iplikten pahalıdır.\n\n*Kaynağın ötesine geçen çıkarım:* kaybolan güncelleme ve `&i` hatası bu ünitenin slaytlarında yazmaz; bellek paylaşımından çıkarılmıştır. Yarış durumu senkronizasyon ünitesinde işlenir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Üç hata bulunmuş ve sonuçları açıklanmış",
+          "puan": 7
+        },
+        {
+          "id": "o2",
+          "metin": "Düzeltilmiş kod doğru; ortak yazma ve erken okuma yok",
+          "puan": 5
+        },
+        {
+          "id": "o3",
+          "metin": "`fork()` seçeneği paylaşım ve iletişim yönünden değerlendirilmiş",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "`parca[no]` elemanları aynı önbellek satırındaysa ne olur?",
+          "yon": "Sonuç doğru kalır; çekirdekler arasında satırın gidip gelmesinin hızı düşürebileceğini tartış."
+        },
+        {
+          "soru": "`toplam` üzerine kilit koymak neden yavaş olurdu?",
+          "yon": "Her toplama işleminin sıraya girdiğini ve seri bölümün büyüdüğünü göster."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "4.10, 4.20-4.22",
+        "sayfa": "208, 220-222"
+      }
+    }
+  ]
+}

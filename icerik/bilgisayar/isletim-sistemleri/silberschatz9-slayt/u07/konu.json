@@ -1,0 +1,196 @@
+{
+  "id": "blg-isl-silb9-u07-k",
+  "tur": "konu",
+  "baslik": "Ölümcül Kilitlenme",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u07",
+  "surum": 1,
+  "durum": "yayinda",
+  "bolumler": [
+    {
+      "id": "kavram",
+      "baslik": "Kilitlenme nedir?",
+      "bloklar": [
+        {
+          "metin": "**Ölümcül kilitlenme** (deadlock): Bir kümedeki her prosesin, yalnızca **aynı kümedeki** başka bir prosesin yol açabileceği bir olayı beklemesidir. Dışarıdan müdahale olmadan bitmez.\n\nProses bir kaynağı üç adımda kullanır: **iste, kullan, bırak**. Kaynak; CPU, bellek, aygıt, dosya ya da kilit olabilir. Her türden bir veya daha çok **örnek** bulunur; aynı türün örnekleri birbirinin yerine geçer.\n\n| | Kilitlenme | Açlık | Uzun bekleme |\n|---|---|---|---|\n| Kim ilerlemez? | Kümedeki bütün prosesler | Sürekli atlanan proses | Bekleyen proses |\n| Sistem ilerler mi? | Bu küme için hayır | Evet | Evet |\n| Kendiliğinden biter mi? | Hayır | Bitebilir, güvencesi yok | Evet |\n\nKarşılaştırma slaytta tablo olarak yazmaz; tanımlardan çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "5.30, 7.4, 7.6",
+        "sayfa": "278, 392, 396"
+      }
+    },
+    {
+      "id": "kosullar",
+      "baslik": "Dört koşul",
+      "bloklar": [
+        {
+          "metin": "Kilitlenme için şu dört koşul **aynı anda** gerçekleşmelidir:\n\n| Koşul | Anlamı | Günlük örnek: dar köprü |\n|---|---|---|\n| **Karşılıklı dışlama** (mutual exclusion) | Kaynağı bir anda bir proses kullanır | Köprüden tek araç geçer |\n| **Tut ve bekle** (hold and wait) | Proses elindekini bırakmadan yenisini bekler | Köprünün yarısındaki araç öteki yarıyı bekler |\n| **Zorla geri alamama** (no preemption) | Kaynağı yalnızca tutan proses bırakır | Kimse aracı geri itemez |\n| **Dairesel bekleme** (circular wait) | $P_0$, $P_1$'i; $P_1$, $P_2$'yi; … sonuncu $P_0$'ı bekler | İki araç birbirini bekler |\n\nBu liste iki işe yarar:\n\n- **Teşhis:** Koşullardan biri yoksa kilitlenme de yoktur.\n- **Önleme:** Birini kalıcı olarak bozmak yeter.\n\nDairesel bekleme, tut ve bekle koşulunu da içerir; dört koşul birbirinden bütünüyle bağımsız değildir. Köprü örneği ve bu not slaytta yazmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.5",
+        "sayfa": "393"
+      }
+    },
+    {
+      "id": "graf",
+      "baslik": "Kaynak tahsisi grafı",
+      "bloklar": [
+        {
+          "metin": "**Kaynak tahsisi grafı** (resource-allocation graph) kimin neyi tuttuğunu ve beklediğini gösterir. Daire proses, kutu kaynak türüdür.\n\n- **İstek oku:** proses → kaynak (\"bekliyorum\")\n- **Tahsis oku:** kaynak → proses (\"ona verildi\")"
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-graf.svg",
+            "alt": "İki graf. A: R1 ve R2 birer örnekli; R1 kaynağından P1 prosesine, P1 prosesinden R2 kaynağına, R2 kaynağından P2 prosesine, P2 prosesinden R1 kaynağına ok var. B: iki örnekli R3 kaynağından P3 ve P4 proseslerine, P3 prosesinden bir örnekli R4 kaynağına ok var."
+          }
+        },
+        {
+          "metin": "**A**'da her türden bir örnek vardır. Okları izleyince başa dönülür; döngü olduğu için iki proses kilitlidir. **B**'de döngü yoktur.\n\n| Grafta | Her türden bir örnek | Birden çok örnek |\n|---|---|---|\n| Döngü yok | Kilitlenme yok | Kilitlenme yok |\n| Döngü var | Kilitlenme **var** | Kilitlenme **olabilir** |\n\n**Neden \"olabilir\"?** Döngüdeki kaynağın bir örneğini, döngünün dışındaki bir proses tutuyor olabilir. O bitince örnek boşalır ve döngü açılır.\n\n**Okuma sırası:** Önce hiçbir şey beklemeyen prosesi bul, bittiğini varsay, kaynaklarını dağıt. Kimse kalmayana kadar sürüyorsa kilitlenme yoktur. Bu yöntem slaytta adım olarak yazmaz; tespit algoritmasının grafa uygulanmasıdır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.7-7.12",
+        "sayfa": "397-402"
+      }
+    },
+    {
+      "id": "yollar",
+      "baslik": "Dört yaklaşım",
+      "bloklar": [
+        {
+          "metin": "| Yaklaşım | Fikir | Ön bilgi ister mi? | Bedeli |\n|---|---|---|---|\n| **Önleme** (prevention) | Dört koşuldan birini kurala bağlayıp bozar | Hayır | Kaynak kullanımı düşer |\n| **Kaçınma** (avoidance) | Her isteği \"güvenli kalır mıyız?\" diye sınar | Evet, en fazla talep | Her istekte denetim |\n| **Tespit ve kurtarma** | Oluşmasına izin verir, arar ve çözer | Hayır | Arama maliyeti ve kaybolan iş |\n| **Görmezden gelme** | Hiç olmayacağını varsayar | Hayır | Oluşursa elle çözülür |\n\nUNIX dâhil çoğu işletim sistemi sonuncuyu seçer. Kilitlenme seyrekse ötekilerin sürekli bedeli ağır bulunabilir. Bedel sütunu, sonraki slaytlardaki bilgilerin özetidir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.13-7.18",
+        "sayfa": "403-408"
+      }
+    },
+    {
+      "id": "onleme",
+      "baslik": "Önleme: bir koşulu bozmak",
+      "bloklar": [
+        {
+          "metin": "| Koşul | Nasıl bozulur? | Sorunu |\n|---|---|---|\n| Karşılıklı dışlama | Kaynağı paylaşılabilir yapmak (salt okunur dosya) | Yazıcı, kilit gibi kaynaklarda olanaksız |\n| Tut ve bekle | Hepsini baştan istemek ya da istemeden önce eldekileri bırakmak | Düşük kullanım, açlık |\n| Zorla geri alamama | Bekleyecek prosesin elindekileri almak | Yalnızca durumu saklanabilen kaynakta kolay |\n| Dairesel bekleme | Kaynaklara numara verip **artan sırayla** istemek | Kullanım sırası numaraya uymayabilir |\n\n**Sıralama neden işler?** Halkadaki her proses, elindekinden büyük numaralıyı bekler. Halka kapansaydı numara sürekli artıp yine başa dönerdi; bu olanaksızdır.\n\n**Sıra gizlice bozulabilir.** Şu kod her çağrıda \"önce birinci parametre\" der:\n\n```c\nvoid tasi(Raf a, Raf b) {\n  acquire(kilit(a));\n  acquire(kilit(b));\n  /* ... */\n}\n```\n\n`tasi(X, Y)` ile `tasi(Y, X)` birlikte çalışırsa kilitler ters sırayla istenir. Sıra, parametrenin yerine değil **kaynağın kendisine** (örneğin raf numarasına) bağlanmalıdır.\n\nİspatın bu anlatımı ve sorun sütununun son iki satırı slaytta yazmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.14-7.17",
+        "sayfa": "404-407"
+      }
+    },
+    {
+      "id": "guvenli",
+      "baslik": "Güvenli ve güvensiz durum",
+      "bloklar": [
+        {
+          "metin": "**Güvenli sıra** (safe sequence): Proseslerin, her biri en fazla talebini istese bile, boştakiler ve kendinden öncekilerin bıraktıklarıyla sırayla bitebildiği dizidir. Böyle bir dizi varsa durum **güvenlidir** (safe state)."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-guvenli.svg",
+            "alt": "Durumlar iki bölgeye ayrılmış: güvenli ve güvensiz. Kilitlenme bölgesi, güvensiz bölgenin içinde daha küçük bir alan."
+          }
+        },
+        {
+          "metin": "- Güvenli durumda kilitlenme **yoktur**.\n- Güvensiz durumda kilitlenme **olabilir**, ama kesin değildir.\n- Kaçınma, sistemi güvensiz bölgeye hiç sokmaz.\n\n**Küçük örnek.** Tek türden 11 örnek var. Eldekiler 5, 2, 2; kalan ihtiyaçlar 4, 2, 6. Boşta 2 örnek kalır.\n\n| Adım | Biten | Boştakiler |\n|---|---|---|\n| 1 | $P_1$ (2 ister) | 2 + 2 = 4 |\n| 2 | $P_0$ (4 ister) | 4 + 5 = 9 |\n| 3 | $P_2$ (6 ister) | 9 + 2 = 11 |\n\nDurum güvenlidir. Birden çok güvenli sıra bulunabilir; **bir tanesi** yeter.\n\n**Güvensiz neden kesin kilitlenme değildir?** Prosesler en fazla taleplerinin tümünü istemeyebilir ya da kaynaklarını erken bırakabilir. Bu gerekçe slaytta yazmaz; en fazla talep tanımından çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.18-7.21",
+        "sayfa": "408-411"
+      }
+    },
+    {
+      "id": "talep",
+      "baslik": "Tek örnekte kaçınma: talep okları",
+      "bloklar": [
+        {
+          "metin": "Her türden **bir** örnek varsa kaçınma, graf ile yapılır. Üçüncü bir ok eklenir:\n\n- **Talep oku** (claim edge), kesikli: \"Bu kaynağı **ileride** isteyebilirim.\" Baştan bildirilir.\n\n| Olay | Ok nasıl değişir? |\n|---|---|\n| Proses kaynağı ister | Talep oku istek okuna döner |\n| Kaynak verilir | İstek oku yön değiştirip tahsis oku olur |\n| Kaynak bırakılır | Tahsis oku yeniden talep okuna döner |\n\n**Kural:** İstek, ancak tahsis oku çizildiğinde talep okları **dâhil** hiçbir döngü oluşmuyorsa karşılanır. Döngü oluşuyorsa kaynak boş olsa bile proses bekler.\n\nDöngü şimdi bir kilitlenme olduğu anlamına gelmez; durumun güvensiz olacağını gösterir. Türlerin birden çok örneği varsa Banker algoritması kullanılır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.22-7.26",
+        "sayfa": "412-416"
+      }
+    },
+    {
+      "id": "banker",
+      "baslik": "Banker algoritması",
+      "bloklar": [
+        {
+          "metin": "Birden çok örnekli türler içindir. Her proses en fazla talebini baştan bildirir ve aldıklarını sonlu sürede geri verir.\n\n| Yapı | Anlamı |\n|---|---|\n| **Available** | Boştaki örnekler |\n| **Max** | Bildirilen en fazla talep |\n| **Allocation** | Eldekiler |\n| **Need** | Kalan ihtiyaç = Max - Allocation |\n\n**Güvenlik denetimi**\n\n1. *Work* = Available; kimse bitmemiş sayılır.\n2. Bitmemiş ve Need ≤ *Work* olan bir proses bul.\n3. Bulursan *Work* değerine Allocation'ını ekle, bitmiş say, 2'ye dön.\n4. Bulamazsan dur. Hepsi bittiyse durum güvenlidir.\n\nVektörler **her bileşende** karşılaştırılır; bir türün bol olması ötekinin eksiğini kapatmaz.\n\n**İstek gelince**\n\n1. İstek > Need ise **hata**: bildirilen talep aşılmıştır.\n2. İstek > Available ise **bekle**.\n3. Verilmiş gibi yap ve güvenlik denetimini çalıştır. Güvenliyse ver, değilse geri al ve beklet.\n\n**Örnek.** Available $(2, 1)$:\n\n| Proses | Allocation | Max | Need |\n|---|---|---|---|\n| $P_0$ | (0, 1) | (3, 2) | (3, 1) |\n| $P_1$ | (2, 0) | (3, 1) | (1, 1) |\n| $P_2$ | (1, 1) | (2, 3) | (1, 2) |\n\n- **Güvenli mi?** $P_1$ biter: (4, 1). $P_0$ biter: (4, 2). $P_2$ biter: (5, 3). Evet.\n- **$P_2$, (1, 0) istiyor:** Boşta (1, 1) kalır. $P_1$ yine bitebilir ve ötekiler onu izler. **Verilir.**\n- **$P_0$, (2, 0) istiyor:** Boşta (0, 1) kalır. Need değerleri (1, 1), (1, 1), (1, 2) olur; hiçbiri karşılanamaz. **Bekletilir**, oysa istenen örnekler boştadır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.27-7.33",
+        "sayfa": "417-423"
+      }
+    },
+    {
+      "id": "tespit",
+      "baslik": "Tespit",
+      "bloklar": [
+        {
+          "metin": "Önleme de kaçınma da yoksa kilitlenme aranır.\n\n**Tek örnekli türler: bekleme grafı** (wait-for graph). Kaynak tahsisi grafından kutular çıkarılır: $P_i \\to P_j$, \"$P_i$, $P_j$'nin tuttuğunu bekliyor\" demektir. **Döngü varsa kilitlenme vardır.** Döngü araması $n$ proses için $n^2$ ile orantılı işlem ister."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/konu-bekleme.svg",
+            "alt": "Bekleme grafı: P1 P2 prosesini, P2 P3 prosesini, P3 P1 prosesini bekliyor. P4 de P1 prosesini bekliyor."
+          }
+        },
+        {
+          "metin": "Şekilde $P_1$, $P_2$ ve $P_3$ döngüdedir. $P_4$ döngüde değildir, ama kilitli bir prosesi beklediği için o da ilerleyemez.\n\n**Çok örnekli türler.** Banker denetimine benzer; Need yerine **Request** (şu an beklenen istek) kullanılır:\n\n| | Banker güvenlik denetimi | Tespit |\n|---|---|---|\n| Karşılaştırılan | Need: kalan en fazla ihtiyaç | Request: şimdiki istek |\n| Bakışı | Kötümser: \"hepsini isterse?\" | İyimser: \"isteği karşılanan biter\" |\n| Bitiremeyenler | Durum güvensiz | Bu prosesler **kilitli** |\n| Sonuç neye ilişkin? | Olabilecek | Olmuş |\n\nİşlem sayısı, $m$ kaynak türü ve $n$ proses için $m \\times n^2$ ile orantılıdır. Hiç kaynak tutmayan proses baştan bitmiş sayılır; kimseyi bekletemez.\n\nTablodaki \"bakış\" satırı ile $P_4$ yorumu slaytta yazmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.34-7.41",
+        "sayfa": "424-431"
+      }
+    },
+    {
+      "id": "kurtarma",
+      "baslik": "Ne sıklıkla aranır, nasıl kurtulunur?",
+      "bloklar": [
+        {
+          "metin": "**Sıklık** iki şeye bağlıdır: kilitlenme ne kadar olası ve kaç proses geri alınacak?\n\n| | Her karşılanamayan istekte | Seyrek |\n|---|---|---|\n| Maliyet | Yüksek | Düşük |\n| Kilitli kalma süresi | Kısa | Uzun |\n| Nedeni bulmak | Kolay: döngüyü son istek kapatmıştır | Zor: birçok döngü birikir |\n\n**Kurtarma yolları**\n\n- **Hepsini sonlandır:** Kesin çözer, çok iş kaybettirir.\n- **Birer birer sonlandır:** Daha az kayıp; her adımda yeniden arama gerekir.\n- **Kaynağı geri al:** Kurban seç, onu güvenli bir ana **geri döndür** (rollback), oradan sürdür.\n\n**Kurban seçerken** önceliğe, yapılmış ve kalan işe, tutulan ve gereken kaynaklara, kaç prosesin sonlanacağına ve prosesin etkileşimli olup olmadığına bakılır.\n\n**Açlık tehlikesi:** Hep aynı proses seçilebilir. Geri alınma sayısı maliyete katılırsa sıra başkasına da gelir.\n\nTablo, slayttaki iki sorudan çıkarılmıştır."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.42-7.44",
+        "sayfa": "432-434"
+      }
+    },
+    {
+      "id": "ornek",
+      "baslik": "Çözümlü örnek",
+      "bloklar": [
+        {
+          "metin": "**Soru.** Bir atölyede 1 lehim makinesi ($L$), 1 ölçü aleti ($Ö$) ve 1 mikroskop ($M$) var. Üç iplik şöyle çalışıyor:\n\n| | Önce alır | Tutarken ister |\n|---|---|---|\n| $T_1$ | $L$ | $Ö$ |\n| $T_2$ | $Ö$ | $M$ |\n| $T_3$ | $M$ | $L$ |\n\n**1. Kilitlenebilir mi?** Üçü de ilk aletini alırsa bekleme grafı $T_1 \\to T_2 \\to T_3 \\to T_1$ olur. Döngü vardır, her aletten bir tane olduğu için bu **kilitlenmedir**.\n\n**2. Hangi koşullar sağlanıyor?** Dördü de: aletler paylaşılamaz, herkes tutarken bekler, alet zorla alınmaz, bekleme daireseldir.\n\n**3. Önle.** $L = 1$, $Ö = 2$, $M = 3$ diye numaralayalım. $T_1$ (1, 2) ve $T_2$ (2, 3) kurala uyar. $T_3$ (3, 1) uymaz; önce $L$, sonra $M$ istemelidir. Yalnızca bir iplik değişir.\n\n**4. Kontrol et.** Yeni düzende $T_1$ ve $T_3$ ilk olarak $L$ için yarışır. Kaybeden, elinde hiçbir şey yokken bekler; halka kapanamaz.\n\n**5. İkinci mikroskop alsaydık?** $M$'den iki örnek olurdu. $T_2$, $M$ için hiç beklemez, biter ve $Ö$'yü bırakır. Eski sırayla bile kilitlenme oluşmaz. Bu halkada üç aletten hangisinin ikincisi alınsa sonuç aynıdır: o aleti bekleyen kalmaz ve halka kapanamaz.\n\n**6. Hangisini seçmeli?** Sıralama bedavadır, ama herkesin kurala uymasını ister. Ek alet para ister, ama programı değiştirmez."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.5-7.15, 7.35",
+        "sayfa": "393-405, 425"
+      }
+    },
+    {
+      "id": "hatalar",
+      "baslik": "Sık yapılan hatalar",
+      "bloklar": [
+        {
+          "metin": "- **\"Bekleyen proses varsa kilitlenme vardır.\"** Bekleme halkası kapanmalıdır.\n- **\"Döngü her zaman kilitlenmedir.\"** Yalnızca her türden bir örnek varsa kesindir.\n- **\"Güvensiz durum kilitlenmedir.\"** Kilitlenmeye gidebilecek durumdur.\n- **\"Kaynak boşsa istek karşılanır.\"** Kaçınmada boş kaynak için de bekletilebilir.\n- **\"Önleme ile kaçınma aynıdır.\"** Önleme isteme biçimini kısıtlar; kaçınma her isteği ayrı değerlendirir.\n- **\"Need, prosesin şu an istediğidir.\"** Need kalan en fazla ihtiyaçtır; şu anki istek Request'tir.\n- **\"Vektörlerde toplam yeterliyse olur.\"** Her tür ayrı ayrı yetmelidir.\n- **\"Toplam örnek, taleplerin toplamı kadar olmalıdır.\"** Prosesler sırayla bitebildiği için daha azı yetebilir.\n- **\"Kilitlenme çözülünce iş biter.\"** Aynı proses hep kurban seçilirse aç kalır.\n- **\"Kilitlenme yoksa ilerleme vardır.\"** Prosesler sürekli geri çekilip yeniden deneyerek de zaman kaybedebilir."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "7.4-7.44",
+        "sayfa": "392-434"
+      }
+    }
+  ]
+}

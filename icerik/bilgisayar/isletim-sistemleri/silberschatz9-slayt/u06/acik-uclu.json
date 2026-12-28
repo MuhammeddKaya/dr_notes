@@ -1,0 +1,216 @@
+{
+  "id": "blg-isl-silb9-u06-a",
+  "tur": "acik-uclu",
+  "baslik": "CPU Çizelgeleme",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u06",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u06-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "hesapla ve yorumla",
+      "mufredatKonusu": "Algoritma Değerlendirme",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Tek işlemcili bir sisteme aşağıdaki prosesler geliyor. Bağlam değiştirme süresini ihmal ediniz. SRTF'de kalan süreler eşitse önce gelen proses seçilir; round-robin'de aynı anda gelen yeni proses, dilimi biten prosesten önce kuyruğa girer.\n\n| Proses | Varış (ms) | CPU süresi (ms) |\n|---|---|---|\n| $P_1$ | 0 | 9 |\n| $P_2$ | 1 | 5 |\n| $P_3$ | 2 | 2 |\n| $P_4$ | 4 | 4 |\n\n1. En kısa kalan süre önce (SRTF) ve zaman dilimi 4 ms olan round-robin için Gantt şemalarını çiziniz.\n2. İki algoritma için ortalama bekleme ve ortalama yanıt süresini hesaplayınız.\n3. Round-robin genellikle iyi yanıt süresiyle bilinir. Burada yanıt süresinde de geride kalmasını açıklayınız.\n4. SRTF bu sonuçlara rağmen gerçek bir sistemde neden olduğu gibi uygulanamaz? Tartışınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Şemalar.** SRTF: 2. anda $P_3$ (2 ms), kalan süresi 4 ms olan $P_2$'yi keser. 4. anda $P_2$ ile yeni gelen $P_4$'ün kalan süreleri eşittir (4 ms). CPU o anda boşalmıştır; kural gereği önce gelen $P_2$ seçilir."
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/a001-srtf.svg",
+            "alt": "SRTF için Gantt şeması. P1 0-1, P2 1-2, P3 2-4, P2 4-8, P4 8-12, P1 12-20 ms arasında çalışıyor."
+          }
+        },
+        {
+          "metin": "Round-robin, dilim 4 ms:"
+        },
+        {
+          "gorsel": {
+            "dosya": "gorsel/a001-rr.svg",
+            "alt": "Round-robin için Gantt şeması. P1 0-4, P2 4-8, P3 8-10, P4 10-14, P1 14-18, P2 18-19, P1 19-20 ms arasında çalışıyor."
+          }
+        },
+        {
+          "metin": "**2. Hesap.** Bekleme = bitiş − varış − CPU süresi, yanıt = ilk çalışma anı − varış.\n\n| | Bekleme $P_1$, $P_2$, $P_3$, $P_4$ | Ortalama | Yanıt $P_1$, $P_2$, $P_3$, $P_4$ | Ortalama |\n|---|---|---|---|---|\n| SRTF | 11, 2, 0, 4 | 4,25 ms | 0, 0, 0, 4 | 1 ms |\n| Round-robin | 11, 13, 6, 6 | 9 ms | 0, 3, 6, 6 | 3,75 ms |\n\n**3. Yanıt neden geride?** Dilim, işlerin çoğunun CPU süresine yakın veya ondan uzundur: $P_3$ ve $P_4$ tek dilimde biter. Bu durumda round-robin büyük ölçüde FCFS gibi davranır ve yalnızca 2 ms işi olan $P_3$, önündeki iki prosesin dilimlerini bekler. SRTF ise kısa işi geldiği anda çalıştırır. Dilim küçültülürse round-robin'in yanıtı iyileşir, buna karşılık gerçek sistemde bağlam değiştirme yükü artar.\n\n**4. SRTF neden olduğu gibi uygulanamaz?** CPU süreleri önceden bilinmez, ancak geçmiş patlamalardan (örneğin üstel ortalamayla) tahmin edilebilir; tahmin hatası sıralamayı bozar. Ayrıca sürekli kısa iş gelirse uzun işler aç kalabilir. Örnekte de toplam 17 ms'lik beklemenin 11 ms'si en uzun iş olan $P_1$'dedir; kısa iş gelmeyi sürdürseydi $P_1$ daha da ertelenirdi. Bu yüzden tahmin ve yaşlandırma ya da geri beslemeli kuyruk gibi yaklaşımlar gerekir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "SRTF şeması doğru; 2. ve 4. anlardaki kararlar gerekçeli",
+          "puan": 4
+        },
+        {
+          "id": "o2",
+          "metin": "Round-robin şeması doğru; kuyruk sırası kurala uygun",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Dört ortalama doğru ve hesap yolu gösterilmiş",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Round-robin'in geride kalması dilim ile CPU sürelerinin ilişkisine bağlanmış",
+          "puan": 4
+        },
+        {
+          "id": "o5",
+          "metin": "SRTF'nin süre bilgisi ve açlık sorunları tartışılmış",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Bağlam değiştirme 1 ms sürseydi hangi algoritma daha çok etkilenirdi?",
+          "yon": "İki şemadaki geçişleri say: SRTF'de 5, round-robin'de 6. Fark burada küçük; asıl etki dilim küçüldükçe büyür."
+        },
+        {
+          "soru": "Bütün prosesler 0. anda gelseydi SRTF ile nonpreemptive SJF farklı sonuç verir miydi?",
+          "yon": "Yeni geliş olmadığı için kesmeye neden kalmaz; ikisi aynı çizelgeyi üretir."
+        },
+        {
+          "soru": "Ortalama yerine en kötü bekleme ölçüt olsaydı yorumun değişir miydi?",
+          "yon": "SRTF'de en uzun bekleme 11 ms, round-robin'de 13 ms. Ortalama tek başına dağılımı göstermez."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "6.13-6.22",
+        "sayfa": "332-342"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u06-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarla",
+      "mufredatKonusu": "Çok Düzeyli Geri Beslemeli Kuyruklar",
+      "puan": 30,
+      "sureDk": 30,
+      "soru": "Bir üniversitenin ortak sunucusunda üç tür iş çalışıyor:\n\n- **Kabuk komutları:** CPU patlamaları çoğunlukla 5 ms'den kısa, kullanıcı ekran başında bekliyor.\n- **Derlemeler:** CPU patlamaları 50-200 ms arasında, sonuç birkaç saniye içinde bekleniyor.\n- **Benzetimler:** dakikalarca kesintisiz CPU kullanıyor, sonuç ertesi sabah yeterli.\n\nİşletim sistemi bir işin hangi türden olduğunu **önceden bilmiyor**. Bağlam değiştirme 0,1 ms sürüyor.\n\n1. Bu sunucu için çok düzeyli geri beslemeli bir kuyruk tasarlayınız. Çizelgeleyiciyi tanımlayan bütün parametreleri belirleyip her seçiminizi gerekçelendiriniz.\n2. Üç iş türünün tasarımınızda izleyeceği yolu açıklayınız.\n3. Tasarımınızdaki açlık (starvation) riskini gösteriniz ve gideriniz.\n4. Tasarımınızı sabit atamalı çok düzeyli kuyrukla karşılaştırınız.",
+      "ornekCevap": [
+        {
+          "metin": "Tek doğru tasarım yoktur; aşağıdaki, gerekçeleriyle birlikte bir örnektir. Üç kuyruklu yapı ve $Q_0$'ın 8 ms'lik dilimi kaynaktaki örneğe (PDF s. 347) benzer; $Q_1$ dilimi ile inme ve çıkma eşikleri bu iş yüküne göre seçilmiştir.\n\n**1. Parametreler**\n\n| Karar | Seçim | Gerekçe |\n|---|---|---|\n| Kuyruk sayısı | 3 | Üç farklı patlama ölçeği var |\n| $Q_0$ | RR, $q = 8$ ms | Kabuk patlamalarının çoğu tek dilimde biter; geçiş yükü $0{,}1 / 8{,}1 \\approx$ %1,2 |\n| $Q_1$ | RR, $q = 50$ ms | Derleme birkaç dilimde biter, daha az bölünür |\n| $Q_2$ | FCFS | Benzetimde yanıt önemsiz, geçiş sayısı en aza iner |\n| Giriş kuyruğu | Hep $Q_0$ | Tür bilinmiyor; kısa işe en baştan şans verilir |\n| Aşağı inme | $Q_0$'da 1 dilim, $Q_1$'de 4 dilim dolunca | Uzun olduğunu davranışıyla gösterir |\n| Yukarı çıkma | $Q_1$ veya $Q_2$ kuyruğuna 5 saniye boyunca hiç CPU verilmediyse, o kuyruğun başındaki iş bir üst kuyruğa | Açlığı önler; üst kuyruklar boşken gereksiz yükselme olmaz |\n\nKuyruklar arasında preemptive kesin öncelik uygulanır: üstte iş varken alttaki çalışmaz.\n\n**2. İşlerin yolu.** 5 ms'lik kabuk komutu $Q_0$'da ilk diliminde biter. 150 ms'lik derleme $Q_0$'da 8 ms çalışır, $Q_1$'e iner ve kalan 142 ms'yi üç dilimde tamamlar. Benzetim $Q_0$'da 8 ms, $Q_1$'de 200 ms kullandıktan sonra $Q_2$'ye iner ve üst kuyruklar boşken ilerler. Böylece tür bilgisi olmadan, geçmiş davranışa bakılarak ayrım yapılmış olur.\n\n**3. Açlık.** Gün içinde sürekli kabuk ve derleme gelirse kesin öncelik yüzünden $Q_2$ hiç çalışmayabilir. Yukarı çıkarma kuralı (yaşlandırma) bunu önler: kuyruğun başındaki iş yükselir, bir süre çalışır ve dilimini doldurunca yeniden iner. Diğer yol, kuyruklara zaman payı vermektir; örneğin $Q_2$'ye her zaman en az %10. Bu, benzetimin ilerlemesini güvenceye alır ama yoğun saatte üst kuyrukların payını azaltır.\n\n**4. Sabit atamalı çok düzeyli kuyrukla karşılaştırma.** Sabit düzende iş girişte bir kuyruğa atanır ve orada kalır. Yönetimi basittir ve kuyruk değiştirme yükü yoktur, ama işin türünü önceden bilmek gerekir; burada bu bilgi yoktur. Yanlış atanan bir benzetim etkileşimli kuyruğu tıkar. Geri beslemeli kuyruk yanlış başlangıcı düzeltir; bedeli, ayarlanacak parametrelerin çokluğudur."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Beş parametre de belirlenmiş: kuyruk sayısı, algoritmalar, yükselme, inme, giriş kuyruğu",
+          "puan": 8
+        },
+        {
+          "id": "o2",
+          "metin": "Dilim seçimleri patlama süreleri ve geçiş yüküyle gerekçelendirilmiş",
+          "puan": 6
+        },
+        {
+          "id": "o3",
+          "metin": "Üç iş türünün izlediği yol tasarımla tutarlı anlatılmış",
+          "puan": 6
+        },
+        {
+          "id": "o4",
+          "metin": "Açlık riski gösterilmiş ve çalışır bir çözüm verilmiş",
+          "puan": 6
+        },
+        {
+          "id": "o5",
+          "metin": "Sabit atamalı kuyrukla farkı, tür bilgisinin yokluğuna bağlanarak açıklanmış",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Bir program, dilimi bitmeden hemen önce kısa bir I/O yaparak hep üst kuyrukta kalabilir mi? Nasıl önlersin?",
+          "yon": "Yalnızca dilimi doldurmaya bakan kural kandırılabilir. Kuyrukta kullanılan toplam CPU süresini saymak bunu engeller. Bu nokta slaytların ötesinde bir çıkarımdır."
+        },
+        {
+          "soru": "Sunucu dört işlemcili olsa kuyrukları ortak mı tutardın, işlemci başına mı?",
+          "yon": "Ortak kuyruk yükü kendiliğinden dengeler; ayrı kuyruk işlemci yakınlığını korur ama yük dengeleme ister."
+        },
+        {
+          "soru": "Seçtiğin parametrelerin iyi olduğunu nasıl kanıtlardın?",
+          "yon": "Sunucudan alınan iz kaydıyla benzetim, ardından sınırlı bir gerçek deneme. Tek bir iş listesiyle deterministik modelleme yetmez."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "6.24-6.27",
+        "sayfa": "344-347"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u06-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "eleştir",
+      "mufredatKonusu": "En Kısa İş Önce Çizelgeleme",
+      "puan": 20,
+      "sureDk": 20,
+      "soru": "Etkileşimli bir sunucunun yöneticisine şu öneri sunuluyor:\n\n> \"SJF en düşük ortalama bekleme süresini verdiği kanıtlanmış algoritmadır. Bu yüzden round-robin yerine nonpreemptive SJF'ye geçelim. Sonraki CPU süresini $\\alpha = 1$ alarak tahmin edelim, böylece tahmin hep güncel kalır. Dünkü proses listesiyle hesapladık, ortalama bekleme yarıya indi. SJF en iyi olduğu için hiçbir proses de aç kalmaz.\"\n\nÖneriyi eleştiriniz. Hangi iddialar doğru, hangileri eksik veya yanlıştır? Her biri için gerekçe gösteriniz ve sonunda kendi önerinizi yazınız.",
+      "ornekCevap": [
+        {
+          "metin": "**Doğru olan.** SJF, hazır bekleyen belirli bir proses kümesi için ortalama beklemeyi en aza indirir. Dünkü listede iyi sonuç vermesi şaşırtıcı değildir.\n\n**İddia 1: En düşük ortalama bekleme, etkileşimli sunucu için yeterli gerekçedir.** Eksik. Kullanıcının hissettiği ölçüt yanıt süresidir. Nonpreemptive SJF'de uzun bir proses CPU'yu aldıysa sonradan gelen kısa istek onun bitmesini bekler. Round-robin'in ortalama tamamlanma süresi genellikle daha uzundur ama her prosese düzenli sıra verdiği için yanıtı daha iyidir. Üstelik en iyi olma özelliği sürelerin bilinmesine dayanır; burada süreler tahmindir.\n\n**İddia 2: $\\alpha = 1$ tahmini güncel tutar.** Yanıltıcı. $\\alpha = 1$ olunca $\\tau_{n+1} = t_n$ olur, bütün geçmiş atılır. Genellikle 4 ms süren bir prosesin tek bir 60 ms'lik patlaması, sonraki tahmini 60 ms yapar ve kısa iş arkaya düşer. $\\alpha$'yı 0,5 dolayında tutmak hem yeniliği hem geçmişi hesaba katar.\n\n**İddia 3: Dünkü listeyle yapılan hesap yeterli kanıttır.** Yanlış. Bu bir deterministik modellemedir; sonucu yalnızca o girdi için geçerlidir. Ayrıca hesapta gerçek süreler kullanıldıysa tahmin hatası hiç görülmemiştir. Farklı günlerin iz kayıtlarıyla benzetim yapılmalı, yanıt süresi de ölçülmelidir.\n\n**İddia 4: SJF en iyi olduğu için açlık olmaz.** Yanlış. SJF, önceliğin tahmini sürenin tersi olduğu bir öncelikli çizelgelemedir. Kısa işler gelmeyi sürdürürse uzun iş süresiz bekleyebilir. Ortalamanın düşük olması, tek tek proseslere güvence vermez.\n\n**Öneri.** Round-robin'de kalıp dilimi CPU patlamalarının çoğunu kapsayacak biçimde ayarlamak ya da çok düzeyli geri beslemeli kuyruğa geçmek. İkincisi süre tahmini istemeden kısa işleri öne alır; yaşlandırma eklenince açlık da önlenir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Bekleme ile yanıt süresi ayrılmış, nonpreemptive olmanın etkisi gösterilmiş",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "$\\alpha = 1$ seçiminin geçmişi yok saydığı bir örnek veya formülle açıklanmış",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Tek listeyle yapılan modellemenin sınırı belirtilmiş, daha iyi bir yöntem önerilmiş",
+          "puan": 4
+        },
+        {
+          "id": "o4",
+          "metin": "Açlık iddiası çürütülmüş, SJF'nin öncelikli çizelgeleme olduğu görülmüş",
+          "puan": 4
+        },
+        {
+          "id": "o5",
+          "metin": "SJF'nin ortalama bekleme iddiasının hangi koşulda doğru olduğu belirtilmiş ve gerekçeli bir karşı öneri verilmiş",
+          "puan": 2
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Öneri preemptive SJF (SRTF) olsaydı hangi eleştirilerin değişirdi?",
+          "yon": "Kısa istek artık uzun işi beklemez, yanıt eleştirisi zayıflar. Tahmin, açlık ve kanıt eleştirileri aynen kalır."
+        },
+        {
+          "soru": "SJF'nin ortalama beklemeyi neden en aza indirdiğini sezgisel olarak gösterebilir misin?",
+          "yon": "Yan yana iki işte kısa olanı öne almak, kısanın beklemesini uzunun artışından daha çok azaltır."
+        },
+        {
+          "soru": "Hangi sistemde bu öneriyi desteklerdin?",
+          "yon": "Sürelerin iyi bilindiği, kimsenin ekran başında beklemediği toplu iş sistemlerinde."
+        }
+      ],
+      "kaynakYeri": {
+        "bolum": "6.12-6.21, 6.61-6.62",
+        "sayfa": "331-341, 381-382"
+      }
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+  "id": "blg-isl-silb9-u04-t01",
+  "tur": "test",
+  "baslik": "İplikler - Test 1",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u04",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u04-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "İpliklerin Avantajları",
+      "soru": "Aynı prosesin iki ipliği (thread) aynı anda aynı işlevi çalıştırıyor. İşlevin yerel değişkenleri neden birbirine karışmaz?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her ipliğin adres alanı ayrıdır.",
+          "aciklama": "Ayrı adres alanı proseslerin özelliğidir; iplikler aynı alanı paylaşır."
+        },
+        {
+          "id": "b",
+          "metin": "Her ipliğin veri bölümü ve öbeği ayrıdır.",
+          "aciklama": "Veri bölümü ile öbek, prosesin bütün iplikleri arasında ortaktır."
+        },
+        {
+          "id": "c",
+          "metin": "Her iplik, kod bölümünün ayrı bir kopyasını çalıştırır.",
+          "aciklama": "Kod da ortaktır; değişkenleri ayıran kod değildir."
+        },
+        {
+          "id": "d",
+          "metin": "Her ipliğin kendi yığını ve kendi register'ları vardır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Derleyici, yerel değişkenlere her iplik için ayrı bir ad verir.",
+          "aciklama": "Derlenen kod tektir ve ortaktır; ayrım, çalışırken kullanılan yığından gelir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "İplikler prosesin kodunu, verisini ve açık dosyalarını paylaşır. Çağrılan işlevin yerel değişkenleri ise yığında durur ve her ipliğin yığını ayrıdır. Global bir değişken kullanılsaydı iki iplik aynı değeri görürdü.",
+      "kaynakYeri": {
+        "bolum": "4.10",
+        "sayfa": "208"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "analiz",
+      "mufredatKonusu": "İpliklerin Avantajları",
+      "soru": "Bir anda yalnızca bir iplik yürütebilen, tek çekirdekli bir bilgisayarda çalışan program çok iplikli (multithreaded) yazılıyor. Aşağıdaki yararlardan hangisi bu bilgisayarda **elde edilemez**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İşler arasında proses değiştirmekten daha ucuza geçmek",
+          "aciklama": "İplik geçişinin düşük yükü tek çekirdekte de geçerlidir."
+        },
+        {
+          "id": "b",
+          "metin": "Bir iplik I/O beklerken arayüzü yanıt verir tutmak",
+          "aciklama": "Bir iplik beklerken öteki çalışabilir; bunun için tek çekirdek yeter."
+        },
+        {
+          "id": "c",
+          "metin": "Yeni bir işi proses oluşturmadan daha ucuza başlatmak",
+          "aciklama": "İplik oluşturmanın ucuzluğu çekirdek sayısına bağlı değildir."
+        },
+        {
+          "id": "d",
+          "metin": "İşlerin aynı veriye ek bir iletişim yolu kurmadan ulaşması",
+          "aciklama": "Paylaşım, ipliklerin aynı adres alanında olmasından gelir."
+        },
+        {
+          "id": "e",
+          "metin": "Bir hesabın parçalarını aynı anda çalıştırıp süreyi kısaltmak",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Tek çekirdekte bir anda bir iplik çalışır; iplikler sırayla ilerler. Bu nedenle salt hesap yapan bir iş bölünerek kısaltılamaz. Ölçeklenebilirlik için birden çok işlemci veya çekirdek gerekir; öteki üç yarar tek çekirdekte de sağlanır.",
+      "kaynakYeri": {
+        "bolum": "4.5, 4.9",
+        "sayfa": "201, 207"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "Dört iplik iki sistemde çalıştırılıyor. A sisteminde bir, B sisteminde dört çekirdek var ve iplikler hiç beklemiyor. Hangi yorum doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "A'da yalnızca eşzamanlılık, B'de ayrıca paralellik vardır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "A'da da B'de de paralellik vardır; B yalnızca daha hızlıdır.",
+          "aciklama": "A bir anda yalnızca bir iplik çalıştırır."
+        },
+        {
+          "id": "c",
+          "metin": "A'da eşzamanlılık yoktur, çünkü iplikler sırayla çalışır.",
+          "aciklama": "Eşzamanlılık, işlerin aralıklı olarak ilerlemesiyle de sağlanır."
+        },
+        {
+          "id": "d",
+          "metin": "A'da da B'de de yalnızca eşzamanlılık vardır.",
+          "aciklama": "B'de dört iplik gerçekten aynı anda çalışabilir."
+        },
+        {
+          "id": "e",
+          "metin": "A'da yalnızca paralellik, B'de ayrıca eşzamanlılık vardır.",
+          "aciklama": "İki kavram yer değiştirmiştir: paralellik aynı anda yürütmeyi gerektirir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Eşzamanlılık (concurrency), birden çok işin belli bir süre içinde ilerlemesidir; çizelgeleyici bunu tek çekirdekte sırayla çalıştırarak sağlar. Paralellik (parallelism), işlerin aynı anda yürütülmesidir ve birden çok çekirdek ister.",
+      "kaynakYeri": {
+        "bolum": "4.6, 4.9",
+        "sayfa": "203, 207"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Çoğa Bir Model (Many-to-One)",
+      "soru": "Bir kütüphane, prosesin bütün kullanıcı ipliklerini **tek** bir çekirdek ipliğine eşliyor. İpliklerden biri disk okuması için engelleyici bir sistem çağrısı yapıyor. Öteki ipliklere ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ötekiler de durur, çünkü ortak çekirdek ipliği beklemektedir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca aynı dosyayı kullananlar bekler, ötekiler sürer.",
+          "aciklama": "Bekleme dosyaya değil, ortak çekirdek ipliğine bağlıdır."
+        },
+        {
+          "id": "c",
+          "metin": "Ötekiler sonlandırılır, çünkü proses engellenmiştir.",
+          "aciklama": "Engellenen proses sonlanmaz, I/O bitince sürer."
+        },
+        {
+          "id": "d",
+          "metin": "Hazır olan biri çalışır, çünkü çekirdek onları ayrı çizelgeler.",
+          "aciklama": "Çekirdek kullanıcı ipliklerini görmez; tek bir çekirdek ipliği görür."
+        },
+        {
+          "id": "e",
+          "metin": "Hazır olan biri çalışır, çünkü kütüphane geçiş yapar.",
+          "aciklama": "Kütüphane de aynı çekirdek ipliğinde çalışır; o beklerken geçiş yapamaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Çoğa bir modelde çekirdek, prosesi tek iplikli gibi görür. O tek çekirdek ipliği beklemeye geçince onun üzerinde çalışan bütün kullanıcı iplikleri durur. Aynı nedenle iplikler birden çok çekirdekte paralel de çalışamaz.",
+      "kaynakYeri": {
+        "bolum": "4.14",
+        "sayfa": "213"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "İki program veriliyor. **I:** Bir görüntü dört parçaya bölünüyor, dört iplik kendi parçasına aynı bulanıklaştırma işlemini uyguluyor. **II:** Bir iplik sesi, biri görüntüyü çözüyor, biri altyazıyı hazırlıyor. Kullanılan paralellik türleri nelerdir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I veri paralelliği, II boru hattı",
+          "aciklama": "II'de işler birbirinin çıktısını almıyor; ayrı işlemler yan yana yürüyor."
+        },
+        {
+          "id": "b",
+          "metin": "I veri paralelliği, II veri paralelliği",
+          "aciklama": "II'de her iplik farklı bir işlem yapıyor."
+        },
+        {
+          "id": "c",
+          "metin": "I veri paralelliği, II görev paralelliği",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "I görev paralelliği, II görev paralelliği",
+          "aciklama": "I'de bütün iplikler aynı işlemi yapıyor."
+        },
+        {
+          "id": "e",
+          "metin": "I görev paralelliği, II veri paralelliği",
+          "aciklama": "Tanımlar ters çevrilmiştir: aynı işlem farklı veriye uygulanıyorsa veri paralelliğidir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Veri paralelliğinde veri bölünür, işlem aynıdır. Görev paralelliğinde ise iplikler farklı işlemler yapar. Gerçek programlar ikisini birlikte kullanabilir; örneğin görüntü çözme işi de kendi içinde parçalara bölünebilir.",
+      "kaynakYeri": {
+        "bolum": "4.7",
+        "sayfa": "205"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "Bir programın tek çekirdekte 100 s süren çalışmasının %20'si seri, kalanı kusursuz bölünebilir. Sekiz çekirdekte Amdahl yasasına göre çalışma süresi ve hızlanma ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "82,5 s; 1,21 kat",
+          "aciklama": "Seri ve paralel payları ters kullanır."
+        },
+        {
+          "id": "b",
+          "metin": "20 s; 5 kat",
+          "aciklama": "Sonsuz çekirdekteki sınırdır; paralel bölüm hâlâ zaman alır."
+        },
+        {
+          "id": "c",
+          "metin": "30 s; 3,33 kat",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "10 s; 10 kat",
+          "aciklama": "Seri bölümü unutur, paralel 80 s'yi 8'e böler."
+        },
+        {
+          "id": "e",
+          "metin": "12,5 s; 8 kat",
+          "aciklama": "Seri bölümü yok sayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Seri bölüm 20 s sürer, paralel bölüm $80 / 8 = 10$ s'ye iner; toplam 30 s'dir. Hızlanma $100 / 30 \\approx 3{,}33$ olur. Çekirdek sayısı sekiz katına çıksa da kazanç bunun yarısının altında kalır.",
+      "kaynakYeri": {
+        "bolum": "4.11",
+        "sayfa": "209"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "Bir program tek çekirdeğe göre dört çekirdekte **2 kat** hızlanıyor. Amdahl yasasına uyduğu varsayılırsa çekirdek sayısı sınırsız artırıldığında ulaşılabilecek en büyük hızlanma nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "6 kat",
+          "aciklama": "Seri payı 1/6 alır; o durumda dört çekirdek yaklaşık 2,67 kat hızlanma verirdi."
+        },
+        {
+          "id": "b",
+          "metin": "8 kat",
+          "aciklama": "Ölçülen 2 katı dört çekirdekle çarpar; seri bölümün koyduğu sınırı hesaba katmaz."
+        },
+        {
+          "id": "c",
+          "metin": "3 kat",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "2 kat",
+          "aciklama": "Dört çekirdekte sınıra ulaşıldığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "4 kat",
+          "aciklama": "Paralel payı %75 sanır; o durumda dört çekirdek 2,29 kat hızlanma verirdi."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "$1 / (S + (1 - S)/4) = 2$ eşitliğinden $S + 0{,}25 - 0{,}25S = 0{,}5$ ve $S = 1/3$ bulunur. Çekirdek sayısı sonsuza giderken hızlanma $1/S = 3$'e yaklaşır. Dört çekirdekten sonra eklenenlerin hepsi hızı en çok bir buçuk katına çıkarır.",
+      "kaynakYeri": {
+        "bolum": "4.11",
+        "sayfa": "209"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Aşağıdaki programda çağrıların hepsi başarılıdır. Ne yazılır?\n\n```c\nint g = 1;\nvoid *f(void *p) {\n  int y = 10;\n  y += *(int *)p;\n  g += y;\n  return NULL;\n}\nint main(void) {\n  int a = 2, b = 5, y = 0;\n  pthread_t t;\n  pthread_create(&t, NULL, f, &a);\n  pthread_join(t, NULL);\n  pthread_create(&t, NULL, f, &b);\n  pthread_join(t, NULL);\n  printf(\"%d %d\", g, y);\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "30 0",
+          "aciklama": "`y` değerinin ilk iplikten ikinciye taşındığını varsayar; yerel `y` her çağrıda yeniden oluşur."
+        },
+        {
+          "id": "b",
+          "metin": "16 0",
+          "aciklama": "İkinci iplikte `g` değerinin yeniden 1'den başladığını varsayar."
+        },
+        {
+          "id": "c",
+          "metin": "28 15",
+          "aciklama": "`main` içindeki `y` ile `f` içindeki `y` ayrı değişkenlerdir."
+        },
+        {
+          "id": "d",
+          "metin": "1 0",
+          "aciklama": "`g` değişkeninin kopyalandığını varsayar; bu `fork()` için geçerlidir."
+        },
+        {
+          "id": "e",
+          "metin": "28 0",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Global `g` ortaktır: ilk iplik $1 + 12 = 13$, ikinci iplik $13 + 15 = 28$ yapar. `y` her ipliğin kendi yığınındadır, `main` içindeki `y` değişmez. `pthread_join()` ikinci ipliği birincinin bitmesinden sonra başlattığı için sonuç kesindir.",
+      "kaynakYeri": {
+        "bolum": "4.10, 4.20-4.21",
+        "sayfa": "208, 220-221"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Global `sum` başlangıçta 0'dır. İplik `runner`, `sum` içinde 1'den 100'e kadar olan sayıları topluyor. Programcı \"iplik zaten hemen başlıyor\" diyerek `pthread_join()` satırını siliyor:\n\n```c\npthread_create(&tid, NULL, runner, NULL);\nprintf(\"%d\", sum);\nreturn 0;\n```\n\nBu programın çıktısı için ne söylenebilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her zaman 0 olur, çünkü `main` ipliğin değiştirdiği değeri göremez.",
+          "aciklama": "`sum` globaldir ve ortaktır; değer görülebilir, ama ne zaman hazır olacağı belirsizdir."
+        },
+        {
+          "id": "b",
+          "metin": "0, 5050 veya bir ara değer olabilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Her zaman 5050 olur, çünkü oluşturma çağrısı ipliğin bitmesini bekler.",
+          "aciklama": "`pthread_create()` ipliği başlatıp hemen dönebilir; bekleyen çağrı `pthread_join()` işlevidir."
+        },
+        {
+          "id": "d",
+          "metin": "Her zaman 5050 olur, ancak program daha geç sonlanır.",
+          "aciklama": "`main` dönünce proses sonlanır; ipliğin bitmesi beklenmez."
+        },
+        {
+          "id": "e",
+          "metin": "Hiçbir şey yazılmaz, çünkü birleştirilmeyen iplik programı durdurur.",
+          "aciklama": "`main` beklemeden sürer ve yazdırır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`pthread_create()` yeni bir iplik oluşturur, sırayı çizelgeleyici belirler. `main` yazdırdığında iplik hiç başlamamış, yarıda ya da bitmiş olabilir. `pthread_join()` ipliğin bitmesini bekleyerek bu belirsizliği kaldırır.",
+      "kaynakYeri": {
+        "bolum": "4.20-4.22",
+        "sayfa": "220-222"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Dört çekirdekli bir sunucuda her istek 3,6 ms CPU işi gerektiriyor. Her istek için yeni iplik oluşturup silmek 0,4 ms, işi hazır bir iplik havuzuna (thread pool) vermek 0,02 ms ek CPU süresi alıyor. Çekirdekler hep dolu ve iş kusursuz dağılıyor. Havuz, saniyede işlenen istek sayısını yaklaşık yüzde kaç artırır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "42",
+          "aciklama": "Kazancı dört çekirdekle çarpar; çekirdek sayısı iki düzende de aynıdır."
+        },
+        {
+          "id": "b",
+          "metin": "10,5",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "11,1",
+          "aciklama": "Havuza verme süresini sıfır sayar: 4,0 / 3,6."
+        },
+        {
+          "id": "d",
+          "metin": "95",
+          "aciklama": "Yalnızca oluşturma maliyetindeki azalmayı verir, asıl işi unutur."
+        },
+        {
+          "id": "e",
+          "metin": "9,5",
+          "aciklama": "Süredeki azalmayı verir: 0,38 / 4,0. İstek sayısındaki artış 4,0 / 3,62 oranından bulunur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Her istekte iplik oluşturunca saniyede $4 / 0{,}004 = 1.000$, havuzla $4 / 0{,}00362 \\approx 1.105$ istek işlenir. Artış yaklaşık %10,5'tir. İş kısaldıkça oluşturma maliyetinin payı, dolayısıyla havuzun kazancı büyür. Havuz ayrıca iplik sayısını sınırlar.",
+      "kaynakYeri": {
+        "bolum": "4.31",
+        "sayfa": "231"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "OpenMP'de `#pragma omp parallel for`, izleyen döngünün adımlarını ipliklere dağıtır. `a`, `b` ve `c` bellekte örtüşmeyen ayrı dizilerdir. Bu yönerge aşağıdaki döngülerin hangisinde **yanlış** sonuca yol açabilir ve neden?\n\n```c\n/* I  */ for (i = 1; i < N; i++) c[i] = a[i] + b[i];\n/* II */ for (i = 1; i < N; i++) a[i] = a[i-1] + b[i];\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I; `c` dizisi iplikler arasında ortaktır.",
+          "aciklama": "Dizi ortaktır, ama her adım başka bir elemana yazar."
+        },
+        {
+          "id": "b",
+          "metin": "II; iki iplik aynı `a[i]` elemanına yazıyor.",
+          "aciklama": "Her elemana yalnızca bir adım yazar; sorun, okunan önceki elemandır."
+        },
+        {
+          "id": "c",
+          "metin": "I ve II; döngüler paralel çalıştırılamaz.",
+          "aciklama": "I'de adımlar birbirinden bağımsızdır ve dağıtılabilir."
+        },
+        {
+          "id": "d",
+          "metin": "I; iki dizi birden okunduğu için iplikler çakışır.",
+          "aciklama": "Aynı veriyi yalnızca okumak çakışma yaratmaz."
+        },
+        {
+          "id": "e",
+          "metin": "II; bir adım, önceki adımın sonucunu kullanıyor.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Bu, çok çekirdekli programlamadaki veri bağımlılığı sorunudur. II'de `a[i]`, `a[i-1]` hesaplanmadan doğru bulunamaz; dağıtılan adımlar eski değeri okuyabilir. Yönerge bağımlılığı kendisi çözmez, döngünün uygun olduğunu programcı bilmelidir. Örnek, slayttaki kavramdan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "4.6, 4.32",
+        "sayfa": "203, 232"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "Toplam 600 ms süren bir hesap dört ipliğe bölünüyor ve dört çekirdekte aynı anda başlatılıyor. Parçalar 100, 100, 100 ve 300 ms sürüyor. İpliklerin hepsi bitmeden sonuç kullanılamıyor. Hızlanma nedir ve eşit bölünse ne olurdu?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2 kat; eşit bölünseydi 4 kat",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "4 kat; eşit bölünse de değişmezdi",
+          "aciklama": "Süreyi en uzun parça belirler; toplam iş 4'e bölünemez."
+        },
+        {
+          "id": "c",
+          "metin": "3 kat; eşit bölünseydi 4 kat",
+          "aciklama": "En kısa ve en uzun parçanın ortalamasını (200 ms) esas alır; sonuç için en uzun parça beklenir."
+        },
+        {
+          "id": "d",
+          "metin": "6 kat; eşit bölünseydi 4 kat",
+          "aciklama": "En kısa parçayı esas alır; sonuç için en uzun parça beklenir."
+        },
+        {
+          "id": "e",
+          "metin": "2 kat; eşit bölünse de değişmezdi",
+          "aciklama": "Eşit parçalar 150 ms sürer ve $600 / 150 = 4$ kat hızlanma verir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Sonuç, en uzun parça bitince, 300 ms'de hazır olur: $600 / 300 = 2$. Eşit bölünürse her parça 150 ms sürer ve hızlanma 4 olur. Dengesiz bölünmede üç çekirdek 200 ms boş kalır; bu yüzden işi bölerken denge aranır.",
+      "kaynakYeri": {
+        "bolum": "4.6",
+        "sayfa": "203"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "İpliklerin Avantajları",
+      "soru": "Bir uygulama, dışarıdan yazılmış ve **güvenilmeyen** eklentileri çalıştıracaktır. Eklentinin bellek hatası uygulamanın verisini bozmamalıdır. Geliştirici \"iplik daha ucuz\" diyerek eklentiyi ayrı bir iplikte çalıştırmak istiyor. En doğru değerlendirme hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Doğrudur; bire bir modelde çekirdek iplikleri birbirinden korur.",
+          "aciklama": "Çekirdek iplikleri ayrı çizelgeler, belleklerini ayırmaz."
+        },
+        {
+          "id": "b",
+          "metin": "Yanlıştır; iki iplik aynı anda aynı belleğe erişemez.",
+          "aciklama": "İplikler aynı belleğe erişebilir; tehlike de buradan doğar."
+        },
+        {
+          "id": "c",
+          "metin": "Doğrudur; her ipliğin yığını ayrı olduğu için veri korunur.",
+          "aciklama": "Yığınlar aynı adres alanındadır; hatalı bir işaretçi hepsine ulaşabilir."
+        },
+        {
+          "id": "d",
+          "metin": "Yanlıştır; iplik oluşturmak proses oluşturmaktan pahalıdır.",
+          "aciklama": "İplik oluşturmak daha ucuzdur; sorun maliyet değil yalıtımdır."
+        },
+        {
+          "id": "e",
+          "metin": "Yanlıştır; iplik aynı adres alanındadır, ayrı proses gerekir.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Kaynak paylaşımı ipliğin yararıdır, ama aynı zamanda yalıtım olmaması demektir. Ayrı proses daha pahalıdır ve iletişim ister; buna karşılık adres alanı korunur. Seçim, paylaşımın mı yalıtımın mı önemli olduğuna bağlıdır. Yalıtım sonucu, slayttaki paylaşım bilgisinden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "4.5, 4.10",
+        "sayfa": "201, 208"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Kullanıcı Uzayında Gerçekleme",
+      "soru": "Bir program çok sayıda iplik arasında çok sık geçiş yapıyor. İplikler hiç engelleyici çağrı yapmıyor ve bilgisayar tek çekirdekli. İplikleri yalnızca kullanıcı alanındaki bir kütüphanenin yönetmesi neden daha hızlı olabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdek, kütüphanedeki ipliklere daha uzun zaman dilimi verir.",
+          "aciklama": "Çekirdek bu iplikleri görmez; yalnızca prosesi çizelgeler."
+        },
+        {
+          "id": "b",
+          "metin": "Kütüphane, geçişleri çekirdeğe toplu bir sistem çağrısıyla bildirir.",
+          "aciklama": "Çekirdek bu iplikleri görmez; geçişler ona bildirilmez."
+        },
+        {
+          "id": "c",
+          "metin": "İplikler geçişte register'larını kaydetmek zorunda kalmaz.",
+          "aciklama": "Her ipliğin register değerleri kaydedilmeli ve geri yüklenmelidir."
+        },
+        {
+          "id": "d",
+          "metin": "Geçişler çekirdeğe girmeden, bir işlev çağrısı gibi yapılır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Kütüphane, ipliklerin yığınlarını tek yığında birleştirir.",
+          "aciklama": "Her ipliğin ayrı yığını olmalıdır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Kullanıcı düzeyindeki ipliklerin yönetimini kütüphane yapar; geçiş için sistem çağrısı ve mod değişimi gerekmez. Soruda engelleme ve ikinci çekirdek bulunmadığı için bu modelin iki büyük zayıflığı ortaya çıkmaz. Hız gerekçesi, slayttaki yönetim biçiminden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "4.12, 4.14, 4.18",
+        "sayfa": "210, 213, 217"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "görsel yorumlama",
+      "mufredatKonusu": "Çoğa Çok Model (Many-to-Many)",
+      "soru": "Şekildeki proseste altı kullanıcı ipliği üç çekirdek ipliği üzerinde çalışıyor; herhangi bir kullanıcı ipliği herhangi bir çekirdek ipliğini kullanabiliyor. Bilgisayarda sekiz çekirdek var ve başka proses yok. Bütün iplikler çalışmaya hazırken en çok kaçı aynı anda çalışır? Çalışanlardan biri engelleyici I/O yaparsa ve yeni çekirdek ipliği oluşturulmazsa kaçı çalışmayı sürdürebilir?",
+      "gorsel": {
+        "dosya": "gorsel/s015-esleme.svg",
+        "alt": "Altı kullanıcı ipliği (a-f) ortak bir noktada birleşiyor ve oradan üç çekirdek ipliğine (1, 2, 3) bağlanıyor."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3; sonra 0",
+          "aciklama": "Bir ipliğin engellenmesi yalnızca çoğa bir modelde hepsini durdurur."
+        },
+        {
+          "id": "b",
+          "metin": "3; sonra 2",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "3; sonra 3",
+          "aciklama": "Bekleyen kullanıcı ipliği, üzerinde çalıştığı çekirdek ipliğini de bekletir."
+        },
+        {
+          "id": "d",
+          "metin": "6; sonra 0",
+          "aciklama": "Başta üç çekirdek ipliği sınırını görmez, sonra da çoğa bir modeldeki gibi hepsinin durduğunu varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "6; sonra 5",
+          "aciklama": "Her kullanıcı ipliğinin kendi çekirdek ipliği olduğunu varsayar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Çekirdek yalnızca çekirdek ipliklerini çizelgeler; bu yüzden aynı anda en çok üç iplik çalışır ve sekiz çekirdeğin beşi boş kalır. Biri engellenince geriye iki çekirdek ipliği kalır. Sistem yeni bir çekirdek ipliği oluşturabilseydi sayı yeniden üçe çıkardı.",
+      "kaynakYeri": {
+        "bolum": "4.16, 4.42",
+        "sayfa": "215, 242"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Bire Bir Model (One-to-One)",
+      "soru": "Bir sunucu, bire bir modelde her bağlantı için bir kullanıcı ipliği açıyor. Bağlantı sayısı 100'den 50.000'e çıkınca, bağlantıların çoğu boşta beklediği hâlde sistem yavaşlıyor. En olası neden ve uygun çözüm hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her iplik çekirdek ipliği doğurur; istekler sınırlı bir havuza verilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "İplikler paralel çalışamaz; her bağlantıya ayrı proses açılır.",
+          "aciklama": "Bire bir modelde paralellik vardır; proses açmak yükü daha da artırır."
+        },
+        {
+          "id": "c",
+          "metin": "İplikler belleği paylaşamaz; bağlantılar ortak belleğe taşınır.",
+          "aciklama": "Bir prosesin iplikleri belleği zaten paylaşır."
+        },
+        {
+          "id": "d",
+          "metin": "Çekirdek iplikleri göremez; kullanıcı kütüphanesi kaldırılır.",
+          "aciklama": "Bire bir modelde çekirdek her ipliği görür."
+        },
+        {
+          "id": "e",
+          "metin": "Tek bir iplik beklediğinde hepsi durur; çoğa bir modele geçilir.",
+          "aciklama": "Hepsinin durması çoğa bir modelin sorunudur; bire bir modelde görülmez."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bire bir modelde kullanıcı ipliği oluşturmak çekirdek ipliği oluşturur ve bu ek yük getirir. Havuz, az sayıda ipliği çok sayıda iş arasında yeniden kullanır. Boşta bekleyen bağlantı havuzdan iplik tutmamalı; iplik, istek gelince verilmelidir.",
+      "kaynakYeri": {
+        "bolum": "4.15, 4.31",
+        "sayfa": "214, 231"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Çoğa Bir Model (Many-to-One)",
+      "soru": "Tek çekirdekli bir sistemde iki kullanıcı ipliği 0 anında hazırdır ve önce $T_1$ çalışır. $T_1$: 4 ms CPU, 6 ms **engelleyici** I/O, 2 ms CPU. $T_2$: 8 ms CPU. Çalışan iplik, bitene ya da engellenene kadar bırakılmıyor; geçiş süreleri ihmal ediliyor. İki ipliğin de bitme anı çoğa bir ve bire bir modellerde sırasıyla kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "14 ms ve 20 ms",
+          "aciklama": "İki modelin sonuçlarını yer değiştirir."
+        },
+        {
+          "id": "b",
+          "metin": "14 ms ve 14 ms",
+          "aciklama": "Çoğa bir modelde $T_1$ beklerken $T_2$'nin çalışabildiğini varsayar."
+        },
+        {
+          "id": "c",
+          "metin": "20 ms ve 12 ms",
+          "aciklama": "Bire bir modelde iki ipliğin aynı anda çalıştığını varsayar; tek çekirdek vardır."
+        },
+        {
+          "id": "d",
+          "metin": "20 ms ve 14 ms",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "20 ms ve 20 ms",
+          "aciklama": "Tek çekirdekte modelin sonucu değiştirmediğini varsayar."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Çoğa bir modelde $T_1$ beklerken bütün proses bekler: $4 + 6 + 2 + 8 = 20$ ms. Bire bir modelde çekirdek 4. ms'de $T_2$'ye geçer; $T_2$ 12'de biter, I/O'su 10'da tamamlanan $T_1$ 12-14 arasında çalışır. Kazanç paralellikten değil, bekleme süresinin değerlendirilmesinden gelir.",
+      "kaynakYeri": {
+        "bolum": "4.14-4.15",
+        "sayfa": "213-214"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Bütün çağrılar başarılıdır ve çıktılar yazıldığı anda görünür. Aşağıdaki program ne yazar?\n\n```c\nint x = 0;\nvoid *f(void *p) { x += 5; return NULL; }\nint main(void) {\n  pthread_t t;\n  if (fork() == 0) {\n    pthread_create(&t, NULL, f, NULL);\n    pthread_join(t, NULL);\n    printf(\"%d \", x);\n    exit(0);\n  }\n  wait(NULL);\n  printf(\"%d\", x);\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0 5",
+          "aciklama": "Paylaşımı ters kurar: iplik belleği paylaşır, çocuk proses paylaşmaz."
+        },
+        {
+          "id": "b",
+          "metin": "0 0",
+          "aciklama": "İpliğin de `fork()` gibi bir kopya üzerinde çalıştığını varsayar."
+        },
+        {
+          "id": "c",
+          "metin": "5 0",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "5 5",
+          "aciklama": "Çocuk prosesin değişikliğinin ebeveyne yansıdığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "5 10",
+          "aciklama": "Hem paylaşım hem de ebeveynde ikinci bir artırma olduğunu varsayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "`fork()` ayrı bir adres alanı oluşturur; çocuğun `x` değişkeni bir kopyadır. Çocuğun içinde oluşturulan iplik ise çocukla aynı alanı paylaştığı için onun `x` değerini 5 yapar. Ebeveynin `x` değeri 0 kalır. Program, iki oluşturma biçiminin farkını yan yana gösterir.",
+      "kaynakYeri": {
+        "bolum": "4.10, 4.20-4.21",
+        "sayfa": "208, 220-221"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Multicore Programlama",
+      "soru": "Bir hesabın $n$ iplikle, $n$ çekirdekte süresi ölçülerek şöyle modelleniyor: 10 ms seri bölüm, toplam 90 ms'lik kusursuz bölünen bölüm ve iplikleri eşgüdümlemek için $n$ ms ek süre. Aşağıdaki $n$ değerlerinden hangisi en kısa süreyi verir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "30",
+          "aciklama": "Paralel bölüm 3 ms'ye iner, eşgüdüm 30 ms tutar; toplam 43 ms olur."
+        },
+        {
+          "id": "b",
+          "metin": "10",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "2",
+          "aciklama": "Paralel bölüm hâlâ 45 ms sürer; toplam 57 ms olur."
+        },
+        {
+          "id": "d",
+          "metin": "90",
+          "aciklama": "Paralel bölümü 1 ms'ye indirir, ama eşgüdüm 90 ms tutar; toplam 101 ms olur."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "Eşgüdüm az, ama paralel bölüm 22,5 ms sürer; toplam 36,5 ms olur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Süre $10 + 90/n + n$ ms'dir; $n = 10$ için $10 + 9 + 10 = 29$ ms bulunur. Amdahl yasası yalnızca seri bölümü hesaba katar ve daha çok çekirdeğin hiç zararı olmadığını söyler. Eşgüdüm yükü de varsa belli bir noktadan sonra iplik eklemek yavaşlatır. Ek yük terimi slaytta yoktur, soruda verilmiştir.",
+      "kaynakYeri": {
+        "bolum": "4.6, 4.11",
+        "sayfa": "203, 209"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u04-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Hibrit Yapıda Gerçekleme",
+      "soru": "Çoğa çok modelde bir proses, 5 kullanıcı ipliğini 4 çekirdek ipliği üzerinde çalıştırıyor. Beş iplik de 0 anında 10 ms süren **ayrı** bir engelleyici okuma istiyor. Aygıtlar okumaları aynı anda yapabiliyor, CPU süreleri ihmal ediliyor. Çekirdek ipliği sayısı sabit kalırsa okumalar ne zaman biter? Çekirdek, \"bir ipliğin engelleniyor\" diye kütüphaneye haber verip (upcall) yeni bir çekirdek ipliği sağlarsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "20 ms; destek süreyi değiştirmez",
+          "aciklama": "Yeni çekirdek ipliği, beşinci okumanın beklemeden başlamasını sağlar."
+        },
+        {
+          "id": "b",
+          "metin": "12,5 ms; bu destekle 10 ms",
+          "aciklama": "Toplam süreyi dörde böler; bir okuma çekirdek iplikleri arasında bölünemez."
+        },
+        {
+          "id": "c",
+          "metin": "50 ms; bu destekle 20 ms",
+          "aciklama": "Okumaların tek tek yapıldığını varsayar; bu çoğa bir modelin davranışıdır."
+        },
+        {
+          "id": "d",
+          "metin": "20 ms; bu destekle 10 ms",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "10 ms; destek süreyi değiştirmez",
+          "aciklama": "Dört çekirdek ipliği beklerken beşinci isteği yapacak çekirdek ipliği yoktur."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Engelleyici her çağrı bir çekirdek ipliğini tutar. İlk dört okuma 0-10, beşincisi 10-20 ms arasında yapılır. Çizelgeleyici etkinleştirmesi (scheduler activation) engellenmeyi haber verince beşinci iplik için yeni bir çekirdek ipliği kullanılabilir ve hepsi 10 ms'de biter. Hesap, slayttaki tanımlardan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "4.16, 4.42",
+        "sayfa": "215, 242"
+      }
+    }
+  ]
+}

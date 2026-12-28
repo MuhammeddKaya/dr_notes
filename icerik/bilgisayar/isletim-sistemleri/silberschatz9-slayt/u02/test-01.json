@@ -1,0 +1,876 @@
+{
+  "id": "blg-isl-silb9-u02-t01",
+  "tur": "test",
+  "baslik": "İşletim Sistemi Yapıları - Test 1",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u02",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u02-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Kullanıcı ve İşletim Sistemi Arayüzleri",
+      "soru": "Bir komut kabuğu (shell), yazılan komutu yerleşik bir listede aramak yerine o adda bir program bulup çalıştırıyor. Bu sisteme `ozetle` adlı yeni bir komut eklemek için ne yapmak yeterlidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdeğe aynı adda bir sistem çağrısı eklemek",
+          "aciklama": "Yeni komut var olan sistem çağrılarını kullanabilir; çekirdek değişmez."
+        },
+        {
+          "id": "b",
+          "metin": "Bu adda bir programı kabuğun aradığı yere koymak",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Kabuğu yeni komutla birlikte baştan başlatmak",
+          "aciklama": "Program çalıştırılacağı anda arandığından kabuğu yeniden başlatmak gerekmez."
+        },
+        {
+          "id": "d",
+          "metin": "Komutun adını sistem çağrısı tablosuna yazmak",
+          "aciklama": "Tablo çağrı numaralarını hizmetlere bağlar, komut adlarını tutmaz."
+        },
+        {
+          "id": "e",
+          "metin": "Kabuğun kaynak koduna komutu ekleyip derlemek",
+          "aciklama": "Komutlar kabuğun içinde yerleşik olsaydı gerekirdi."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Komutlar yalnızca program adıysa kabuk o programı bulup çalıştırır. Yeni özellik, kabuğa veya çekirdeğe dokunmadan yeni bir program eklenerek kazanılır. Komutların kabuğun içinde olduğu düzende ise her yeni komut kabuğu değiştirmeyi gerektirir.",
+      "kaynakYeri": {
+        "bolum": "2.8",
+        "sayfa": "68"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Kullanıcı ve İşletim Sistemi Arayüzleri",
+      "soru": "Bir dosya, masaüstünde simgesi çöp kutusuna sürüklenmeden doğrudan \"kalıcı sil\" düğmesiyle; bir başkası da komut satırında bir silme komutuyla siliniyor. Çekirdek açısından iki yol arasındaki ilişki nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Grafik arayüz çekirdeğe, komut satırı donanıma başvurur.",
+          "aciklama": "Kullanıcı düzeyindeki iki arayüz de donanıma doğrudan erişmez, çekirdekten hizmet ister."
+        },
+        {
+          "id": "b",
+          "metin": "Her arayüzün silme işini yapan ayrı çekirdek kodu vardır.",
+          "aciklama": "Çekirdek isteğin hangi arayüzden geldiğine bakmadan aynı hizmeti verir."
+        },
+        {
+          "id": "c",
+          "metin": "Komut satırı çekirdekte çalıştığı için çağrı yapmaz.",
+          "aciklama": "Kabuk çoğu sistemde kullanıcı düzeyinde bir programdır; dosya silmek için çağrı yapar."
+        },
+        {
+          "id": "d",
+          "metin": "İkisi de sonunda dosya silme sistem çağrısına varır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Grafik arayüz için ayrı bir dosya sistemi kullanılır.",
+          "aciklama": "Arayüzler aynı dosya sisteminin üzerinde çalışır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Grafik arayüz ve komut satırı, kullanıcının isteğini alan farklı ön yüzlerdir. Dosyayı silen çekirdektir ve ona aynı sistem çağrısıyla ulaşılır. Bu yüzden bir işletim sistemi, çekirdeği değiştirmeden birden çok arayüz sunabilir.",
+      "kaynakYeri": {
+        "bolum": "2.7-2.10",
+        "sayfa": "67-70"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Kullanıcı ve İşletim Sistemi Arayüzleri",
+      "soru": "Bir yönetici, 200 sunucuda her gece aynı on adımı uygulatacak ve sonuçları bir dosyaya yazdıracaktır. En uygun arayüz seçimi ve gerekçesi hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Komut satırı; komutlar sistem çağrısı yapmadan çalışır.",
+          "aciklama": "Seçim uygundur ama gerekçe yanlıştır; komutlar da sistem çağrılarını kullanır."
+        },
+        {
+          "id": "b",
+          "metin": "Dokunmatik arayüz; aynı hareket bütün sunuculara gider.",
+          "aciklama": "Dokunmatik hareketler ekrandaki tek bir aygıtla etkileşim içindir."
+        },
+        {
+          "id": "c",
+          "metin": "Komut satırı; adımlar betiğe yazılıp kendiliğinden yinelenir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Grafik arayüz; her adım simgelerle daha hızlı uygulanır.",
+          "aciklama": "Tek kullanımda kolay olabilir, ancak 200 makinede her gece elle yinelemek gerekir."
+        },
+        {
+          "id": "e",
+          "metin": "Grafik arayüz; işlemler çekirdeğe uğramadan yürütülür.",
+          "aciklama": "Grafik arayüz de hizmetleri çekirdekten ister."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Yinelenen, kullanıcı gerektirmeyen işler için komutların bir dosyaya yazılıp topluca çalıştırılabilmesi önemlidir. Grafik arayüz ise keşfetmeyi ve tek seferlik işleri kolaylaştırır. Seçim, işin niteliğine göre yapılır.",
+      "kaynakYeri": {
+        "bolum": "2.4, 2.8, 2.10",
+        "sayfa": "64, 68, 70"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "varsayım değişimi",
+      "mufredatKonusu": "Sistem Çağrıları ve İşletim Sistemi Arasındaki İlişki",
+      "soru": "Bir işletim sisteminin yeni sürümünde sistem çağrılarının **numaraları** yeniden sıralanıyor; işlevleri ve parametreleri aynı kalıyor. Kütüphane kodunu içinde taşıyan, eski sürümde derlenmiş bir program yeniden derlenmeden çalıştırılırsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Program başlamaz, çünkü numaralar yalnızca kaynak kodda durur.",
+          "aciklama": "Numaralar derlenmiş kütüphane kodunun içindedir; program başlar ama yanlış istek yapar."
+        },
+        {
+          "id": "b",
+          "metin": "Program doğru çalışır, çünkü API'deki işlev adları değişmemiştir.",
+          "aciklama": "API aynı kaldığı için yeniden derlemek yeter; derlenmiş program ise eski numarayı içinde taşır."
+        },
+        {
+          "id": "c",
+          "metin": "Program doğru çalışır, çünkü tabloyu çalışırken kendisi okur.",
+          "aciklama": "Tablo çekirdektedir ve numaraya göre kullanılır; program ondan numara öğrenmez."
+        },
+        {
+          "id": "d",
+          "metin": "Program eski numaraları gönderir, çekirdek adlara bakıp düzeltir.",
+          "aciklama": "Çağrı çekirdeğe ad olarak değil numara olarak gelir; düzeltmeye yetecek bilgi yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "Program eski numaraları gönderir, çekirdek başka hizmetleri çalıştırır.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Sistem çağrısı arayüzü gelen numarayı tabloda sıra numarası olarak kullanır. Numara 3 artık başka bir hizmeti gösteriyorsa o hizmet çalışır. API kaynak kod düzeyinde, çağrı numaraları ise derlenmiş program düzeyinde uyumluluk sağlar. Sonuç, slayttaki numaralı tablo düzeninden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.16-2.17",
+        "sayfa": "76-77"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Sistem Çağrıları ve İşletim Sistemi Arasındaki İlişki",
+      "soru": "Yalnızca POSIX API işlevlerini kullanan bir C programı, komut kümesi farklı bir işlemcide çalışan ve POSIX destekleyen başka bir işletim sistemine taşınacaktır. Ne beklenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Program ancak bir sanal makine içinde çalışabilir.",
+          "aciklama": "POSIX desteği olan sistemde programı doğrudan derlemek yeterlidir."
+        },
+        {
+          "id": "b",
+          "metin": "Derlenmiş program değiştirilmeden kullanılabilir.",
+          "aciklama": "İşlemci ve çağrı düzeni farklıdır; makine kodu taşınamaz."
+        },
+        {
+          "id": "c",
+          "metin": "Sistem çağrısı numaraları elle değiştirilmelidir.",
+          "aciklama": "Numaralar programda değil, hedef sistemin kütüphanesinde yer alır."
+        },
+        {
+          "id": "d",
+          "metin": "Kaynak kod yeniden derlenerek kullanılabilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "İki çekirdeğin iç yapısı aynı değilse kullanılamaz.",
+          "aciklama": "API çekirdeğin iç yapısını gizler; aynı olması gerekmez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "API, programcının gördüğü işlevleri ve davranışlarını tanımlar. Hedef sistem aynı API'yi sunuyorsa program orada yeniden derlenir; gerçek sistem çağrılarına bağlamayı oradaki kütüphane yapar. Programların doğrudan sistem çağrısı yerine API kullanmasının önemli bir nedeni budur.",
+      "kaynakYeri": {
+        "bolum": "2.13, 2.16",
+        "sayfa": "73, 76"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Sistem Çağrıları ve İşletim Sistemi Arasındaki İlişki",
+      "soru": "Bir C programı, her biri 20 bayt olan 10.000 satırı kütüphane işlevi `printf()` ile bir dosyaya yazıyor. Kütüphane yazılanları 4.096 baytlık bir tamponda biriktiriyor; tampon dolunca ve program bitince `write()` sistem çağrısını yapıyor. Program kaç kez `write()` çağrısı yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "200.000",
+          "aciklama": "Her baytın ayrı bir sistem çağrısıyla yazıldığını varsayar."
+        },
+        {
+          "id": "b",
+          "metin": "48",
+          "aciklama": "Tamponda kalan ve program bitince yazılan son bölümü saymaz."
+        },
+        {
+          "id": "c",
+          "metin": "49",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "10.000",
+          "aciklama": "Her `printf()` çağrısının bir sistem çağrısına dönüştüğünü varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "1",
+          "aciklama": "Bütün çıktının program sonunda bir kerede yazıldığını varsayar; tampon arada dolar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Toplam çıktı $10.000 \\times 20 = 200.000$ bayttır. $200.000 / 4.096 \\approx 48{,}8$ olduğundan 48 dolu tampon ve bir artık bölüm yazılır: 49 çağrı. Kütüphane çağrısı ile sistem çağrısı aynı şey değildir; biri ötekini gerektiği zaman kullanır.",
+      "kaynakYeri": {
+        "bolum": "2.25",
+        "sayfa": "85"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Sistem Çağrısına Parametre Gönderme",
+      "soru": "Bir işlemcide sistem çağrısına parametre vermek için 6 register ayrılmıştır. 9 parametre isteyen yeni bir çağrı tasarlanıyor. Register sayısı değiştirilmeden uygulanabilecek yöntem hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Parametrelerin ilk 6'sını verip kalanını yok saymak",
+          "aciklama": "Çağrı 9 parametreye gerek duyar; eksik bilgiyle doğru çalışamaz."
+        },
+        {
+          "id": "b",
+          "metin": "Parametreleri 6 register'a sırayla iki kez yazmak",
+          "aciklama": "İkinci yazma ilk değerlerin üzerine yazar."
+        },
+        {
+          "id": "c",
+          "metin": "Parametreleri belleğe koyup adresini register'da vermek",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Parametreleri programdan çekirdeğin belleğine yazmak",
+          "aciklama": "Kullanıcı modundaki program çekirdek belleğine yazamaz."
+        },
+        {
+          "id": "e",
+          "metin": "Parametreleri sistem çağrısı numarasına eklemek",
+          "aciklama": "Numara yalnızca hangi hizmetin istendiğini gösterir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Register'lar en basit yöntemdir ama sayıları sınırlıdır. Parametreler bellekte bir blokta tutulup yalnızca bloğun adresi register'da verilirse sayı sınırı kalkar. Yığın (stack) kullanmak da aynı sınırı ortadan kaldırır.",
+      "kaynakYeri": {
+        "bolum": "2.18",
+        "sayfa": "78"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Sistem Çağrısına Parametre Gönderme",
+      "soru": "`read(dosya, adres, adet)` çağrısında veri, programın verdiği `adres`ten başlayarak belleğe yazılıyor. Çekirdek bu adresin programa ait olup olmadığını denetlemeseydi temel tehlike ne olurdu?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdek, okunacak dosyanın hangisi olduğunu belirleyemezdi.",
+          "aciklama": "Dosyayı ilk parametre gösterir; adresle ilgisi yoktur."
+        },
+        {
+          "id": "b",
+          "metin": "Program, dosyadan istediğinden daha çok baytı okumuş sayılırdı.",
+          "aciklama": "Okunan miktarı `adet` ve dosyanın içeriği belirler, adres belirlemez."
+        },
+        {
+          "id": "c",
+          "metin": "Program, çekirdek modunda kendi komutlarını doğrudan yürütebilirdi.",
+          "aciklama": "Çağrıda yalnızca çekirdeğin kodu yürür; tehlike bu kodun yanlış adrese yönlendirilmesidir."
+        },
+        {
+          "id": "d",
+          "metin": "Çekirdek, çağrı bitince kullanıcı moduna geri dönemezdi.",
+          "aciklama": "Dönüş, parametrenin denetlenmesine değil mod geçişine bağlıdır."
+        },
+        {
+          "id": "e",
+          "metin": "Program, kendisinin yazamayacağı yerlere çekirdeğe yazdırabilirdi.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Çekirdek modunda çalışan kod belleğin her yerine yazabilir. Program, çekirdeğe veya başka prosese ait bir adres verip oraya veri yazdırırsa korumayı dolaylı yoldan aşar. Bu yüzden çekirdek, gelen parametreleri kullanmadan önce denetlemelidir. Sonuç, slayttaki parametre ve koruma bilgisinden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.6, 2.15, 2.18",
+        "sayfa": "66, 75, 78"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Sistem Çağrısına Parametre Gönderme",
+      "soru": "Üç parametreli `f(a, b, c)` çağrısında parametreler yığınla (stack) aktarılıyor. Program önce `c`, sonra `b`, en son `a` değerini yığına koyuyor (push). İşletim sistemi değerleri yığından çekerken (pop) hangi sırayla elde eder?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`a`, `c`, `b`",
+          "aciklama": "İlk değer doğrudur, ardından bir üstte duran `b` gelir."
+        },
+        {
+          "id": "b",
+          "metin": "`b`, `a`, `c`",
+          "aciklama": "Yığında ortadaki değere üsttekinden önce erişilemez."
+        },
+        {
+          "id": "c",
+          "metin": "`c`, `a`, `b`",
+          "aciklama": "İlk konanın önce çıktığını varsayar, kalan sırayı da tutturamaz."
+        },
+        {
+          "id": "d",
+          "metin": "`a`, `b`, `c`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "`c`, `b`, `a`",
+          "aciklama": "Yığını kuyruk gibi düşünür; ilk konan değil son konan önce çıkar."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Yığında son konan ilk çıkar. `a` en son konduğu için önce o çekilir, ardından `b` ve `c` gelir. Programın koyma sırası ile işletim sisteminin beklediği sıra uyuşmazsa değerler yanlış parametrelere gider.",
+      "kaynakYeri": {
+        "bolum": "2.18",
+        "sayfa": "78"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Sistem Çağrısı Türleri",
+      "soru": "Bir program sırasıyla şunları yapıyor: başlattığı başka bir prosesin bitmesini bekliyor, bir dosyanın boyutunu soruyor, başka bir prosesle ortak bellek bölgesi kuruyor. Kullanılan sistem çağrıları sırasıyla hangi türdendir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İletişim, dosya yönetimi, proses denetimi",
+          "aciklama": "Bir prosesin bitmesini beklemek proses denetimidir; ortak bellek kurmak ise iletişimdir."
+        },
+        {
+          "id": "b",
+          "metin": "Proses denetimi, bilgi bakımı, aygıt yönetimi",
+          "aciklama": "Ortak bellek kurmak aygıt yönetimi değil iletişimdir; bellek bölgesi bir aygıt değildir."
+        },
+        {
+          "id": "c",
+          "metin": "Proses denetimi, aygıt yönetimi, iletişim",
+          "aciklama": "Dosyanın boyutu bir aygıt özniteliği değil, dosya özniteliğidir."
+        },
+        {
+          "id": "d",
+          "metin": "Proses denetimi, dosya yönetimi, iletişim",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Bilgi bakımı, dosya yönetimi, koruma",
+          "aciklama": "Beklemek bilgi sorgulamak değildir; ortak bellek kurmak da izin ayarlamak değildir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Proses oluşturma, bitirme ve bekleme çağrıları proses denetimindedir. Dosya özniteliklerini almak dosya yönetimine girer. Ortak bellek bölgesi oluşturup ona erişim kazanmak ise iletişim çağrılarındandır.",
+      "kaynakYeri": {
+        "bolum": "2.20-2.22",
+        "sayfa": "80-82"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Sistem Çağrısı Türleri",
+      "soru": "Bir UNIX kabuğu, `A && B` yazıldığında önce $A$'yı çalıştırıyor ve yalnızca $A$ başarıyla biterse $B$'yi başlatıyor. $A$ sırasıyla 0 ve 2 çıkış koduyla (exit code) biterse ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0'da $B$ çalışır, 2'de çalışmaz.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "İkisinde de $B$ çalışır.",
+          "aciklama": "2, sıfırdan büyük olduğu için bir hata bildirir."
+        },
+        {
+          "id": "c",
+          "metin": "0'da $B$ çalışmaz, 2'de çalışır.",
+          "aciklama": "Sayısal 0'ı yanlış anlamına yorar; çıkış kodunda 0 hata olmadığını gösterir."
+        },
+        {
+          "id": "d",
+          "metin": "İkisinde de $B$ çalışmaz.",
+          "aciklama": "0 başarılı bitiştir, $B$'nin başlaması için yeterlidir."
+        },
+        {
+          "id": "e",
+          "metin": "0'da $B$ çalışır, 2'de iki kez dener.",
+          "aciklama": "Kod hatanın türünü bildirir, yineleme sayısını değil."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Proses sonlanırken bir çıkış kodu verir: 0 hata olmadığını, 0'dan büyük değer ise bir hatayı bildirir. Kabuk $A$'nın bitmesini bekler, kodu alır ve buna göre karar verir. Kodun değeri hatanın hangisi olduğunu ayırt etmeye yarar.",
+      "kaynakYeri": {
+        "bolum": "2.27",
+        "sayfa": "87"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Sistem Çağrısı Türleri",
+      "soru": "MS-DOS bir programı çalıştırırken onu belleğe yüklüyor ve çekirdek dışındaki her şeyin, bu arada komut yorumlayıcısının da üzerine yazıyor. Program bitince yorumlayıcının yeniden yüklenmesi gerekiyor. FreeBSD'de bu sorunun olmamasını sağlayan nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kabuk ayrı bir proses olarak bellekte kalır, program yeni bir proseste çalışır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Kabuk her programdan önce diske yazılır ve program bitince oradan geri alınır.",
+          "aciklama": "FreeBSD kabuğu bellekten atmak zorunda değildir; program ayrı bir prosestedir."
+        },
+        {
+          "id": "c",
+          "metin": "Kabuk çekirdeğin içinde bulunur, bu yüzden üzerine hiçbir program yazamaz.",
+          "aciklama": "Kabuk kullanıcının seçtiği sıradan bir programdır, çekirdeğin parçası değildir."
+        },
+        {
+          "id": "d",
+          "metin": "Sistem aynı anda tek programa izin verdiği için bellek hiç dolmaz.",
+          "aciklama": "Tek görevli olan MS-DOS'tur; FreeBSD çok görevlidir."
+        },
+        {
+          "id": "e",
+          "metin": "Programlar belleğe yüklenmeden doğrudan disk üzerinden yürütülür.",
+          "aciklama": "Komutların yürütülmesi için bellekte olması gerekir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "FreeBSD çok görevlidir: kabuk `fork()` ile yeni bir proses oluşturur, `exec()` ile programı o prosese yükler. Kabuğun kendi bellek alanı bozulmaz; isterse bekler, isterse yeni komut alır. MS-DOS ise tek görevlidir ve yeni proses oluşturmaz.",
+      "kaynakYeri": {
+        "bolum": "2.26-2.27",
+        "sayfa": "86-87"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "varsayım değişimi",
+      "mufredatKonusu": "Sistem Çağrısı Türleri",
+      "soru": "Bir UNIX kabuğunun kodunda hata yapılıyor: yazılan komut için `fork()` çağrılmadan doğrudan `exec()` yürütülüyor. Kullanıcı `tarih` komutunu yazınca ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tarih görünmez, çünkü `exec()` ancak `fork()` ardından çalışabilir.",
+          "aciklama": "`exec()`, çağıran proseste çalışır; öncesinde `fork()` yapılmış olması gerekmez."
+        },
+        {
+          "id": "b",
+          "metin": "Tarih görünür, ama komut bitince kullanıcı kabuğa geri dönemez.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Tarih görünür ve kabuk, hiçbir şey olmamış gibi yeni komut bekler.",
+          "aciklama": "Kabuğun programı `tarih` ile değiştirilmiştir; geri dönecek kabuk kodu kalmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Tarih görünür, kabuk ve komut aynı bellekte birlikte sürer.",
+          "aciklama": "`exec()` prosesin programını yenisiyle değiştirir, ikisini birlikte tutmaz."
+        },
+        {
+          "id": "e",
+          "metin": "Tarih görünmez, kabuk kendi kodunu baştan yükleyip sürer.",
+          "aciklama": "Yüklenen program kabuk değil `tarih` komutudur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`exec()` yeni proses oluşturmaz, çağıran prosesin içine yeni bir program yükler. Kabuk bunu kendi üzerinde yaparsa kendisi yok olur; komut bitince proses de sonlanır. `fork()` bu yüzden önce gelir: değişen, kabuğun oluşturduğu yeni prosestir.",
+      "kaynakYeri": {
+        "bolum": "2.27",
+        "sayfa": "87"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Bir işletim sisteminde çizelgeleme önceliklerini hesaplayan kural bir ayar dosyasından okunuyor. Kural değişince bağlam değiştirme ve kuyruk kodu aynen kalıyor. Aşağıdaki değişikliklerden hangisi bu sistemde bir **mekanizma** değişikliğidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Etkileşimli programlara daha yüksek öncelik vermek",
+          "aciklama": "Kimin öne geçeceğine karar verir; politikadır."
+        },
+        {
+          "id": "b",
+          "metin": "Hazır kuyruğunu bağlı liste yerine ağaçla tutmak",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Zaman dilimini 100 ms yerine 20 ms olarak seçmek",
+          "aciklama": "Kesme düzeneği aynıdır, yalnızca ne kadar süre verileceği seçilir; politikadır."
+        },
+        {
+          "id": "d",
+          "metin": "Uzun bekleyen proseslerin önceliğini yükseltmek",
+          "aciklama": "Öncelik kuralının bir parçasıdır; ne yapılacağını belirler."
+        },
+        {
+          "id": "e",
+          "metin": "Gece toplu işleri gündüz işlerinin önüne geçirmek",
+          "aciklama": "Hangi işin önce geleceği kararıdır; politikadır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Politika ne yapılacağını, mekanizma nasıl yapılacağını belirler. Kuyruğun hangi veri yapısıyla tutulduğu, seçimin nasıl gerçekleştirildiğiyle ilgilidir. İkisi ayrılınca politika, kod değiştirilmeden bir ayarla değiştirilebilir.",
+      "kaynakYeri": {
+        "bolum": "2.33",
+        "sayfa": "93"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Katmanlı (layered) bir işletim sisteminde 1. ve 2. katmanlar ayrıntılı biçimde sınanmış ve doğru bulunmuştur. 3. katman eklenince bir hata ortaya çıkıyor. Hatayı aramaya nereden başlamak gerekir ve neden?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4. katmandan; 3. katman onun işlevlerini kullanır.",
+          "aciklama": "Bir katman üstündekinin değil, altındaki katmanların işlevlerini kullanır."
+        },
+        {
+          "id": "b",
+          "metin": "3. katmandan; altındaki katmanlar doğru kabul edilebilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "0. katmandan; hata donanımdan yukarı doğru yayılır.",
+          "aciklama": "Donanım önceki sınamalarda da aynıydı; değişen 3. katmandır."
+        },
+        {
+          "id": "d",
+          "metin": "1. katmandan; bütün katmanlar donanıma oradan erişir.",
+          "aciklama": "1. katman zaten sınanmıştır; yeni olan 3. katmandır."
+        },
+        {
+          "id": "e",
+          "metin": "Bütün katmanlardan; katmanlar birbirinin içini görür.",
+          "aciklama": "Katmanlar yalnızca sunulan işlevleri kullanır, birbirinin iç ayrıntısını bilmez."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Her katman yalnızca daha alttaki katmanların işlevlerini kullanır. Alt katmanlar sınanmışsa yeni hatanın eklenen katmanda olması beklenir. Katmanlı düzen, kurmayı ve hata ayıklamayı böyle kolaylaştırır. Bu yarar, slayttaki katman kuralından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.39",
+        "sayfa": "99"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Katmanlı bir tasarımda bellek yönetimi 2., disk sürücüsü 3. katmana konmuştur. Diske yalnızca disk sürücüsünün işlevleriyle yazılabiliyor. Bellek dolunca bellek yönetiminin bazı sayfaları diske yazması isteniyor. Bu tasarım için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sıralama kuralı bozar; disk sürücüsü bellek yönetiminin altında olmalıdır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Sıralama kuralı bozar; iki işlev de en üst katmana taşınmalıdır.",
+          "aciklama": "Üstteki katmanlar bellek yönetimine gerek duyar; en üste taşımak onları hizmetsiz bırakır."
+        },
+        {
+          "id": "c",
+          "metin": "Sıralama uygundur; alt katman, üst katmanın işlevlerini çağırabilir.",
+          "aciklama": "Kural tersidir: katman yalnızca daha alttakilerin işlevlerini kullanır."
+        },
+        {
+          "id": "d",
+          "metin": "Sıralama uygundur; bellek yönetimi diske donanım üzerinden yazar.",
+          "aciklama": "Kökte diske yalnızca sürücünün işlevleriyle yazılabildiği veriliyor; sürücü ise üst katmandadır."
+        },
+        {
+          "id": "e",
+          "metin": "Sıralama kuralı bozar; iki katmanın birbirini çağırmasına izin verilmelidir.",
+          "aciklama": "Karşılıklı çağrı, katmanlı yapının tek yönlü bağımlılık kuralını ortadan kaldırır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bellek yönetimi disk işlevlerini kullanacaksa disk sürücüsü daha altta olmalıdır. Sürücünün de bellek yönetimine gerek duyduğu durumda sıralama yapmak daha da zorlaşır. Katmanları doğru sıralamak bu yüzden katmanlı yapının başlıca güçlüğüdür. Güçlük, slayttaki kuraldan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.39",
+        "sayfa": "99"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "görsel yorumlama",
+      "mufredatKonusu": "Sistem Çağrısına Parametre Gönderme",
+      "soru": "Şekilde bir sistem çağrısı yapılırken register'ların ve belleğin durumu görülüyor. Parametreler bir blokta duruyor ve bloğun adresi R1'de veriliyor. 3 numaralı çağrı `read(dosya, adres, adet)`tir; blokta parametreler bu sırayla yer alır. Çağrı ne ister?",
+      "gorsel": {
+        "dosya": "gorsel/s017-param.svg",
+        "alt": "Register'lar: çağrı numarası 3, R1 5000. Bellek: 5000 adresinde 4, 5004 adresinde 9000, 5008 adresinde 64, 5012 adresinde 7."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4 numaralı dosyadan 9000 baytı 64 adresine okumayı",
+          "aciklama": "İkinci ve üçüncü parametrenin yerlerini karıştırır."
+        },
+        {
+          "id": "b",
+          "metin": "4 numaralı dosyadan 64 baytı 5000 adresine okumayı",
+          "aciklama": "5000, verinin yazılacağı yer değil, parametre bloğunun adresidir."
+        },
+        {
+          "id": "c",
+          "metin": "3 numaralı dosyadan 64 baytı 9000 adresine okumayı",
+          "aciklama": "3 çağrının numarasıdır; dosya numarası blokta ilk sıradadır."
+        },
+        {
+          "id": "d",
+          "metin": "9000 numaralı dosyadan 64 baytı 7 adresine okumayı",
+          "aciklama": "Bloğu bir sıra kaydırarak okur; ilk parametre 5000 adresindedir."
+        },
+        {
+          "id": "e",
+          "metin": "4 numaralı dosyadan 64 baytı 9000 adresine okumayı",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Çekirdek numaradan hizmeti, R1'den bloğun adresini öğrenir. 5000 adresinden başlayan üç değer sırasıyla dosya numarası, hedef adres ve bayt sayısıdır: 4, 9000, 64. 5012 adresindeki değer bloğa ait değildir, çünkü çağrının üç parametresi vardır.",
+      "kaynakYeri": {
+        "bolum": "2.15, 2.18-2.19",
+        "sayfa": "75, 78-79"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Yüklenebilir çekirdek modülleri (loadable kernel modules) kullanan bir yapı, katmanlı yapıya göre neden daha esnektir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bir modül, katman sırası gözetmeden başka bir modülü çağırabilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Modüller, yalnızca bir altındaki modülün işlevini kullanabilir.",
+          "aciklama": "Bu kısıt katmanlı yapıya benzer ve esnekliği azaltır."
+        },
+        {
+          "id": "c",
+          "metin": "Bir modül, öteki modüllerin iç verilerine doğrudan erişebilir.",
+          "aciklama": "Modüller birbirleriyle bilinen arayüzler üzerinden konuşur."
+        },
+        {
+          "id": "d",
+          "metin": "Modüller, işletim sistemi derlenirken tek katmanda birleştirilir.",
+          "aciklama": "Tam tersi geçerlidir: modül, gerektiğinde çalışan çekirdeğe yüklenir."
+        },
+        {
+          "id": "e",
+          "metin": "Bir modül, çekirdek modundan çıkıp kullanıcı modunda çalışabilir.",
+          "aciklama": "Modüller çekirdeğin içine yüklenir; hizmeti kullanıcı moduna taşımak mikroçekirdeğin yaklaşımıdır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Katmanlı yapıda bir katman yalnızca daha alttakileri kullanabilir. Modüller de katmanlar gibi ayrı bileşenlerdir ve tanımlı arayüzleri vardır, ama aralarında böyle bir sıra zorunluluğu yoktur. Ayrıca gerektiğinde çalışan çekirdeğe yüklenebilirler.",
+      "kaynakYeri": {
+        "bolum": "2.39, 2.42",
+        "sayfa": "99, 102"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Dosya sistemi kodundaki bir hata, çekirdeğe ait bir veri yapısının üzerine yazmaya çalışıyor. Dosya sistemi üç ayrı düzende bulunuyor: **I** monolitik çekirdeğin parçası, **II** yüklenebilir çekirdek modülü, **III** mikroçekirdekte kullanıcı modunda bir proses. Hangi düzenlerde yazma işlemini bellek koruması engeller?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I, II ve III",
+          "aciklama": "I ve II'de kod çekirdek yetkisiyle çalışır; donanım yazmayı engellemez."
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca II",
+          "aciklama": "Modüler olmak bellek bakımından ayrılmış olmak değildir."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca III",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "II ve III",
+          "aciklama": "Modül ayrı yüklense de çekirdeğin adres alanında ve çekirdek modunda çalışır."
+        },
+        {
+          "id": "e",
+          "metin": "I ve III",
+          "aciklama": "I'de dosya sistemi çekirdeğin kendisidir ve bütün çekirdek verisine erişebilir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Koruma, kodun hangi modda ve hangi adres alanında çalıştığına bağlıdır. Monolitik çekirdek ile yüklenebilir modüller çekirdek adres alanını paylaşır; hatalı yazma çekirdeği bozabilir. Mikroçekirdekte dosya sistemi kullanıcı modunda ayrı bir prosestir ve çekirdek verisine yazması engellenir. Sonuç, slayttaki yapı tanımlarından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.40-2.44",
+        "sayfa": "100-104"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u02-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "İşletim Sistemi Yapısı",
+      "soru": "Bir sistemde yazdırma işini, açılışta başlayıp kapanışa kadar çalışan bir arka plan hizmeti (daemon) yürütüyor. Bu hizmet bir hata nedeniyle sonlanıyor. En olası sonuç nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yazdırma sürer, çünkü hizmet yalnızca açılışta gereklidir.",
+          "aciklama": "Bazı hizmetler açılıştan sonra biter, ama bu hizmet işi kendisi yürütmektedir."
+        },
+        {
+          "id": "b",
+          "metin": "Bütün kullanıcı oturumları kapanır, çekirdek sürer.",
+          "aciklama": "Hizmet öteki kullanıcı proseslerinden ayrı bir prosestir."
+        },
+        {
+          "id": "c",
+          "metin": "Çekirdek durur, çünkü hizmet çekirdek modunda çalışır.",
+          "aciklama": "Arka plan hizmetleri çekirdek değil kullanıcı bağlamında çalışır."
+        },
+        {
+          "id": "d",
+          "metin": "Yazdırma sürer, çünkü işi kabuk kendiliğinden devralır.",
+          "aciklama": "Kabuk komut yorumlar; arka plan hizmetinin görevini üstlenmez."
+        },
+        {
+          "id": "e",
+          "metin": "Yazdırma durur, çekirdek ve öteki programlar sürer.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Arka plan hizmetleri, çekirdeğin parçası olmayan ve kullanıcı bağlamında çalışan sistem programlarıdır. Biri sonlanınca yalnızca onun sunduğu olanak kaybolur. Hizmet yeniden başlatılarak bilgisayar kapatılmadan düzeltilebilir. Sonuç, slayttaki \"kullanıcı bağlamında çalışır\" bilgisinden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "2.31",
+        "sayfa": "91"
+      }
+    }
+  ]
+}

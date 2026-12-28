@@ -1,0 +1,876 @@
+{
+  "id": "blg-isl-silb9-u03-t02",
+  "tur": "test",
+  "baslik": "Prosesler - Test 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u03",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u03-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Proses Oluşturma",
+      "soru": "Bütün `fork()` çağrıları başarılıysa aşağıdaki kod ekrana kaç kez `x` yazar?\n\n```c\nfork();\nfork();\nfork();\nprintf(\"x\");\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3",
+          "aciklama": "Yalnızca çağrı sayısını sayar; oluşan çocuklar da sonraki çağrıları yürütür."
+        },
+        {
+          "id": "b",
+          "metin": "8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "4",
+          "aciklama": "Üç çocuk ve bir ebeveyn olduğunu varsayar."
+        },
+        {
+          "id": "d",
+          "metin": "6",
+          "aciklama": "Üç çağrının her birinde iki proses olduğunu varsayıp $3 \\times 2$ hesaplar; oysa sayı her çağrıda ikiye katlanır."
+        },
+        {
+          "id": "e",
+          "metin": "7",
+          "aciklama": "Yalnızca yeni oluşan prosesleri sayar; ilk proses de yazar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Her `fork()` ardından o satırı yürüten proses sayısı ikiye katlanır: 1, 2, 4, 8. Son satırı sekiz proses de yürütür. Yeni proses sayısı 7, yazdıran proses sayısı 8'dir.",
+      "kaynakYeri": {
+        "bolum": "3.24, 3.28",
+        "sayfa": "144, 148"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Bir ebeveyn, çocuğuna veri göndermek ve **ondan yanıt almak** istiyor. Yalnızca sıradan kanallar (ordinary pipe) kullanılabiliyor. Nasıl bir düzen kurulmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tek kanal; iki uçtan da yazılıp okunabilir",
+          "aciklama": "Sıradan kanal tek yönlüdür: bir uçtan yazılır, ötekinden okunur."
+        },
+        {
+          "id": "b",
+          "metin": "Tek kanal; `wait()` çağrısından sonra yönü değişir",
+          "aciklama": "`wait()` çocuğun bitmesini bekler; kanalın yönünü değiştirmez."
+        },
+        {
+          "id": "c",
+          "metin": "Tek kanal; proses ilişkisi yön kısıtını kaldırır",
+          "aciklama": "Ebeveyn-çocuk ilişkisi kanalı kullanabilmek için gerekir, yönü değiştirmez."
+        },
+        {
+          "id": "d",
+          "metin": "İki kanal; her yön için bir tane",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Dört kanal; her proses iki kanal oluşturur",
+          "aciklama": "İki yön için iki kanal yeter."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Sıradan kanal üretici-tüketici biçimindedir: üretici bir uca yazar, tüketici öteki uçtan okur. Veri tek yönde aktığından iki yönlü iletişim için ikinci bir kanal gerekir. Adlandırılmış kanal (named pipe) ise çift yönlü olabilir.",
+      "kaynakYeri": {
+        "bolum": "3.72-3.74",
+        "sayfa": "192-194"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Çalışan proses bir disk okuması istedi ve disk başka isteklerle meşgul. Bu prosesin denetim bloğu (PCB) bu sırada hangi kuyrukta yer alır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün aygıtların ortak kuyruğunda",
+          "aciklama": "Her aygıtın kendi kuyruğu vardır."
+        },
+        {
+          "id": "b",
+          "metin": "O diskin aygıt kuyruğunda",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Çocuk proseslerin kuyruğunda",
+          "aciklama": "Proses bir çocuğun bitmesini değil I/O'yu beklemektedir."
+        },
+        {
+          "id": "d",
+          "metin": "Hazır kuyruğunda",
+          "aciklama": "Hazır kuyruğundaki prosesler yalnızca CPU'yu bekler."
+        },
+        {
+          "id": "e",
+          "metin": "Zaman dilimi dolanların kuyruğunda",
+          "aciklama": "Dilimi dolan proses hazır kuyruğuna döner; bu proses I/O istemiştir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Bir aygıtı bekleyen prosesler o aygıtın kuyruğunda durur. İstek tamamlanınca proses hazır kuyruğuna geçer. Proses yaşamı boyunca bu kuyruklar arasında gezinir; iş kuyruğu ise sistemdeki bütün prosesleri kapsar.",
+      "kaynakYeri": {
+        "bolum": "3.12, 3.15-3.16",
+        "sayfa": "130, 134-135"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Aşağıdaki kodda `fork()` başarılıdır. `WEXITSTATUS`, normal biten çocuğun çıkış kodunu verir. Ne yazılır?\n\n```c\nint d;\nif (fork() == 0)\n  exit(3);\nwait(&d);\nprintf(\"%d\", WEXITSTATUS(d));\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Belirsiz bir değer",
+          "aciklama": "`d`, `wait()` tarafından doldurulur; ebeveyn bunu beklediği için değer hazırdır."
+        },
+        {
+          "id": "b",
+          "metin": "0",
+          "aciklama": "`exit(3)` ile verilen kod 0 değildir; 0 hatasız bitişte kullanılır."
+        },
+        {
+          "id": "c",
+          "metin": "3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "1",
+          "aciklama": "Biten çocuk sayısını yazdığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "Çocuğun kimliği",
+          "aciklama": "Kimlik `wait()` işlevinin dönüş değeridir, `d` içine yazılmaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "`exit()` ile verilen kod işletim sisteminde saklanır. `wait()`, çocuk bitene kadar bekler; durum bilgisini `d` içine yazar ve biten çocuğun kimliğini döndürür. `WEXITSTATUS` bu bilgiden çıkış kodunu ayırır.",
+      "kaynakYeri": {
+        "bolum": "3.33-3.34, 3.37",
+        "sayfa": "153-154, 157"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "analiz",
+      "mufredatKonusu": "Proses Kavramı ve Özellikleri",
+      "soru": "Bir web tarayıcısı her site için ayrı bir oluşturucu (renderer) proses kullanıyor. Sitelerden birinin kodu kendi prosesini çökertiyor. Bu tasarımın tek prosesli tarayıcıya göre sağladığı yarar nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sayfalar birbirinin verisine çağrı yapmadan erişir.",
+          "aciklama": "Proseslerin adres alanları ayrıdır; paylaşım için iletişim gerekir."
+        },
+        {
+          "id": "b",
+          "metin": "Bütün sayfalar toplamda daha az bellek kullanır.",
+          "aciklama": "Ayrı prosesler genellikle daha çok bellek harcar; kazanç yalıtımdadır."
+        },
+        {
+          "id": "c",
+          "metin": "Çöken sayfa, öteki sayfaların prosesinde çalışmayı sürdürür.",
+          "aciklama": "Her sayfanın prosesi ayrıdır; biri ötekinin işini devralmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Çöken sayfa, içeriği korunarak kendiliğinden sürer.",
+          "aciklama": "Proses sonlanınca belleğindeki durum kaybolur."
+        },
+        {
+          "id": "e",
+          "metin": "Öteki sitelerin sayfaları ve arayüz çalışmayı sürdürür.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Her prosesin adres alanı ayrıdır; birinin çökmesi ötekilerin belleğini bozmaz. Tek prosesli tarayıcıda ise bir site bütün tarayıcıyı durdurabilir. Ayrıca oluşturucu prosesin disk ve ağ erişimi kısıtlanarak güvenlik açıklarının etkisi azaltılır.",
+      "kaynakYeri": {
+        "bolum": "3.38",
+        "sayfa": "158"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Yetim Proses",
+      "soru": "İki durum veriliyor. **I:** Ebeveyn sonlanmış, çocuk hesap yapmayı sürdürüyor. **II:** Çocuk sonlanmış, ebeveyn çalışıyor ve `wait()` çağırmamış. Çocuk prosesler nasıl adlandırılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I yetim, II yetim",
+          "aciklama": "II'de ebeveyn hâlâ vardır; çocuk yetim değildir."
+        },
+        {
+          "id": "b",
+          "metin": "I zombi, II yetim",
+          "aciklama": "İki tanımı ters çevirir: yetim çalışmayı sürdürebilir, zombi sonlanmıştır."
+        },
+        {
+          "id": "c",
+          "metin": "I askıda, II zombi",
+          "aciklama": "I'deki çocuk CPU kullanmayı sürdürüyor; askıya alınmamıştır."
+        },
+        {
+          "id": "d",
+          "metin": "I yetim, II zombi",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "I zombi, II zombi",
+          "aciklama": "I'deki çocuk sonlanmamıştır; zombi yalnızca sonlanmış proses olabilir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Ayrım iki soruyla yapılır: Kim sonlandı ve kim hâlâ var? Ebeveyni sonlanmış çocuk yetimdir (orphan) ve çalışabilir. Kendisi sonlanmış ama çıkış durumu alınmamış çocuk zombidir ve artık komut yürütmez.",
+      "kaynakYeri": {
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Zombi Proses",
+      "soru": "Bir yönetici sistemdeki bir zombi prosesi, sonlandırma sinyalini yineleyerek yok etmeye çalışıyor ama proses listeden çıkmıyor. Yaklaşımındaki hata nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses zaten sonlanmıştır; kaydını ebeveynin `wait()` çağrısı sildirir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Proses sonsuz döngüdedir; önce zaman diliminin dolması beklenmelidir.",
+          "aciklama": "Zombi komut yürütmez, dolayısıyla döngüde de olamaz."
+        },
+        {
+          "id": "c",
+          "metin": "Proses yetimdir; sinyal ebeveyni üzerinden gönderilmelidir.",
+          "aciklama": "Zombinin ebeveyni vardır ama `wait()` çağırmamıştır."
+        },
+        {
+          "id": "d",
+          "metin": "Proses askıdadır; önce belleğe geri alınması gerekir.",
+          "aciklama": "Askıdaki proses sonlanmamıştır; zombi ise sonlanmıştır."
+        },
+        {
+          "id": "e",
+          "metin": "Proses çekirdeğe aittir; yalnızca yeniden başlatmayla silinebilir.",
+          "aciklama": "Sıradan bir kullanıcı prosesidir; ebeveyni durumunu alınca silinir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Zombinin belleği ve dosyaları geri alınmıştır; kalan yalnızca çıkış durumunu taşıyan kayıttır. Sonlanmış proses bir kez daha sonlandırılamaz. Çözüm, ebeveynin `wait()` çağırmasını sağlamaktır. Bu sonuç, slayttaki zombi tanımından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "3.33-3.34",
+        "sayfa": "153-154"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Aralarında ebeveyn-çocuk ilişkisi olmayan, aynı makinede ayrı ayrı başlatılmış üç programın aynı kanal üzerinden haberleşmesi isteniyor. Hangi kanal türü uygundur ve neden?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sıradan; ilişki aranmaz ve veri iki yönde akabilir.",
+          "aciklama": "Sıradan kanal ebeveyn-çocuk ilişkisi ister ve tek yönlüdür."
+        },
+        {
+          "id": "b",
+          "metin": "Sıradan; kanalı oluşturan proses dışından da açılabilir.",
+          "aciklama": "Sıradan kanala, onu oluşturan prosesin dışından erişilemez."
+        },
+        {
+          "id": "c",
+          "metin": "İkisi de; aralarındaki tek fark kanalın kapasitesidir.",
+          "aciklama": "Asıl farklar erişim, yön ve proses ilişkisidir."
+        },
+        {
+          "id": "d",
+          "metin": "Adlandırılmış; ilişki aranmaz ve birkaç proses kullanabilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Adlandırılmış; programları kendiliğinden ebeveyn-çocuk yapar.",
+          "aciklama": "Ad, ilişkisiz proseslerin kanalı bulmasını sağlar; aralarında ilişki kurmaz."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Sıradan kanala yalnızca onu oluşturan proses ve çocukları erişir. Adlandırılmış kanalın ise herkesin bulabileceği bir adı vardır; ilişkisiz prosesler onu açabilir. İletişim çift yönlü olabilir ve birkaç proses aynı kanalı kullanabilir.",
+      "kaynakYeri": {
+        "bolum": "3.72-3.74",
+        "sayfa": "192-194"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Proses Oluşturma",
+      "soru": "Bir işletim sistemi, çocuk prosesin bütün kaynakları doğrudan sistemden istemesi yerine yalnızca ebeveyninin kaynaklarının **bir alt kümesini** kullanmasına izin veriyor. Bu kısıtın en olası yararı nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bir proses çok sayıda çocuk oluşturarak sistemi aşırı yükleyemez.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Ebeveyn ile çocuk aynı değişkenleri kopyalamadan paylaşır.",
+          "aciklama": "Kaynak sınırı, adres alanlarının ortak olması anlamına gelmez."
+        },
+        {
+          "id": "c",
+          "metin": "Çocuk prosesin bitmesini beklemek için `wait()` gerekmez.",
+          "aciklama": "Bekleme seçeneği kaynak paylaşımından ayrı bir karardır."
+        },
+        {
+          "id": "d",
+          "metin": "Çocuk proses, ebeveyni sonlandığında zombi durumuna geçmez.",
+          "aciklama": "Zombi olmak kaynak miktarına değil çıkış durumunun alınmasına bağlıdır."
+        },
+        {
+          "id": "e",
+          "metin": "Çocuk proses, ebeveyninden önce sonlanmak zorunda kalır.",
+          "aciklama": "Kaynak payı, proseslerin hangi sırayla biteceğini belirlemez."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Çocuklar yalnızca ebeveynin payını bölüşebiliyorsa yeni proses oluşturmak toplam kullanımı ebeveynin payının üzerine çıkaramaz. Her çocuğun sistemden yeni pay alabildiği düzende ise bir program sistemi kolayca doldurabilir. Yarar, slayttaki paylaşım seçeneklerinden çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "3.22",
+        "sayfa": "142"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Uzun vadeli çizelgeleyici (long-term scheduler) belleğe yalnızca **I/O'ya bağımlı** prosesler alıyor. Beklenen sonuç nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her proses uzun süre CPU tuttuğundan yanıt gecikir.",
+          "aciklama": "I/O'ya bağımlı prosesin CPU kullanımları kısadır."
+        },
+        {
+          "id": "b",
+          "metin": "Hazır kuyruğu uzar, aygıtların çoğu boş kalır.",
+          "aciklama": "Bu, yalnızca CPU'ya bağımlı prosesler seçilince beklenir."
+        },
+        {
+          "id": "c",
+          "metin": "Aygıt kuyrukları boşalır, bağlam değiştirme durur.",
+          "aciklama": "Bu prosesler sık I/O ister; aygıt kuyrukları dolar."
+        },
+        {
+          "id": "d",
+          "metin": "CPU ve aygıtlar dengeli kullanılır, bekleme azalır.",
+          "aciklama": "Denge için iki tür prosesin karışımı gerekir."
+        },
+        {
+          "id": "e",
+          "metin": "Hazır kuyruğu çoğu zaman boş kalır, CPU az kullanılır.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "I/O'ya bağımlı proses kısa CPU kullanımlarının ardından I/O bekler. Hepsi böyleyse prosesler aygıt kuyruklarında toplanır ve CPU'ya az iş düşer. Uzun vadeli çizelgeleyici bu nedenle iki türün iyi bir karışımını kurmaya çalışır.",
+      "kaynakYeri": {
+        "bolum": "3.17",
+        "sayfa": "136"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Kısa vadeli çizelgeleyici her seçim için 10 ms, uzun vadeli çizelgeleyici her seçim için 200 ms harcıyor. Her seçilen proses CPU'da 100 ms çalışıyor. Uzun vadeli çizelgeleyici 100 saniyede bir çağrılıyor. Yavaşlığı asıl sorun olan hangisidir ve seçim ile çalışmadan oluşan toplam sürenin yaklaşık yüzde kaçını harcar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kısa vadeli; %10",
+          "aciklama": "Seçim süresini toplam 110 ms'ye değil yalnızca 100 ms'lik çalışmaya böler."
+        },
+        {
+          "id": "b",
+          "metin": "Uzun vadeli; %0,2",
+          "aciklama": "Oran doğru hesaplanmıştır ama bu kadar küçük bir yük asıl sorun olamaz."
+        },
+        {
+          "id": "c",
+          "metin": "Kısa vadeli; %5",
+          "aciklama": "Seçim süresini yarı değeriyle alır."
+        },
+        {
+          "id": "d",
+          "metin": "Uzun vadeli; %67",
+          "aciklama": "Uzun vadeli seçimin her 100 ms'lik çalışmada bir yapıldığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "Kısa vadeli; %9",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Kısa vadeli seçim her 100 ms'lik çalışma için yinelenir: $10 / (10 + 100) \\approx$ %9. Uzun vadeli seçim ise 100 s'de bir 200 ms, yani yaklaşık %0,2 tutar. Sık çağrılan çizelgeleyici hızlı olmak zorundadır; seyrek çağrılan daha yavaş olabilir.",
+      "kaynakYeri": {
+        "bolum": "3.17",
+        "sayfa": "136"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod okuma",
+      "mufredatKonusu": "Paylaşılan Bellek",
+      "soru": "Üretici ile tüketici POSIX ortak belleğini kullanıyor. Üretici bölgeyi `shm_open(ad, O_CREAT | O_RDWR, 0666)`, tüketici `shm_open(ad, O_RDONLY, 0666)` ile açıyor. İlk kez çalıştırılan sistemde **önce tüketici** başlatılırsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tüketici üretici başlayana kadar açma çağrısında bekler.",
+          "aciklama": "Bu çağrı eşgüdüm sağlamaz; bölge yoksa hata döndürür."
+        },
+        {
+          "id": "b",
+          "metin": "Tüketici üreticinin göndereceği ilk mesajı kuyrukta bulur.",
+          "aciklama": "Ortak bellekte mesaj kuyruğu yoktur, veri doğrudan bölgeye yazılır."
+        },
+        {
+          "id": "c",
+          "metin": "Tüketicinin açma çağrısı başarısız olur, çünkü bölge henüz yoktur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Tüketici kendi özel bölgesini açar, üretici başka ad kullanır.",
+          "aciklama": "Ad aynıdır; aynı ad aynı bölgeyi gösterir."
+        },
+        {
+          "id": "e",
+          "metin": "Tüketici bölgeyi oluşturur, ama içine veri yazamaz.",
+          "aciklama": "Oluşturma seçeneği `O_CREAT` yalnızca üreticinin çağrısındadır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "`O_CREAT`, bölge yoksa oluşturulmasını ister. Tüketicinin çağrısında bu seçenek olmadığından yalnızca var olan bölge açılabilir. Ortak bellek başlatma sırasını da kendisi düzenlemez; programlar bunu başka bir yolla sağlamalıdır.",
+      "kaynakYeri": {
+        "bolum": "3.59, 3.61-3.62",
+        "sayfa": "179, 181-182"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod okuma",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Bir ebeveyn beş çocuk oluşturuyor, sonra beş kez `wait(&d)` çağırıp her seferinde dönüş değerini yazıyor. Yazılan kimliklerin sırası, çocukların oluşturulma sırasından farklı çıkıyor. En doğru yorum hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ebeveyn her çağrıda aynı çocuğun durumunu yeniden okumuştur.",
+          "aciklama": "Durumu alınan çocuğun kaydı silinir; bir kez daha bildirilmez."
+        },
+        {
+          "id": "b",
+          "metin": "`wait()` oluşturulma sırasını izlemez; sonlanmış bir çocuğu bildirir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Program hatalıdır; `wait()` çocukları oluşturulma sırasıyla bildirmelidir.",
+          "aciklama": "`wait()` belirli bir çocuğu değil, sonlanan herhangi bir çocuğu bekler."
+        },
+        {
+          "id": "d",
+          "metin": "Çekirdek kimlikleri değiştirmiştir; sonlanan prosese yeni kimlik verilir.",
+          "aciklama": "Prosesin kimliği yaşamı boyunca değişmez."
+        },
+        {
+          "id": "e",
+          "metin": "Bazı çocuklar yetim kalmıştır; kimlikleri başka ebeveynden gelmiştir.",
+          "aciklama": "Ebeveyn çalışıyor; çocukların hiçbiri yetim değildir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`fork()` sırası çalışma ve bitme sırasını belirlemez; bunu çizelgeleme ve çocukların işi belirler. `wait()` sonlanan bir çocuğun kimliğini döndürür. Ebeveyn hangi işin bittiğini bu değerden anlar, sıraya güvenemez.",
+      "kaynakYeri": {
+        "bolum": "3.34, 3.37",
+        "sayfa": "154, 157"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Bir oyun döngüsü her karede sunucudan gelen mesajı almaya çalışıyor. Mesaj gelmemiş olsa bile ekranın çizilmeyi sürdürmesi isteniyor. Alma işlemi (receive) nasıl olmalı ve program neyi ayrıca denetlemelidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Engelleyici olmayan; gönderenin alma çağrısını bekleyip beklemediğini",
+          "aciklama": "Gönderenin beklemesi gönderme biçimiyle ilgilidir; alan program bunu denetlemez."
+        },
+        {
+          "id": "b",
+          "metin": "Engelleyici olmayan; dönen mesajın boş olup olmadığını",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Engelleyici olmayan; mesajın iki kez alınıp alınmadığını",
+          "aciklama": "Bu alma biçimi mesajı yinelemez; hazır mesaj yoksa boş döner."
+        },
+        {
+          "id": "d",
+          "metin": "Engelleyici; bağlantı kuyruğunun dolu olup olmadığını",
+          "aciklama": "Kuyruğun dolu olması göndereni bekletir; ayrıca engelleyici alma çizimi durdurur."
+        },
+        {
+          "id": "e",
+          "metin": "Engelleyici; dönen mesajın boş olup olmadığını",
+          "aciklama": "Engelleyici alma mesaj gelene kadar döngüyü durdurur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Engelleyici olmayan (non-blocking) alma hemen döner: ya geçerli bir mesaj ya da boş mesaj verir. Program boş dönüşü ayırt etmezse yanlış veri işler. Engelleyici alma daha yalındır, ama mesaj gelene kadar programın başka iş yapmasını önler.",
+      "kaynakYeri": {
+        "bolum": "3.56",
+        "sayfa": "176"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "görsel yorumlama",
+      "mufredatKonusu": "Paylaşılan Bellek",
+      "soru": "Şekilde 8 elemanlı dairesel bir ortak tampon var; `in` sıradaki boş yeri, `out` sıradaki dolu yeri gösteriyor. Üretici `(in + 1) % 8 == out` iken, tüketici `in == out` iken bekliyor. İki proses de bekleme koşulunu **tam bu anda** denetlerse ne olur?",
+      "gorsel": {
+        "dosya": "gorsel/s035-tampon.svg",
+        "alt": "0-7 numaralı sekiz yer. 0: a, 1: b, 2: c, 3: d, 4: boş, 5: e, 6: f, 7: g. in 4 numaralı yeri, out 5 numaralı yeri gösteriyor."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Üretici 4 numaralı yere yazar, tüketici `e` öğesini alır.",
+          "aciklama": "4 numaralı yer boştur, ama `(4 + 1) % 8 == 5` sağlandığı için üretici bekler."
+        },
+        {
+          "id": "b",
+          "metin": "Üretici bekler, tüketici `a` öğesini alır.",
+          "aciklama": "Tüketici dizinin başından değil `out` ile gösterilen yerden alır."
+        },
+        {
+          "id": "c",
+          "metin": "Üretici 4 numaralı yere yazar, tüketici bekler.",
+          "aciklama": "Tüketici yalnızca `in == out` iken bekler; burada 4 ve 5 farklıdır."
+        },
+        {
+          "id": "d",
+          "metin": "Üretici bekler, tüketici `e` öğesini alır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Üretici de tüketici de bekler, tampon kilitlenir.",
+          "aciklama": "Dolu ve boş koşulları aynı anda sağlanamaz."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$(4 + 1) \\bmod 8 = 5 =$ `out` olduğundan tampon dolu sayılır. Bir yer boş görünse de kullanılmaz; kullanılsaydı `in == out` olur ve dolu tampon boş sanılırdı. Tüketici ise 5 numaralı yerdeki `e` öğesini alıp `out` değerini 6 yapar.",
+      "kaynakYeri": {
+        "bolum": "3.44-3.46",
+        "sayfa": "164-166"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Proses Oluşturma",
+      "soru": "Bütün `fork()` çağrıları başarılıysa aşağıdaki kod kaç kez `x` yazar?\n\n```c\nfork();\nif (fork())\n  fork();\nprintf(\"x\");\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "6",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "4",
+          "aciklama": "Üçüncü çağrıyı hiç hesaba katmaz."
+        },
+        {
+          "id": "c",
+          "metin": "5",
+          "aciklama": "Üçüncü çağrıyı yalnızca bir prosesin yürüttüğünü varsayar; iki proses yürütür."
+        },
+        {
+          "id": "d",
+          "metin": "7",
+          "aciklama": "Yeni proses sayısını sekiz proses üzerinden hesaplar."
+        },
+        {
+          "id": "e",
+          "metin": "8",
+          "aciklama": "Üçüncü `fork()` çağrısını bütün proseslerin yürüttüğünü varsayar."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "İlk satırdan sonra 2 proses vardır. İkisi de koşuldaki `fork()` çağrısını yapar: 2 ebeveyn ve 2 yeni çocuk. Dönüş değeri çocukta 0 olduğundan üçüncü çağrıyı yalnızca 2 ebeveyn yapar ve 2 proses daha oluşur. Toplam $4 + 2 = 6$ proses yazar.",
+      "kaynakYeri": {
+        "bolum": "3.24, 3.29",
+        "sayfa": "144, 149"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Paylaşılan Bellek",
+      "soru": "Dairesel tamponlu çözümde `in` değerini yalnızca üretici, `out` değerini yalnızca tüketici değiştiriyor. Üretici önce `buffer[in]` yerine yazıyor, sonra `in` değerini artırıyor. Aynı koda **ikinci bir üretici** eklenirse hangi yeni sorun ortaya çıkar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tüketici, `out` değerini üreticilerle birlikte değiştirmek zorunda kalır.",
+          "aciklama": "`out` yine yalnızca tüketicinindir; sorun `in` paylaşıldığı için doğar."
+        },
+        {
+          "id": "b",
+          "metin": "Tampon bir öğe daha az tutar, çünkü her üretici ayrı boş yer ister.",
+          "aciklama": "Boş bırakılan yer sayısı üretici sayısına bağlı değildir."
+        },
+        {
+          "id": "c",
+          "metin": "Tüketici, her üreticinin öğelerini ayrı sırada almak zorunda kalır.",
+          "aciklama": "Tüketici kimin ürettiğine bakmadan `out` sırasını izler."
+        },
+        {
+          "id": "d",
+          "metin": "İki üretici de tampon boşken beklemeye geçip tüketiciyi durdurabilir.",
+          "aciklama": "Üreticiler tampon doluyken bekler, boşken değil."
+        },
+        {
+          "id": "e",
+          "metin": "İki üretici aynı `in` değerini okuyup birbirinin öğesini ezebilir.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Tek üreticide `in` değerini yazan tek proses vardır; tüketici onu yalnızca okur. İki üretici olunca ikisi de aynı boş yeri görebilir; ikinci yazma ilkini siler. Ortak değişkeni birden çok prosesin değiştirmesi senkronizasyon gerektirir. Bu sonuç, slayttaki koddan çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "3.44-3.46, 3.51",
+        "sayfa": "164-166, 171"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Aynı makinedeki iki proses arasında 40 MB veri aktarılacaktır. Mesajlaşmada veri 64 KB'lık mesajlara bölünüyor. Her mesaj önce gönderenden çekirdeğe, sonra çekirdekten alana kopyalanıyor. 64 KB'lık bir parçayı kopyalamak **her iki yöntemde de** 6 µs, gönderme ve alma çağrılarının her biri ayrıca 1 µs sürüyor. Ortak bellekte veri bölgeye **bir kez** kopyalanıyor, alan yerinde okuyor; kurulum ihmal ediliyor (1 MB = 1024 KB). Süreler yaklaşık kaç ms'dir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Mesajlaşma 9,0; ortak bellek 7,7",
+          "aciklama": "Ortak bellekte de iki kez kopyalandığını varsayar."
+        },
+        {
+          "id": "b",
+          "metin": "Mesajlaşma 7,7; ortak bellek 3,8",
+          "aciklama": "Gönderme ve alma çağrılarının süresini katmaz."
+        },
+        {
+          "id": "c",
+          "metin": "Mesajlaşma 9,0; ortak bellek 3,8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Mesajlaşma 4,5; ortak bellek 3,8",
+          "aciklama": "Mesaj başına tek kopyalama ve tek çağrı sayar."
+        },
+        {
+          "id": "e",
+          "metin": "Mesajlaşma 9,0; ortak bellek 0",
+          "aciklama": "Ortak bellekte verinin bölgeye hiç yazılmadığını varsayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "$40 \\times 1024 / 64 = 640$ parça vardır. Mesajlaşmada parça başına $2 \\times 6 + 2 \\times 1 = 14$ µs, toplam yaklaşık 9,0 ms; ortak bellekte $640 \\times 6$ µs, yaklaşık 3,8 ms gerekir. Fark, çekirdek üzerinden geçen ikinci kopya ile sistem çağrılarından gelir. Ortak bellekte ise senkronizasyon proseslere kalır.",
+      "kaynakYeri": {
+        "bolum": "3.40-3.41, 3.51",
+        "sayfa": "160-161, 171"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s039",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "İki proses aşağıdaki kodu çalıştırıyor. Bağlantının kapasitesi iki yönde de **sıfırdır**, yani gönderen, mesajı alınana kadar bekler. Alma da engelleyicidir.\n\n| $P$ | $Q$ |\n|---|---|\n| `send(Q, m1)` | `send(P, m2)` |\n| `receive(Q, x)` | `receive(P, y)` |\n\nNe olur ve kapasite **her yön için ayrı ayrı** 1 mesaj yapılırsa sonuç değişir mi?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkisi de sonsuza dek bekler; kapasite 1 olursa ikisi de tamamlanır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "İkisi de tamamlanır; kapasite 1 olursa mesajlardan biri kaybolur.",
+          "aciklama": "Sıfır kapasitede ilerleme olmaz; kapasite 1 iken her yönde yalnızca bir mesaj vardır."
+        },
+        {
+          "id": "c",
+          "metin": "İkisi de sonsuza dek bekler; kapasite 1 olsa da sonuç aynıdır.",
+          "aciklama": "Kapasite 1 iken gönderme kuyruğa bırakılıp biter ve prosesler almaya geçer."
+        },
+        {
+          "id": "d",
+          "metin": "Yalnızca önce başlayan bekler; kapasite 1 olursa bekleyen kalmaz.",
+          "aciklama": "İkisi de ötekinin almasını bekler; önce başlamak sonucu değiştirmez."
+        },
+        {
+          "id": "e",
+          "metin": "İkisi de tamamlanır; gönderme ve alma birbirini uyandırır.",
+          "aciklama": "İki proses de göndermededir; hiçbiri almaya geçmediği için uyandıran olmaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Sıfır kapasitede gönderme ancak karşı taraf almaya hazırsa biter. İki proses de önce gönderdiğinden karşılıklı bekler. Her yönde bir mesaj saklanabilirse göndermeler tamamlanır, ardından almalar mesajları bulur. Birinin önce alma yapması da sorunu çözerdi. Sonuç, slayttaki kapasite ve engelleme tanımlarından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "3.56, 3.58",
+        "sayfa": "176, 178"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u03-s040",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Yetim Proses",
+      "soru": "Bir ebeveyn 0. anda aynı anda üç çocuk başlatıyor. $A$ 1 s, $B$ 3 s, $C$ 10 s çalışıp `exit()` yapıyor. Ebeveyn hemen **bir kez** `wait()` çağırıyor, dönünce 5 s hesap yapıyor ve sonlanıyor. Zincirleme sonlandırma yoktur. **4. saniyede** çocukların durumu nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$A$ silinmiş, $B$ zombi, $C$ yetim",
+          "aciklama": "$C$ ancak ebeveyn 6. saniyede sonlanınca yetim kalır."
+        },
+        {
+          "id": "b",
+          "metin": "$A$ silinmiş, $B$ yetim, $C$ yetim",
+          "aciklama": "Ebeveyn 6. saniyeye kadar çalışır; 4. saniyede yetim yoktur."
+        },
+        {
+          "id": "c",
+          "metin": "$A$ silinmiş, $B$ zombi, $C$ çalışıyor",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$A$ silinmiş, $B$ silinmiş, $C$ çalışıyor",
+          "aciklama": "Tek çağrı yalnızca bir çocuğun durumunu alır; $B$ için çağrı yapılmamıştır."
+        },
+        {
+          "id": "e",
+          "metin": "$A$ zombi, $B$ zombi, $C$ çalışıyor",
+          "aciklama": "Tek `wait()` çağrısı ilk biten $A$ için döner ve kaydını sildirir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "`wait()` 1. saniyede $A$ ile döner; ebeveyn $1 + 5 = 6$. saniyede sonlanır. $B$ 3. saniyede biter ama durumu alınmaz, zombi olur. $C$ 4. saniyede çalışmaktadır ve ebeveyni hâlâ vardır; 6. saniyeden sonra yetim kalır.",
+      "kaynakYeri": {
+        "bolum": "3.34",
+        "sayfa": "154"
+      }
+    }
+  ]
+}
