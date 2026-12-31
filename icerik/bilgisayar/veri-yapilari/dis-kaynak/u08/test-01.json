@@ -1,0 +1,474 @@
+{
+  "id": "blg-vya-dis-u08-t01",
+  "tur": "test",
+  "baslik": "Searching (Arama Algoritmaları) - Arşiv soruları",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u08",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u08-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "$n$ eleman sırasıyla (1) sırasız dizide, (2) sıralı dizide, (3) sıralı tek yönlü linked list'te (bağlantılı liste), (4) sıralı çift yönlü linked list'te tutuluyor. Her yapıda **en uygun** arama yöntemi kullanılırsa en kötü durum karmaşıklıkları sırayla ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$n,\\ \\log n,\\ \\log n,\\ \\log n$",
+          "aciklama": "Listelerde ortadaki düğüme indisle atlanamaz; ortaya varmak da doğrusal sürer."
+        },
+        {
+          "id": "b",
+          "metin": "$n,\\ \\log n,\\ n,\\ \\log n$",
+          "aciklama": "Geriye gidebilmek ortadaki düğüme doğrudan erişim sağlamaz."
+        },
+        {
+          "id": "c",
+          "metin": "$n,\\ \\log n,\\ n,\\ n$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$\\log n,\\ \\log n,\\ n,\\ n$",
+          "aciklama": "Sırasız dizide ortadaki elemana bakmak hiçbir yarıyı elemez."
+        },
+        {
+          "id": "e",
+          "metin": "$n,\\ n,\\ n,\\ n$",
+          "aciklama": "Sıralı dizide binary search kullanılabilir; linear search'e bağlı kalmak gerekmez."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Binary search iki şey ister: sıralı veri ve herhangi bir göze sabit sürede erişim. İkisi birden yalnız sıralı dizide vardır. Linked list'lerde sıralılık en çok erken durmaya yarar; en kötü durum $n$ kalır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 13, quiz sorusu 7; Şube 3, Ders 13"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı) Üzerinde Arama",
+      "soru": "Farklı anahtarlı bir binary search tree'de (ikili arama ağacı) 5 aranıyor ve bulunuyor. Kökten başlayarak karşılaşılan anahtarların sırası aşağıdakilerden hangisi **olamaz**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2, 7, 3, 8, 4, 5",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "10, 9, 8, 7, 6, 5",
+          "aciklama": "Her adımda sola inilir; sola yatık bir ağaçta bu yol oluşabilir."
+        },
+        {
+          "id": "c",
+          "metin": "1, 10, 2, 9, 3, 5",
+          "aciklama": "Aralık her adımda daralır: (1, 10), (2, 10), (2, 9), (3, 9); her yeni anahtar aralığın içindedir."
+        },
+        {
+          "id": "d",
+          "metin": "1, 2, 10, 4, 8, 5",
+          "aciklama": "2'den sonra sağa, 10'dan sonra sola gidilir; 4 ve 8 (2, 10) aralığındadır."
+        },
+        {
+          "id": "e",
+          "metin": "9, 2, 8, 3, 6, 5",
+          "aciklama": "9'dan sola, 2'den sağa, 8'den sola, 3'ten sağa, 6'dan sola inilir; aralık hiç bozulmaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "5, 7'den küçük olduğu için 7'nin sol alt ağacına inilir; orada 7'den büyük anahtar bulunamaz. 3'ten sonra 8'in gelmesi bu yüzden olanaksızdır. Geçerli bir yolda her anahtar, öncekilerin bıraktığı açık aralığın içinde kalır. Özgün sorunun son şıkkı başka bir geçerli diziyle değiştirildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 17, vize sorusu 5; Şube 3, Ders 17"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "$A$ sırasız ve $n$ elemanlı, $B$ küçükten büyüğe sıralı ve $m$ elemanlı iki dizidir; $n$, $m$'den çok büyüktür. İki dizide ortak olan elemanlar yazdırılacaktır. Aşağıdakilerden en kötü durum süresi en düşük olan hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$B$'nin her elemanını $A$'da linear search ile aramak",
+          "aciklama": "$O(nm)$ sürer; $B$'nin sıralı olmasından yararlanılmaz."
+        },
+        {
+          "id": "b",
+          "metin": "$A$'yı sıralayıp $B$ ile birlikte baştan taramak",
+          "aciklama": "Sıralama tek başına $O(n\\log n)$'dir ve $n \\gg m$ olduğundan $n\\log m$'den pahalıdır."
+        },
+        {
+          "id": "c",
+          "metin": "$B$'nin her elemanını $A$'da binary search ile aramak",
+          "aciklama": "$A$ sırasız olduğu için binary search doğru sonucu güvenceye almaz."
+        },
+        {
+          "id": "d",
+          "metin": "$A$'nın her elemanını $B$'de linear search ile aramak",
+          "aciklama": "En kötü durumda $O(nm)$ karşılaştırma ister."
+        },
+        {
+          "id": "e",
+          "metin": "$A$'nın her elemanını $B$'de binary search ile aramak",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "$B$ zaten sıralıdır; bir arama $O(\\log m)$, $n$ arama $O(n\\log m)$ sürer. $m$ küçük olduğundan bu değer $n\\log n$'in ve $nm$'nin altındadır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize sorusu 13; Şube 2, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "3000 mektubun her birinde 20 satır, her satırda 10 kelime vardır. Kelimeler sözlük sırasında bir dizidedir ve bir kelimeyi karşılaştırmak 1 saniye sürüyor. Tek bir kelime aranacak. En kötü durumda linear search (ardışıl arama) ile binary search (ikili arama) yaklaşık ne kadar sürer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yaklaşık 167 saat ve 83 saat",
+          "aciklama": "Yarıya inme tek sefer değildir; aralık her karşılaştırmada yarılanır."
+        },
+        {
+          "id": "b",
+          "metin": "Yaklaşık 167 saat ve 20 saniye",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Yaklaşık 50 dakika ve 12 saniye",
+          "aciklama": "Yalnız mektup sayısı ($n = 3000$) alınmış; kelime sayısı 600 000'dir."
+        },
+        {
+          "id": "d",
+          "metin": "Yaklaşık 167 saat ve 20 dakika",
+          "aciklama": "Logaritma karşılaştırma sayısını verir; her biri 1 saniyedir."
+        },
+        {
+          "id": "e",
+          "metin": "Yaklaşık 83 saat ve 10 saniye",
+          "aciklama": "Linear search'ün ortalama değeri alınmış; soru en kötü durumu istiyor."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "$n = 3000 \\cdot 20 \\cdot 10 = 600\\,000$. Linear search $600\\,000$ s $\\approx 166{,}7$ saat sürer. Binary search'te en çok $\\lfloor \\log_2 600\\,000 \\rfloor + 1 = 20$ karşılaştırma yapılır. Kelimeler sıralı olmasaydı ikinci yöntem kullanılamazdı. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 1, ders içi soru 1; 2020-2021 bahar Şube 2, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "7 farklı elemanlı sıralı bir dizide (indis 0–6) her elemanın aranma olasılığı eşittir ve aranan hep dizidedir. Orta `(low + high)/2` aşağı yuvarlanarak bulunuyor. Binary search'te (ikili arama) bakılan eleman sayısının ortalaması kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3",
+          "aciklama": "En kötü durum değeridir; bazı elemanlar daha erken bulunur."
+        },
+        {
+          "id": "b",
+          "metin": "2",
+          "aciklama": "Düzeylerin düz ortalaması alınmış; üçüncü düzeyde dört eleman, birincide bir eleman vardır."
+        },
+        {
+          "id": "c",
+          "metin": "Yaklaşık 2,81",
+          "aciklama": "$\\log_2 7$ değeridir; mertebeyi veren bir yaklaşımdır, tam ortalama değildir."
+        },
+        {
+          "id": "d",
+          "metin": "Yaklaşık 2,43",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "$(7+1)/2$: linear search'ün başarılı arama ortalamasıdır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "İndislere göre bakılan sayılar 3, 2, 3, 1, 3, 2, 3'tür. Bir eleman ilk adımda, iki eleman ikincide, dört eleman üçüncüde bulunur: $1 + 4 + 12 = 17$. Ortalama $17/7 \\approx 2{,}43$ olur. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 2, ders içi soru 10; 2020-2021 bahar Şube 2, Ders 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "`A = 1 2 3 5 7 8` sıralı dizisinde ($N = 6$, indisler 0'dan başlar) şu arama yapılıyor:\n\n```c\ni = 0;\nwhile (i < N && A[i] < X) i++;\nif (A[i] == X) printf(\"%d\", i);\nelse           printf(\"yok\");\n```\n\n$X = 4$, $8$ ve $9$ için hangi durumda sorun çıkar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnız 9'da; döngüden sonra `A[6]` okunur",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Yalnız 4'te; döngü 5'i görünce durmaz",
+          "aciklama": "`A[3] = 5 < 4` yanlıştır, döngü $i = 3$'te durur ve \"yok\" yazılır."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnız 8'de; son elemana hiç bakılmaz",
+          "aciklama": "$i = 5$'te `8 < 8` yanlış olur, döngü durur ve 5 yazılır."
+        },
+        {
+          "id": "d",
+          "metin": "8 ve 9'da; ikisinde de `i` 6'ya ulaşır",
+          "aciklama": "8 için döngü son gözde durur, `i` 5 kalır."
+        },
+        {
+          "id": "e",
+          "metin": "Sorun çıkmaz; `i < N` her okumayı korur",
+          "aciklama": "Bu koşul yalnız döngü içindeki okumayı korur; döngüden sonraki `if` korunmaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "9 bütün elemanlardan büyüktür; döngü ancak $i = 6$ olunca biter ve ardından dizinin dışındaki `A[6]` okunur. Döngüyü `i < N-1` ile sınırlamak ya da son denetimde önce `i < N` diye sormak sorunu giderir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 2, ders içi soru 4 ve 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "Binary search (ikili arama) kodunda döngü koşulu yanlışlıkla `while (first < last)` yazılmıştır; gövdede eşitlik varsa bulunmuş sayılıyor, değilse `last = mid - 1` ya da `first = mid + 1` yapılıyor. `mid` aşağı yuvarlanıyor ve döngüden sonra ayrı bir denetim yok. `1 3 5 6 8` dizisinde **bulunamayan** elemanların tamamı hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnız 8",
+          "aciklama": "3 için de aralık tek göze iner: `first = last = 1` olur ve döngü biter."
+        },
+        {
+          "id": "b",
+          "metin": "1 ve 8",
+          "aciklama": "1, `mid = 0` iken doğrudan bulunur."
+        },
+        {
+          "id": "c",
+          "metin": "1, 3, 6 ve 8",
+          "aciklama": "1 ve 6, aralıkta iki göz varken `mid` tam üzerlerine düştüğü için bulunur."
+        },
+        {
+          "id": "d",
+          "metin": "3 ve 8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnız 5",
+          "aciklama": "5 ilk bakışta, `mid = 2` iken bulunur."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "5'ten küçük arananlarda aralık 0–1 olur, `mid = 0`. 1 bulunur; 3 için `first = 1 = last` olur ve o göze bakılmadan çıkılır. Sağda aynı şey 6 ve 8 için yaşanır. Koşul `first <= last` olmalıdır, çünkü tek gözlü aralık da denetlenmelidir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 3, ders içi soru 10"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "Sırasız $n$ elemanlı bir dizide linear search (ardışıl arama) yapılıyor. Aranan, $p$ olasılıkla dizidedir ve dizideyse her konumda bulunma olasılığı eşittir. Beklenen karşılaştırma sayısı hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$\\dfrac{n+1}{2}$",
+          "aciklama": "Yalnız $p = 1$ için geçerlidir; aranan dizide yoksa $n$ karşılaştırma yapılır."
+        },
+        {
+          "id": "b",
+          "metin": "$\\dfrac{p(n+1)}{2} + n(1-p)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$\\dfrac{p(n+1)}{2}$",
+          "aciklama": "Başarısız aramanın katkısı unutulmuş."
+        },
+        {
+          "id": "d",
+          "metin": "$\\dfrac{(n+1)}{2p} + n(1-p)$",
+          "aciklama": "Olasılık bölen olarak kullanılmış; beklenen değerde ağırlık çarpan olur."
+        },
+        {
+          "id": "e",
+          "metin": "$pn + \\dfrac{(1-p)(n+1)}{2}$",
+          "aciklama": "Başarılı ve başarısız aramanın maliyetleri yer değiştirmiş."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "$i$. konumda bulunma olasılığı $p/n$, maliyeti $i$'dir; toplam $\\frac{p}{n}\\cdot\\frac{n(n+1)}{2}$ eder. Bulunamama olasılığı $1-p$, maliyeti $n$'dir. İkisi toplanır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3, ders içi soru 9; 2020-2021 bahar Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "`0 0 0 1 1 1 1 1 1 1` gibi, önce 0'ların sonra 1'lerin geldiği $n$ elemanlı bir dizide **ilk 1'in** yeri, en kötü durumda $O(\\log n)$ sürede bulunacaktır. Dizide en az bir 1 vardır. Aralık bitince son saklanan ya da bulunan yer döndürülecektir. Hangi kural bunu sağlar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ortadaki 1 ise dur ve o gözü döndür, 0 ise sağa geç",
+          "aciklama": "İlk rastlanan 1, bloğun ortasında olabilir; ilk 1 olması gerekmez."
+        },
+        {
+          "id": "b",
+          "metin": "Ortadaki 1 ise sola doğru tek tek yürü, 0 ise sağa geç",
+          "aciklama": "1'lerin sayısı $n$ mertebesindeyse yürüyüş doğrusal sürer."
+        },
+        {
+          "id": "c",
+          "metin": "Ortadaki 1 ise sağa, 0 ise sola geç",
+          "aciklama": "Yönler terstir; geçiş noktası elenen yarıda kalır."
+        },
+        {
+          "id": "d",
+          "metin": "Baştan başla, 1 görünce dur ve o gözü döndür",
+          "aciklama": "Doğru yeri bulur ama 0 sayısı kadar karşılaştırma ister; süre doğrusaldır."
+        },
+        {
+          "id": "e",
+          "metin": "Ortadaki 1 ise yerini sakla ve sola, 0 ise sağa geç",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Ortadaki 1 ise ilk 1 ya orasıdır ya da soldadır; 0 ise sağdadır. Her adımda yarı elenir, süre logaritmik kalır. Aralık bitince en son saklanan yer ilk 1'dir; dizinin tamamı 1 olsa da kural çalışır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 5, derste sınav sorusu olarak anılan soru"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "Binary search'te (ikili arama) bulundu bayrağı kullanılmayacak, eşitlik denetimi döngü koşuluna taşınacaktır. Başta `first = 0`, `last = N-1`, `mid = (first+last)/2`; gövdede yalnız sınır güncellenip `mid` yeniden hesaplanıyor. Döngüden sonra `first > last` ise \"yok\", değilse `mid` döndürülüyor. Aranan dizide **olmasa da** doğru çalışan koşul hangisidir ($N \\ge 1$)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`A[mid] != X`",
+          "aciklama": "Aranan yoksa döngü hiç durmaz; `mid` zamanla dizinin dışına taşar."
+        },
+        {
+          "id": "b",
+          "metin": "`A[mid] != X || first <= last`",
+          "aciklama": "\"Veya\" ile eleman bulunsa bile sınırlar geçerli olduğu sürece döngü sürer."
+        },
+        {
+          "id": "c",
+          "metin": "`first <= last && A[mid] != X`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "`first < last && A[mid] != X`",
+          "aciklama": "Tek göz kaldığında döngü `first = last` ile biter; aranan yokken de `mid` döndürülür."
+        },
+        {
+          "id": "e",
+          "metin": "`first <= last && A[mid] == X`",
+          "aciklama": "Aranan ilk adımda ortada değilse döngüye hiç girilmez."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Döngü iki nedenle bitmelidir: aralık boşaldı ya da eleman bulundu. Sınır denetimi önce yazılırsa kısa devre sayesinde boş aralıkta `A[mid]` okunmaz. Çıkışta `first > last` ise aranan yoktur, değilse yeri `mid`'dir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 3, ders içi soru 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "Sırasız $n$ elemanlı bir C dizisinde linear search (ardışıl arama) döngüsü `while (i < n && a[i] != x) i++;` biçimindedir. Koşullar `a[i] != x && i < n` diye yer değiştirilirse ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Fark etmez; \"ve\" işleminin sırası önemsizdir",
+          "aciklama": "C'de `&&` soldan sağa hesaplanır; sağdaki koşula ancak soldaki doğruysa bakılır."
+        },
+        {
+          "id": "b",
+          "metin": "Aranan ilk gözdeyse bulunamaz",
+          "aciklama": "`a[0] != x` hemen yanlış olur, döngü $i = 0$'da durur."
+        },
+        {
+          "id": "c",
+          "metin": "Aranan yoksa dizi dışındaki `a[n]` okunur",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Döngü hiçbir zaman durmaz",
+          "aciklama": "$i = n$ olunca ikinci koşul yine yanlış çıkar; sorun ondan önceki okumadır."
+        },
+        {
+          "id": "e",
+          "metin": "Aranan son gözdeyse bulunamaz",
+          "aciklama": "$i = n-1$'de eşitlik görülür ve döngü durur."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Eleman dizide yoksa $i = n$ olduğunda önce `a[n]` okunur; bu göz diziye ait değildir. `i < n` önce yazılırsa koşul orada yanlışlanır ve kısa devre okumayı engeller. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 1, ders içi soru"
+      }
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "id": "blg-isl-dis-u08-t01",
+  "tur": "test",
+  "baslik": "Ana Bellek - Dış kaynak testi",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u08",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u08-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "CPU'nun ürettiği adres hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Fiziksel adres"
+        },
+        {
+          "id": "b",
+          "metin": "Mutlak adres"
+        },
+        {
+          "id": "c",
+          "metin": "Mantıksal adres (logical address)"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "CPU mantıksal adres üretir, bellek birimi fiziksel adresi görür. Dönüşümü MMU yapar.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 69"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Kullanıcı programı hangi adreslerle çalışır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Mantıksal adreslerle"
+        },
+        {
+          "id": "b",
+          "metin": "Mutlak adreslerle"
+        },
+        {
+          "id": "c",
+          "metin": "Fiziksel adreslerle"
+        },
+        {
+          "id": "d",
+          "metin": "Disk adresleriyle"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Program gerçek fiziksel adresleri hiç görmez; bellekteki yeri değişse de mantıksal adresleri aynı kalır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 73"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Çalışma sırasında sanal adresi fiziksel adrese hangi birim çevirir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bellek yönetim birimi (memory management unit, MMU)"
+        },
+        {
+          "id": "b",
+          "metin": "Çizelgeleyici"
+        },
+        {
+          "id": "c",
+          "metin": "PCI yolu"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "MMU donanımdır; her bellek erişiminde çeviriyi yapar. En basit biçiminde yer değiştirme yazmacını adrese ekler.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 70"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Yeri değiştirilemeyen program (non-relocatable) ne demektir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca derlendiği adreste çalışabilen program"
+        },
+        {
+          "id": "b",
+          "metin": "Yer değiştirme için gereken bilgiyi kendi içinde taşıyan program"
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca kendi yerini değiştirebilen program"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Adresleri derlemede mutlak olarak sabitlenmiştir. Başka yere yüklenmesi için yeniden derlenmesi gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 13"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Takas İşlemi (Swapping)",
+      "soru": "Bekleyen bir prosesin geçici olarak ana bellekten çıkarılmasına ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Takas (swapping)"
+        },
+        {
+          "id": "b",
+          "metin": "Spooling"
+        },
+        {
+          "id": "c",
+          "metin": "Semafor"
+        },
+        {
+          "id": "d",
+          "metin": "Çizelgeleme"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Proses yedek depoya yazılır, sonra çalışmak üzere geri getirilir. Spooling ise yazıcı gibi aygıtlara gidecek çıktının diskte sıraya konmasıdır.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 22"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Sıkıştırma (compaction) nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İç parçalanmayı giderme yöntemi"
+        },
+        {
+          "id": "b",
+          "metin": "Bir sayfalama yöntemi"
+        },
+        {
+          "id": "c",
+          "metin": "Dış parçalanmayı giderme yöntemi"
+        },
+        {
+          "id": "d",
+          "metin": "Ölümcül hatayı giderme yöntemi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Dolu alanlar bir araya kaydırılarak dağınık boşluklar tek büyük boşluğa çevrilir. İç parçalanma ayrılan blokların içindedir, kaydırmayla geçmez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 75"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Sıkıştırma (compaction) için hangisi **yanlıştır**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dolu alanları belleğin bir ucuna arka arkaya taşır"
+        },
+        {
+          "id": "b",
+          "metin": "Yer değiştirme (relocation) yapılmasını gerektirmez"
+        },
+        {
+          "id": "c",
+          "metin": "Taşınan prosesler o sırada çalışamaz"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Prosesin yeri değiştiği için adreslerin çalışma sırasında yeniden eşlenebilmesi şarttır; dinamik yer değiştirme yoksa sıkıştırma yapılamaz. Özgün sorudaki tartışmalı bir şık çıkarıldı.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 7"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Ana bellekte kullanılacak veriyi ikincil depolamada eşit boyutlu bloklar hâlinde saklayıp getiren yöntem hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Parçalanma (fragmentation)"
+        },
+        {
+          "id": "b",
+          "metin": "Sayfalama (paging)"
+        },
+        {
+          "id": "c",
+          "metin": "Eşleme (mapping)"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Mantıksal bellek sayfalara, fiziksel bellek aynı boyda çerçevelere bölünür; sayfalar ikincil depodan çerçevelere yüklenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 71"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Sayfalamada kullanıcı tek bir adres verir. Donanım bunu neye böler?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sayfa numarası ile sayfa içi konuma (offset)"
+        },
+        {
+          "id": "b",
+          "metin": "Sayfa numarası ile fiziksel adrese"
+        },
+        {
+          "id": "c",
+          "metin": "Çerçeve numarası ile taban adresine"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Sayfa numarası tabloda aranır, bulunan çerçeve numarasına konum eklenir. Bölme programcıya görünmez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 78"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Sayfa tablosunun bellekteki yerini ne gösterir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yığın göstergesi"
+        },
+        {
+          "id": "b",
+          "metin": "Sayfa tablosu taban yazmacı (page-table base register, PTBR)"
+        },
+        {
+          "id": "c",
+          "metin": "Sayfa yazmacı"
+        },
+        {
+          "id": "d",
+          "metin": "Program sayacı"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Bağlam değiştirmede yalnızca bu yazmacın değiştirilmesi başka bir sayfa tablosuna geçmeye yeter.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 72"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Sayfa tablosunda ne bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her sayfanın fiziksel bellekteki çerçevesinin yeri"
+        },
+        {
+          "id": "b",
+          "metin": "Sayfa içi konum"
+        },
+        {
+          "id": "c",
+          "metin": "Sayfa boyu"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Tablo sayfa numarasından çerçeveye götürür. Konum çeviride değişmediği için tabloda yer almaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 74"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "İşletim sistemi sayfa tablosunu ne için tutar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her proses için"
+        },
+        {
+          "id": "b",
+          "metin": "Her iplik için"
+        },
+        {
+          "id": "c",
+          "metin": "Her komut için"
+        },
+        {
+          "id": "d",
+          "metin": "Her adres için"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Her prosesin adres uzayı ayrı olduğu için tablosu da ayrıdır. Aynı prosesin iplikleri tek tabloyu paylaşır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 76"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Sanal adresi çevirirken çok düzeyli sayfa tablosu neden tek düzeyliye yeğlenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bellek erişim süresini kısalttığı için"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesin adres uzayı için gereken tablo boyunu küçülttüğü için"
+        },
+        {
+          "id": "c",
+          "metin": "TLB bunu zorunlu kıldığı için"
+        },
+        {
+          "id": "d",
+          "metin": "Sayfa hatası sayısını azalttığı için"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kullanılmayan bölgelerin iç tabloları hiç oluşturulmaz. Karşılığında TLB'de bulunmayan adresin çevirisi daha çok bellek erişimi ister.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 88"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bölütlemede (segmentation) bir adres hangi ikiliyle belirtilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Değer ile anahtar"
+        },
+        {
+          "id": "b",
+          "metin": "Bölüt numarası ile sayfa boyu"
+        },
+        {
+          "id": "c",
+          "metin": "Bölüt numarası ile konum (offset)"
+        },
+        {
+          "id": "d",
+          "metin": "Taban ile sınır"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Mantıksal adres <bölüt numarası, konum> ikilisidir. Taban ve sınır ise bölüt tablosundadır. Bölütleme müfredatında ayrıca geçmiyor.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 77"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bölüt tablosunun her girdisinde hangi ikisi bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bölüt tabanı ile bölüt sınırı"
+        },
+        {
+          "id": "b",
+          "metin": "Bölüt tepesi ile bölüt değeri"
+        },
+        {
+          "id": "c",
+          "metin": "Bölüt tabanı ile bölüt değeri"
+        },
+        {
+          "id": "d",
+          "metin": "Bölüt sınırı ile sayfa numarası"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Taban bölütün fiziksel bellekteki başlangıcını, sınır uzunluğunu verir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 79"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bölüt tabanı (segment base) neyi tutar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesin mantıksal başlangıç adresini"
+        },
+        {
+          "id": "b",
+          "metin": "Bölütün fiziksel bellekteki başlangıç adresini"
+        },
+        {
+          "id": "c",
+          "metin": "Bölütün uzunluğunu"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Konum geçerliyse taban adresine eklenir. Uzunluk sınır alanındadır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 80"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bölüt sınırı (segment limit) neyi tutar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesin mantıksal başlangıç adresini"
+        },
+        {
+          "id": "b",
+          "metin": "Bölütün fiziksel başlangıç adresini"
+        },
+        {
+          "id": "c",
+          "metin": "Bölütün uzunluğunu"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Konum bu uzunluğa eşit veya büyükse adres hatası oluşur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 81"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Mantıksal adresteki konum (d) hangi koşulu sağlamalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bölüt sınırından büyük olmalıdır"
+        },
+        {
+          "id": "b",
+          "metin": "0 ile bölüt sınırı arasında, sınırdan küçük olmalıdır"
+        },
+        {
+          "id": "c",
+          "metin": "0 ile bölüt numarası arasında olmalıdır"
+        },
+        {
+          "id": "d",
+          "metin": "Bölüt numarasından büyük olmalıdır"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "$0 \\le d < \\text{sınır}$ olmalıdır. Aksi hâlde işletim sistemine tuzak (trap) oluşur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 82"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bölütlemede konum geçerliyse fiziksel adres nasıl bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Konumun kendisi fiziksel adrestir"
+        },
+        {
+          "id": "b",
+          "metin": "Konum bölüt tabanından çıkarılır"
+        },
+        {
+          "id": "c",
+          "metin": "Konum bölüt tabanına eklenir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Fiziksel adres = taban + konum. Kaynağın anahtarı konumun kendisini fiziksel adres sayıyordu.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 83"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "İki farklı prosesin bölüt tablosundaki girdiler aynı fiziksel yeri gösteriyorsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bölütler geçersiz sayılır"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesler engellenir"
+        },
+        {
+          "id": "c",
+          "metin": "Bölüt paylaşılır"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Örneğin aynı düzenleyicinin kodu bellekte tek kopya durur, iki proses de onu kullanır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 84"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Her biri 1 KB olan 32 bölüt var. Mantıksal adres kaç bit olmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "13"
+        },
+        {
+          "id": "b",
+          "metin": "14"
+        },
+        {
+          "id": "c",
+          "metin": "15"
+        },
+        {
+          "id": "d",
+          "metin": "16"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bölüt numarası için 5 bit ($2^5 = 32$), konum için 10 bit ($2^{10} = 1024$) gerekir; toplam 15 bittir. Kaynağın açıklaması da 15 diyordu ama anahtarı 13'ü işaretliyordu.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 86"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "LRU (least recently used) algoritması hangi sayfayı bellekten çıkarır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En yakın zamanda kullanılanı"
+        },
+        {
+          "id": "b",
+          "metin": "En uzun süredir kullanılmayanı"
+        },
+        {
+          "id": "c",
+          "metin": "Belleğe ilk yükleneni"
+        },
+        {
+          "id": "d",
+          "metin": "İlk bulduğu boş sayfayı"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "LRU, uzun süredir kullanılmayan sayfanın yakında da kullanılmayacağını varsayar. İlk yükleneni çıkarmak FIFO'dur. Sayfa değiştirme müfredatında ayrıca geçmiyor.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 4"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Aşırı sayfalama (thrashing) için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sanal bellek kullanılıyorsa kaçınılmazdır"
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca belleği çok büyük sistemlerde olur"
+        },
+        {
+          "id": "c",
+          "metin": "Yerellik gözetilmeden, proseslere gerekenden az çerçeve verilince ortaya çıkar"
+        },
+        {
+          "id": "d",
+          "metin": "CPU'nun yavaş olmasından kaynaklanır"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Proses sık kullandığı sayfaları bellekte tutamayınca zamanını sayfa taşımakla geçirir. Özgün şıklardaki takasla ilgili tartışmalı seçenek değiştirildi. Konu müfredatında ayrıca geçmiyor.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 6"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u08-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Aşırı sayfalama (thrashing) nasıl engellenebilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Programın çalışma kümesindeki (working set) sayfalar bellekte tutularak"
+        },
+        {
+          "id": "b",
+          "metin": "Daha hızlı bir CPU kullanılarak"
+        },
+        {
+          "id": "c",
+          "metin": "Daha hızlı bir G/Ç işlemcisi kullanılarak"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi birlikte kullanılarak"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Sorun hız değil çerçeve azlığıdır. Çalışma kümesi sığmıyorsa çoklu programlama derecesi düşürülür. Hızlı donanım yalnızca etkisini hafifletir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 12"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u08-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Sayfa başvuru dizisi 5, 4, 3, 2, 1, 4, 3, 5, 4, 3, 2, 1, 5 için 3 çerçeveyle FIFO kullanılıyor. Çerçeveler başta boş. Kaç sayfa hatası (page fault) olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "9"
+        },
+        {
+          "id": "b",
+          "metin": "10"
+        },
+        {
+          "id": "c",
+          "metin": "11"
+        },
+        {
+          "id": "d",
+          "metin": "13"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "İlk 8 başvurunun hepsi hatadır; bu noktada bellekte 4, 3, 5 vardır. Sonraki 4 ve 3 bulunur, 2 ve 1 hata verir, son 5 bulunur: toplam 10. Sayfa değiştirme müfredatında ayrıca geçmiyor.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,648 @@
+{
+  "id": "blg-isl-dis-u03-t02",
+  "tur": "test",
+  "baslik": "Prosesler - Dış kaynak testi 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u03",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u03-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Uzun vadeli çizelgeleyici (long-term scheduler) ne yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hangi prosesin belleğe, hazır kuyruğuna alınacağını seçer"
+        },
+        {
+          "id": "b",
+          "metin": "Sıradaki prosesi seçip CPU'yu ona verir"
+        },
+        {
+          "id": "c",
+          "metin": "Takasla bellekten çıkarılacak prosesi seçer"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Uzun vadeli çizelgeleyici sisteme girişi denetler ve çoklu programlama derecesini belirler.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 33; İngilizce vize, soru 35"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Prosesi Askıya Alma",
+      "soru": "Orta vadeli çizelgeleyici (medium-term scheduler) ne yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hangi prosesin hazır kuyruğuna alınacağını seçer"
+        },
+        {
+          "id": "b",
+          "metin": "Sıradaki prosesi seçip CPU'yu ona verir"
+        },
+        {
+          "id": "c",
+          "metin": "Takasla (swapping) bellekten çıkarılacak prosesi seçer"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bellek yetmeyince bir prosesi diske çıkarır, sonra geri getirir. Böylece çoklu programlama derecesi geçici olarak düşer.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 35"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Kısa vadeli çizelgeleyicinin (short-term scheduler) görevi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sisteme alınacak işleri belirlemek"
+        },
+        {
+          "id": "b",
+          "metin": "Bir sonraki adımda CPU'yu hangi prosesin kullanacağını belirlemek"
+        },
+        {
+          "id": "c",
+          "metin": "Hangi proseslerin sonlandırılacağını belirlemek"
+        },
+        {
+          "id": "d",
+          "metin": "Bellekten diske çıkarılacak prosesi seçmek"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kısa vadeli çizelgeleyici hazır kuyruğundan bir proses seçer ve CPU'yu ona ayırır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 36; 2013 vizesi, soru 4"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Hazır kuyruğundaki proseslerden hangisinin CPU'yu alacağını hangi çizelgeleyici seçer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kısa vadeli çizelgeleyici"
+        },
+        {
+          "id": "b",
+          "metin": "Orta vadeli çizelgeleyici"
+        },
+        {
+          "id": "c",
+          "metin": "Uzun vadeli çizelgeleyici"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Hazır prosesler arasından CPU'yu alacak olanı kısa vadeli çizelgeleyici seçer. Uzun vadeli olan sisteme yeni iş alınmasına karar verir.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 5"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Kısa ve uzun vadeli çizelgeleyicinin temel farkı nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kuyruklarının uzunluğu"
+        },
+        {
+          "id": "b",
+          "metin": "Çizelgeledikleri proseslerin türü"
+        },
+        {
+          "id": "c",
+          "metin": "Çalışma sıklıkları"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Kısa vadeli olan milisaniyeler içinde yeniden çağrılır, bu yüzden hızlı olmalıdır. Uzun vadeli olan saniyeler veya dakikalar arayla çalışır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 37"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Çalışma Sürecinin Modellenmesi",
+      "soru": "Bütün prosesler G/Ç yoğunsa (I/O-bound) hazır kuyruğu ve kısa vadeli çizelgeleyicinin işi nasıl olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kuyruk neredeyse hep dolu, iş az"
+        },
+        {
+          "id": "b",
+          "metin": "Kuyruk neredeyse hep dolu, iş çok"
+        },
+        {
+          "id": "c",
+          "metin": "Kuyruk neredeyse hep boş, iş az"
+        },
+        {
+          "id": "d",
+          "metin": "Kuyruk neredeyse hep boş, iş çok"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Prosesler zamanın çoğunu G/Ç kuyruklarında geçirir; hazır kuyruğu boş kalır ve seçilecek proses pek olmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 34; İngilizce vize, soru 36"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Kavramı ve Özellikleri",
+      "soru": "Prosesler arası bağlam değiştirmede (context switch) hangisinin **kaydedilmesi** gerekmez?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Genel amaçlı yazmaçlar"
+        },
+        {
+          "id": "b",
+          "metin": "TLB (translation look-aside buffer)"
+        },
+        {
+          "id": "c",
+          "metin": "Program sayacı"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsinin kaydedilmesi gerekir"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "TLB sayfa tablosunun önbelleğidir; kaydedilmez, boşaltılır veya adres uzayı kimliğiyle ayrılır, sonra yeniden dolar. Yazmaçlar ve program sayacı kaydedilmezse proses devam edemez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 43"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Oluşturma",
+      "soru": "UNIX'te fork() çağrısı çocuk prosese ve ebeveyne sırayla ne döndürür?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Negatif tam sayı, sıfır"
+        },
+        {
+          "id": "b",
+          "metin": "Sıfır, negatif tam sayı"
+        },
+        {
+          "id": "c",
+          "metin": "Sıfır, sıfırdan farklı tam sayı"
+        },
+        {
+          "id": "d",
+          "metin": "Sıfırdan farklı tam sayı, sıfır"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Çocukta dönüş değeri 0'dır. Ebeveynde çocuğun PID değeridir; böylece aynı kod iki prosesi ayırt eder. Negatif değer çocuğun oluşturulamadığını gösterir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 24"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Oluşturma",
+      "soru": "Çocuk proses (child process) için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ebeveyninin kopyası olabilir"
+        },
+        {
+          "id": "b",
+          "metin": "Hiçbir zaman ebeveyninin kopyası olamaz"
+        },
+        {
+          "id": "c",
+          "metin": "İçine başka bir program yüklenemez"
+        },
+        {
+          "id": "d",
+          "metin": "Ebeveyni sonlanmadan çalışmaya başlayamaz"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "fork() sonrasında çocuk ebeveynin kopyasıdır. İstenirse exec() ile içine yeni bir program yüklenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 40"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Bir proses hangi nedenle sonlanabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Normal çıkış"
+        },
+        {
+          "id": "b",
+          "metin": "Ölümcül hata (fatal error)"
+        },
+        {
+          "id": "c",
+          "metin": "Başka bir proses tarafından sonlandırılma"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Proses exit() ile kendisi bitebilir, hata yüzünden durdurulabilir veya kill() ya da abort() gibi bir çağrıyla başka bir proses tarafından sonlandırılabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 14; İngilizce vize, soru 15"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Sonlanan çocuk prosesin kimliğini (PID) hangi sistem çağrısı döndürür?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "wait()"
+        },
+        {
+          "id": "b",
+          "metin": "exit()"
+        },
+        {
+          "id": "c",
+          "metin": "fork()"
+        },
+        {
+          "id": "d",
+          "metin": "getpid()"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "wait() bir çocuğun sonlanmasını bekler, onun PID'sini ve çıkış durumunu verir. fork() da PID döndürür ama yeni oluşturulan çocuğunkini.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 19; İngilizce vize, soru 17"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Bir ebeveyn proses hangi çağrıyı yapınca çocuklarından biri sonlanana kadar askıda kalır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "wait()"
+        },
+        {
+          "id": "b",
+          "metin": "fork()"
+        },
+        {
+          "id": "c",
+          "metin": "exit()"
+        },
+        {
+          "id": "d",
+          "metin": "exec()"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "wait() çağıranı, bir çocuğu bitene kadar bekletir. exec() programı değiştirir, exit() çağıranı sonlandırır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 23"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Proses Sonlandırma",
+      "soru": "Bir proses sonlanınca ilk olarak ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün kuyruklardan çıkarılır"
+        },
+        {
+          "id": "b",
+          "metin": "İş kuyruğu dışındaki kuyruklardan çıkarılır"
+        },
+        {
+          "id": "c",
+          "metin": "PCB'si geri verilir"
+        },
+        {
+          "id": "d",
+          "metin": "PCB'si hiçbir zaman geri verilmez"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Proses önce kuyruklardan çıkarılır, ardından PCB'si ve kaynakları geri verilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 34"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Zombi Proses",
+      "soru": "Çocuk proses yürütmesini bitirdi ama ebeveyni wait() çağırmadan çalışmayı sürdürüyor. Çocuk hangi duruma düşer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yetim (orphan)"
+        },
+        {
+          "id": "b",
+          "metin": "Zombi (zombie)"
+        },
+        {
+          "id": "c",
+          "metin": "Arka plan hizmeti (daemon)"
+        },
+        {
+          "id": "d",
+          "metin": "Askıda (suspended)"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Çıkış durumu ebeveyn okuyana kadar proses tablosunda kalır; buna zombi denir. Yetim proseste ise önce ebeveyn sonlanır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 25"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Prosesler arası iletişim (interprocess communication, IPC) nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Tek prosesin kendi içindeki iletişim"
+        },
+        {
+          "id": "b",
+          "metin": "İki veya daha çok proses arasındaki iletişim"
+        },
+        {
+          "id": "c",
+          "metin": "Aynı prosesin iki ipliği arasındaki iletişim"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Aynı prosesin iplikleri zaten aynı belleği paylaşır. Proseslerin adres uzayları ayrı olduğu için ortak bellek veya mesajlaşma gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 16"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Prosesler arası iletişim (IPC) için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün prosesler IPC kullanmak zorundadır"
+        },
+        {
+          "id": "b",
+          "metin": "Bilginin disk üzerinden paylaşılması demektir"
+        },
+        {
+          "id": "c",
+          "metin": "Mobil işletim sistemlerinde kullanılmaz"
+        },
+        {
+          "id": "d",
+          "metin": "Proseslerin etkinliklerini eşzamanlamasına yarar"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Prosesler IPC ile hem veri paylaşır hem birbirini bekleyerek eşzamanlanır. Bağımsız prosesler IPC kullanmayabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 6; tarihsiz vize, soru 8"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Sistemde çalışan öteki proseslerden etkilenen proseslere ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İşbirliği yapan prosesler (cooperating)"
+        },
+        {
+          "id": "b",
+          "metin": "Sistem prosesleri"
+        },
+        {
+          "id": "c",
+          "metin": "Ebeveyn prosesler"
+        },
+        {
+          "id": "d",
+          "metin": "init prosesi"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "İşbirliği yapan proses başkalarını etkiler ve onlardan etkilenir. Bağımsız proseste böyle bir ilişki yoktur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 21"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u03-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "P ve Q prosesleri arasındaki dolaylı iletişimde (indirect communication) ne bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Mesajları alıp ileten üçüncü bir R prosesi"
+        },
+        {
+          "id": "b",
+          "metin": "İki proses arasında başka bir makine"
+        },
+        {
+          "id": "c",
+          "metin": "İletişim için bir posta kutusu (mailbox)"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Dolaylı iletişimde mesajlar posta kutusuna veya porta gönderilir ve oradan alınır. Doğrudan iletişimde prosesler birbirinin adını verir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 2"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u03-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Mesaj Gönderimi",
+      "soru": "Engellemeyen göndermede (non-blocking send) gönderen proses ne yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Mesaj alınana kadar yeniden göndermeyi sürdürür"
+        },
+        {
+          "id": "b",
+          "metin": "Mesajı gönderir ve çalışmaya devam eder"
+        },
+        {
+          "id": "c",
+          "metin": "Kendisine bir mesaj gelene kadar bekler"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Engellemeyen gönderme zaman uyumsuzdur; alıcı mesajı almadan gönderen işine döner.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 22"
+      },
+      "sabitSik": true
+    }
+  ]
+}

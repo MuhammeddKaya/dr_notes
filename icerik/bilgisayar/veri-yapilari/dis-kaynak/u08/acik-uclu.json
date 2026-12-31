@@ -1,0 +1,161 @@
+{
+  "id": "blg-vya-dis-u08-a",
+  "tur": "acik-uclu",
+  "baslik": "Searching (Arama Algoritmaları)",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u08",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u08-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "puan": 35,
+      "sureDk": 40,
+      "soru": "$n$ tane tam sayı aralığı veriliyor. Verilen bir $x$ sayısının **kaç aralığın içinde** olduğu sorulacaktır. Hiçbir aralığın iki ucu eşit değildir ve $x$ hiçbir aralığın ucuna eşit değildir. Aralıklar bir kez verilir, sonra çok sayıda sorgu gelir. Bir sorgu en kötü durumda logaritmik sürede yanıtlanmalıdır.\n\na) Veri yapısını ve algoritmayı tasarlayın, sözde kodla yazın. (14 puan)\n\nb) Yönteminizin neden doğru olduğunu gösterin. (8 puan)\n\nc) `2-11`, `4-5`, `7-13`, `8-20`, `25-30` aralıklarında $x = 9$ ve $x = 22$ için izleyin. (6 puan)\n\nd) Ön hazırlık ve sorgu maliyetlerini yazın. Dizi yerine iki binary search tree (ikili arama ağacı) kullanılsaydı hangi koşullar gerekirdi? (7 puan)",
+      "ornekCevap": [
+        {
+          "metin": "**a)** Başlangıçlar $B$, bitişler $S$ dizisine konur ve iki dizi **ayrı ayrı** sıralanır. Hangi başlangıcın hangi bitişe ait olduğu artık gerekmez.\n\n```text\nhazırlık:\n    B = başlangıçlar, S = bitişler\n    B'yi sırala, S'yi sırala\n\nkucuk(D, n, x):              x'ten küçük eleman sayısı\n    low = 0, high = n\n    low < high olduğu sürece:\n        mid = (low + high) / 2\n        D[mid] < x ise low = mid + 1\n        değilse        high = mid\n    döndür low\n\nsorgu(x):\n    döndür kucuk(B, n, x) - kucuk(S, n, x)\n```"
+        },
+        {
+          "metin": "**b)** $x$'i içeren aralıkta başlangıç $x$'ten küçük, bitiş $x$'ten büyüktür.\n\n- `kucuk(B, n, x)`, $x$'ten önce **başlamış** aralıkları sayar.\n- `kucuk(S, n, x)`, $x$'ten önce **bitmiş** aralıkları sayar.\n\n$x$'ten önce biten her aralık $x$'ten önce başlamıştır da; ikinci küme birincinin içindedir. Çıkarınca geriye başlamış ama bitmemiş aralıklar kalır. Bunlar tam olarak $x$'i içerenlerdir. İç içe ya da kesişen aralıklar bu sayımı bozmaz.\n\n**c)** $B$ = `2 4 7 8 25`, $S$ = `5 11 13 20 30`.\n\n| $x$ | Başlamış | Bitmiş | Sonuç |\n|---|---|---|---|\n| 9 | 4 (2, 4, 7, 8) | 1 (5) | 3 |\n| 22 | 4 (2, 4, 7, 8) | 4 (5, 11, 13, 20) | 0 |\n\n9, `2-11`, `7-13` ve `8-20` aralıklarındadır; 22 hiçbirinde değildir."
+        },
+        {
+          "metin": "**d)** Hazırlık iki sıralamadır: $O(n\\log n)$. Her sorgu iki binary search'tür (ikili arama): $O(\\log n)$. Ek alan $O(n)$'dir. Her sorguda bütün aralıkları taramak $O(n)$ olurdu ve istenen sınırı sağlamazdı.\n\nİki ağaçla aynı fikir uygulanabilir, ama iki koşul gerekir:\n\n- Ağaçlar **dengeli** olmalıdır; aksi hâlde yükseklik $n$'e çıkabilir.\n- Her düğümde **alt ağaç boyutu** tutulmalıdır. $x$'ten küçükleri sayarken sağa her inişte sol alt ağacın boyutu ve düğümün kendisi topluca eklenir. Boyut tutulmazsa küçük düğümleri tek tek gezmek $O(n)$ sürebilir.\n\nAğaçların üstünlüğü, aralıklar sonradan eklenip silinecekse ortaya çıkar.\n\n*Kaynağın ötesine geçen çıkarım:* Derste çözüm iki ağaç üzerinden konuşulur; sıralı iki dizi ve binary search ile yazım, bir öğrenci önerisinin tamamlanmış biçimidir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Başlangıç ve bitişleri ayrı tutma fikri",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "$x$'ten küçükleri sayan binary search'ün doğru yazılması",
+          "puan": 8
+        },
+        {
+          "id": "o3",
+          "metin": "Farkın neden içeren aralık sayısı olduğu (alt küme gerekçesi)",
+          "puan": 8
+        },
+        {
+          "id": "o4",
+          "metin": "İki sorgunun doğru izlenmesi: 3 ve 0",
+          "puan": 6
+        },
+        {
+          "id": "o5",
+          "metin": "Hazırlık $O(n\\log n)$, sorgu $O(\\log n)$",
+          "puan": 3
+        },
+        {
+          "id": "o6",
+          "metin": "Ağaç için denge ve alt ağaç boyutu koşulları",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "$x$ bir aralığın ucuna eşit olabilseydi ve uçlar aralığa dahil sayılsaydı ne değişirdi?",
+          "yon": "Başlangıçlarda $x$'ten küçük ya da eşit olanlar, bitişlerde yalnız $x$'ten küçükler sayılır."
+        },
+        {
+          "soru": "Tek bir sorgu gelecek olsaydı bu yöntemi kullanır mıydınız?",
+          "yon": "Hayır; bir tarama $O(n)$, hazırlık ise $O(n\\log n)$'dir."
+        },
+        {
+          "soru": "İçeren aralıkların sayısı değil listesi istenseydi yöntem yeter miydi?",
+          "yon": "Yetmez; eşleşme bilgisi yitirilmiştir. Aralık ağacı gibi bir yapı gerekir ve süre çıktı boyuna da bağlı olur."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 9 laboratuvarı, vize sorusu (35 puan)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı) Üzerinde Arama",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Denge düzeltmesi yapılmayan bir binary search tree'de (ikili arama ağacı) ortalama arama yolunun $N$ ile nasıl büyüdüğü **deneyle** incelenecektir.\n\na) $N = 100, \\dots, 10000$ için deneyi tasarlayın: her $N$ için ne yapılır, kaç kez yinelenir, ne kaydedilir? Yinelemelerde aynı ağaç neden kullanılmamalıdır? (9 puan)\n\nb) Ortalamalara $y = a\\ln N + b$ eğrisi uydurulacaktır. Bir öğrenci hem $N$'nin hem $y$'nin logaritmasını alıp doğru uyduruyor. Hangi modeli bulmuş olur, doğrusu nedir? (6 puan)\n\nc) Anahtarlar rastgele değil **artan sırada** eklenseydi ortalama derinlik (kökün derinliği 0) ne olurdu? $N = 1000$ için hesaplayın ve sonucu yorumlayın. (6 puan)\n\nd) Ölçüt olarak arama süresi yerine yol uzunluğunu kullanmanın yararı nedir? (4 puan)",
+      "ornekCevap": [
+        {
+          "metin": "**a)** Her $N$ için aşağıdakiler örneğin 100 kez yinelenir:\n\n```text\ntoplam = 0\n100 kez:\n    boş ağaç kur\n    N farklı rastgele anahtarı sırayla ekle\n    ağaçtaki anahtarlardan rastgele birini ara\n    toplam = toplam + inilen yolun uzunluğu\n    ağacı yok et\nortalama[N] = toplam / 100\n```\n\nHer yinelemede ağaç yeniden kurulur, çünkü asıl rastgelelik **ağacın biçimindedir**. Aynı ağaçta 100 arama yapmak yalnız o ağacı ölçer; şans eseri iyi ya da kötü olan bir biçim bütün sonucu etkiler. Aranan da ağaçtaki anahtarlardan eşit olasılıkla seçilmelidir."
+        },
+        {
+          "metin": "**b)** İki tarafın da logaritması alınırsa uydurulan doğru $\\ln y = \\ln c + d\\ln N$'dir. Bu, $y = c\\,N^d$ biçiminde bir **kuvvet fonksiyonudur**, logaritmik eğri değildir. Doğrusu yalnız $N$'nin logaritmasını almaktır: $t = \\ln N$ denir ve $y = a\\,t + b$ doğrusu en küçük karelerle uydurulur.\n\n**c)** Artan sırada her yeni anahtar en sağa eklenir, ağaç zincir olur. Derinlikler $0, 1, \\dots, N-1$'dir:\n\n$$\n\\frac{0 + 1 + \\dots + (N-1)}{N} = \\frac{N-1}{2}\n$$\n\n$N = 1000$ için 499,5'tir. Rastgele eklemede ise ortalama derinlik 11 dolayındadır. Aynı anahtarlar, yalnız ekleme sırası yüzünden yaklaşık 45 kat uzun yol doğurur; arama linear search'e (ardışıl arama) döner."
+        },
+        {
+          "metin": "**d)** Yol uzunluğu bir sayımdır: bilgisayara, derleyiciye ve o anki yüke bağlı değildir, yinelenebilir. Tek bir arama çok kısa sürdüğü için saat çözünürlüğünün altında kalabilir ve ölçüm gürültülü olur. Süre ölçülecekse çok sayıda arama topluca ölçülmelidir. Süre yine de yararsız değildir; önbellek gibi, sayımda görünmeyen etkileri gösterir.\n\n*Kaynağın ötesine geçen çıkarım:* $N = 1000$ için verilen 11 değeri, rastgele ağaçlar için bilinen $2(1 + 1/N)H_N - 4$ ortalamasından gelir ($H_N$ harmonik sayı) ve ayrıca benzetimle denenmiştir (100 ağaçta 11,0). c ve d şıkları özgün uygulamaya eklenmiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Deney düzeni: rastgele ekleme, arama, ortalama alma",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Her yinelemede yeni ağaç gerektiğinin gerekçesi",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Çift logaritmanın kuvvet fonksiyonu verdiği",
+          "puan": 3
+        },
+        {
+          "id": "o4",
+          "metin": "Doğru dönüşüm: yalnız $N$'nin logaritması",
+          "puan": 3
+        },
+        {
+          "id": "o5",
+          "metin": "Zincir oluşumu ve $(N-1)/2$ hesabı",
+          "puan": 4
+        },
+        {
+          "id": "o6",
+          "metin": "Rastgele durumla karşılaştırıp yorumlama",
+          "puan": 2
+        },
+        {
+          "id": "o7",
+          "metin": "Yol uzunluğunun ortamdan bağımsız ve gürültüsüz olduğu",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Deneyde $a$ katsayısının yaklaşık kaç çıkmasını beklersiniz?",
+          "yon": "Rastgele ağaçlarda ortalama derinlik $2\\ln N$ mertebesindedir; $a$ 2'ye yakın çıkmalıdır."
+        },
+        {
+          "soru": "Aynı deney dengeli bir ağaçta yapılsa eğri nasıl değişir?",
+          "yon": "Yine logaritmiktir ama katsayı küçülür; ortalama derinlik $\\log_2 N$'in biraz altındadır."
+        },
+        {
+          "soru": "Başarısız aramalar da ölçülse ortalama nasıl değişirdi?",
+          "yon": "Biraz artar; başarısız arama her zaman bir boş bağa kadar iner."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7 laboratuvarı, uygulama ödevi"
+      }
+    }
+  ]
+}

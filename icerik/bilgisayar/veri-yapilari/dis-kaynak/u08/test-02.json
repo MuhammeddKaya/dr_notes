@@ -1,0 +1,516 @@
+{
+  "id": "blg-vya-dis-u08-t02",
+  "tur": "test",
+  "baslik": "Searching (Arama Algoritmaları) - Ders notlarından test",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u08",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u08-s101",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "`3 8 12 17 25 31` sıralı dizisinde 14, linear search (ardışıl arama) ile soldan sağa aranıyor. Aranandan büyük ya da ona eşit bir elemana gelince duruluyor. Kaç elemana bakılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "6",
+          "aciklama": "Sıralı olma bilgisi kullanılmadan dizinin sonuna gidilmiş."
+        },
+        {
+          "id": "c",
+          "metin": "3",
+          "aciklama": "12'den sonra durulamaz; 14'ün olmadığı ancak 17 görülünce anlaşılır."
+        },
+        {
+          "id": "d",
+          "metin": "5",
+          "aciklama": "25'e bakmak gerekmez; 17 zaten aranandan büyüktür."
+        },
+        {
+          "id": "e",
+          "metin": "2",
+          "aciklama": "Binary search'te bakılan eleman sayısı düşünülmüş olabilir; burada tarama sırayla yapılır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "3, 8 ve 12 küçüktür, geçilir. 17 aranandan büyük olduğu için durulur; sonrakiler daha da büyüktür. Bu erken durma ortalamayı düşürür ama en kötü durumu $n$ olarak bırakır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 2; 2022-2023 Şube 2, Ders 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s102",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "Üç kayıt linear search (ardışıl arama) ile aranıyor; aranan her zaman listededir. Kayıtların aranma olasılıkları $X$: 0,2, $Y$: 0,5, $Z$: 0,3'tür. Beklenen karşılaştırma sayısını en aza indiren sıra ve bu değer nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$X, Z, Y$ ve 2,3",
+          "aciklama": "En az aranan başa konmuş; bu en kötü sıradır."
+        },
+        {
+          "id": "b",
+          "metin": "Her sırada 2,0",
+          "aciklama": "Bu, olasılıklar eşit olsaydı geçerli olurdu: $(3+1)/2$."
+        },
+        {
+          "id": "c",
+          "metin": "$Y, X, Z$ ve 1,7",
+          "aciklama": "Bu sıranın değeri $0{,}5 + 0{,}4 + 0{,}9 = 1{,}8$'dir."
+        },
+        {
+          "id": "d",
+          "metin": "$Y, Z, X$ ve 1,0",
+          "aciklama": "1,0 yalnız her aramada ilk kayıt istense görülürdü."
+        },
+        {
+          "id": "e",
+          "metin": "$Y, Z, X$ ve 1,7",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Bir kaydın maliyeti bulunduğu sıradır; beklenen değer olasılıkla ağırlıklı toplamdır. Sık arananı öne koymak toplamı küçültür: $1\\cdot 0{,}5 + 2\\cdot 0{,}3 + 3\\cdot 0{,}2 = 1{,}7$.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s103",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "`2 6 9 13 18 21 27 30 36 41 47 52` dizisinde (indisler 0'dan başlar) 30 binary search (ikili arama) ile aranıyor; `mid = (low + high)/2` aşağı yuvarlanıyor. Sırayla hangi elemanlara bakılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "27, 36, 30",
+          "aciklama": "Orta yukarı yuvarlanmış; $(0+11)/2$ aşağı yuvarlanınca 5'tir."
+        },
+        {
+          "id": "b",
+          "metin": "21, 36, 27, 30",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "21, 30",
+          "aciklama": "İlk adımdan sonra aralık 6–11'dir ve ortası 8. gözdür; 30 yedinci gözdedir."
+        },
+        {
+          "id": "d",
+          "metin": "21, 36, 30",
+          "aciklama": "Kalan aralık 6–7'dir; ortası aşağı yuvarlanınca 6. göz, yani 27 olur."
+        },
+        {
+          "id": "e",
+          "metin": "21, 27, 30",
+          "aciklama": "Sağ yarının ortası yerine ilk elemanına bakılmış."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`mid` sırayla 5, 8, 6 ve 7 olur. 21 < 30 olduğundan sağa, 36 > 30 olduğundan sola, 27 < 30 olduğundan yine sağa geçilir ve 30 bulunur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s104",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "Sıralı bir dizideki eleman sayısı 1000'den 1 000 000'a çıkıyor. Binary search'te (ikili arama) en kötü durumda bakılan eleman sayısı nasıl değişir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "10'dan 10 000'e çıkar",
+          "aciklama": "Artış doğrusal sayılmış; $n$ bin katına çıkınca sayı bin katına çıkmaz."
+        },
+        {
+          "id": "b",
+          "metin": "10'dan 13'e çıkar",
+          "aciklama": "1000 katın 3 basamak olması düşünülmüş; logaritma 2 tabanındadır."
+        },
+        {
+          "id": "c",
+          "metin": "500'den 500 000'e çıkar",
+          "aciklama": "Linear search'ün başarılı ortalamasıdır."
+        },
+        {
+          "id": "d",
+          "metin": "10'dan 20'ye çıkar",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Değişmez, 10 kalır",
+          "aciklama": "Sabit süreli erişimle karıştırılmış; aralık büyüyünce ek yarılamalar gerekir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "En kötü durum $\\lfloor \\log_2 n \\rfloor + 1$'dir: 1000 için 10, 1 000 000 için 20. $n$'in bin katına çıkması yaklaşık $\\log_2 1000 \\approx 10$ ek adım getirir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 5; Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s105",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "Binary search (ikili arama) kodunda `a[mid] < x` olduğunda yanlışlıkla `low = mid` yazılmıştır; öteki satırlar doğrudur (`high = mid - 1`, koşul `low <= high`, `mid` aşağı yuvarlanır). `3 8 12 17 25` dizisinde hangi aranan için döngü **sonsuza** girer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "3",
+          "aciklama": "`high` 1'e, sonra `mid = 0`'da eşitliğe gelinir; hatalı satır hiç çalışmaz."
+        },
+        {
+          "id": "c",
+          "metin": "12",
+          "aciklama": "İlk bakılan elemandır, hemen bulunur."
+        },
+        {
+          "id": "d",
+          "metin": "17",
+          "aciklama": "`low = 2` olur, `mid = 3` çıkar ve 17 bulunur."
+        },
+        {
+          "id": "e",
+          "metin": "1",
+          "aciklama": "Yalnız `high` azalır; `high = -1` olunca döngü biter."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "8 için önce `high = 1` olur, `mid = 0`. $3 < 8$ olduğundan `low = mid = 0` kalır; aralık 0–1 hiç değişmez ve aynı adım yinelenir. Bakılan göz aralıktan çıkarılmazsa iki gözlü aralık daralmayabilir. Doğrusu `low = mid + 1`'dir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s106",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "`a = 1 3 3 3 5 8 8 9`, $n = 8$ (indisler 0'dan) için şu kod çalışıyor:\n\n```c\nlow = 0; high = n;\nwhile (low < high) {\n    mid = (low + high) / 2;\n    if (a[mid] < x) low = mid + 1;\n    else            high = mid;\n}\nreturn low;\n```\n\n$x = 3$ ve $x = 4$ için dönen değerler nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3 ve −1",
+          "aciklama": "Kod eşitlikte durmaz ve bulunamama değeri döndürmez; `low` hep bir konum verir."
+        },
+        {
+          "id": "b",
+          "metin": "1 ve −1",
+          "aciklama": "İlk değer doğrudur; 4 dizide olmasa da ekleneceği konum döner."
+        },
+        {
+          "id": "c",
+          "metin": "3 ve 4",
+          "aciklama": "3'lerin sonuncusu verilmiş; eşitlikte `high = mid` olduğu için sola gidilir."
+        },
+        {
+          "id": "d",
+          "metin": "1 ve 4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "4 ve 4",
+          "aciklama": "Bu, koşul `a[mid] <= x` olsaydı $x = 3$ için çıkardı."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Kod, $x$'ten küçük olmayan ilk elemanın indisini, yani $x$'ten küçük eleman sayısını verir. 3'ten küçük 1 eleman, 4'ten küçük 4 eleman vardır. Bu düzen, tekrarlı anahtarın ilk yerini ve sayma sorularını logaritmik sürede çözer.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 5; güz Şube 1, Ders 9 laboratuvarı"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s107",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "`4 9 2 7 5 3 11` dizisi **sırasızdır**, ama üzerinde küçükten büyüğe sıralıymış gibi binary search (ikili arama) yapılıyor (`mid` aşağı yuvarlanır). Aşağıdakilerden hangisi aranırsa yine de bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "9",
+          "aciklama": "9 > 7 olduğu için sağa geçilir; 9 ise soldadır."
+        },
+        {
+          "id": "b",
+          "metin": "4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "2",
+          "aciklama": "Önce 7'nin, sonra 9'un soluna geçilir ve yalnız 4'e bakılır."
+        },
+        {
+          "id": "d",
+          "metin": "5",
+          "aciklama": "5 < 7 olduğundan sağ yarı elenir; 5 oradadır."
+        },
+        {
+          "id": "e",
+          "metin": "3",
+          "aciklama": "3 < 7 olduğundan sola geçilir; 3 sağ yarıdadır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "4 için sırayla 7, 9 ve 4'e bakılır. Sırasız dizide binary search bazı elemanları rastlantıyla bulur, bazılarını dizide olduğu hâlde \"yok\" sayar. Birkaç denemede doğru çalışması, ön koşulun sağlandığını göstermez.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 6; Algoritma Analizi 2020-2021 Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s108",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Linear Search (Ardışıl Arama)",
+      "soru": "$n = 2^{20}$ elemanlı sırasız bir dizide $q$ başarılı arama yapılacaktır. Ya her arama ardışıl yapılır (ortalama $n/2$ karşılaştırma) ya da dizi önce $n\\log_2 n$ karşılaştırmayla sıralanıp binary search (ikili arama) kullanılır. Binary search'lerin maliyeti önemsenmezse sıralamak yaklaşık kaç aramadan sonra kazandırır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "20",
+          "aciklama": "Linear search'ün ortalaması $n$ alınmış; başarılı aramada yaklaşık $n/2$'dir."
+        },
+        {
+          "id": "b",
+          "metin": "1",
+          "aciklama": "Tek aramada ardışıl yöntem $n/2$, sıralama $20n$ karşılaştırma ister."
+        },
+        {
+          "id": "c",
+          "metin": "$2^{19}$",
+          "aciklama": "Linear search'ün bir seferlik maliyetidir, arama sayısı değildir."
+        },
+        {
+          "id": "d",
+          "metin": "400",
+          "aciklama": "$\\log_2 n$ iki kez çarpılmış; denklemde bir kez bulunur."
+        },
+        {
+          "id": "e",
+          "metin": "40",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Eşitlik $q \\cdot n/2 = n\\log_2 n$ koşulundan bulunur: $q = 2\\log_2 n = 40$. Birkaç arama için sıralamaya değmez; aynı veri çok kez aranacaksa sıralama maliyeti aramalara dağılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 3; Şube 1, Ders 23"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s109",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı) Üzerinde Arama",
+      "soru": "1000 farklı anahtarlı bir binary search tree'de (ikili arama ağacı) tek bir aramada bakılan düğüm sayısının en büyük değeri, ağacın biçimine bağlıdır. Bu değer en dengeli ağaçta ve en bozuk ağaçta kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "10 ve 500",
+          "aciklama": "Zincirde ortalama arama yarıya iner, en kötü arama ise bütün düğümlerden geçer."
+        },
+        {
+          "id": "b",
+          "metin": "500 ve 1000",
+          "aciklama": "Dengeli ağaçta her adım bir düğümü değil bir alt ağacı eler."
+        },
+        {
+          "id": "c",
+          "metin": "10 ve 1000",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "10 ve 10",
+          "aciklama": "Arama ağacı dengeyi kendiliğinden sağlamaz; biçim ekleme sırasına bağlıdır."
+        },
+        {
+          "id": "e",
+          "metin": "1 ve 1000",
+          "aciklama": "1, aranan kökte olduğunda görülen en iyi durumdur."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bakılan düğüm sayısı kökten inilen yolun düğüm sayısıdır. En dengeli ağaçta düzey sayısı $\\lfloor \\log_2 1000 \\rfloor + 1 = 10$'dur. Sıralı eklemede ağaç zincire döner ve 1000 düğüme bakılabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s110",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı) Üzerinde Arama",
+      "soru": "Boş bir binary search tree'ye (ikili arama ağacı) sırayla 50, 30, 70, 20, 40, 60, 80, 65 ekleniyor (denge düzeltmesi yok). Önce 65, sonra ağaçta olmayan 45 aranıyor. Aramalarda bakılan düğüm sayıları nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4 ve 4",
+          "aciklama": "45 için 40'ın sağ çocuğuna gidilir; orası boştur, düğüm sayılmaz."
+        },
+        {
+          "id": "b",
+          "metin": "3 ve 3",
+          "aciklama": "Kökün kendisi sayılmamış ya da 65, 70'in doğrudan çocuğu sanılmış."
+        },
+        {
+          "id": "c",
+          "metin": "4 ve 3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "8 ve 8",
+          "aciklama": "Bütün anahtarlar taranmış; arama yalnız bir yol izler."
+        },
+        {
+          "id": "e",
+          "metin": "4 ve 8",
+          "aciklama": "Başarısız arama da bir yol üzerinde biter, ağacın tamamına bakmaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "65 için 50, 70, 60, 65 yolu izlenir. 45 için 50, 30 ve 40'a bakılır; 40'ın sağ çocuğu boş olduğundan aranan yoktur. Başarısız aramanın bittiği boş bağ, 45'in eklenebileceği yerdir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7 laboratuvarı; Algoritma Analizi 2020-2021 Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s111",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı) Üzerinde Arama",
+      "soru": "Bir uygulamada kayıt aramaları ile yeni kayıt eklemeleri eşit sıklıkta ve karışık geliyor. En kötü durumda iki işlemin de $O(\\log n)$ sürmesi isteniyor. Hangi yapı uygundur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dengeli binary search tree",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Sıralı dizi ve binary search",
+          "aciklama": "Arama logaritmiktir ama ekleme, yer açmak için $O(n)$ kaydırma ister."
+        },
+        {
+          "id": "c",
+          "metin": "Denge düzeltmesi yapmayan binary search tree",
+          "aciklama": "Sıralı gelen kayıtlarda zincire döner, iki işlem de $O(n)$ olur."
+        },
+        {
+          "id": "d",
+          "metin": "Sıralı linked list ve linear search",
+          "aciklama": "Eklemenin yeri aranarak bulunur; iki işlem de $O(n)$'dir."
+        },
+        {
+          "id": "e",
+          "metin": "Sırasız dizi ve linear search",
+          "aciklama": "Sona ekleme sabit sürer, ama arama $O(n)$'dir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Arama ve eklemenin süresi ağacın yüksekliğiyle sınırlıdır. Denge korunursa yükseklik $O(\\log n)$ kalır. Veri hiç değişmeseydi sıralı dizi daha yalın ve bellekçe ucuz bir seçim olurdu.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u08-s112",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Binary Search (İkili Arama)",
+      "soru": "10 farklı elemanlı sıralı bir dizide **bulunmayan** bir değer binary search (ikili arama) ile aranıyor (`mid` aşağı yuvarlanır, eşitlikte durulur). Aranan değere göre bakılan eleman sayısı hangi değerleri alabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnız 4",
+          "aciklama": "4 en büyük değerdir; bazı boş aralıklara 3 adımda ulaşılır."
+        },
+        {
+          "id": "b",
+          "metin": "1, 2, 3 ya da 4",
+          "aciklama": "1 ve 2, bulunan elemanlar için olanaklıdır; başarısız arama erken bitmez."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnız 10",
+          "aciklama": "Linear search'ün sırasız dizideki başarısız arama maliyetidir."
+        },
+        {
+          "id": "d",
+          "metin": "4 ya da 5",
+          "aciklama": "5 adım için en az 16 eleman gerekir."
+        },
+        {
+          "id": "e",
+          "metin": "3 ya da 4",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "İzlenen yollar 10 düğümlü bir karar ağacı oluşturur: 1, 2, 4 ve son düzeyde 3 düğüm. Başarısız arama boş bir bağda biter; bunlar ya üçüncü ya da dördüncü düzeyin altındadır. 11 boş aralığın 5'ine 3, 6'sına 4 bakışta ulaşılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 5; Şube 1, Ders 5"
+      }
+    }
+  ]
+}

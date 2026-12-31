@@ -1,0 +1,97 @@
+{
+  "id": "dis-kaynak",
+  "ad": "Dış kaynak: ders notları ve testler",
+  "yazar": "YTÜ Bilgisayar Mühendisliği öğrenci arşivi",
+  "uniteler": [
+    {
+      "id": "u01",
+      "ad": "Diziler ve Linked List (Bağlantılı Liste)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u01/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u01/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u01/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u01/acik-uclu.json"
+    },
+    {
+      "id": "u02",
+      "ad": "Stack (Yığıt) ve Queue (Kuyruk)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u02/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u02/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u02/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u02/acik-uclu.json"
+    },
+    {
+      "id": "u03",
+      "ad": "Tree (Ağaçlar)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u03/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u03/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u03/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u03/acik-uclu.json"
+    },
+    {
+      "id": "u04",
+      "ad": "Graph (Graflar)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u04/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u04/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u04/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u04/acik-uclu.json"
+    },
+    {
+      "id": "u05",
+      "ad": "Complexity (Algoritma Karmaşıklığı)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u05/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u05/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u05/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u05/acik-uclu.json"
+    },
+    {
+      "id": "u06",
+      "ad": "Recursion (Özyineleme)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u06/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u06/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u06/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u06/acik-uclu.json"
+    },
+    {
+      "id": "u07",
+      "ad": "Sorting (Sıralama Algoritmaları)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u07/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u07/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u07/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u07/acik-uclu.json"
+    },
+    {
+      "id": "u08",
+      "ad": "Searching (Arama Algoritmaları)",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u08/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u08/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u08/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u08/acik-uclu.json"
+    },
+    {
+      "id": "u09",
+      "ad": "Algoritma Tasarım Yaklaşımları",
+      "testler": [
+        "bilgisayar/veri-yapilari/dis-kaynak/u09/test-01.json",
+        "bilgisayar/veri-yapilari/dis-kaynak/u09/test-02.json"
+      ],
+      "konu": "bilgisayar/veri-yapilari/dis-kaynak/u09/konu.json",
+      "acikUclu": "bilgisayar/veri-yapilari/dis-kaynak/u09/acik-uclu.json"
+    }
+  ]
+}

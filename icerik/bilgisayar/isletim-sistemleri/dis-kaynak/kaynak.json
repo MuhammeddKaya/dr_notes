@@ -1,0 +1,66 @@
+{
+  "id": "dis-kaynak",
+  "ad": "Dış kaynak testleri",
+  "yazar": "YTÜ Bilgisayar Mühendisliği öğrenci arşivi",
+  "uniteler": [
+    {
+      "id": "u01",
+      "ad": "Giriş",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u01/test-01.json"
+      ]
+    },
+    {
+      "id": "u02",
+      "ad": "İşletim Sistemi Yapıları",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u02/test-01.json"
+      ]
+    },
+    {
+      "id": "u03",
+      "ad": "Prosesler",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u03/test-01.json",
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u03/test-02.json"
+      ]
+    },
+    {
+      "id": "u04",
+      "ad": "İplikler",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u04/test-01.json"
+      ]
+    },
+    {
+      "id": "u05",
+      "ad": "Senkronizasyon",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u05/test-01.json"
+      ]
+    },
+    {
+      "id": "u06",
+      "ad": "CPU Çizelgeleme",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u06/test-01.json"
+      ]
+    },
+    {
+      "id": "u07",
+      "ad": "Ölümcül Kilitlenme",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u07/test-01.json",
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u07/test-02.json",
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u07/test-03.json"
+      ]
+    },
+    {
+      "id": "u08",
+      "ad": "Ana Bellek",
+      "testler": [
+        "bilgisayar/isletim-sistemleri/dis-kaynak/u08/test-01.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,852 @@
+{
+  "id": "blg-vya-dis-u04-t02",
+  "tur": "test",
+  "baslik": "Graph (Graflar) - Ders notlarından test",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u04",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u04-s101",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Graph (Graf) Kavramları",
+      "soru": "Bağlı ve yönsüz bir grafın 8 düğümü vardır; düğüm derecelerinin toplamı 22'dir. Bu grafı kapsayan ağaca indirgemek için kaç kenar silinmelidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3",
+          "aciklama": "8 düğümlü ağaçta 8 kenar olduğunu varsayar; $V - 1 = 7$ olur."
+        },
+        {
+          "id": "b",
+          "metin": "4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "11",
+          "aciklama": "Kenar sayısıdır; silinecek kenar sayısı değildir."
+        },
+        {
+          "id": "d",
+          "metin": "14",
+          "aciklama": "Derece toplamını kenar sayısı sanır; ikiye bölmez."
+        },
+        {
+          "id": "e",
+          "metin": "15",
+          "aciklama": "Derece toplamından ağacın kenar sayısını doğrudan çıkarır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Yönsüz grafta her kenar iki dereceye katkı yapar: $22 / 2 = 11$ kenar vardır. 8 düğümlü ağaç $8 - 1 = 7$ kenarlıdır. Graf bağlı olduğu için çevrimlerden $11 - 7 = 4$ kenar silmek yeter.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s102",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Graph (Graf) Kavramları",
+      "soru": "Bir öğrenci şöyle diyor: \"5 düğümlü yönsüz bir grafta tam 4 kenar varsa o graf ağaçtır.\" Düğümler 1-5 olduğuna göre bu iddiayı hangi kenar kümesi çürütür?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1-2, 2-3, 3-4, 4-5",
+          "aciklama": "4 kenarlıdır, bağlıdır, çevrimsizdir: bir ağaçtır ve iddiaya uyar."
+        },
+        {
+          "id": "b",
+          "metin": "1-2, 1-3, 1-4, 1-5",
+          "aciklama": "Yıldız biçiminde bir ağaçtır; iddiaya uyar."
+        },
+        {
+          "id": "c",
+          "metin": "1-2, 2-3, 3-4, 4-5, 1-5",
+          "aciklama": "5 kenarı vardır; iddianın koşulu sağlanmadığı için çürütmez."
+        },
+        {
+          "id": "d",
+          "metin": "1-2, 2-3, 2-4, 4-5",
+          "aciklama": "Bağlı ve çevrimsizdir: ağaçtır."
+        },
+        {
+          "id": "e",
+          "metin": "1-2, 2-3, 1-3, 4-5",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Karşı örnek 4 kenarlı olmalı ama ağaç olmamalıdır. 1-2-3 bir çevrim oluşturur, 4-5 ise ayrı kalır. $V - 1$ kenar tek başına yetmez; yanında bağlı olmak veya çevrimsiz olmak gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12; YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s103",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Graph (Graf) Kavramları",
+      "soru": "Çevrimsiz ve yönsüz bir grafta 15 düğüm, 11 kenar vardır. İki kenar daha ekleniyor ve graf **hâlâ çevrimsiz** kalıyor. Son durumda kaç bağlı bileşen vardır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4",
+          "aciklama": "Kenarlar eklenmeden önceki sayıdır: $15 - 11$."
+        },
+        {
+          "id": "b",
+          "metin": "1",
+          "aciklama": "Tek bileşen için 14 kenar gerekirdi; burada 13 kenar vardır."
+        },
+        {
+          "id": "c",
+          "metin": "2",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "3",
+          "aciklama": "İki kenarın birlikte yalnızca bir birleştirme yaptığını varsayar."
+        },
+        {
+          "id": "e",
+          "metin": "6",
+          "aciklama": "Eklenen kenarların bileşen sayısını artırdığını varsayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Çevrimsiz grafta her kenar iki ayrı parçayı birleştirir; bileşen sayısı $V - E$ olur. Başta $15 - 11 = 4$ bileşen vardır. Çevrim oluşturmayan her yeni kenar bu sayıyı bir azaltır: $15 - 13 = 2$.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12 ve 13"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s104",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Graph (Graf) Gösterimi",
+      "soru": "Yönlü bir grafın komşuluk matrisi aşağıdadır. `M[satır][sütun] = 1`, satırdaki düğümden sütundaki düğüme kenar olduğunu gösterir.\n\n| | A | B | C | D |\n|---|---|---|---|---|\n| **A** | 0 | 1 | 1 | 0 |\n| **B** | 0 | 0 | 1 | 0 |\n| **C** | 1 | 0 | 0 | 1 |\n| **D** | 0 | 1 | 1 | 0 |\n\nC'nin giriş ve çıkış derecesi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Giriş 3, çıkış 2",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Giriş 2, çıkış 3",
+          "aciklama": "Satır ile sütunun anlamını karıştırır."
+        },
+        {
+          "id": "c",
+          "metin": "Giriş 5, çıkış 5",
+          "aciklama": "İki dereceyi toplar; bu toplam derecedir."
+        },
+        {
+          "id": "d",
+          "metin": "Giriş 3, çıkış 3",
+          "aciklama": "Matrisi simetrik sayar; graf yönlüdür."
+        },
+        {
+          "id": "e",
+          "metin": "Giriş 2, çıkış 2",
+          "aciklama": "İkisi için de satırı okur."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Giriş derecesi sütundan okunur: C sütununda A, B ve D satırları 1'dir. Çıkış derecesi satırdan okunur: C satırında A ve D sütunları 1'dir. Yönsüz grafta bu iki sayı hep eşit çıkardı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 19"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s105",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Graph (Graf) Gösterimi",
+      "soru": "1.000 düğümlü, 4.000 kenarlı, yönsüz ve ağırlıksız bir graf saklanacak.\n\n- **Matris:** her göz 1 bit.\n- **Liste:** her liste başı 8 bayt, her liste elemanı 16 bayt; her kenar iki uç düğümün listesine de yazılır.\n\nHangisi daha az yer tutar ve fark kaç bayttır? (1 bayt = 8 bit)",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Liste, 53.000 bayt daha az",
+          "aciklama": "Her kenarı bir kez sayar: $8.000 + 64.000 = 72.000$. Yönsüz grafta 8.000 eleman gerekir."
+        },
+        {
+          "id": "b",
+          "metin": "Liste, 864.000 bayt daha az",
+          "aciklama": "Matrisin her gözüne 1 bit yerine 1 bayt ayırır."
+        },
+        {
+          "id": "c",
+          "metin": "Matris, 3.000 bayt daha az",
+          "aciklama": "Liste başlarının tuttuğu 8.000 baytı hesaba katmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Matris, 11.000 bayt daha az",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Matris, 125.000 bayt daha az",
+          "aciklama": "Matrisin kendi boyutunu fark sanır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Matris $1000^2 / 8 = 125.000$ bayttır. Liste $1.000 \\cdot 8 + 2 \\cdot 4.000 \\cdot 16 = 136.000$ bayt tutar. \"Seyrek grafta liste daha küçüktür\" kuralı mertebe içindir; göz 1 bite inince ve eleman işaretçi taşıyınca sabitler sonucu değiştirebilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s106",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Graph (Graf) Gösterimi",
+      "soru": "Ağırlıkları pozitif bir graf `w[u][v]` matrisinde tutuluyor. Programcı, **kenar olmayan** gözlere de 0 yazmış. Dijkstra'nın gevşetme adımı şöyledir ve bütün `v` değerleri için çalışır:\n\n```c\nif (d[u] + w[u][v] < d[v])\n    d[v] = d[u] + w[u][v];\n```\n\nEn az üç düğümlü bu grafta kaynağa bağlı kenarlar var, ama kaynak bütün düğümlere doğrudan bağlı değil. Kaynağın doğrudan komşusu **olmayan** bir düğüm için ne hesaplanır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Uzaklık sonsuz kalır; 0 yazan göz atlanır",
+          "aciklama": "Kodda 0'ı atlayan bir denetim yoktur."
+        },
+        {
+          "id": "b",
+          "metin": "Uzaklık 0; olmayan kenar bedava bir yol gibi kullanılır",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Doğru uzaklık; gerçek kenarlar 0'ı sonradan düzeltir",
+          "aciklama": "Gevşetme değeri yalnızca küçültür; 0 bir daha büyümez."
+        },
+        {
+          "id": "d",
+          "metin": "Uzaklık negatif olur; her adımda değer biraz daha küçülür",
+          "aciklama": "Toplananların hiçbiri negatif değildir; sonuç 0'ın altına inmez."
+        },
+        {
+          "id": "e",
+          "metin": "Doğru uzaklığın iki katı; kenar iki yönde de sayılır",
+          "aciklama": "Kenarın iki yönde yazılması uzaklığı ikiye katlamaz."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kaynak işlenirken $d = 0$'dır; olmayan kenar için $0 + 0 < \\infty$ sağlanır ve uzaklık 0 olur. Bu yüzden ağırlıklı matriste \"kenar yok\" bilgisi sonsuz yerine geçen büyük bir sayıyla yazılır. Sıfır yalnızca köşegende anlamlıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 21; YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s107",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "BFS (Genişlik Öncelikli Arama)",
+      "soru": "Yönsüz grafın kenarları: A-B, A-C, A-D, B-E, C-E, C-F, D-G, F-H, G-H. A'dan BFS yapılıyor; komşular alfabetik geziliyor ve düğüm queue'ya (kuyruk) girerken işaretleniyor.\n\nC queue'dan çıkarılıp bütün komşularına bakıldıktan sonra queue'da baştan sona hangi düğümler vardır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "D, E, E, F",
+          "aciklama": "E'yi ikinci kez ekler; E, B işlenirken işaretlenmiştir."
+        },
+        {
+          "id": "b",
+          "metin": "E, F, D",
+          "aciklama": "C'nin komşularını queue'nun önüne koyar; ekleme sona yapılır."
+        },
+        {
+          "id": "c",
+          "metin": "D, E, F, G",
+          "aciklama": "D'nin de işlendiğini varsayar; D hâlâ sıradadır."
+        },
+        {
+          "id": "d",
+          "metin": "D, E, F",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "D, F",
+          "aciklama": "E'yi B'nin eklediğini unutur."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "A işlenince queue B, C, D olur. B çıkar, E eklenir: C, D, E. C çıkar; A ve E işaretlidir, yalnızca F eklenir. Queue D, E, F'dir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 21; YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s108",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "BFS (Genişlik Öncelikli Arama)",
+      "soru": "BFS'nin hatalı bir sürümünde düğüm, queue'ya (kuyruk) girerken değil **queue'dan çıkarken** işaretleniyor. Çıkan düğümün o anda işaretsiz olan her komşusu queue'ya ekleniyor; queue'da bulunup bulunmadığına bakılmıyor. Çıkan düğüm işaretli olsa da aynı işlem yapılıyor.\n\nYönsüz graf: s-a, s-b, s-c, a-d, b-d, c-d. $s$'den başlayınca queue'ya toplam kaç ekleme yapılır (ilk $s$ dahil)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "7",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "5",
+          "aciklama": "Doğru sürümün sayısıdır: her düğüm bir kez girer."
+        },
+        {
+          "id": "c",
+          "metin": "6",
+          "aciklama": "d'nin yalnızca iki kez eklendiğini varsayar; a, b ve c onu ayrı ayrı ekler."
+        },
+        {
+          "id": "d",
+          "metin": "9",
+          "aciklama": "$d$ çıkınca a, b, c gibi işaretli komşuların bir kısmını yeniden ekler."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "d'yi hiç saymaz."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "s çıkınca a, b, c eklenir. Bunlar sırayla çıkarken d hâlâ işaretsizdir, bu yüzden üç kez eklenir: $1 + 3 + 3 = 7$. d çıktığında bütün komşuları işaretlidir. Girişte işaretlemek, her düğümün queue'ya bir kez girmesini ve $O(V + E)$ süreyi sağlar.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12; YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s109",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "BFS (Genişlik Öncelikli Arama)",
+      "soru": "Yönsüz ağırlıklı grafın kenarları: s-t 9, s-a 2, a-b 2, b-t 2. Program s'den t'ye yolu, ağırlıklara bakmayan BFS ile buluyor. Sonuç için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3 kenarlı yolu bulur, ağırlığı 6'dır; en hafif yol budur",
+          "aciklama": "BFS önce 1 kenar uzaktaki t'ye rastlar."
+        },
+        {
+          "id": "b",
+          "metin": "1 kenarlı yolu bulur, ağırlığı 9'dur; en hafif yol da budur",
+          "aciklama": "s-a-b-t yolunun ağırlığı $2+2+2 = 6$'dır."
+        },
+        {
+          "id": "c",
+          "metin": "1 kenarlı yolu bulur, ağırlığı 9'dur; en hafif yol 6'dır",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "3 kenarlı yolu bulur, ağırlığı 6'dır; en az kenarlı yol budur",
+          "aciklama": "En az kenarlı yol, doğrudan s-t kenarıdır."
+        },
+        {
+          "id": "e",
+          "metin": "Yol bulamaz, çünkü BFS ağırlıklı grafta çalışmaz",
+          "aciklama": "BFS çalışır; yalnızca ağırlıkları yok sayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "BFS kenar sayısını en aza indirir: t, s'nin komşusudur ve uzaklığı 1 yazılır. Toplam ağırlık ayrı bir ölçüdür; onu en aza indirmek için Dijkstra gerekir. Bütün ağırlıklar eşit olsaydı iki sonuç aynı yolu gösterirdi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 21; YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12 ve 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s110",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "DFS (Derinlik Öncelikli Arama)",
+      "soru": "Yönsüz grafın kenarları: 1-2, 1-3, 2-4, 2-5, 3-6, 5-6. 1'den recursive (özyinelemeli) DFS yapılıyor; komşular küçükten büyüğe geziliyor. Düğümlerin **bitiş** sırası nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1, 2, 4, 5, 6, 3",
+          "aciklama": "Keşif sırasıdır."
+        },
+        {
+          "id": "b",
+          "metin": "3, 6, 5, 4, 2, 1",
+          "aciklama": "Keşif sırasını ters çevirir; 4, 5 keşfedilmeden önce biter."
+        },
+        {
+          "id": "c",
+          "metin": "4, 6, 5, 2, 3, 1",
+          "aciklama": "3'ü 1'den keşfeder; 3'e daha önce 6 üzerinden ulaşılır."
+        },
+        {
+          "id": "d",
+          "metin": "4, 5, 6, 2, 3, 1",
+          "aciklama": "BFS'deki gibi uzaktaki düğümleri düzey düzey bitirir."
+        },
+        {
+          "id": "e",
+          "metin": "4, 3, 6, 5, 2, 1",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Çağrılar 1 → 2 → 4 diye iner; 4'ün başka komşusu yoktur, ilk o biter. Sonra 2 → 5 → 6 → 3 zinciri kurulur ve 3, 6, 5, 2, 1 sırasıyla kapanır. Bitiş sırası, keşif sırasının tersi olmak zorunda değildir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 21"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s111",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "DFS (Derinlik Öncelikli Arama)",
+      "soru": "Recursion kullanmayan (özyinelemesiz) DFS aşağıdaki gibi yazılmıştır. Düğüm, stack'e (yığıt) **konurken** işaretlenir.\n\n```c\nkoy(0); isaret[0] = 1;\nwhile (!bos()) {\n    int u = al();               /* en üstteki */\n    printf(\"%d \", u);\n    for (int v = 0; v < 6; v++)\n        if (M[u][v] && !isaret[v]) {\n            isaret[v] = 1;\n            koy(v);\n        }\n}\n```\n\nYönsüz grafın kenarları: 0-1, 0-2, 0-3, 1-4, 2-4, 2-5, 3-5. Çıktı nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0 3 5 2 4 1",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "0 1 4 2 5 3",
+          "aciklama": "Küçük komşudan ilerleyen recursive DFS'nin sırasıdır; stack'te en son konan önce çıkar."
+        },
+        {
+          "id": "c",
+          "metin": "0 1 2 3 4 5",
+          "aciklama": "Stack yerine queue kullanılmış gibi izler."
+        },
+        {
+          "id": "d",
+          "metin": "0 3 2 1 5 4",
+          "aciklama": "0'ın komşularını bitirmeden 5'i işlemez; oysa 5, 2'nin üstüne konur."
+        },
+        {
+          "id": "e",
+          "metin": "0 3 5 1 4 2",
+          "aciklama": "5'ten sonra stack'in altındaki 1'i alır; üstte 2 vardır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "0 işlenince stack'e 1, 2, 3 konur ve üstteki 3 alınır. 3, 5'i ekler; 5 alınır, komşusu 2 işaretlidir. Sonra 2 alınır, 4 eklenir ve alınır; en son 1 kalır. Komşular küçükten büyüğe konduğu için **büyük** numaralı komşu önce işlenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 21"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s112",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "DFS (Derinlik Öncelikli Arama)",
+      "soru": "DFS'de her keşif ve bitişte 1 artan sayaçla şu keşif/bitiş zamanları elde edilmiştir:\n\nu 1/10, v 2/7, w 3/4, x 5/6, y 8/9\n\n6. anda, x bittikten hemen sonra hangi düğümler **gridir** (keşfedilmiş ama bitmemiş)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "u, v ve w",
+          "aciklama": "w 4. anda bitmiştir; artık siyahtır."
+        },
+        {
+          "id": "b",
+          "metin": "u ve v",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca v",
+          "aciklama": "u'nun çağrısı 10. ana kadar açıktır."
+        },
+        {
+          "id": "d",
+          "metin": "u, v ve y",
+          "aciklama": "y ancak 8. anda keşfedilir; 6. anda beyazdır."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnızca u",
+          "aciklama": "v 7. anda biter; 6. anda hâlâ açıktır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Gri düğümün keşfi 6'dan önce, bitişi 6'dan sonradır: u (1-10) ve v (2-7). Bunlar o anda call stack'te (çağrı yığıtı) bekleyen çağrılardır. w ve x siyah, y beyazdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12; YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 20"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s113",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Temel Graph (Graf) Algoritmaları",
+      "soru": "Yönsüz graflarda bağlı bileşen sayan şu kod **yönlü** bir grafta kullanılıyor. `dfs`, oklar yönünde ilerler.\n\n```text\nsayac = 0\nsıradaki her u için:\n    u işaretsizse: sayac = sayac + 1; dfs(u)\n```\n\nGraf: a→b, b→c. Döngü düğümleri önce a, b, c sırasıyla, sonra (işaretler silinip) c, b, a sırasıyla geziyor. `sayac` sırasıyla kaç çıkar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1 ve 1",
+          "aciklama": "İkinci sırada da a'dan başlanmış gibi sayar; c'den hiçbir yere gidilemez."
+        },
+        {
+          "id": "b",
+          "metin": "3 ve 3",
+          "aciklama": "Birinci sırada a'dan b ve c'ye ulaşıldığını görmez."
+        },
+        {
+          "id": "c",
+          "metin": "3 ve 1",
+          "aciklama": "İki sıranın sonuçlarını ters yazar."
+        },
+        {
+          "id": "d",
+          "metin": "1 ve 3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "1 ve 2",
+          "aciklama": "c, b, a sırasında b'den a'ya gidilebildiğini varsayar; ok ters yöndedir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "a'dan başlayan gezinti üç düğümü de işaretler. c'den başlayınca her gezinti yalnızca kendi düğümünü bulur. Sonuç sıraya bağlı olduğu için bu sayaç yönlü grafta bileşen sayısı vermez; güçlü bağlı bileşenler için iki DFS gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 21"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s114",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Temel Graph (Graf) Algoritmaları",
+      "soru": "Bir öğrenci topolojik sıra bulmak için giriş derecelerini **bir kez** hesaplıyor ve düğümleri küçük dereceden büyüğe diziyor; eşitlikte alfabetik sıra kullanıyor.\n\nKenarlar: A→C, B→C, C→D, D→E. Bulduğu sıra için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Geçerlidir; her kenar soldan sağa gider",
+          "aciklama": "Sıra A, B, D, E, C olur; C→D kenarı sağdan sola kalır."
+        },
+        {
+          "id": "b",
+          "metin": "Geçersizdir; E, D'den önce yazılır",
+          "aciklama": "D ve E'nin derecesi 1'dir; alfabetik kural D'yi önce yazar."
+        },
+        {
+          "id": "c",
+          "metin": "Geçersizdir; A ile B'nin yeri değişmelidir",
+          "aciklama": "A ile B arasında kenar yoktur; ikisi de önce gelebilir."
+        },
+        {
+          "id": "d",
+          "metin": "Geçersizdir; graf çevrim içerdiği için sıra yoktur",
+          "aciklama": "Graf çevrimsizdir; örneğin A, B, C, D, E geçerlidir."
+        },
+        {
+          "id": "e",
+          "metin": "Geçersizdir; D, C'den önce yazılır",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Dereceler A 0, B 0, C 2, D 1, E 1'dir; sıra A, B, D, E, C çıkar. D yalnızca bir iş bekler, ama o iş (C) iki iş daha bekler. Bu yüzden dereceler her çıkarmadan sonra güncellenir ve yalnızca 0 olanlar yazılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s115",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Temel Graph (Graf) Algoritmaları",
+      "soru": "Ön koşullar: A→C, B→C, B→D, C→E, D→E. Bu grafın kaç farklı topolojik sırası vardır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4",
+          "aciklama": "B, D, A, C, E sırasını atlar; D için A'yı beklemek gerekmez."
+        },
+        {
+          "id": "b",
+          "metin": "2",
+          "aciklama": "Yalnızca A ile B'nin yer değiştirdiği sıraları sayar."
+        },
+        {
+          "id": "c",
+          "metin": "5",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "6",
+          "aciklama": "D'yi B'den önce yazan bir sırayı da geçerli sayar."
+        },
+        {
+          "id": "e",
+          "metin": "1",
+          "aciklama": "Topolojik sıranın tek olduğunu varsayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "E her zaman sondadır. A ile başlayanlar: A B C D E ve A B D C E. B ile başlayanlar: B A C D E, B A D C E ve B D A C E. Toplam 5 sıra vardır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s116",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Shortest Path (En Kısa Yol) Problemi",
+      "soru": "Yönlü graf: S→A 10, S→B 3, B→A 4, B→C 8, B→D 12, A→C 2, A→D 9, C→D 5. S'den Dijkstra uygulanırken D'nin uzaklığına başlangıçtaki sonsuzdan sonra sırasıyla hangi değerler yazılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "16, 15, 14",
+          "aciklama": "16 değeri A işlenirken hesaplanır, ama o sırada 15 yazılı olduğu için kabul edilmez."
+        },
+        {
+          "id": "b",
+          "metin": "15, 14",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "12, 9, 5",
+          "aciklama": "Prim'deki gibi yalnızca son kenarın ağırlığını yazar."
+        },
+        {
+          "id": "d",
+          "metin": "19, 14",
+          "aciklama": "A'yı 10 uzaklıkla ve B'den önce işler."
+        },
+        {
+          "id": "e",
+          "metin": "14",
+          "aciklama": "B işlenirken yazılan ilk değeri atlar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "B (3) işlenince D $3 + 12 = 15$ olur. A (7) işlenince $7 + 9 = 16$ bulunur, küçük olmadığı için yazılmaz. C (9) işlenince $9 + 5 = 14$ yazılır. Yol S → B → A → C → D'dir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s117",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Shortest Path (En Kısa Yol) Problemi",
+      "soru": "Yönsüz graf: A-B 4, A-C 5, B-C 2, B-D 6, C-D 3. A'dan Dijkstra ile bulunan **en kısa yol ağacının** kenar ağırlıkları toplamı ve **minimum spanning tree'nin (en küçük kapsayan ağaç)** (MST) ağırlığı sırasıyla kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "9 ve 9",
+          "aciklama": "İki ağacın hep aynı olduğunu varsayar."
+        },
+        {
+          "id": "b",
+          "metin": "17 ve 9",
+          "aciklama": "Kenarların yerine A'dan uzaklıkları toplar: $4 + 5 + 8$."
+        },
+        {
+          "id": "c",
+          "metin": "12 ve 9",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "9 ve 12",
+          "aciklama": "İki ağacı karıştırır; MST'nin toplamı daha büyük olamaz."
+        },
+        {
+          "id": "e",
+          "metin": "12 ve 11",
+          "aciklama": "MST'ye C-D 3 yerine A-C 5'i alır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "A'dan uzaklıklar B 4, C 5, D 8'dir; ağaç A-B, A-C, C-D kenarlarından oluşur: $4 + 5 + 3 = 12$. MST ise B-C 2, C-D 3, A-B 4 ile 9'dur. MST'de A'dan C'ye yol 6'ya çıkar; toplam azalırken tek tek yollar uzayabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 22; YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 23"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s118",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Shortest Path (En Kısa Yol) Problemi",
+      "soru": "1.000 düğümlü ve yaklaşık 450.000 kenarlı bir grafta Dijkstra çalıştırılacak. En küçük uzaklık ya düz bir dizi taranarak ($V^2$ adım) ya da binary tree (ikili ağaç) tabanlı bir priority queue (öncelik kuyruğu) ile ($E \\log_2 V$ adım) bulunuyor. Sabit çarpanlar eşit sayılırsa hangisi daha az adım atar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dizi; yaklaşık 1 milyona karşı 4,5 milyon",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Queue; yaklaşık 10 bine karşı 1 milyon",
+          "aciklama": "$V \\log_2 V$ hesaplar; kenar başına yapılan güncellemeleri saymaz."
+        },
+        {
+          "id": "c",
+          "metin": "Queue; yaklaşık 450 bine karşı 1 milyon",
+          "aciklama": "$\\log_2 V \\approx 10$ çarpanını unutur."
+        },
+        {
+          "id": "d",
+          "metin": "Dizi; yaklaşık 1 bine karşı 4,5 milyon",
+          "aciklama": "Diziyi bir kez tarar; tarama her düğüm için yinelenir."
+        },
+        {
+          "id": "e",
+          "metin": "İkisi eşit; ikisi de yaklaşık 4,5 milyon",
+          "aciklama": "$V^2$ değeri 1 milyondur; kenar sayısına bağlı değildir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Dizi: $1000^2 = 10^6$. Queue: $450.000 \\cdot \\log_2 1000 \\approx 450.000 \\cdot 10 = 4{,}5 \\cdot 10^6$. Yoğun grafta $E$, $V^2$'ye yaklaştığı için queue'nun $\\log V$ çarpanı kazancı yok eder; seyrek grafta sonuç tersine döner.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 23; YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s119",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "MST (En Küçük Yol Ağacı)",
+      "soru": "Yönsüz grafın bütün kenarları: a-b 3, b-c 8, c-d 4, d-e 6, a-d 12. Minimum spanning tree (en küçük kapsayan ağaç) a-d dışındaki dört kenardan oluşur ve ağırlığı 21'dir. a-d'nin ağırlığı **5'e düşerse** yeni ağacın ağırlığı kaç olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "21",
+          "aciklama": "5'lik kenarın ağaca giremeyeceğini varsayar; çevrimdeki 8'den hafiftir."
+        },
+        {
+          "id": "b",
+          "metin": "26",
+          "aciklama": "a-d'yi ekler ama çevrimi bozacak kenarı çıkarmaz."
+        },
+        {
+          "id": "c",
+          "metin": "20",
+          "aciklama": "Son kenar d-e 6'yı çıkarır; d-e çevrimde değildir ve e'ye giden tek kenardır."
+        },
+        {
+          "id": "d",
+          "metin": "18",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "22",
+          "aciklama": "Çevrimden en ağır kenar yerine 4'lük c-d'yi çıkarır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "a-d eklenince a-b-c-d-a çevrimi oluşur. Çevrimin en ağır kenarı b-c 8'dir; o çıkarılır: $21 + 5 - 8 = 18$. Yeni ağaç a-b 3, c-d 4, a-d 5, d-e 6'dır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u04-s120",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "analiz",
+      "mufredatKonusu": "MST (En Küçük Yol Ağacı)",
+      "soru": "9 düğümlü yönsüz ağırlıklı grafın bağlı bileşenleri 4, 3 ve 2 düğümlüdür. Bütün kenarları tarayan Kruskal ile 4 düğümlü bileşenden başlatılan Prim kaçar kenar seçer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kruskal 8, Prim 8",
+          "aciklama": "$V - 1$ yalnızca bağlı grafta geçerlidir."
+        },
+        {
+          "id": "b",
+          "metin": "Kruskal 8, Prim 3",
+          "aciklama": "Kruskal da ayrı bileşenler arasında kenar bulamaz."
+        },
+        {
+          "id": "c",
+          "metin": "Kruskal 6, Prim 6",
+          "aciklama": "Prim öteki bileşenlere geçemez; onlara giden kenar yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "Kruskal 3, Prim 6",
+          "aciklama": "İki algoritmanın sonuçlarını ters yazar."
+        },
+        {
+          "id": "e",
+          "metin": "Kruskal 6, Prim 3",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Kruskal her bileşende bir ağaç kurar: $3 + 2 + 1 = 6$ kenar, yani $V$ eksi bileşen sayısı. Prim tek ağacı büyüttüğü için yalnızca başladığı bileşeni kapsar: $4 - 1 = 3$. Bu yüzden Prim'in bütün grafı kapsaması için graf bağlı olmalıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 22"
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "blg-vya-dis-u02-a",
+  "tur": "acik-uclu",
+  "baslik": "Stack (Yığıt) ve Queue (Kuyruk)",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u02",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u02-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Queue (Kuyruk) Kavramı ve İşlemleri",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Ağdaki bilgisayarlara hizmet veren bir yazıcının işleri bir queue'da (kuyruk) tutuluyor. Her işin birbirinden farklı bir dosya numarası ve sayfa sayısı var. `enQueue`, `deQueue` ve `isEmpty` hazır kabul edilecek; queue'ya **yalnızca** bunlarla erişilebilir, aradaki elemanlara doğrudan ulaşılamaz.\n\n1. Sıradaki işi basan işlevi yazın. Bir sayfa bir döngü adımında basılır.\n2. Bekleyen bir işi, ötekilerin sırasını bozmadan silen işlevi yazın. İş queue'da yoksa uyarı verin. İkinci bir queue kullanabilirsiniz.\n3. İptal işleminin maliyetini bulun ve queue'dan linked list'e (bağlantılı liste) geçmenin bunu nasıl değiştireceğini tartışın.\n4. Baştan sona 11 (5 sayfa), 26 (1), 43 (7), 75 (2) varken 43 iptal ediliyor. Adımları gösterin.",
+      "ornekCevap": [
+        {
+          "metin": "**Fikir.** Ortadaki elemana ulaşılamadığı için bütün işler sırayla çıkarılır. Aranan iş atılır, ötekiler yedek queue'ya eklenir. Sonra yedek queue geri aktarılır. Queue sırayı koruduğu için iki aktarım da sırayı bozmaz."
+        },
+        {
+          "metin": "```c\n/* baştaki işi basar */\nvoid siradakiniBas(Queue *q) {\n    int id, sayfa, i;\n    if (isEmpty(q)) return;\n    deQueue(q, &id, &sayfa);\n    for (i = 1; i <= sayfa; i++)\n        printf(\"dosya %d, sayfa %d\\n\", id, i);\n}\n\n/* silindiyse 1, bulunamadıysa 0 döner */\nint iptalEt(Queue *q, Queue *yedek, int aranan) {\n    int id, sayfa, bulundu = 0;\n    while (!isEmpty(q)) {\n        deQueue(q, &id, &sayfa);\n        if (id == aranan) bulundu = 1;\n        else enQueue(yedek, id, sayfa);\n    }\n    while (!isEmpty(yedek)) {\n        deQueue(yedek, &id, &sayfa);\n        enQueue(q, id, sayfa);\n    }\n    if (!bulundu) printf(\"%d kuyrukta yok\\n\", aranan);\n    return bulundu;\n}\n```"
+        },
+        {
+          "metin": "**Maliyet.** $n$ iş için en çok $2n$ çıkarma ve $2n$ ekleme yapılır: $O(n)$. Yedek queue $O(n)$ ek yer ister. Eleman sayısı biliniyorsa aynı queue bir tur döndürülerek yedek queue'dan kurtulunur.\n\nLinked list'te düğüm yine $O(n)$'de aranır, ama silme birkaç bağlantıdır ve ek yer gerekmez. Bu karşılaştırma örnek cevaba eklenmiş bir çıkarımdır."
+        },
+        {
+          "metin": "**İz.**\n\n| Çıkan | Karar | Yedek queue |\n|---|---|---|\n| 11 | aktar | 11 |\n| 26 | aktar | 11, 26 |\n| 43 | at | 11, 26 |\n| 75 | aktar | 11, 26, 75 |\n\nGeri aktarımdan sonra ana queue 11 (5), 26 (1), 75 (2) olur."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Basma işlevinde boş queue'yu denetler, işi çıkarır ve sayfa sayısı kadar döner",
+          "puan": 4
+        },
+        {
+          "id": "o2",
+          "metin": "İptal işlevinde yalnızca izin verilen işlemleri kullanır, sırayı korur ve aranan işi atar",
+          "puan": 8
+        },
+        {
+          "id": "o3",
+          "metin": "İş bulunamazsa uyarı verir",
+          "puan": 2
+        },
+        {
+          "id": "o4",
+          "metin": "Maliyeti ve ek yeri doğru bulur, listeyle karşılaştırır",
+          "puan": 3
+        },
+        {
+          "id": "o5",
+          "metin": "Örneği doğru izler",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Yedek queue yerine yedek stack (yığıt) kullanılsaydı ne olurdu?",
+          "yon": "Sıra ters dönerdi; düzeltmek için bir aktarım daha gerekir."
+        },
+        {
+          "soru": "İptal sürerken yeni iş gelirse ne olur?",
+          "yon": "Yeni işin sırası bozulabilir; işlem bitene dek eklemeyi bekletmek gerekir."
+        },
+        {
+          "soru": "Sayfa sayısı az olan iş öne geçsin istenirse hangi yapı gerekir?",
+          "yon": "Priority queue; eşitlikte geliş sırası da kayda eklenmeli."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 17, vize algoritma sorusu 12; Veri Yapıları 2020-2021 Şube 3, Ders 17, vize sorusu 12"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Queue (Kuyruk): Dizi ve Liste ile Tasarımı",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Yalnızca `push`, `pop` ve `isEmpty` işlemleri olan iki stack (yığıt) kullanılarak bir queue (kuyruk) kurulacaktır.\n\n1. `enqueue` ve `dequeue` işlevlerini yazın. Boş queue'dan çıkarmayı da ele alın.\n2. Boş queue'da $n$ ekleme ve $m$ başarılı çıkarma yapılıyor ($1 \\le m \\le n$). Toplam `push` ve toplam `pop` sayısının alt ve üst sınırlarını bulun; her sınıra hangi durumda ulaşıldığını söyleyin.\n3. Tek bir `dequeue`'nun en kötü durum maliyeti ile işlem başına düşen ortalama maliyeti karşılaştırın.\n4. İkinci stack boşalmadan birinciyi aktarmak neden yanlıştır? Bir örnek verin.",
+      "ornekCevap": [
+        {
+          "metin": "```c\nvoid enqueue(int x) { push(&s1, x); }\n\nint dequeue(int *x) {\n    if (isEmpty(&s2))\n        while (!isEmpty(&s1))\n            push(&s2, pop(&s1));\n    if (isEmpty(&s2)) return 0;    /* kuyruk boş */\n    *x = pop(&s2);\n    return 1;\n}\n```"
+        },
+        {
+          "metin": "**Sayım.** İkinci stack'e aktarılan eleman sayısı $t$ olsun. Çıkan her eleman mutlaka aktarılmıştır, en çok hepsi aktarılır: $m \\le t \\le n$.\n\n- `push`: $n$ (ilk stack'e) $+\\, t$, yani $n + m$ ile $2n$ arası.\n- `pop`: $t$ (ilk stack'ten) $+\\, m$, yani $2m$ ile $n + m$ arası.\n\n**Alt sınır**, çıkan elemanlardan başkası aktarılmadığında oluşur: önce $m$ ekleme ve $m$ çıkarma, sonra kalan $n - m$ ekleme. **Üst sınır**, bütün elemanlar aktarıldığında oluşur: önce $n$ ekleme, sonra çıkarmalar."
+        },
+        {
+          "metin": "**Maliyet.** $n$ eleman birinci stack'teyken tek bir çıkarma $n$ aktarım ister: $O(n)$. Ama bir eleman ömrü boyunca en çok 2 kez atılır, 2 kez çekilir. $n$ ekleme ve en çok $n$ çıkarmadan oluşan bir dizide toplam iş en çok $4n$'dir; işlem başına düşen maliyet $O(1)$ olur. Buna **amortize** (amortized) maliyet denir. Bu adım, sayım sonucundan yapılan bir çıkarımdır."
+        },
+        {
+          "metin": "**Erken aktarma.** 1 ve 2 eklenir, 1 çıkarılır; `s2`'de 2 kalır. 3 eklenir ve hemen `s2`'ye aktarılırsa üstte 3 olur. Sıradaki çıkarma 2 yerine 3 verir: ilk giren ilk çıkar düzeni bozulur."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "İki işlevi doğru yazar, boş queue'yu denetler",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Dört sınırı doğru bulur ve ulaşıldıkları durumları açıklar",
+          "puan": 7
+        },
+        {
+          "id": "o3",
+          "metin": "En kötü durum ile işlem başına maliyeti ayırır ve gerekçelendirir",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Erken aktarmanın yanlışlığını örnekle gösterir",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Her çıkarmadan sonra elemanları birinci stack'e geri aktarsaydınız maliyet ne olurdu?",
+          "yon": "Her çıkarma $O(n)$ olur; işlem başına sabit maliyet kaybolur."
+        },
+        {
+          "soru": "İki queue ile stack kurarken de işlem başına sabit maliyet elde edilir mi?",
+          "yon": "Queue sırayı ters çevirmez; işlemlerden biri her seferinde $O(n)$ kalır."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 6; Veri Yapıları 2022-2023 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Prefix ve Postfix (Polish ve Ters Polish) İfadeler",
+      "puan": 15,
+      "sureDk": 20,
+      "soru": "Bir öğrencinin infix-postfix dönüştürücüsü, yeni bir işlem geldiğinde stack'ten (yığıt) yalnızca **önceliği kesin yüksek** olan işlemleri çekiyor. Eşit öncelikliler stack'te kalıyor. Üs alma ve parantez kullanılmıyor.\n\n1. `3*5-4/1-2` ifadesi için bu dönüştürücünün çıktısını ve hesaplanan değeri bulun. Doğru sonuçla karşılaştırın.\n2. Öğrenci programını `3*5+4/1-2` ile deneyip doğru sonuç aldığını, yani programın doğru olduğunu söylüyor. Değerlendirin.\n3. Kuralı düzeltin. Sağdan birleşen `^` işlemi eklenseydi kural nasıl olurdu?",
+      "ornekCevap": [
+        {
+          "metin": "**1.** İlk `-` geldiğinde `*` çekilir. `/` gelince `-`'nin üstüne konur. İkinci `-` gelince yalnızca `/` çekilir; ilk `-` stack'te kalır.\n\n| | Postfix | Anlamı | Değer |\n|---|---|---|---|\n| Hatalı | `3 5 * 4 1 / 2 - -` | $15 - (4 - 2)$ | 13 |\n| Doğru | `3 5 * 4 1 / - 2 -` | $(15 - 4) - 2$ | 9 |"
+        },
+        {
+          "metin": "**2.** Bu ifadede hatalı çıktı `3 5 * 4 1 / 2 - +` olur ve $15 + (4 - 2) = 17$ verir. Doğru sıra da $(15 + 4) - 2 = 17$'dir. Sonuçların eşit olması rastlantıdır: $a + (b - c) = (a + b) - c$ her zaman doğrudur, ama $a - (b - c)$ ile $(a - b) - c$ farklıdır. Tek bir örneğin geçmesi doğruluk kanıtı değildir; hatayı gösterecek örnek, art arda çıkarma ya da bölme içermelidir."
+        },
+        {
+          "metin": "**3.** Soldan birleşen `+ - * /` için üstteki işlemin önceliği **yüksek ya da eşitse** çekilir. `^` sağdan birleştiği için gelen işlem `^` iken eşitlikte çekilmez: $2^{3^2}$ ifadesi `2 3 2 ^ ^` olmalıdır. Eşitlikte ne yapılacağını birleşme yönü belirler."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Hatalı çıktıyı ve 13 değerini adımlarıyla bulur, doğru sonuçla karşılaştırır",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "İkinci örneğin neden rastlantıyla doğru çıktığını açıklar ve ayırt edici örnek önerir",
+          "puan": 5
+        },
+        {
+          "id": "o3",
+          "metin": "Eşitlik kuralını birleşme yönüne göre düzeltir",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Aynı hata `8/4*2` ifadesinde ne verir?",
+          "yon": "$8/(4 \\cdot 2) = 1$; doğrusu 4'tür."
+        },
+        {
+          "soru": "Prefix'e çevirirken eşitlik kuralı neden tersine döner?",
+          "yon": "İfade sağdan sola okunduğu için birleşme yönü de ters görünür."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 7; Veri Yapıları 2020-2021 güz Şube 1, Ders 5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "id": "blg-isl-dis-u06-t01",
+  "tur": "test",
+  "baslik": "CPU Çizelgeleme - Dış kaynak testi",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u06",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u06-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Round-Robin Çizelgeleme",
+      "soru": "Çalışabilecek durumdaki bir prosesin geçici olarak CPU'dan alınmasına izin veren yaklaşım hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kesintili çizelgeleme (preemptive scheduling)"
+        },
+        {
+          "id": "b",
+          "metin": "Kesintisiz çizelgeleme (non-preemptive scheduling)"
+        },
+        {
+          "id": "c",
+          "metin": "Kesintisiz en kısa iş önce (SJF)"
+        },
+        {
+          "id": "d",
+          "metin": "İlk gelen önce (FCFS)"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kesintili çizelgelemede CPU, proses istemeden geri alınabilir. FCFS ve kesintisiz SJF'de proses CPU'yu kendisi bırakana kadar kullanır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 37; tarihsiz vize, soru 3"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çizelgeleme Kriterleri",
+      "soru": "Kesintili ve kesintisiz çizelgeleme arasındaki fark hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hazır proses, isteği dışında sonlandırılabilir"
+        },
+        {
+          "id": "b",
+          "metin": "Proses, isteği dışında çalışıyor durumundan çıkarılabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Bekleyen prosesin kaynakları, isteği dışında geri alınabilir"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Fark CPU'nun geri alınabilmesidir. Kaynakların geri alınması kilitlenme konusuna, sonlandırma proses yönetimine girer.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 13"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çizelgeleme Kriterleri",
+      "soru": "Birim zamanda tamamlanan proses sayısına ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çıktı"
+        },
+        {
+          "id": "b",
+          "metin": "İş çıkarma oranı (throughput)"
+        },
+        {
+          "id": "c",
+          "metin": "Verimlilik"
+        },
+        {
+          "id": "d",
+          "metin": "Kapasite"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "İş çıkarma oranı birim zamanda biten iş sayısıdır. CPU kullanımı ise CPU'nun meşgul olduğu zamanın oranıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 22"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çizelgeleme Kriterleri",
+      "soru": "Prosesin sisteme verilmesinden tamamlanmasına kadar geçen süreye ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bekleme süresi (waiting time)"
+        },
+        {
+          "id": "b",
+          "metin": "Dönüş süresi (turnaround time)"
+        },
+        {
+          "id": "c",
+          "metin": "Yanıt süresi (response time)"
+        },
+        {
+          "id": "d",
+          "metin": "İş çıkarma oranı"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Dönüş süresi beklemeyi, çalışmayı ve G/Ç'yi kapsar. Bekleme yalnızca hazır kuyruğunda, yanıt ise ilk cevaba kadar geçen süredir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 49"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çizelgeleme Kriterleri",
+      "soru": "Kısa vadeli çizelgeleyicinin seçtiği prosese CPU'nun denetimini hangi modül verir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Görevlendirici (dispatcher)"
+        },
+        {
+          "id": "b",
+          "metin": "Interrupt"
+        },
+        {
+          "id": "c",
+          "metin": "Uzun vadeli çizelgeleyici"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Çizelgeleyici seçer; görevlendirici bağlamı değiştirir, kullanıcı moduna geçer ve programı kaldığı yerden başlatır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 47"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u06-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çizelgeleme Kriterleri",
+      "soru": "Aşağıdakilerden hangisi donanım interrupt'ı üreten bir kaynak **değildir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bir aygıt"
+        },
+        {
+          "id": "b",
+          "metin": "Zamanlayıcı"
+        },
+        {
+          "id": "c",
+          "metin": "Çizelgeleyici proses"
+        },
+        {
+          "id": "d",
+          "metin": "Güç kesintisi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Aygıt, zamanlayıcı ve güç kesintisi donanım interrupt'ı üretir. Çizelgeleyici ise kendisi kesmez; bir interrupt veya sistem çağrısı sonrasında çalışır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 44"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "FIFO Çizelgeleme",
+      "soru": "CPU'yu ilk isteyen prosese ilk veren algoritma hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İlk gelen önce (first-come, first-served)"
+        },
+        {
+          "id": "b",
+          "metin": "En kısa iş önce"
+        },
+        {
+          "id": "c",
+          "metin": "Öncelik tabanlı çizelgeleme"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "FCFS bir FIFO kuyruğuyla gerçeklenir. Öteki algoritmalarda süre veya öncelik gelişin önüne geçer.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 50"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u06-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "FIFO Çizelgeleme",
+      "soru": "FCFS uygulanıyor. Proseslerin (geliş, CPU süresi) değerleri: P1 (0, 7), P2 (1, 6), P3 (2, 2), P4 (3, 1). Dönüş süreleri (turnaround time) P1'den P4'e sırayla nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "7, 13, 15, 16"
+        },
+        {
+          "id": "b",
+          "metin": "7, 12, 13, 13"
+        },
+        {
+          "id": "c",
+          "metin": "0, 6, 11, 12"
+        },
+        {
+          "id": "d",
+          "metin": "7, 6, 2, 1"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Bitiş zamanları 7, 13, 15 ve 16'dır. Dönüş süresi bitişten gelişin çıkarılmasıdır: $7-0$, $13-1$, $15-2$, $16-3$. Üçüncü şık bekleme süreleridir. Özgün soru klasikti, şıklar sonradan eklendi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 21"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Öncelik Tabanlı Çizelgeleme",
+      "soru": "Öncelik tabanlı çizelgelemede CPU kime verilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Önceliği en yüksek prosese"
+        },
+        {
+          "id": "b",
+          "metin": "Önceliği en düşük prosese"
+        },
+        {
+          "id": "c",
+          "metin": "Eşit öncelikli prosesler hiç çizelgelenemez"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "CPU en yüksek önceliklinindir. Eşit önceliklilerde çoğu zaman FCFS veya round-robin uygulanır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 51"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u06-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Öncelik Tabanlı Çizelgeleme",
+      "soru": "Kesintili öncelik çizelgelemesinde hazır kuyruğuna yeni gelen prosesin önceliği neyle karşılaştırılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün proseslerin önceliğiyle"
+        },
+        {
+          "id": "b",
+          "metin": "Çalışmakta olan prosesin önceliğiyle"
+        },
+        {
+          "id": "c",
+          "metin": "Ebeveyn prosesin önceliğiyle"
+        },
+        {
+          "id": "d",
+          "metin": "init prosesinin önceliğiyle"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Yeni gelenin önceliği daha yüksekse CPU çalışan prosesten alınır. Hazır kuyruğundakiler zaten çalışandan daha öncelikli değildir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 52"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Round-Robin Çizelgeleme",
+      "soru": "Zaman dilimi (time quantum) hangi algoritmada tanımlıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En kısa iş önce"
+        },
+        {
+          "id": "b",
+          "metin": "Round-robin"
+        },
+        {
+          "id": "c",
+          "metin": "Kesintisiz öncelik"
+        },
+        {
+          "id": "d",
+          "metin": "İlk gelen önce"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Round-robin'de her proses CPU'yu en çok bir zaman dilimi kullanır, sonra kuyruğun sonuna geçer.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 53"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çok Düzeyli Kuyruklar",
+      "soru": "Proseslerin gruplara ayrıldığı algoritma hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En kısa iş önce"
+        },
+        {
+          "id": "b",
+          "metin": "Round-robin"
+        },
+        {
+          "id": "c",
+          "metin": "İlk gelen önce"
+        },
+        {
+          "id": "d",
+          "metin": "Çok düzeyli kuyruk (multilevel queue)"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Hazır kuyruğu etkileşimli ve toplu işler gibi gruplara bölünür; her kuyruğun kendi algoritması olabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 54"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u06-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çok Düzeyli Geri Beslemeli Kuyruklar",
+      "soru": "Çok düzeyli geri beslemeli kuyruklarda (multilevel feedback queue) hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses kuyruklar arasında yer değiştirebilir"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesin kuyruğu kalıcıdır"
+        },
+        {
+          "id": "c",
+          "metin": "Prosesler gruplara ayrılmaz"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "CPU'yu çok kullanan proses alt kuyruğa iner, uzun bekleyen yukarı çıkarılabilir (yaşlandırma). Kuyruğun kalıcı olması geri beslemesiz modelin özelliğidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 55"
+      },
+      "sabitSik": true
+    }
+  ]
+}

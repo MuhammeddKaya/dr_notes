@@ -1,0 +1,616 @@
+{
+  "id": "blg-isl-dis-u07-t02",
+  "tur": "test",
+  "baslik": "Ölümcül Kilitlenme - Dış kaynak testi 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u07-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Döngüsel bekleme (circular wait) koşulu nasıl önlenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kaynak türlerine tam bir sıra verip istekleri artan sırada yaptırarak"
+        },
+        {
+          "id": "b",
+          "metin": "İplik kullanarak"
+        },
+        {
+          "id": "c",
+          "metin": "Kanal (pipe) kullanarak"
+        },
+        {
+          "id": "d",
+          "metin": "Prosesin bir anda tek kaynak beklemesine izin vererek"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Herkes kaynakları aynı sırayla isterse döngü kurulamaz. Tek kaynak beklemek yetmez: P1 A'yı tutup B'yi, P2 B'yi tutup A'yı beklerse ikisi de tek kaynak beklemektedir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 60; deadlock soruları, sayfa 2, soru 4; deadlock soruları, sayfa 4, soru 13"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Bir algoritmanın sistemin hiç kilitlenmemesini sağlaması için her prosesin kaynak ihtiyacı hakkında önceden hangi bilgi gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En az miktar"
+        },
+        {
+          "id": "b",
+          "metin": "Ortalama miktar"
+        },
+        {
+          "id": "c",
+          "metin": "En çok miktar"
+        },
+        {
+          "id": "d",
+          "metin": "Yaklaşık miktar"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Kaçınma algoritmaları en kötü durumu düşünür. Bunun için her prosesin isteyebileceği en çok kaynak bilinmelidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 2"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Kaçınma algoritması döngüsel beklemenin oluşmaması için neyi sürekli inceler?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kaynak tahsis durumunu (resource-allocation state)"
+        },
+        {
+          "id": "b",
+          "metin": "Depolama durumunu"
+        },
+        {
+          "id": "c",
+          "metin": "Çekirdek sürümünü"
+        },
+        {
+          "id": "d",
+          "metin": "CPU kullanımını"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bu durum; boştaki ve ayrılmış kaynak sayıları ile proseslerin en çok ihtiyaçlarından oluşur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 3"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Sistem ne zaman güvenli durumdadır (safe state)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kaynaklar proseslere bir sırayla, kilitlenme olmadan verilebiliyorsa"
+        },
+        {
+          "id": "b",
+          "metin": "Güvenli bir sıra (safe sequence) varsa"
+        },
+        {
+          "id": "c",
+          "metin": "İkisi de aynı şeyi söyler, ikisi de doğrudur"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Kaynakların kilitlenmeden verilebildiği sıra güvenli sıranın kendisidir. İki kaynaktan biri yalnızca ilk ifadeyi, öteki ikisini birden doğru sayıyordu.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 59; deadlock soruları, sayfa 1, soru 4; deadlock soruları, sayfa 2, soru 3"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Sistemin güvenli durumda olması için hangisi bulunmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Güvenli tahsis tablosu"
+        },
+        {
+          "id": "b",
+          "metin": "Güvenli kaynak"
+        },
+        {
+          "id": "c",
+          "metin": "Güvenli sıra"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Her prosesin en çok ihtiyacı, boştaki kaynaklar ve kendinden öncekilerin bırakacaklarıyla karşılanabiliyorsa sıra güvenlidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 5"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "Güvensiz durumlar (unsafe states) için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hepsi kilitlenmedir"
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme olmak zorunda değildir, ona yol açabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Hepsinde sistem çöker"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Prosesler en çok ihtiyaçlarının tamamını istemeyebilir; o zaman güvensiz durumdan kilitlenmeden çıkılır. Ama işletim sistemi bunu garanti edemez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 6"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Güvenli Durum",
+      "soru": "12 teyp sürücüsü var. En çok ihtiyaçlar P0: 10, P1: 4, P2: 9; şu an ayrılanlar P0: 5, P1: 2, P2: 2. Hangi sıra güvenlidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "P0, P1, P2"
+        },
+        {
+          "id": "b",
+          "metin": "P1, P2, P0"
+        },
+        {
+          "id": "c",
+          "metin": "P2, P0, P1"
+        },
+        {
+          "id": "d",
+          "metin": "P1, P0, P2"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Boşta $12-9=3$ sürücü vardır; kalan ihtiyaçlar 5, 2 ve 7'dir. P1 biter (boşta 5), P0 biter (boşta 10), P2 biter. P1'den sonra P2 seçilirse 7 gerekir ama 5 vardır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 7"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Her kaynaktan tek örnek varken, talep kenarları (claim edge) da çizilen kaynak tahsis grafında istek verildikten sonra döngü oluşmuyorsa sistem hangi durumdadır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Güvensiz durumda"
+        },
+        {
+          "id": "b",
+          "metin": "Güvenli durumda"
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenmiş durumda"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Talep kenarları gelecekteki istekleri de gösterir. Onlarla bile döngü yoksa kaynağı vermek güvenlidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 8"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Kaynak tahsis grafı algoritması hangi sistemde kaçınma için kullanılamaz?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her kaynak türünden birden çok örnek olan sistemde"
+        },
+        {
+          "id": "b",
+          "metin": "Her kaynak türünden tek örnek olan sistemde"
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca iki proses olan sistemde"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Birden çok örnekte döngü kilitlenme anlamına gelmeyebilir. Bu durumda Banker algoritması kullanılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 9"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kaynak Tahsisi Graf Algoritmaları",
+      "soru": "Kilitlenmeyi görsel ve matematiksel olarak göstermeye yarayan araç hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kaynak tahsis grafı (resource-allocation graph)"
+        },
+        {
+          "id": "b",
+          "metin": "Açlık grafı"
+        },
+        {
+          "id": "c",
+          "metin": "Gantt şeması"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Grafta proses ve kaynak düğümleri, istek ve atama kenarları bulunur; döngü aranır. Gantt şeması çizelgelemeyi gösterir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 65; deadlock soruları, sayfa 2, soru 9"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Hangisi kilitlenmeden kaçınma (deadlock avoidance) algoritmasıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Banker algoritması"
+        },
+        {
+          "id": "b",
+          "metin": "Round-robin algoritması"
+        },
+        {
+          "id": "c",
+          "metin": "Asansör algoritması"
+        },
+        {
+          "id": "d",
+          "metin": "Karn algoritması"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Banker algoritması her istekte sonraki durumun güvenli olup olmadığına bakar. Round-robin CPU'yu, asansör diski çizelgeler; Karn ağlarda süre kestirimi yapar.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 61; deadlock soruları, sayfa 2, soru 5"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritması, kaynak tahsis grafı algoritmasına göre nasıldır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Daha az verimlidir"
+        },
+        {
+          "id": "b",
+          "metin": "Daha verimlidir"
+        },
+        {
+          "id": "c",
+          "metin": "Aynı verimdedir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Güvenlik denetimi $m$ kaynak türü ve $n$ proses için $O(m \\cdot n^2)$ işlem ister; grafta döngü arama $O(n^2)$ sürer. Karşılığında birden çok örnekle çalışır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 10"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritmasında hangi veri yapıları bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Available"
+        },
+        {
+          "id": "b",
+          "metin": "Need"
+        },
+        {
+          "id": "c",
+          "metin": "Allocation"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Bunlara Max matrisi de eklenir. Available bir vektör, ötekiler proses × kaynak boyutunda matristir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 11"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Need matrisi nasıl hesaplanır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Allocation − Available"
+        },
+        {
+          "id": "b",
+          "metin": "Max − Available"
+        },
+        {
+          "id": "c",
+          "metin": "Max − Allocation"
+        },
+        {
+          "id": "d",
+          "metin": "Allocation − Max"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Need, prosesin daha isteyebileceği kaynaktır: en çok ihtiyaçtan elindekiler çıkarılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 1, soru 12"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritmasının zayıf yanı hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesler ne kadar kaynak isteyeceklerini önceden pek bilmez"
+        },
+        {
+          "id": "b",
+          "metin": "Proses sayısı zamanla değişir"
+        },
+        {
+          "id": "c",
+          "metin": "Var olan bir kaynak devre dışı kalabilir"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Algoritma sabit proses ve kaynak sayısı ile önceden bildirilen en çok ihtiyaca dayanır; gerçek sistemlerde bu varsayımlar tutmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 62; deadlock soruları, sayfa 2, soru 6"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "Banker algoritmasıyla kaçınmanın çalışması için hangi varsayım gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ayrılacak kaynak sayısının sabit olması"
+        },
+        {
+          "id": "b",
+          "metin": "Her prosesin yalnızca bir kez kaynak alması"
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenen bütün proseslerin sonlandırılması"
+        },
+        {
+          "id": "d",
+          "metin": "Proseslerin eşit öncelikli olması"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Güvenlik hesabı toplam kaynağa göre yapılır; kaynak eksilirse güvenli sayılan durum güvensiz olabilir. Özgün kökte \"kilitlenmeden kaçınmak için\" yazıyordu, varsayım olduğu açıklandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 66; deadlock soruları, sayfa 2, soru 10"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "6 teyp sürücüsü için n proses yarışıyor ve her biri en çok 3 sürücü isteyebiliyor. Kilitlenme olmayacağı kesin olan en büyük n kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2"
+        },
+        {
+          "id": "b",
+          "metin": "3"
+        },
+        {
+          "id": "c",
+          "metin": "4"
+        },
+        {
+          "id": "d",
+          "metin": "1"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "En kötü durumda her proses 2 sürücü tutup birer tane daha bekler. $2n + 1 \\le 6$ olmalıdır; $n = 2$ sağlar, $n = 3$ ise 6 sürücüyü de tüketip kilitlenebilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 8"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "3 proses aynı türden 4 kaynağı paylaşıyor; her biri en çok 2 birim istiyor. Kilitlenme için ne söylenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hiçbir zaman olmaz"
+        },
+        {
+          "id": "b",
+          "metin": "Olabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Kesinlikle olur"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "En kötü durumda her proses 1 birim tutar, 1 birim boşta kalır. Onu alan proses biter ve iki birim bırakır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 9"
+      },
+      "sabitSik": true
+    }
+  ]
+}

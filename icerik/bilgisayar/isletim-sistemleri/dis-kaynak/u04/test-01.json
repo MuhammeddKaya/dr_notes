@@ -1,0 +1,405 @@
+{
+  "id": "blg-isl-dis-u04-t01",
+  "tur": "test",
+  "baslik": "İplikler - Dış kaynak testi",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u04",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u04-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çekirdek Uzayında Gerçekleme",
+      "soru": "Çekirdek düzeyindeki iplikler (kernel-level threads) için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdeğin CPU'ya gönderdiği (dispatch) temel birimdir"
+        },
+        {
+          "id": "b",
+          "metin": "Aynı prosesin iplikleri birbirinin belleğinden korunur"
+        },
+        {
+          "id": "c",
+          "metin": "Aynı prosesin iplikleri tek bir kullanıcı yığınını ortak kullanır"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Çekirdek bu iplikleri tanır ve tek tek çizelgeler. Aynı prosesin iplikleri adres uzayını paylaştığı için birbirinden korunmaz; yığınları ise ayrıdır.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 5"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kullanıcı Uzayında Gerçekleme",
+      "soru": "Çekirdek hangisini doğrudan çizelgeleyemez?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdek düzeyindeki ipliği"
+        },
+        {
+          "id": "b",
+          "metin": "Kullanıcı düzeyindeki ipliği"
+        },
+        {
+          "id": "c",
+          "metin": "Tek iplikli prosesi"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kullanıcı düzeyindeki iplikleri iplik kütüphanesi yönetir; çekirdek onların varlığından habersizdir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 56"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u04-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "İpliklerin Avantajları",
+      "soru": "Çok iplikli bir proseste iplikler hangi ikisini paylaşır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yazmaçlar ile yığın"
+        },
+        {
+          "id": "b",
+          "metin": "Öbek (heap) ile genel değişkenler"
+        },
+        {
+          "id": "c",
+          "metin": "Yazmaçlar ile genel değişkenler"
+        },
+        {
+          "id": "d",
+          "metin": "Öbek ile yığın"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kod, veri, öbek ve açık dosyalar ortaktır. Her ipliğin yazmaç kümesi, program sayacı ve yığını ayrıdır. Özgün soru birden çok işaret istiyordu, çiftlere çevrildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 3"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Aşağıdakilerden hangisi iplik havuzu (thread pool) kullanmanın yararı **değildir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Aynı anda var olan iplik sayısını sınırlaması"
+        },
+        {
+          "id": "b",
+          "metin": "Yapılacak işi, işi yürütecek ipliği oluşturma ayrıntısından ayırması"
+        },
+        {
+          "id": "c",
+          "metin": "İsteğe hazır bir iplikle daha hızlı hizmet verilmesi"
+        },
+        {
+          "id": "d",
+          "metin": "Prosesteki eşzamanlı iplik sayısını sınırsız artırması"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Havuz iplik sayısını artırmaz, tersine üst sınır koyar. Özgün soru \"yararları işaretleyin\" biçimindeydi; tek cevaplı olsun diye çevrildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce vize, soru 9"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çoğa Bir Model (Many-to-One)",
+      "soru": "Birçok kullanıcı ipliğinin tek çekirdek ipliğine eşlendiği model hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çoğa bir (many-to-one)"
+        },
+        {
+          "id": "b",
+          "metin": "Bire çok (one-to-many)"
+        },
+        {
+          "id": "c",
+          "metin": "Çoğa çok (many-to-many)"
+        },
+        {
+          "id": "d",
+          "metin": "Bire bir (one-to-one)"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Model adında önce kullanıcı ipliği, sonra çekirdek ipliği sayılır: çok kullanıcı ipliği, bir çekirdek ipliği.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 102"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çoğa Bir Model (Many-to-One)",
+      "soru": "Çoğa bir modelde bir iplik engelleyen sistem çağrısı yaparsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesin tamamı engellenir"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesin bir bölümü engellenir, kalanı çalışır"
+        },
+        {
+          "id": "c",
+          "metin": "Hiçbir iplik engellenmez"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Tek çekirdek ipliği beklemeye girince onun üzerindeki bütün kullanıcı iplikleri durur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 104"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u04-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çoğa Bir Model (Many-to-One)",
+      "soru": "Çoğa bir modelde iplikler çok işlemcili sistemde neden paralel çalışamaz?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çekirdeğe aynı anda yalnızca bir iplik erişebilir"
+        },
+        {
+          "id": "b",
+          "metin": "İplikler farklı adres uzaylarındadır"
+        },
+        {
+          "id": "c",
+          "metin": "İşletim sistemi çok işlemciyi desteklemez"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bütün kullanıcı iplikleri tek çekirdek ipliğine bağlıdır, çekirdek de bir anda yalnızca onu bir işlemciye verebilir. Özgün şıklardan biri aynı şeyi başka sözlerle söylediği için değiştirildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 105"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u04-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bire Bir Model (One-to-One)",
+      "soru": "Bire bir model, çoğa bir modele göre ne sağlar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Daha çok eşzamanlılık"
+        },
+        {
+          "id": "b",
+          "metin": "Daha az eşzamanlılık"
+        },
+        {
+          "id": "c",
+          "metin": "Aynı eşzamanlılık"
+        },
+        {
+          "id": "d",
+          "metin": "İplik başına daha az çekirdek kaynağı"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Her kullanıcı ipliğinin kendi çekirdek ipliği vardır; biri beklerken ötekiler çalışır ve farklı işlemcilere dağılabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 106"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bire Bir Model (One-to-One)",
+      "soru": "Bire bir modelde bir iplik engelleyen sistem çağrısı yaparsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Öteki iplikler kesinlikle çalışamaz"
+        },
+        {
+          "id": "b",
+          "metin": "Öteki iplikler çalışabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca başka proseslerin iplikleri çalışabilir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Yalnızca o ipliğin çekirdek ipliği bekler; öteki ipliklerin çekirdek iplikleri çizelgelenebilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 107"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u04-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Bire Bir Model (One-to-One)",
+      "soru": "Bire bir modelin sakıncası nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sağladığı eşzamanlılığın fazla olması"
+        },
+        {
+          "id": "b",
+          "metin": "Sağladığı eşzamanlılığın az olması"
+        },
+        {
+          "id": "c",
+          "metin": "Bir iplik beklerken prosesin tamamının durması"
+        },
+        {
+          "id": "d",
+          "metin": "Her kullanıcı ipliği için bir çekirdek ipliği oluşturma gereği"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Çekirdek ipliği oluşturmanın maliyeti vardır; bu yüzden iplik sayısına çoğu zaman sınır konur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 108"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u04-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Çoğa Çok Model (Many-to-Many)",
+      "soru": "Çoğa çok modelde bir iplik engelleyen sistem çağrısı yaparsa ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Öteki iplikler kesinlikle çalışamaz"
+        },
+        {
+          "id": "b",
+          "metin": "Çekirdek başka bir ipliği çalıştırabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca başka proseslerin iplikleri çalışabilir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Prosesin birden çok çekirdek ipliği vardır; biri beklerken çekirdek ötekini çizelgeler.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 111"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u04-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "İplik Kütüphaneleri",
+      "soru": "Klasik UNIX gerçeklemesinde proses ile iplik arasındaki ilişki nasıldır (proses:iplik)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1:1"
+        },
+        {
+          "id": "b",
+          "metin": "M:1"
+        },
+        {
+          "id": "c",
+          "metin": "1:M"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Klasik UNIX'te her prosesin tek yürütme ipliği vardır. Bir proseste birden çok iplik sonradan eklenmiştir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 7"
+      }
+    }
+  ]
+}

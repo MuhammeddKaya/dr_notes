@@ -7,6 +7,4 @@ dist/
 *.local
 site/public/icerik/
 ekran-görüntüleri/
-dist-kisisel/
-# Dış kaynak soruları kişisel çalışma içindir; depoya ve yayına girmez
-icerik/*/*/dis-kaynak/
+

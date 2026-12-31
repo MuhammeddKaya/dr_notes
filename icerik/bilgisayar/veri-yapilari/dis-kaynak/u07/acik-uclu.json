@@ -1,0 +1,226 @@
+{
+  "id": "blg-vya-dis-u07-a",
+  "tur": "acik-uclu",
+  "baslik": "Sorting (Sıralama Algoritmaları)",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u07-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Heap Sort",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Dizi biçiminde verilen $N$ elemanlı bir ağacın max-heap özelliği taşıdığı ve **son düzeyinin tamamen dolu** olduğu biliniyor. Kök 1. gözdedir.\n\na) En büyük ve en küçük değeri bulan algoritmayı akış diyagramı ya da sözde kodla yazın. Heap özelliğinden yararlanın, gereksiz karşılaştırma yapmayın. (12 puan)\n\nb) İki değeri bulmanın karşılaştırma sayısını ve zaman karmaşıklığını ayrı ayrı hesaplayın. (8 puan)",
+      "ornekCevap": [
+        {
+          "metin": "**a)** Max-heap'te her düğüm çocuklarından küçük değildir. Bu yüzden en büyük değer köktedir: `A[1]`.\n\nEn küçük değer için iç düğümlere bakmak gerekmez: her iç düğümün altında ondan büyük olmayan bir yaprak vardır. Yani en küçük değer yapraklardadır. Son düzey dolu olduğundan $N = 2^{h+1} - 1$'dir ve yapraklar tam olarak son düzeydir: $\\lfloor N/2 \\rfloor + 1, \\dots, N$ gözleri."
+        },
+        {
+          "metin": "```text\noku: N, A[1..N]\nenb = A[1]\ni   = N/2 + 1          (tam sayı bölme)\nenk = A[i]\ni   = i + 1\ni <= N olduğu sürece:\n    A[i] < enk ise enk = A[i]\n    i = i + 1\nyaz: enb, enk\n```\n\nKüçük bir deneme: $N = 7$, `20 15 18 6 9 11 4`. En büyük `A[1] = 20`. Yapraklar 4–7. gözlerdedir: 6, 9, 11, 4. En küçük 4 bulunur."
+        },
+        {
+          "metin": "**b)** En büyük değer karşılaştırma yapmadan okunur: $O(1)$.\n\nYaprak sayısı $N - \\lfloor N/2 \\rfloor = (N+1)/2$'dir. İlk yaprak başlangıç değeri olduğu için $(N+1)/2 - 1 = (N-1)/2$ karşılaştırma yapılır. $N = 7$ için bu 3'tür. Karmaşıklık $O(N)$'dir.\n\nBütün diziyi taramak $N-1$ karşılaştırma isterdi. Heap bilgisi işi yarıya indirir ama **mertebeyi değiştirmez**. Yapraklar arasında hiçbir sıra bilgisi olmadığı için hepsine bakmak zorunludur.\n\n*Kaynağın ötesine geçen çıkarım:* Kaynakta sorunun yalnız metni vardır; çözüm heap derslerindeki yaprak konumu bilgisinden kurulmuştur."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "En büyük değerin kökte olduğu gerekçesiyle söylenir",
+          "puan": 3
+        },
+        {
+          "id": "o2",
+          "metin": "En küçük değerin yaprakta olması gerektiği açıklanır",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Yaprakların başladığı göz doğru bulunur ve döngü sınırları doğrudur",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Karşılaştırma sayısı $(N-1)/2$ olarak hesaplanır",
+          "puan": 4
+        },
+        {
+          "id": "o5",
+          "metin": "$O(1)$ ve $O(N)$ sonuçları verilir, yarıya inmenin mertebeyi değiştirmediği belirtilir",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Son düzey tamamen dolu olmasaydı algoritma nasıl değişirdi?",
+          "yon": "Yapraklar yine $\\lfloor N/2 \\rfloor + 1$'den başlar; bir kısmı sondan bir önceki düzeydedir. Kod aynı kalır, sayı $\\lceil N/2 \\rceil - 1$ olur."
+        },
+        {
+          "soru": "En küçük değere de sabit sürede ulaşmak için ne yapılabilir?",
+          "yon": "Ayrı bir min-heap tutmak ya da en küçüğü ayrıca saklamak; silme ve anahtar değişikliklerinde güncelleme maliyetini tartışın."
+        },
+        {
+          "soru": "Heap'ten en küçük eleman silinmek istenirse maliyet ne olur?",
+          "yon": "Bulmak $O(N)$, son elemanı yerine koyup yukarı taşımak $O(\\log N)$; toplam $O(N)$."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2022 Uygulama 2 soruları, 1. soru; 2021 slaytları, Heap"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Heap Sort",
+      "puan": 30,
+      "sureDk": 35,
+      "soru": "Birbirinden farklı $n$ elemandan oluşan **sırasız** bir dizinin $k$'ıncı en küçük elemanı bulunacaktır ($k \\le n$).\n\na) Diziyi sıralamaya dayanan çözümü ve maliyetini yazın. (4 puan)\n\nb) Bütün diziden kurulan bir **min-heap** ile çözümü ve maliyetini yazın. (7 puan)\n\nc) Yalnız **$k$ elemanlı bir max-heap** kullanan çözümü sözde kodla yazın, `7 12 3 19 5 1 8` dizisinde $k = 3$ için izleyin. (12 puan)\n\nd) $n = 85$ milyon ve $k = 100$ iken b ile c'yi süre ve bellek bakımından karşılaştırın; hangisini ne zaman seçersiniz? (7 puan)",
+      "ornekCevap": [
+        {
+          "metin": "**a)** Dizi sıralanır ve $k$. eleman okunur. Heap sort ya da merge sort (birleşmeli sıralama) ile $O(n\\log n)$, basit yöntemlerle $O(n^2)$ sürer. Yalnız bir eleman istenirken bütün düzen kurulmuş olur.\n\n**b)** Dizi yerinde min-heap'e çevrilir: aşağıdan yukarı kurma $O(n)$. En küçük eleman $k$ kez silinir; her silme $O(\\log n)$'dir ve $k$. silinen değer cevaptır. Toplam $O(n + k\\log n)$. Elemanlar tek tek eklenerek kurulursa kurma $O(n\\log n)$ olur."
+        },
+        {
+          "metin": "**c)** Fikir: O ana kadar görülenlerin en küçük $k$ tanesini tutmak. Bu grubun en büyüğü kökte durur; yeni eleman yalnız kökten küçükse gruba girebilir.\n\n```text\nA[1..k] elemanlarından max-heap H kur\ni = k+1 .. n için:\n    A[i] < H[1] ise:\n        H[1] = A[i]\n        max_heapify(H, k, 1)\ndöndür H[1]\n```\n\nİz ($k = 3$): ilk heap `12 7 3`.\n\n| Gelen | Kökle karşılaştırma | Heap |\n|---|---|---|\n| 19 | $19 > 12$, geç | `12 7 3` |\n| 5 | $5 < 12$, kökün yerine | `7 5 3` |\n| 1 | $1 < 7$, kökün yerine | `5 1 3` |\n| 8 | $8 > 5$, geç | `5 1 3` |\n\nCevap kökteki **5**'tir. Sıralı dizi `1 3 5 7 8 12 19` bunu doğrular."
+        },
+        {
+          "metin": "Kurma $O(k)$ (ya da eklemeyle $O(k\\log k)$), kalan $n-k$ elemanın her biri en çok $O(\\log k)$ sürer. Toplam $O(n\\log k)$, ek alan $O(k)$.\n\n**d)** $\\log_2 100 \\approx 6{,}6$ ve $\\log_2(85\\cdot 10^6) \\approx 26{,}3$'tür. b'de kurma $n$ ile orantılı, silmeler $100 \\cdot 26{,}3 \\approx 2600$ adım mertebesindedir; süreyi kurma belirler. c'de en kötü durumda her eleman heap'e girer ve yaklaşık $6{,}6\\,n$ adım gerekir.\n\n| | b) $n$ elemanlı min-heap | c) $k$ elemanlı max-heap |\n|---|---|---|\n| Süre | $O(n + k\\log n)$ | $O(n\\log k)$ |\n| Bellek | Dizinin tamamı bellekte, sırası bozulur | Yalnız 100 eleman |\n| Akan veri | Uygun değil | Uygun, her an cevap hazır |\n\nDizi bellekte ve değiştirilebiliyorsa b seçilebilir. Veri diskten ya da ağdan akıyorsa, bellek darsa veya dizinin sırası korunacaksa c seçilir.\n\n*Kaynağın ötesine geçen çıkarım:* Derste c'nin daha hızlı olduğu, min-heap kurma maliyeti $O(n\\log n)$ alınarak söylenir. Kurma $O(n)$ sayılınca b'nin en kötü durum sınırı küçük $k$ için c'den düşüktür; c'nin asıl üstünlüğü bellek ve akan veridir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Sıralamalı çözüm ve $O(n\\log n)$ maliyeti",
+          "puan": 4
+        },
+        {
+          "id": "o2",
+          "metin": "Min-heap kurma ve $k$ silme adımları",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "b'nin toplam maliyeti $O(n + k\\log n)$ (kurma için $O(n\\log n)$ alınırsa bunun gerekçesi)",
+          "puan": 3
+        },
+        {
+          "id": "o4",
+          "metin": "Max-heap'in neden kullanıldığı ve kökle karşılaştırma koşulu",
+          "puan": 5
+        },
+        {
+          "id": "o5",
+          "metin": "Verilen dizide doğru iz ve sonuç 5",
+          "puan": 4
+        },
+        {
+          "id": "o6",
+          "metin": "$O(n\\log k)$ süre ve $O(k)$ alan",
+          "puan": 3
+        },
+        {
+          "id": "o7",
+          "metin": "d şıkkında sayısal karşılaştırma ve gerekçeli seçim",
+          "puan": 7
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "$k$ yaklaşık $n/2$ ise (medyan) bu iki yöntem ne olur?",
+          "yon": "İkisi de $O(n\\log n)$'e yaklaşır; heap yaklaşımının üstünlüğü küçük $k$ içindir."
+        },
+        {
+          "soru": "c'de neden min-heap değil de max-heap tutuluyor?",
+          "yon": "Gruptan çıkarılacak aday, tutulan en küçük $k$ elemanın en büyüğüdür; ona sabit sürede ulaşmak gerekir."
+        },
+        {
+          "soru": "Eşit elemanlar olsaydı algoritma değişir miydi?",
+          "yon": "Kod çalışır; \"$k$'ıncı en küçük\"ün yinelenenleri ayrı sayıp saymadığı tanımlanmalıdır."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 15, \"vize sorusu gibi düşünün\" denerek sorulan ders içi soru; Şube 2, Ders 15"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Quicksort (Hızlı Sıralama)",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "`8 1 6 4 0 3 9 5` dizisi quicksort (hızlı sıralama) ile küçükten büyüğe sıralanacaktır.\n\na) Pivot **ilk eleman** iken Hoare partition'ı (bölümleme) (iki uçtan tarama; `i` küçük olmayanda, `j` büyük olmayanda durur; kesişince pivot `j` ile yer değiştirir) bir kez uygulayın. (6 puan)\n\nb) Pivot **son eleman** iken Lomuto partition'ı (`A[j] <= pivot` olanlar küçükler bölgesine takas edilir) bir kez uygulayın. (7 puan)\n\nc) İki sonucu bölmenin dengesi bakımından yorumlayın. Aynı iki seçim, **sıralı** bir dizide nasıl davranır? Karşılaştırma sayısını yazın. (6 puan)\n\nd) En kötü durumu seyrekleştiren üç iyileştirme önerin ve her birinin neyi düzelttiğini söyleyin. (6 puan)",
+      "ornekCevap": [
+        {
+          "metin": "**a)** Pivot 8. `i` sağa giderken 1, 6, 4, 0 ve 3'ü geçer, 9'da durur. `j` sağdan 5'te durur. 9 ile 5 yer değiştirir: `8 1 6 4 0 3 5 9`. Sonra `i` 9'a, `j` 5'e gelir ve kesişirler. Pivot 5 ile yer değiştirir:\n\n`5 1 6 4 0 3 8 9`\n\n8 son yerindedir; solda 6, sağda 1 eleman vardır."
+        },
+        {
+          "metin": "**b)** Pivot 5.\n\n| Bakılan | Karar | Dizi |\n|---|---|---|\n| 8 | geç | `8 1 6 4 0 3 9 5` |\n| 1 | takas | `1 8 6 4 0 3 9 5` |\n| 6 | geç | `1 8 6 4 0 3 9 5` |\n| 4 | takas | `1 4 6 8 0 3 9 5` |\n| 0 | takas | `1 4 0 8 6 3 9 5` |\n| 3 | takas | `1 4 0 3 6 8 9 5` |\n| 9 | geç | `1 4 0 3 6 8 9 5` |\n| pivot | 6 ile takas | `1 4 0 3 5 8 9 6` |\n\n5 son yerindedir; solda 4, sağda 3 eleman vardır."
+        },
+        {
+          "metin": "**c)** a'da bölme 6'ya 1, b'de 4'e 3'tür. Fark partition yönteminden değil, pivotun değerinden gelir: 8 neredeyse en büyük, 5 ise ortaya yakındır. Dengeli bölme düzey sayısını $\\log_2 n$'e yaklaştırır.\n\nSıralı dizide ilk eleman en küçük, son eleman en büyüktür. İki seçimde de bir parça boş kalır ve öteki yalnız bir küçülür. Lomuto'da karşılaştırma sayısı $(n-1) + (n-2) + \\dots + 1 = n(n-1)/2$ olur; 8 eleman için 28. Hoare sürümünde sayı biraz farklıdır, mertebe yine $\\Theta(n^2)$'dir."
+        },
+        {
+          "metin": "**d)**\n\n- **Rastgele pivot:** Kötü durumu girdinin sırasından bağımsız kılar; sıralı veri artık özel bir tehlike değildir.\n- **Baş, orta ve son elemanın medyanı:** Sıralı ve ters sıralı dizide ortadaki eleman seçilir, bölme dengeli olur.\n- **Küçük parçada insertion sort (araya sokma sıralaması):** Çok sayıda küçük çağrının yükünü azaltır. Bu, en kötü durumu değil sabit çarpanı iyileştirir.\n\nİki pivotla üç bölüm yapmak da kabul edilir. Hiçbiri $O(n^2)$ olasılığını tümüyle kaldırmaz."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Hoare partition'ın izi ve doğru sonuç dizisi",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Lomuto partition'ın izi ve doğru sonuç dizisi",
+          "puan": 7
+        },
+        {
+          "id": "o3",
+          "metin": "Dengenin pivot değerine bağlanması",
+          "puan": 3
+        },
+        {
+          "id": "o4",
+          "metin": "Sıralı dizide $n(n-1)/2$ ve $\\Theta(n^2)$ sonucu",
+          "puan": 3
+        },
+        {
+          "id": "o5",
+          "metin": "Üç iyileştirme ve her birinin düzelttiği sorun (2'şer puan)",
+          "puan": 6
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Pivot olarak her seferinde gerçek medyan bulunabilseydi en kötü durum ne olurdu?",
+          "yon": "Medyan doğrusal sürede bulunursa $T(n) = 2T(n/2) + O(n)$, yani $O(n\\log n)$; ama sabit çarpan büyür."
+        },
+        {
+          "soru": "Üç pivotla dört bölüm yapmak neden önerilmiyor?",
+          "yon": "Dörde bölmek ikiye bölmeyi iki kez yapmaya denktir; derste ek pivot işinin karşılığını vermediği söylenir."
+        },
+        {
+          "soru": "Quicksort yerinde çalışıyorsa neden ek alanı sıfır değildir?",
+          "yon": "Call stack: dengeli bölmede $O(\\log n)$, en kötü durumda $O(n)$."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22 ve güz Şube 1, Ders 11, derste çözülen örnekler; 2024-2025, Ders 3"
+      }
+    }
+  ]
+}

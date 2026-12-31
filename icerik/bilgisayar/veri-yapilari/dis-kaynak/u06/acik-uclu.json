@@ -1,0 +1,189 @@
+{
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u06",
+  "surum": 1,
+  "id": "blg-vya-dis-u06-a",
+  "tur": "acik-uclu",
+  "baslik": "Recursion (Özyineleme)",
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u06-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "tasarla, çöz ve eleştir",
+      "mufredatKonusu": "Recursion (Özyineleme) Kavramı",
+      "puan": 25,
+      "sureDk": 25,
+      "soru": "$n$ yarışmacının bir koşudaki bitirme süreleri saat, dakika ve saniye olarak üç ayrı dizide veriliyor. Altın madalyayı kazanan yarışmacı bulunacaktır.\n\n1. Divide and conquer (böl ve yönet) yaklaşımıyla çalışan recursive (özyinelemeli) bir C fonksiyonu yazınız.\n2. Karşılaştırma sayısının yineleme bağıntısını yazıp çözünüz.\n3. Aynı işi tek döngüyle yapmak daha mı iyidir? Süreleri sıralayıp ilk elemanı almak uygun mudur? Tartışınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Tasarım.** Kazanan, süresi **en küçük** olandır. Süreler önce saniyeye çevrilir: $t = 3600 \\cdot sa + 60 \\cdot dk + sn$. Fonksiyon değeri değil **indisi** döndürür, çünkü kimin kazandığı sorulmaktadır.\n\n```c\nint enKucuk(int t[], int l, int r) {\n  if (l == r) return l;\n  int m = (l + r) / 2;\n  int i = enKucuk(t, l, m);\n  int j = enKucuk(t, m + 1, r);\n  return (t[i] <= t[j]) ? i : j;\n}\n```\n\nÇağrı `enKucuk(t, 0, n-1)` biçimindedir. Eşitlikte küçük indisli yarışmacı döner; beraberlik kuralı ayrıca belirtilmelidir.\n\n**2. Bağıntı.** İki yarı çözülür ve bir karşılaştırma yapılır: $C(n) = 2C(n/2) + 1$, $C(1) = 0$.\n\n$$\nC(n) = 2^i\\,C(n/2^i) + (2^i - 1)\n$$\n\n$n = 2^i$ alınınca $C(n) = n - 1$ bulunur, yani $\\Theta(n)$. Master teoremi de aynı mertebeyi verir: $a = 2 > 2^0$."
+        },
+        {
+          "metin": "**3. Tartışma.**\n\n| Yol | Karşılaştırma | Ek bellek |\n|---|---|---|\n| Divide and conquer | $n - 1$ | $\\Theta(\\log n)$ |\n| Tek döngü | $n - 1$ | $\\Theta(1)$ |\n| Karşılaştırmayla sıralama | $\\Theta(n\\log n)$ ya da $\\Theta(n^2)$ | Yönteme bağlı |\n\nBölmek karşılaştırma sayısını azaltmaz. En küçük olmayan her eleman en az bir karşılaştırmada elenmelidir; bu da $n-1$ demektir. Recursion (özyineleme) ayrıca $2n-1$ çağrının yükünü getirir. Bu nedenle tek döngü daha uygundur.\n\nSıralamak istenenden fazlasını yapar. Yalnızca birinci soruluyorsa gereksizdir. Sıralanacaksa yarışmacı numaraları da birlikte taşınmalıdır; yoksa kazananın kim olduğu kaybolur.\n\n*Kaynağın ötesine geçen çıkarım:* $n-1$ alt sınırının eleme gerekçesi notlarda ayrıntılı verilmemiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Süreler ortak birime çevrilmiş ve problemin en küçüğü bulma olduğu görülmüş",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Temel durumu ve bölmesi doğru, indis döndüren recursive kod",
+          "puan": 8
+        },
+        {
+          "id": "o3",
+          "metin": "Bağıntı doğru kurulup n − 1 olarak çözülmüş",
+          "puan": 6
+        },
+        {
+          "id": "o4",
+          "metin": "Tek döngü ve sıralama gerekçeyle karşılaştırılmış",
+          "puan": 6
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "İlk üç yarışmacı istenseydi ne değişirdi?",
+          "yon": "Tek geçişte en iyi üç değer tutulur; süre yine $\\Theta(n)$ olur, sıralama gerekmez."
+        },
+        {
+          "soru": "Divide and conquer burada hangi koşulda yarar sağlayabilir?",
+          "yon": "İki yarı farklı işlemcilerde aynı anda çözülürse geçen süre kısalabilir; toplam iş azalmaz."
+        },
+        {
+          "soru": "Temel durum `l > r` olsaydı ne olurdu?",
+          "yon": "Tek elemanlı aralık yeniden `(l, l)` ile çağrılır, hiç küçülmez ve recursion durmaz."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, soru 14; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 27, soru 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u06-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "çöz ve karşılaştır",
+      "mufredatKonusu": "Recursion (Özyineleme) Kavramı",
+      "puan": 20,
+      "sureDk": 20,
+      "soru": "Aşağıdaki algoritma veriliyor. $n \\le 1$ için sabit sürede 1 döndürdüğü kabul edilecektir.\n\n```\nGizem(n)\n    s = 0\n    for (i = 0; i < n; i++)\n        s = s + 1\n    return Gizem(n / 2) + Gizem(n / 2) + s\n```\n\n1. Yineleme bağıntısını yazıp geriye doğru yerine koyma yöntemiyle çözünüz.\n2. Son satır `return 2 * Gizem(n / 2) + s` yapılırsa bağıntıyı yazıp Master teoremiyle çözünüz.\n3. İki sürümün döndürdüğü değeri ve kullandığı belleği karşılaştırınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. İki çağrılı sürüm.** Döngü $n$ tur döner, iki kez $n/2$ boyutlu problem çözülür. Sabit işler atılınca $T(n) = 2T(n/2) + n$, $T(1) = 1$ olur.\n\n$$\n\\begin{aligned}\nT(n) &= 2T(n/2) + n \\\\\n&= 4T(n/4) + 2n \\\\\n&= 8T(n/8) + 3n \\\\\n&= 2^i\\,T(n/2^i) + i\\,n\n\\end{aligned}\n$$\n\n$n/2^i = 1$ için $i = \\log_2 n$ alınır: $T(n) = n + n\\log_2 n$. Sonuç $\\Theta(n\\log n)$.\n\n**2. Tek çağrılı sürüm.** 2 ile çarpmak yeni bir çağrı değildir. $T(n) = T(n/2) + n$ olur. $a = 1$, $b = 2$, $d = 1$ için $a < b^d$, yani $1 < 2$. Sonuç $\\Theta(n)$ çıkar."
+        },
+        {
+          "metin": "**3. Karşılaştırma.**\n\n| | İki çağrı | Tek çağrı |\n|---|---|---|\n| Döndürülen değer | Aynı | Aynı |\n| Süre | $\\Theta(n\\log n)$ | $\\Theta(n)$ |\n| Derinlik (ek bellek) | $\\Theta(\\log n)$ | $\\Theta(\\log n)$ |\n\nDeğerler aynıdır, çünkü fonksiyon aynı girdiye hep aynı yanıtı verir ve yan etkisi yoktur. Örneğin iki sürümde de `Gizem(4) = 12` olur: `Gizem(1) = 1`, `Gizem(2) = 1 + 1 + 2 = 4`, `Gizem(4) = 4 + 4 + 4 = 12`.\n\nSüre farkı, aynı alt problemin yeniden çözülmesinden gelir. İki çağrılı sürümde her düzeyde toplam $n$ iş yapılır. Tek çağrılı sürümde iş her düzeyde yarıya iner ve $2n$ altında kalır. Bellek aynıdır, çünkü ikinci çağrı birincisi bitince başlar.\n\n*Not:* Kaynaktaki kodda temel durum yazılmamıştır. Bu soruda açıkça kabul edilmiştir; yazılmasaydı recursion (özyineleme) durmazdı."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "İki çağrılı bağıntı doğru kurulmuş",
+          "puan": 3
+        },
+        {
+          "id": "o2",
+          "metin": "Yerine koyma adımları genellenip n log n sonucuna ulaşılmış",
+          "puan": 7
+        },
+        {
+          "id": "o3",
+          "metin": "Tek çağrılı bağıntı ve Master teoreminin doğru durumu",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Değer ve bellek karşılaştırması gerekçeli",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Döngü kaldırılırsa iki sürümün süresi ne olur?",
+          "yon": "$2T(n/2) + c$ için $\\Theta(n)$, $T(n/2) + c$ için $\\Theta(\\log n)$."
+        },
+        {
+          "soru": "Fonksiyon ekrana bir şey yazsaydı iki sürüm yine eşdeğer olur muydu?",
+          "yon": "Hayır. Dönen değer aynı kalır ama iki çağrılı sürüm yazıyı daha çok kez basar."
+        },
+        {
+          "soru": "$n$, 2 değerinin kuvveti değilse sonuç değişir mi?",
+          "yon": "Kesin sayı değişir, mertebe değişmez."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 final, soru 9"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u06-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "tasarla ve yorumla",
+      "mufredatKonusu": "Tower of Hanoi (Hanoi Kulesi)",
+      "puan": 20,
+      "sureDk": 20,
+      "soru": "Hanoi kulesi problemi için:\n\n1. $n$ diski kaynaktan hedefe taşıyan recursive (özyinelemeli) algoritmayı yazınız ve neden doğru olduğunu açıklayınız.\n2. Hamle sayısının bağıntısını kurup çözünüz. Saniyede bir hamleyle 20 disk yaklaşık kaç gün sürer?\n3. Recursive Fibonacci de üstel sürer. İki üstel süre arasındaki farkı, iyileştirilebilirlik yönünden tartışınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Algoritma.**\n\n```c\nvoid tasi(int n, char kaynak, char ara, char hedef) {\n  if (n == 0) return;\n  tasi(n - 1, kaynak, hedef, ara);\n  printf(\"%d. disk: %c -> %c\\n\", n, kaynak, hedef);\n  tasi(n - 1, ara, kaynak, hedef);\n}\n```\n\n*Neden doğru?* Tümevarımla: 0 disk için yapılacak bir şey yoktur. $n-1$ diskin doğru taşındığını varsayalım. İlk çağrı onları ara çubuğa koyar; hedef boş kalır ve en büyük disk oraya geçer. En büyük disk altta olduğu için ikinci çağrıda ötekiler onun üstüne kuralı bozmadan taşınır.\n\n**2. Bağıntı.** $T(n) = 2T(n-1) + 1$, $T(0) = 0$.\n\n$$\nT(n) = 2^iT(n-i) + (2^i - 1) = 2^n - 1\n$$\n\n20 disk için $2^{20} - 1 = 1\\,048\\,575$ hamle gerekir. Bir günde 86 400 saniye vardır: $1\\,048\\,575 / 86\\,400 \\approx 12{,}1$ gün."
+        },
+        {
+          "metin": "**3. İki üstel süre.**\n\n| | Hanoi | Recursive Fibonacci |\n|---|---|---|\n| Sürenin nedeni | İstenen çıktının kendisi uzun | Aynı değerler yeniden hesaplanıyor |\n| Alt problemler | Farklı çubuk rolleri, hepsi gerekli hamle | Çoğu yineleniyor |\n| İyileştirme | Hamle sayısı azaltılamaz | Saklama ya da döngüyle $\\Theta(n)$ |\n\nHanoi'de en büyük disk oynamadan önce üstündeki $n-1$ disk tek çubukta toplanmalıdır. Sonra da yeniden üstüne taşınmalıdır. Bu yüzden en az $2T(n-1) + 1$ hamle gerekir. Üstellik **problemin**, Fibonacci'de ise **yöntemin** özelliğidir.\n\nBelleğe bakınca ikisi benzer: derinlik $n$ ile orantılıdır.\n\n*Kaynağın ötesine geçen çıkarım:* süre hesabı ve iki problemin iyileştirilebilirlik karşılaştırması notlardaki bağıntılardan türetilmiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Doğru algoritma ve çubuk rolleri",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Doğruluk gerekçesi (küçük problem varsayımı ve büyük diskin altta olması)",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Bağıntının çözümü ve gün hesabı",
+          "puan": 6
+        },
+        {
+          "id": "o4",
+          "metin": "Problemin alt sınırı ile yöntemin israfı ayrılmış",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Her diskin kaç kez oynadığını söyleyebilir misin?",
+          "yon": "Büyükten küçüğe 1, 2, 4, …, $2^{n-1}$; toplamı $2^n - 1$ olur."
+        },
+        {
+          "soru": "Hanoi recursion (özyineleme) kullanmadan çözülebilir mi?",
+          "yon": "Evet, elle tutulan bir stack ile ya da düzenli hamle kuralıyla. Hamle sayısı değişmez."
+        },
+        {
+          "soru": "Dördüncü bir çubuk eklenirse alt sınır aynı kalır mı?",
+          "yon": "Kalmaz; diskler iki ara çubuğa dağıtılabildiği için daha az hamle yeter."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2021-2022, Ders 2; YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5; YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 5"
+      }
+    }
+  ]
+}

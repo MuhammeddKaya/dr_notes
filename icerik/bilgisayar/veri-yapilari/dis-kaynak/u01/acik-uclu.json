@@ -1,0 +1,209 @@
+{
+  "id": "blg-vya-dis-u01-a",
+  "tur": "acik-uclu",
+  "baslik": "Diziler ve Linked List (Bağlantılı Liste)",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u01",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u01-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Sparse Matrix (Seyrek Matris)",
+      "puan": 20,
+      "sureDk": 20,
+      "soru": "$N \\times M$ boyutunda bir tamsayı matrisinin yalnızca sıfırdan farklı gözleri, her düğümünde satır, sütun ve değer bulunan sırasız bir linked list'te (bağlantılı liste) tutuluyor. İndisler 0'dan başlar.\n\n1. Düğüm yapısını tanımlayın.\n2. Tamamı sıfırdan oluşan **sütunların** numaralarını yazdıran C işlevini yazın.\n3. Yönteminizin zaman ve ek yer karmaşıklığını, dolu göz sayısı $k$ cinsinden bulun. Matrisin tamamını taramakla karşılaştırın.\n4. İşlevi, sütun sayısı 6 olan ve düğümleri `(0,4,7) (1,0,2) (3,4,-7) (3,2,5)` olan liste için izleyin.",
+      "ornekCevap": [
+        {
+          "metin": "**Fikir.** Listede yalnızca dolu gözler vardır. Bir sütun numarası listede en az bir kez geçiyorsa o sütun boş değildir. Her sütun için bir işaret tutulur, liste bir kez gezilir ve işaretlenmeyen sütunlar yazdırılır."
+        },
+        {
+          "metin": "```c\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct Node {\n    int satir, sutun, deger;\n    struct Node *next;\n} Node;\n\nvoid sifirSutunlar(Node *head, int M) {\n    int j;\n    int *dolu = calloc(M, sizeof(int));\n    if (dolu == NULL) return;\n    for (Node *p = head; p != NULL; p = p->next)\n        dolu[p->sutun] = 1;\n    for (j = 0; j < M; j++)\n        if (!dolu[j]) printf(\"%d \", j);\n    free(dolu);\n}\n```"
+        },
+        {
+          "metin": "**Karmaşıklık.** Listenin gezilmesi $O(k)$, işaret dizisinin hazırlanması ve okunması $O(M)$'dir; toplam $O(k + M)$. Ek yer $O(M)$'dir. Tam matrisi taramak $O(N \\cdot M)$ sürerdi; sparse matrix'te (seyrek matris) $k \\ll N \\cdot M$ olduğundan kazanç büyüktür. Matris neredeyse doluysa $k \\approx N \\cdot M$ olur ve kazanç kalmaz."
+        },
+        {
+          "metin": "**İz.** Görülen sütunlar 4, 0, 4, 2'dir. `dolu` dizisi `1 0 1 0 1 0` olur ve `1 3 5` yazılır. 4. sütunda 7 ile $-7$ vardır; değerler toplansaydı sütun yanlışlıkla boş sayılırdı. Bu yüzden değer değil, varlık işaretlenir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Düğüm yapısını, sonraki düğüm işaretçisiyle birlikte doğru tanımlar",
+          "puan": 3
+        },
+        {
+          "id": "o2",
+          "metin": "İşaret dizisini sıfırlayarak başlatır, listeyi bir kez gezer, doğru sütunları yazdırır ve belleği geri verir",
+          "puan": 8
+        },
+        {
+          "id": "o3",
+          "metin": "Süreyi ve ek yeri doğru bulur, tam taramayla karşılaştırır",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Örneği doğru izler ve birbirini götüren değerleri fark eder",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "İşaret dizisi için yer yoksa ne yaparsınız?",
+          "yon": "Listeyi sütuna göre sıralayıp boşlukları tek geçişte bulmak; $O(k \\log k)$ süre."
+        },
+        {
+          "soru": "Aynı işi satırlar ve sütunlar için birlikte yapmak isteseniz ne değişir?",
+          "yon": "İkinci bir işaret dizisi; liste yine bir kez gezilir, süre $O(k + N + M)$."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 17, vize algoritma sorusu 11; 2022 uygulama 2, soru 2"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarım",
+      "mufredatKonusu": "Linked List (Bağlantılı Liste) Uygulamaları",
+      "puan": 25,
+      "sureDk": 30,
+      "soru": "Bir arama motorunda en son ve en sık ziyaret edilen sayfalar bir linked list'te (bağlantılı liste) tutulacaktır:\n\n- İlk kez ziyaret edilen sayfa listenin başına eklenir ve sayacı 1 olur. Eleman sayısı $N$'yi aşarsa listenin sonundaki sayfa silinir.\n- Listedeki bir sayfa yeniden ziyaret edilirse sayacı bir artar. Sayaç $K$'ye ulaşırsa sayfa listenin başına alınır ve sayacı 0 yapılır; ulaşmazsa yeri değişmez.\n\n1. Hangi liste türünü ve hangi ek işaretçileri seçersiniz? Gerekçelendirin.\n2. Bir ziyareti işleyen C işlevini, gerekli yapılarla birlikte yazın.\n3. Bir ziyaretin en kötü durum maliyeti nedir? Hangi adım belirler?\n4. $N = 2$, $K = 2$ için `A, B, A, C, B` ziyaretlerini izleyin. (Harfler sayfa kimliğidir.)",
+      "ornekCevap": [
+        {
+          "metin": "**Yapı seçimi.** Üç işlem vardır: başa ekleme, sondan silme ve ortadaki bir düğümü başa taşıma. Doubly linked list'te (çift bağlantılı liste) `head` ve `tail` tutulursa üçü de düğüm bulunduktan sonra $O(1)$'dir. Tek yönlü liste de yeter; o zaman arama sırasında önceki düğüm de izlenir, sondan silmek için de sondan bir önceki düğüme yürünür."
+        },
+        {
+          "metin": "```c\ntypedef struct Page {\n    int id, sayac;\n    struct Page *prev, *next;\n} Page;\ntypedef struct { Page *head, *tail; int adet, N, K; } Liste;\n\nvoid cikar(Liste *l, Page *p) {\n    if (p->prev) p->prev->next = p->next; else l->head = p->next;\n    if (p->next) p->next->prev = p->prev; else l->tail = p->prev;\n}\nvoid basaEkle(Liste *l, Page *p) {\n    p->prev = NULL; p->next = l->head;\n    if (l->head) l->head->prev = p; else l->tail = p;\n    l->head = p;\n}\nvoid ziyaret(Liste *l, int id) {\n    Page *p = l->head;\n    while (p != NULL && p->id != id) p = p->next;\n    if (p != NULL) {\n        if (++p->sayac == l->K) {\n            p->sayac = 0;\n            cikar(l, p); basaEkle(l, p);\n        }\n        return;\n    }\n    p = malloc(sizeof(Page));\n    if (p == NULL) return;\n    p->id = id; p->sayac = 1;\n    basaEkle(l, p); l->adet++;\n    if (l->adet > l->N) {\n        Page *son = l->tail;\n        cikar(l, son); free(son); l->adet--;\n    }\n}\n```"
+        },
+        {
+          "metin": "**Maliyet.** Sayfanın listede olup olmadığını anlamak için en çok $N$ düğüm gezilir: $O(N)$. Kalan bütün adımlar sabit sayıda atamadır. Belirleyici olan **aramadır**; çift yönlü olmak onu hızlandırmaz."
+        },
+        {
+          "metin": "**İz** (baştan sona, parantezde sayaç):\n\n| Ziyaret | Liste |\n|---|---|\n| A | A(1) |\n| B | B(1) A(1) |\n| A | A(0) B(1) |\n| C | C(1) A(0) |\n| B | B(1) C(1) |\n\nÜçüncü ziyarette A'nın sayacı 2 olur ve A başa geçer. C gelince sondaki B silinir. B geri geldiğinde yeni sayfadır; bu kez sondaki A çıkar. Yapı seçimindeki tek ve çift yönlü karşılaştırması örnek cevaba eklenmiş bir çıkarımdır; arşivdeki soru yalnızca linked list kullanılmasını ister."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Liste türünü ve işaretçileri işlemlere dayanarak gerekçelendirir",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Yeni sayfa kolunu doğru yazar: başa ekleme, sayaç, taşınca sondan silme",
+          "puan": 7
+        },
+        {
+          "id": "o3",
+          "metin": "Var olan sayfa kolunu doğru yazar: sayaç, K'ye ulaşınca başa taşıma, uç düğümlere dikkat",
+          "puan": 7
+        },
+        {
+          "id": "o4",
+          "metin": "En kötü durum maliyetini ve belirleyen adımı doğru söyler",
+          "puan": 3
+        },
+        {
+          "id": "o5",
+          "metin": "Örneği doğru izler",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Aranan sayfayı listeyi gezmeden bulmak için ne eklerdiniz?",
+          "yon": "Kimlikten düğüm adresine giden ikinci bir yapı; örneğin dengeli arama ağacıyla $O(\\log N)$."
+        },
+        {
+          "soru": "Eleman sayısı 1 iken taşıma ve silme kodunuz doğru çalışır mı?",
+          "yon": "`head` ve `tail` aynı düğümdür; iki uçtaki `NULL` denetimleri gösterilmeli."
+        },
+        {
+          "soru": "Sayaç neden 0 yapılıyor, 1 değil?",
+          "yon": "Taşınan sayfanın yeniden öne geçmesi için tam $K$ ziyaret daha istenir."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize programlama sorusu; Veri Yapıları 2022-2023 Şube 2, Ders 22, vize kod sorusu 15"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "tasarım",
+      "mufredatKonusu": "Circular Linked List (Dairesel Bağlantılı Liste)",
+      "puan": 20,
+      "sureDk": 25,
+      "soru": "Üç çarklı bir kilidin her çarkında $M$ farklı sayı çember biçiminde dizilidir. Üç çarkta da bulunan tek bir sayı vardır. 1. çark sabit tutulacak; 2. ve 3. çark, ortak sayı 1. çarktakiyle aynı konuma gelene kadar çevrilecektir. Çarklar iki yöne de dönebilir ve en az adım istenir.\n\n1. Çarkları hangi veri yapısıyla modellersiniz? Neden dizi yerine onu seçersiniz?\n2. Ortak sayıyı bulma ve bir çarkı en az adımla çevirme adımlarını C ile yazın.\n3. Toplam maliyeti $M$ cinsinden bulun.\n4. $M = 5$ için çarklar sırasıyla `4 9 1 7 2`, `7 3 8 5 6`, `5 0 7 6 8` olsun (konumlar 1-5). Her çarkın dönüş yönünü, adım sayısını ve son hâlini yazın.",
+      "ornekCevap": [
+        {
+          "metin": "**Yapı.** Her çark, ilk konumu gösteren bir işaretçisi olan **dairesel çift bağlantılı** listedir. Dönmek için hiçbir sayı taşınmaz; yalnızca baş işaretçisi ilerletilir ya da geriletilir. İki yön için `next` ve `prev` gerekir. Dizide her adım $M$ elemanı kaydırırdı; başlangıç indisi tutulup modla ilerlenirse dizi de aynı işi görür. Bu son karşılaştırma örnek cevaba eklenmiş bir çıkarımdır."
+        },
+        {
+          "metin": "```c\ntypedef struct Node {\n    int value;\n    struct Node *next, *prev;\n} Node;\n\nint konum(Node *bas, int x, int M) {     /* yoksa 0 */\n    for (int i = 1; i <= M; i++, bas = bas->next)\n        if (bas->value == x) return i;\n    return 0;\n}\n\n/* sayıyı 'eski' konumdan 'hedef' konuma getirir */\nNode *cevir(Node *bas, int eski, int hedef, int M) {\n    int ileri = (hedef - eski + M) % M;\n    int geri = M - ileri;\n    if (ileri <= geri)\n        while (ileri-- > 0) bas = bas->prev;\n    else\n        while (geri-- > 0) bas = bas->next;\n    return bas;\n}\n```"
+        },
+        {
+          "metin": "Ortak sayı için 1. çarktaki her sayı, öteki iki çarkta `konum` ile aranır; ikisinde de bulunan sayı ortaktır.\n\n**Maliyet.** Ortak sayıyı bulmak en kötü durumda $M \\cdot 2M$ karşılaştırma ister: $O(M^2)$. Bir çark en çok $\\lfloor M/2 \\rfloor$ adım döner: $O(M)$. Toplam $O(M^2)$'dir."
+        },
+        {
+          "metin": "**Örnek.** Ortak sayı 7'dir; 1. çarkta 4., 2. çarkta 1., 3. çarkta 3. konumdadır.\n\n| Çark | İleri | Geri | Seçim | Son hâl |\n|---|---|---|---|---|\n| 2 | 3 | 2 | geri 2 adım | `8 5 6 7 3` |\n| 3 | 1 | 4 | ileri 1 adım | `8 5 0 7 6` |\n\nİki çarkta da 7, 4. konuma gelir. İleri dönüşte sayılar büyük konuma kayar; bu, baş işaretçisinin `prev` yönünde gitmesi demektir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Dairesel doubly linked list'i seçer ve iki yönlü dönüşle gerekçelendirir",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "Ortak sayıyı ve konumlarını doğru bulur",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "İki yönün adımını mod ile hesaplar, kısa olanı seçer ve çarkı doğru yönde çevirir",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "Toplam maliyeti doğru bulur",
+          "puan": 2
+        },
+        {
+          "id": "o5",
+          "metin": "Örnekteki yönleri, adımları ve son hâlleri doğru yazar",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Ortak sayıyı $O(M^2)$'den hızlı bulabilir misiniz?",
+          "yon": "Çarkları kopyalayıp sıralamak ve birlikte gezmek; $O(M \\log M)$."
+        },
+        {
+          "soru": "Çark sayısı $C$ olursa maliyet nasıl değişir?",
+          "yon": "Arama $O(C \\cdot M^2)$, dönüşler $O(C \\cdot M)$ olur."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2022-2023 bahar ödev 1 (şifreli kilit)"
+      }
+    }
+  ]
+}

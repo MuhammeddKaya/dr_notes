@@ -1,0 +1,684 @@
+{
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u05",
+  "surum": 1,
+  "id": "blg-vya-dis-u05-t01",
+  "tur": "test",
+  "baslik": "Complexity (Algoritma Karmaşıklığı) - Arşiv soruları",
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u05-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Küçükten büyüğe sıralı $n$ elemanlı bir A dizisi, selection sort (seçmeli sıralama), bubble sort (kabarcık sıralaması) ve insertion sort (araya sokma sıralaması) ile yine **küçükten büyüğe** sıralanıyor. Bubble sort, bir geçişte hiç yer değiştirme olmazsa duran sürümdür. Çalışma zamanları bu üç algoritma için **sırasıyla** nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(n)$, $O(n)$, $O(n)$",
+          "aciklama": "Selection sort dizinin sıralı olduğunu fark etmez; bütün karşılaştırmaları yapar."
+        },
+        {
+          "id": "b",
+          "metin": "$O(n^2)$, $O(n)$, $O(n)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$O(n^2)$, $O(n^2)$, $O(n)$",
+          "aciklama": "Bu, durma denetimi olmayan bubble sort için geçerli olurdu."
+        },
+        {
+          "id": "d",
+          "metin": "$O(n^2)$, $O(n^2)$, $O(n^2)$",
+          "aciklama": "Girdinin düzenini hesaba katmadan en kötü durumu yazar."
+        },
+        {
+          "id": "e",
+          "metin": "$O(n \\log n)$, $O(n)$, $O(n)$",
+          "aciklama": "Selection sort'ta her turda kalan bölüm baştan sona taranır; yarıya bölme yoktur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Selection sort her turda kalan bölümün en küçüğünü arar ve diziye bakmaksızın $n(n-1)/2$ karşılaştırma yapar. Bubble sort ilk geçişte takas görmeyince durur. Insertion sort'ta her eleman solundakiyle bir kez karşılaştırılıp yerinde kalır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Aşağıdaki kodun çalışma zamanı karmaşıklığı nedir?\n\n```c\nvoid fonksiyon(int n) {\n  int i, j, k, m;\n  for (i = 0; i < n; i++)\n    for (j = 0; j < n; j++)\n      for (k = 0; k < n; k++)\n        for (m = 0; m < n; m++)\n          printf(\"ayy ay\\n\");\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(4n)$",
+          "aciklama": "İç içe döngülerin turları toplanmaz, çarpılır."
+        },
+        {
+          "id": "b",
+          "metin": "$O(n^3)$",
+          "aciklama": "Dördüncü döngüyü saymaz."
+        },
+        {
+          "id": "c",
+          "metin": "$O(4^n)$",
+          "aciklama": "Taban ile üssü karıştırır; döngü sayısı sabittir, $n$ ile artmaz."
+        },
+        {
+          "id": "d",
+          "metin": "$O(n^4)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "$O(n^2 \\log n)$",
+          "aciklama": "Hiçbir sayaç çarpılarak ilerlemiyor; logaritma çıkmaz."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Dört döngü iç içedir ve her biri ötekilerden bağımsız olarak $n$ tur döner. `printf` toplam $n \\cdot n \\cdot n \\cdot n = n^4$ kez çalışır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 9 laboratuvarı, vize sorusu 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Program Yürütme Zamanı",
+      "soru": "Aşağıdaki döngüde toplama işlemi hangi mertebede yapılır?\n\n```c\nfor (k = 1; k < n; k = k * 2)\n    sum++;\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$n$",
+          "aciklama": "Sayaç birer artsaydı doğru olurdu."
+        },
+        {
+          "id": "b",
+          "metin": "$n/2$",
+          "aciklama": "Sayaç ikişer **artsaydı** doğru olurdu; burada ikiyle çarpılıyor."
+        },
+        {
+          "id": "c",
+          "metin": "$n^2$",
+          "aciklama": "Tek döngü vardır ve tur sayısı $n$ değerinden bile azdır."
+        },
+        {
+          "id": "d",
+          "metin": "$n \\log n$",
+          "aciklama": "Dışarıda $n$ kez dönen ikinci bir döngü yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "$\\log n$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "$k$ değerleri 1, 2, 4, 8, ... diye ikiye katlanır. $t$ tur sonra $k = 2^t$ olur; $2^t \\ge n$ olunca döngü biter. Bu yüzden tur sayısı $\\log_2 n$ mertebesindedir. Özgün sorunun \"hiçbiri\" şıkkı değiştirildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 13, quiz sorusu 6"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Aşağıdaki kodun en kötü durumda çalışma zamanı karmaşıklığı nedir?\n\n```c\nint fonksiyon(int n) {\n  int i, j, k = 0;\n  for (i = n/2; i <= n; i++)\n    for (j = 2; j <= n; j *= 2)\n      k += n/2;\n  return k;\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(n \\log n)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$O(\\log n)$",
+          "aciklama": "Yalnızca iç döngüyü sayar."
+        },
+        {
+          "id": "c",
+          "metin": "$O(n)$",
+          "aciklama": "İç döngüyü sabit süreli sanır; iç döngü $n$ büyüdükçe uzar."
+        },
+        {
+          "id": "d",
+          "metin": "$O(n^2)$",
+          "aciklama": "İç sayaç birer artmıyor, ikiyle çarpılıyor."
+        },
+        {
+          "id": "e",
+          "metin": "$O(n^2 \\log n)$",
+          "aciklama": "`k += n/2` satırındaki $n/2$ değerini tur sayısı sanır; o tek bir toplamadır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Dış döngü $n/2$ ile $n$ arasında yaklaşık $n/2$ tur döner. İç döngü her seferinde yaklaşık $\\log_2 n$ tur döner. Çarpım $\\frac{n}{2}\\log_2 n$ olur; sabit çarpan atılır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 17, vize sorusu 8; YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 17, vize sorusu 8"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Asimptotik Notasyonlar",
+      "soru": "Bir algoritmanın işlem sayısı $4n^2 - 7n + 1$ olarak hesaplanıyor. Aşağıdaki dört ifadeden kaç tanesi **doğrudur**?\n\n- $O(n^3)$\n- $\\Theta(n^2)$\n- $O(n^2)$\n- $\\Omega(n)$",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0",
+          "aciklama": "En yüksek dereceli terim $n^2$ olduğu için en azından $O(n^2)$ kesinlikle doğrudur."
+        },
+        {
+          "id": "b",
+          "metin": "1",
+          "aciklama": "Yalnızca en sıkı ifadeyi doğru sayar; gevşek sınırlar da doğrudur."
+        },
+        {
+          "id": "c",
+          "metin": "2",
+          "aciklama": "$O(n^3)$ ile $\\Omega(n)$ ifadelerini yanlış sayar. İkisi de gevşek ama geçerli sınırlardır."
+        },
+        {
+          "id": "d",
+          "metin": "3",
+          "aciklama": "Genellikle $\\Omega(n)$ ya da $O(n^3)$ dışarıda bırakılır; ikisi de tanımı sağlar."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Fonksiyon $n^2$ hızında büyür, bu yüzden $O(n^2)$ ve $\\Theta(n^2)$ doğrudur. $n^3$ daha hızlı büyüdüğü için geçerli bir üst sınırdır; $n$ daha yavaş büyüdüğü için geçerli bir alt sınırdır. Özgün soru \"hangisi kullanılamaz?\" diye soruyordu ve cevabı dördünün de kullanılabileceğiydi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14, vize sorusu (Soru 3); benzeri YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, vize test sorusu 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Karmaşıklık Kıyaslama",
+      "soru": "Aşağıdakilerden **kaç tanesi** iki algoritmanın *verimlilik* yönünden karşılaştırılmasında ölçüt olabilir?\n\nyer karmaşıklığı, zaman karmaşıklığı, aynı makinede aynı girdilerle ölçülen çalışma süresi, büyüme derecesi, girdinin büyüklüğü, kod uzunluğu",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2",
+          "aciklama": "Çalışma süresi ile büyüme derecesi de verimliliği anlatır."
+        },
+        {
+          "id": "b",
+          "metin": "3",
+          "aciklama": "Ölçülen çalışma süresi de aynı koşullarda geçerli bir ölçüttür."
+        },
+        {
+          "id": "c",
+          "metin": "4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "5",
+          "aciklama": "Girdi sayısı problemin boyutudur, kod uzunluğu ise yazım biçimidir; ikisi de sayılmaz."
+        },
+        {
+          "id": "e",
+          "metin": "6",
+          "aciklama": "Kısa kod hızlı kod demek değildir; girdi sayısı da algoritmanın özelliği değildir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Yer karmaşıklığı, zaman karmaşıklığı, aynı koşulda ölçülen çalışma süresi ve büyüme derecesi harcanan kaynağı anlatır. Girdinin büyüklüğü iki algoritmaya da aynı verilir. Kod uzunluğunun verimlilikle ilgisi yoktur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, vize test sorusu 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Asimptotik Notasyonlar",
+      "soru": "Her satırda $f(n)$ için, $g(n)$ cinsinden **en uygun** gösterim yazılacaktır ($O$, $\\Theta$ ya da $\\Omega$). Örneğin $f(n) = \\Omega(g(n))$ ise $\\Omega$ yazılır.\n\n| Satır | $f(n)$ | $g(n)$ |\n|---|---|---|\n| 1 | $n^3$ | $n^2$ |\n| 2 | $2^{n+1}$ | $2^n$ |\n| 3 | $1$ | $2 + \\sin n$ |\n| 4 | $\\log n$ | $\\log(n^2)$ |\n| 5 | $n!$ | $(n+1)!$ |\n\nDoğru sıra hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$\\Omega,\\ \\Theta,\\ \\Theta,\\ \\Theta,\\ O$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$\\Omega,\\ \\Omega,\\ \\Theta,\\ \\Theta,\\ \\Theta$",
+          "aciklama": "$2^{n+1} = 2 \\cdot 2^n$ yalnızca iki kattır; $(n+1)!$ ise $n!$ değerinin $n+1$ katıdır."
+        },
+        {
+          "id": "c",
+          "metin": "$O,\\ \\Theta,\\ \\Theta,\\ \\Theta,\\ \\Omega$",
+          "aciklama": "Yönleri ters okur: hızlı büyüyen $f$ için $\\Omega$ yazılır."
+        },
+        {
+          "id": "d",
+          "metin": "$\\Omega,\\ \\Theta,\\ O,\\ O,\\ O$",
+          "aciklama": "$2 + \\sin n$ 1 ile 3 arasında kalır; $\\log(n^2)$ da $2\\log n$ demektir."
+        },
+        {
+          "id": "e",
+          "metin": "$\\Omega,\\ \\Theta,\\ \\Theta,\\ O,\\ \\Theta$",
+          "aciklama": "Logaritma içindeki üs çarpan olarak dışarı çıkar; faktöriyelde ise oran $n+1$ olup sınırsız büyür."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "$n^3$, $n^2$ değerinden hızlı büyür. $2^{n+1}$ ile $2^n$ ve $\\log(n^2)$ ile $\\log n$ arasında sabit çarpan vardır; $2+\\sin n$ de iki sabit arasında kalır. $(n+1)!/n! = n+1$ sınırsız büyüdüğü için son satır yalnızca $O$ olur. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14, vize sorusu (Soru 6)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Asimptotik Notasyonlar",
+      "soru": "$n \\log n$ ile $n^{150/100}$ ve $\\log(\\sqrt{10}\\,n)$ ile $\\log(n^3)$ karşılaştırılıyor. İlk fonksiyonu ikincisi cinsinden anlatan **en uygun** gösterimler sırasıyla hangileridir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O$ ve $O$",
+          "aciklama": "$\\log(n^3) = 3\\log n$ olduğu için ikinci çift aynı hızda büyür."
+        },
+        {
+          "id": "b",
+          "metin": "$\\Omega$ ve $\\Theta$",
+          "aciklama": "$n$ ile sadeleştirilince $\\log n$ ile $\\sqrt{n}$ kalır; $\\sqrt{n}$ daha hızlı büyür."
+        },
+        {
+          "id": "c",
+          "metin": "$\\Theta$ ve $\\Theta$",
+          "aciklama": "$\\log n$ ile $\\sqrt n$ arasındaki oran sabit kalmaz."
+        },
+        {
+          "id": "d",
+          "metin": "$O$ ve $\\Theta$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "$\\Theta$ ve $O$",
+          "aciklama": "İki satırın cevabını yer değiştirir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$n^{1{,}5} = n\\sqrt n$ olduğundan ilk çiftte $\\log n$ ile $\\sqrt n$ karşılaştırılır; kök daha hızlı büyür. İkinci çiftte $\\log(\\sqrt{10}\\,n) = \\log n + \\text{sabit}$ ve $\\log(n^3) = 3\\log n$ olur; aradaki fark yalnızca sabittir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, vize sorusu 8"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Karmaşıklık Kıyaslama",
+      "soru": "Karmaşıklığı $C(n) = \\frac{1}{3}n^3 + 100n^2$ olan bir algoritma $n$ elemanı $t$ sürede işliyor. $n$ çok büyükse, algoritmanın $t/512$ sürede bitmesi için eleman sayısı yaklaşık ne olmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$n/512$",
+          "aciklama": "Süreyi eleman sayısıyla doğru orantılı sayar."
+        },
+        {
+          "id": "b",
+          "metin": "$n/8$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$n/3$",
+          "aciklama": "Üssü bölen sanır."
+        },
+        {
+          "id": "d",
+          "metin": "$\\sqrt{n/512}$",
+          "aciklama": "Baskın terimi $n^2$ alıp kökü de yanlış yere uygular."
+        },
+        {
+          "id": "e",
+          "metin": "$n - 8$",
+          "aciklama": "Büyüme oranla ilgilidir; sabit sayıda eleman eksiltmek süreyi 512 kat düşürmez."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Büyük $n$ için baskın terim $n^3$ olur. $(n^\\prime/n)^3 = 1/512$ eşitliğinden $n^\\prime/n = 1/8$ bulunur; çünkü $8^3 = 512$. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14, vize sorusu (Soru 8)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Sırasız bir dizide bütün elemanların birbirinden farklı olup olmadığı iki yolla denetleniyor:\n\n- **Yol 1:** Her eleman, kendisinden sonraki elemanlarla karşılaştırılır.\n- **Yol 2:** Dizi önce $O(n \\log n)$ sürede sıralanır, sonra yalnızca yan yana elemanlar karşılaştırılır.\n\nEn kötü durum karmaşıklıkları sırasıyla nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(n^2)$ ve $O(n \\log n)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$O(n^2)$ ve $O(n)$",
+          "aciklama": "İkinci geçiş $O(n)$ sürer, ama sıralamanın maliyeti ondan büyüktür."
+        },
+        {
+          "id": "c",
+          "metin": "$O(n)$ ve $O(n \\log n)$",
+          "aciklama": "Yol 1 iç içe iki döngüdür."
+        },
+        {
+          "id": "d",
+          "metin": "$O(n^2)$ ve $O(n^2 \\log n)$",
+          "aciklama": "Art arda gelen adımların maliyeti çarpılmaz, toplanır."
+        },
+        {
+          "id": "e",
+          "metin": "$O(n \\log n)$ ve $O(n)$",
+          "aciklama": "İki yolun da maliyetini düşük gösterir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Yol 1 en kötü durumda $n(n-1)/2$ çift dener. Yol 2 toplam $O(n\\log n) + O(n)$ sürer; büyük terim kalır. Özgün soru boşluk doldurmaydı, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14, vize sorusu (Soru 9)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Karmaşıklık Kıyaslama",
+      "soru": "Bir sınıflandırma problemi için $d$ öznitelik arasından en başarılı sonucu veren **öznitelik grubu** aranıyor. Bütün gruplar tek tek deneniyor (exhaustive search) ve bir grubun denenmesi sabit süre sayılıyor. Karmaşıklık ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(d^2)$",
+          "aciklama": "Yalnızca ikili grupları dener."
+        },
+        {
+          "id": "b",
+          "metin": "$O(d!)$",
+          "aciklama": "Grupta sıra önemli değildir; faktöriyel, sıralama sayısını verir."
+        },
+        {
+          "id": "c",
+          "metin": "$O(d \\log d)$",
+          "aciklama": "Öznitelikleri tek tek puanlayıp sıralamak bütün grupları denemek değildir."
+        },
+        {
+          "id": "d",
+          "metin": "$O(d)$",
+          "aciklama": "Yalnızca tek öznitelikli grupları sayar."
+        },
+        {
+          "id": "e",
+          "metin": "$O(2^d)$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Her öznitelik ya gruptadır ya değildir; $d$ öznitelik için $2^d$ alt küme vardır. Boş küme çıkarılınca $2^d - 1$ deneme kalır. Bu üstel bir büyümedir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14, vize sorusu (Soru 10)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Aşağıdaki kodun **bütün işlemleri** sayılırsa çalışma zamanı hangi mertebede olur?\n\n```c\nvoid hesapla(int n) {\n  int sayac = 0;\n  for (int i = n/2; i <= n; i++)\n    for (int j = 1; j + n/2 <= n; j++)\n      for (int k = 1; k <= n; k = k * 2)\n        sayac++;\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$\\Theta(n \\log^2 n)$",
+          "aciklama": "Orta döngüyü logaritmik sanır; `j` birer artar."
+        },
+        {
+          "id": "b",
+          "metin": "$\\Theta(n^2)$",
+          "aciklama": "İç döngüyü sabit süreli sayar."
+        },
+        {
+          "id": "c",
+          "metin": "$\\Theta(n^2 \\log n)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$\\Theta(n^3)$",
+          "aciklama": "`k` birer artmıyor, ikiyle çarpılıyor."
+        },
+        {
+          "id": "e",
+          "metin": "$\\Theta(n \\log n)$",
+          "aciklama": "Dış iki döngüden birini atlar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Dış döngü yaklaşık $n/2$, orta döngü $n/2$, iç döngü yaklaşık $\\log_2 n$ tur döner. Çarpım $\\frac{n^2}{4}\\log_2 n$ olur. Döngü denetimleri ve sayaç artırımları da bu mertebeyi aşmaz. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 3, quiz sorusu 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Karmaşıklık Kıyaslama",
+      "soru": "Aynı problemi çözen iki algoritmadan biri $O(N^2)$, öteki $O(N^3)$ zaman karmaşıklığına sahip. Buna rağmen $O(N^3)$ olan tercih edilmiş. Aşağıdakilerden hangisi bu tercih için **geçerli** bir gerekçedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Girdi boyutu büyüdükçe $O(N^3)$ algoritmanın göreli hızı artar ve öteki algoritmayı geçer.",
+          "aciklama": "Tam tersi olur; $N$ büyüdükçe kübik algoritma geride kalır."
+        },
+        {
+          "id": "b",
+          "metin": "Girdiler hep küçüktür ve seçilen algoritmanın sabit çarpanı çok düşüktür.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Program daha hızlı bir bilgisayarda çalışacağı için algoritmanın büyüme derecesi bir basamak düşer.",
+          "aciklama": "Donanım yalnızca sabit çarpanı değiştirir; büyüme derecesi algoritmanın özelliğidir."
+        },
+        {
+          "id": "d",
+          "metin": "İki algoritma da polinom sürelidir, bu yüzden büyük girdilerde aralarında fark kalmaz.",
+          "aciklama": "$N = 1000$ için bile oran 1000 kata yaklaşabilir."
+        },
+        {
+          "id": "e",
+          "metin": "Büyük O yalnızca en iyi durumu gösterdiği için gerçek çalışma süresi hakkında bilgi vermez.",
+          "aciklama": "Büyük O bir üst sınırdır; en iyi duruma özgü değildir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Asimptotik karşılaştırma yalnızca yeterince büyük $N$ için geçerlidir ve sabitleri gizler. Küçük girdide küçük sabitli kübik algoritma önde olabilir. Daha az bellek harcaması ya da çok daha kolay gerçeklenmesi de geçerli nedenlerdir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 final sınavı, soru 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Asimptotik Notasyonlar",
+      "soru": "Bir algoritmanın süresi $f(n) = n^2 - 3n + 10$ saniyedir. $f(n) = O(n^2)$ olduğunu göstermek için \"her $n \\ge n_0$ için $f(n) \\le k\\,n^2$\" koşulunu sağlayan $k$ ve $n_0$ aranıyor. Hangi seçim koşulu **sağlar**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$k = 1,\\ n_0 = 1$",
+          "aciklama": "$n = 1$ için $8 \\le 1$ sağlanmaz."
+        },
+        {
+          "id": "b",
+          "metin": "$k = 1,\\ n_0 = 3$",
+          "aciklama": "$n = 3$ için $10 \\le 9$ sağlanmaz; $n_0$ değerinin kendisi de koşula girer."
+        },
+        {
+          "id": "c",
+          "metin": "$k = 2,\\ n_0 = 1$",
+          "aciklama": "$n = 1$ için $8 \\le 2$ sağlanmaz."
+        },
+        {
+          "id": "d",
+          "metin": "$k = \\frac12,\\ n_0 = 4$",
+          "aciklama": "$n = 4$ için $14 \\le 8$ sağlanmaz. Baskın terimin katsayısı 1 olduğu için $k = \\frac12$ hiçbir $n_0$ ile yetmez."
+        },
+        {
+          "id": "e",
+          "metin": "$k = 3,\\ n_0 = 2$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "$n = 2$ için $f(2) = 8$ ve $3 \\cdot 2^2 = 12$ olur. $n$ büyüdükçe aradaki fark $2n^2 + 3n - 10$ hep artar, yani koşul bir daha bozulmaz. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 2, derste sorulan soru 5; YTÜ arşivi: Veri Yapıları 2021-2022, Ders 1, derste sorulan soru 10"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Program Yürütme Zamanı",
+      "soru": "Bir programın süresi $N = 8000$ için 51,1 saniye ölçülmüştür. Büyüme derecesi $N^3$ ise $N = 16000$ için beklenen süre yaklaşık kaç saniyedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "102",
+          "aciklama": "Süreyi girdiyle doğru orantılı sayar."
+        },
+        {
+          "id": "b",
+          "metin": "409",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "204",
+          "aciklama": "Karesel büyümeye göre hesaplar: $51{,}1 \\times 4$."
+        },
+        {
+          "id": "d",
+          "metin": "153",
+          "aciklama": "İki katı yerine üssü çarpan olarak kullanır."
+        },
+        {
+          "id": "e",
+          "metin": "818",
+          "aciklama": "Bir kat fazla ikiye katlar: $51{,}1 \\times 16$, yani $N^4$."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Girdi 2 katına çıkınca kübik algoritmanın süresi $2^3 = 8$ katına çıkar: $51{,}1 \\times 8 \\approx 409$ saniye. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 2, derste sorulan soru 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u05-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Time Complexity (Zaman Karmaşıklığı)",
+      "soru": "Sırasız bir dizide en büyük elemanın bulunması ile küçükten büyüğe sıralı bir dizide en büyük elemanın bulunması karşılaştırılıyor. En iyi ve en kötü durumlar için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sırasızda en iyi durum $\\Theta(1)$, en kötü durum $\\Theta(n)$; sıralıda ikisi de $\\Theta(1)$ olur.",
+          "aciklama": "En büyük başta olsa bile bunu anlamak için bütün elemanlara bakmak gerekir."
+        },
+        {
+          "id": "b",
+          "metin": "Sırasızda en kötü durum $\\Theta(n^2)$, sıralıda en kötü durum $\\Theta(\\log n)$ olur.",
+          "aciklama": "Tek geçiş yeterlidir; sıralı dizide de arama gerekmez, son elemana bakılır."
+        },
+        {
+          "id": "c",
+          "metin": "Sırasızda iki durum da $\\Theta(n)$, sıralıda ikisi de $\\Theta(1)$ olur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "İki dizide de en iyi ve en kötü durum $\\Theta(n)$ olur.",
+          "aciklama": "Sıralı dizide yeri bilinen elemana doğrudan erişilir."
+        },
+        {
+          "id": "e",
+          "metin": "Sırasızda iki durum da $\\Theta(n)$, sıralıda ikisi de $\\Theta(\\log n)$ olur.",
+          "aciklama": "Binary search, yeri bilinmeyen eleman içindir; burada yer bellidir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Sırasız dizide son elemana bakmadan karar verilemez; bu yüzden her durumda $n-1$ karşılaştırma yapılır. Sıralı dizide en büyük eleman son gözdedir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 5, derste sorulan soru 2"
+      }
+    }
+  ]
+}

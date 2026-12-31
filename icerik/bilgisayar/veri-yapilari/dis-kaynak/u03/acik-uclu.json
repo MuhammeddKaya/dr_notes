@@ -1,0 +1,219 @@
+{
+  "id": "blg-vya-dis-u03-a",
+  "tur": "acik-uclu",
+  "baslik": "Tree (Ağaçlar)",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u03",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u03-a001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "zor",
+      "duzey": "tasarla ve eleştir",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı)",
+      "puan": 35,
+      "sureDk": 40,
+      "soru": "$n$ tamsayı aralığı veriliyor. Verilen bir $x$ sayısının kaç aralığın içinde kaldığı, **en kötü durumda** $O(\\log n)$ sürede bulunacak. Hiçbir aralığın başı sonuna eşit değildir; $x$ de hiçbir aralığın başına ya da sonuna eşit değildir. Aralıklar sıralı gelmek zorunda değildir.\n\nÖrnek: 2-11, 4-5, 7-13, 8-20, 25-30.\n\n1. Binary search tree (ikili arama ağacı) kullanan bir çözüm tasarlayınız. Sayımı hangi eşitlik veriyor, neden doğru?\n2. Bir ağaçta $x$'ten küçük değerlerin sayısını bütün düğümleri gezmeden veren işlevi yazınız. Düğümde hangi ek bilgi gerekir?\n3. Örnekte $x=9$ ve $x=22$ için sonucu bulunuz.\n4. Sıradan binary search tree ile $O(\\log n)$ sözü tutulur mu? Eksik varsa gideriniz ve bir seçenekle karşılaştırınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Fikir.** Başlangıçlar bir ağaçta, bitişler ayrı bir ağaçta tutulur.\n\n$$\n\\text{sonuç}(x)=|\\{i: s_i<x\\}|-|\\{i: e_i<x\\}|\n$$\n\nİlk terim $x$'ten önce başlayan, ikinci terim $x$'ten önce biten aralıkları sayar. Biten her aralık daha önce başlamıştır; yani ikinci küme birincinin içindedir. Fark, başlamış ama bitmemiş aralıkları verir.\n\n**2. Sayma.** Her düğümde kendi alt ağacının düğüm sayısı (`boyut`) tutulur. Ekleme sırasında yol üzerindeki düğümlerde güncellenir.\n\n```c\nint boyut(struct node *t) { return t ? t->boyut : 0; }\n\nint kucukSay(struct node *t, int x) {\n  int say = 0;\n  while (t != NULL)\n    if (t->key < x) { say += 1 + boyut(t->sol); t = t->sag; }\n    else t = t->sol;\n  return say;\n}\n```\n\nDüğüm $x$'ten küçükse kendisi ve bütün sol alt ağacı tek adımda sayılır, sağa geçilir. Değilse sağ taraf elenir, sola geçilir. Her adımda bir seviye inildiği için maliyet $O(h)$'dir. `boyut` olmasaydı sol alt ağaç gezilerek sayılır, maliyet $O(n)$'e çıkabilirdi."
+        },
+        {
+          "metin": "**3. Örnek.** Başlangıçlar 2, 4, 7, 8, 25; bitişler 11, 5, 13, 20, 30.\n\n| $x$ | $s_i<x$ | $e_i<x$ | Sonuç |\n|---|---|---|---|\n| 9 | 4 (2, 4, 7, 8) | 1 (5) | **3** |\n| 22 | 4 (2, 4, 7, 8) | 4 (5, 11, 13, 20) | **0** |\n\n**4. Eleştiri.** Tutulmaz. Örnekte başlangıçlar küçükten büyüğe gelmiştir; ağaç sağa giden bir zincir olur ve $h=n-1$, yani $O(n)$ çıkar. Ağaç dengeli tutulmalıdır: veri baştan belliyse sıralanıp ortadan bölünerek, değilse AVL gibi kendini dengeleyen bir ağaçla.\n\n| | Dengeli ağaç | İki sıralı dizi + binary search (ikili arama) |\n|---|---|---|\n| Hazırlık | $O(n\\log n)$ | $O(n\\log n)$ |\n| Sorgu | $O(\\log n)$ | $O(\\log n)$ |\n| Yeni aralık ekleme | $O(\\log n)$ | $O(n)$, kaydırma |\n| Ek bellek | İşaretçiler ve `boyut` | Yok |\n\nAralıklar değişmiyorsa dizi daha yalındır; ekleme sürüyorsa dengeli ağaç seçilir.\n\n*Kaynağın ötesi:* İki ağaç ve fark alma fikri derstedir. `boyut` alanıyla yazılmış bu kod, döndürmede `boyut` güncelleme gereği ve dizi karşılaştırması örnek cevaba eklenmiştir. Kod derlenip iki sorguyla denenmiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Başlangıç ve bitişleri iki ayrı yapıda tutar, fark eşitliğini yazar",
+          "puan": 7
+        },
+        {
+          "id": "o2",
+          "metin": "Farkın neden doğru olduğunu açıklar (biten aralık daha önce başlamıştır)",
+          "puan": 4
+        },
+        {
+          "id": "o3",
+          "metin": "Alt ağaç boyutunu kullanan, tek yol izleyen doğru işlevi yazar",
+          "puan": 10
+        },
+        {
+          "id": "o4",
+          "metin": "Örnekte iki sorguyu da ara değerleriyle doğru bulur (3 ve 0)",
+          "puan": 5
+        },
+        {
+          "id": "o5",
+          "metin": "Dengesiz ağaçta maliyetin $O(n)$ olacağını görür ve dengelemeyi önerir",
+          "puan": 6
+        },
+        {
+          "id": "o6",
+          "metin": "Bir seçenekle gerekçeli karşılaştırma yapar",
+          "puan": 3
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "$x$, bir aralığın başına ya da sonuna eşit olabilseydi ne değişirdi?",
+          "yon": "Uçlar aralığa dahilse başlangıçta $s_i \\le x$, bitişte $e_i < x$ sayılır; iki sayım artık aynı karşılaştırmayı kullanmaz."
+        },
+        {
+          "soru": "AVL döndürmesinde `boyut` alanı nasıl korunur?",
+          "yon": "Yalnız yer değiştiren iki düğümün boyutu, çocuklarından yeniden hesaplanır: önce aşağı inen, sonra yukarı çıkan. Maliyet sabittir."
+        },
+        {
+          "soru": "Hangi aralıkların $x$'i içerdiği de istenseydi bu yapı yeter miydi?",
+          "yon": "Hayır. Fark yalnız sayıyı verir; aralıkların kendisi için aralık ağacı gibi başlangıçla bitişi birlikte tutan bir yapı gerekir."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 9 laboratuvarı, vize algoritma sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u03-a002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "tasarla ve çözümle",
+      "mufredatKonusu": "Genel Ağaçların Binary Tree (İkili Ağaç) Biçimine Dönüştürülmesi",
+      "puan": 30,
+      "sureDk": 35,
+      "soru": "Bellekte çalışan sanal bir dizin sistemi yazılacak. Bir dizinin altında kaç dizin olacağı önceden bilinmiyor. Komutlar: `mkdir ad` (bulunulan dizinde yeni dizin), `rmdir ad` (yalnız **boş** dizini siler), `chdir ad`, `chdir ..` (bir üst dizin) ve `count` (doğrudan alt dizin sayısı).\n\n1. Düğüm yapısını tasarlayınız. Neden sabit sayıda çocuk işaretçisi yerine bu yapıyı seçtiniz?\n2. `mkdir`, `rmdir` ve `count` işlevlerini C ile yazınız.\n3. $k$ alt dizini olan bir dizinde her komutun maliyetini veriniz.\n4. Boş kökte `mkdir A`, `mkdir B`, `chdir A`, `mkdir A1`, `chdir ..`, `mkdir C`, `rmdir A`, `rmdir B` çalıştırılırsa ne olur? Son bağlantıları yazınız.",
+      "ornekCevap": [
+        {
+          "metin": "**1. Yapı.** İlk çocuk / sonraki kardeş gösterimi:\n\n```c\ntypedef struct Node {\n  char ad[40];\n  struct Node *ilkCocuk, *kardes, *ust;\n} Node;\n```\n\nSabit $m$ işaretçi konsaydı $m$'den fazla alt dizin açılamaz, az çocuklu düğümlerde yer boşa giderdi. Burada düğüm boyutu sabittir ve çocuk sayısı sınırsızdır. `ust` işaretçisi `chdir ..` içindir; onun yerine geçilen dizinler bir stack'te (yığıt) da tutulabilirdi.\n\n**2. İşlevler.**\n\n```c\nvoid mkdir_(Node *d, const char *ad) {\n  Node *y = calloc(1, sizeof *y), **p = &d->ilkCocuk;\n  strncpy(y->ad, ad, sizeof y->ad - 1);\n  y->ust = d;\n  while (*p != NULL) p = &(*p)->kardes;   /* zincirin sonu */\n  *p = y;\n}\n\nint rmdir_(Node *d, const char *ad) {\n  Node **p = &d->ilkCocuk, *s;\n  while (*p != NULL && strcmp((*p)->ad, ad) != 0)\n    p = &(*p)->kardes;\n  if (*p == NULL || (*p)->ilkCocuk != NULL)\n    return 0;                             /* yok ya da dolu */\n  s = *p;\n  *p = s->kardes;\n  free(s);\n  return 1;\n}\n\nint count_(Node *d) {\n  int n = 0;\n  for (Node *p = d->ilkCocuk; p != NULL; p = p->kardes) n++;\n  return n;\n}\n```\n\n`p`, düğümü değil düğümü gösteren işaretçinin adresini tutar. Böylece ilk çocuğu silmek ayrı bir durum olmaz. Aynı adlı dizin varsa `mkdir` reddetmelidir; aynı zincir taranırken denetlenebilir."
+        },
+        {
+          "metin": "**3. Maliyet.**\n\n| Komut | Maliyet | Neden |\n|---|---|---|\n| `mkdir` | $O(k)$ | Zincirin sonuna gidilir, ad denetlenir |\n| `rmdir`, `chdir ad` | $O(k)$ | Ad zincirde aranır |\n| `count` | $O(k)$ | Kardeşler sayılır; düğümde sayaç tutulursa $O(1)$ |\n| `chdir ..` | $O(1)$ | `ust` izlenir |\n\nBir düzeydeki kardeşler aslında bir linked list'tir (bağlantılı liste); ağacın toplam düğüm sayısı bu maliyetlere girmez.\n\n**4. İzleme.** `mkdir C` sonrasında kökün zinciri A, B, C'dir; A'nın ilk çocuğu A1'dir. `rmdir A` hata verir, çünkü A boş değildir. `rmdir B` çalışır.\n\n- `kök.ilkCocuk = A`, `A.kardes = C`, `C.kardes = NULL`\n- `A.ilkCocuk = A1`; kökte `count` 2 verir.\n\n*Kaynağın ötesi:* Ödevde yapı ve komutların davranışı anlatılmıştır. İşaretçinin adresini tutan silme biçimi, maliyet tablosu ve kod örnek cevap için yazılmış, derlenip denenmiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "İlk çocuk / sonraki kardeş yapısını kurar ve seçimi gerekçelendirir",
+          "puan": 6
+        },
+        {
+          "id": "o2",
+          "metin": "Üst dizine dönüş için geçerli bir yol tasarlar",
+          "puan": 3
+        },
+        {
+          "id": "o3",
+          "metin": "`mkdir` işlevi boş ve dolu dizinde doğru çalışır",
+          "puan": 5
+        },
+        {
+          "id": "o4",
+          "metin": "`rmdir` boş olmayan dizini reddeder; ilk, ara ve son kardeşi doğru koparır",
+          "puan": 7
+        },
+        {
+          "id": "o5",
+          "metin": "`count` yalnız doğrudan alt dizinleri sayar",
+          "puan": 2
+        },
+        {
+          "id": "o6",
+          "metin": "Maliyetleri $k$ cinsinden doğru verir",
+          "puan": 3
+        },
+        {
+          "id": "o7",
+          "metin": "İzlemede `rmdir A` hatasını ve son bağlantıları doğru yazar",
+          "puan": 4
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "`rmdir` dolu bir dizini de silsin istenirse hangi gezinme gerekir?",
+          "yon": "Postorder: önce alt dizinler bırakılır, sonra dizinin kendisi. Dizinin `kardes` zinciri ise silinmemelidir."
+        },
+        {
+          "soru": "Bir dizinde on binlerce alt dizin varsa yapıyı nasıl değiştirirdiniz?",
+          "yon": "Kardeş zinciri yerine her dizinde ada göre hash tablosu ya da dengeli arama ağacı tutulur; ad arama $O(k)$'dan kısalır, bellek artar."
+        },
+        {
+          "soru": "Yeni dizin zincirin başına eklense ne kazanılır, ne kaybedilir?",
+          "yon": "Bağlama $O(1)$ olur ama ad denetimi yine $O(k)$ kalır; listeleme sırası da açılış sırasının tersine döner."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 14, ağaçla sanal dizin sistemi ödevi; Veri Yapıları 2020-2021 bahar Şube 2, Ders 14; Veri Yapıları 2020-2021 bahar Şube 3, Ders 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u03-a003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "klasik",
+      "zorluk": "orta",
+      "duzey": "uygula ve eleştir",
+      "mufredatKonusu": "Binary Search Tree (İkili Arama Ağacı)",
+      "puan": 30,
+      "sureDk": 35,
+      "soru": "Bir oyunda meyvelerin güç değerleri binary search tree'de (ikili arama ağacı) tutuluyor. Vurulan meyve ağaçtan silinip kovaya (stack (yığıt)) konuyor. Oyun sonunda kovadaki meyveler **düşme sırasıyla** listelenecek. Meyveler ağaca 15, 12, 20, 5, 14 sırasıyla ekleniyor; 12, 15, 5, 20, 14 sırasıyla vuruluyor.\n\n1. Silme işleminin üç durumunu açıklayıp C işlevini yazınız. İki çocuklu düğümde sağ alt ağacın en küçüğünü kullanınız.\n2. Her vuruştan sonra ağacın preorder sırasını yazınız ve hangi silme durumunun oluştuğunu belirtiniz.\n3. Yalnız stack kullanarak meyveleri düşme sırasıyla nasıl listelersiniz?\n4. Tasarımın zayıf yanını maliyet açısından eleştiriniz; kova için daha uygun bir yapı var mı?",
+      "ornekCevap": [
+        {
+          "metin": "**1. Silme.** Yaprak doğrudan kaldırılır. Tek çocuklu düğümün çocuğu, alt ağacıyla birlikte üst düğüme bağlanır. İki çocuklu düğüme ardılının değeri yazılır; ardıl eski yerinden silinir. Ardılın sol çocuğu olmadığı için ikinci silme hep ilk iki durumdan biridir.\n\n```c\nM *sil(M *t, int k) {\n  if (t == NULL) return NULL;\n  if (k < t->k) t->sol = sil(t->sol, k);\n  else if (k > t->k) t->sag = sil(t->sag, k);\n  else if (t->sol != NULL && t->sag != NULL) {\n    M *m = t->sag;\n    while (m->sol != NULL) m = m->sol;\n    t->k = m->k;\n    t->sag = sil(t->sag, m->k);\n  } else {\n    M *c = (t->sol != NULL) ? t->sol : t->sag;\n    free(t);\n    return c;\n  }\n  return t;\n}\n```\n\nDüğümde ad gibi başka alanlar da varsa ardıldan onlar da kopyalanır.\n\n**2. İzleme.** Başlangıç preorder'ı 15, 12, 5, 14, 20'dir.\n\n| Vurulan | Durum | Kalan ağaç (preorder) |\n|---|---|---|\n| 12 | İki çocuk; ardıl 14 | 15, 14, 5, 20 |\n| 15 | İki çocuk; ardıl 20 | 20, 14, 5 |\n| 5 | Yaprak | 20, 14 |\n| 20 | Tek çocuk (kök); 14 kök olur | 14 |\n| 14 | Yaprak (kök) | boş |\n\nKök değişebildiği için çağrı `kok = sil(kok, k)` biçiminde yazılır."
+        },
+        {
+          "metin": "**3. Listeleme.** Kovanın tepesinde son düşen 14 vardır; doğrudan çekmek 14, 20, 5, 15, 12 verir. Bütün meyveler ikinci bir stack'e aktarılır; sıra ters döner. İkinci stack'ten çekilince 12, 15, 5, 20, 14 çıkar. İki aktarım da $O(n)$'dir.\n\n**4. Eleştiri.**\n\n- Her vuruş $O(h)$ sürer. Meyveler güçlerine göre sıralı eklenirse ağaç zincir olur ve $n$ vuruşun toplamı $O(n^2)$'ye çıkabilir. Silmede hep ardıl kullanmak da dengeyi sağlamaz. AVL gibi bir ağaç vuruşu $O(\\log n)$'de tutar.\n- Listeleme düşme sırasıyla istendiği için kovaya **queue (kuyruk)** daha uygundur; ters çevirme ve ikinci yapı gerekmez. Oyunda son düşen meyve geri alınacaksa stack anlam kazanır.\n- Eşit güçteki iki meyve için kural konmalıdır; yukarıdaki kod değerlerin farklı olduğunu varsayar.\n\n*Kaynağın ötesi:* Ağaç, stack ve silme kuralı ödevde verilmiştir. Vuruş sırası, queue önerisi ve maliyet eleştirisi bu soruya eklenmiştir. Kod derlenip tablodaki beş adımla denenmiştir."
+        }
+      ],
+      "olcutler": [
+        {
+          "id": "o1",
+          "metin": "Üç silme durumunu doğru açıklar",
+          "puan": 5
+        },
+        {
+          "id": "o2",
+          "metin": "İşlev üç durumda ve kökte doğru çalışır, belleği bırakır",
+          "puan": 9
+        },
+        {
+          "id": "o3",
+          "metin": "Beş adımın preorder sıralarını ve silme durumlarını doğru yazar",
+          "puan": 7
+        },
+        {
+          "id": "o4",
+          "metin": "İkinci stack ile ters çevirmeyi açıklar",
+          "puan": 4
+        },
+        {
+          "id": "o5",
+          "metin": "Dengesiz ağaçta maliyeti eleştirir ve kova için queue'yu gerekçelendirir",
+          "puan": 5
+        }
+      ],
+      "devamSorulari": [
+        {
+          "soru": "Ardıl yerine öncül kullanılsaydı tablo nasıl değişirdi?",
+          "yon": "12'nin yerine 5, 15'in yerine 14 geçer. Değer kümesi ve inorder aynı kalır, yalnız biçim değişir."
+        },
+        {
+          "soru": "Hep en güçlü meyve vurulacak olsaydı hangi yapıyı seçerdiniz?",
+          "yon": "Yalnız en büyüğe erişim gerektiği için priority queue yeter; ara değer arama gerekmediğinden tam sıralama tutulmaz."
+        },
+        {
+          "soru": "Ağaçta olmayan bir değer vurulursa kod ne yapar?",
+          "yon": "`NULL` dalına ulaşılır ve ağaç değişmeden döner; ama işlev bulunamadığını bildirmez, bunun için ayrı bir dönüş bilgisi eklenmelidir."
+        }
+      ],
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 bahar, Ödev 2 (meyve toplama oyunu); Veri Yapıları 2022-2023 Şube 2, Ders 11"
+      }
+    }
+  ]
+}

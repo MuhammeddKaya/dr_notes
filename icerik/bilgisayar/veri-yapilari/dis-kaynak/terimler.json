@@ -1,0 +1,2595 @@
+{
+  "terimler": [
+    {
+      "id": "vya-dizi",
+      "tr": "dizi",
+      "en": "array",
+      "esYazimlar": [
+        "tek boyutlu dizi"
+      ],
+      "aciklama": "Aynı türden elemanları bellekte yan yana tutan yapıdır. İndisle istenen göze doğrudan ulaşılır.",
+      "ornek": "12 ayın yağış miktarı 12 gözlü bir dizide tutulur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dizi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-dogrudan-erisim",
+      "tr": "doğrudan erişim",
+      "en": "random access",
+      "esYazimlar": [
+        "rastgele erişim"
+      ],
+      "aciklama": "İstenen elemana, öncekileri gezmeden adres hesabıyla ulaşmaktır.",
+      "ornek": "Bir kitabın belli bir sayfasını numarasından açmak gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dizi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-matris",
+      "tr": "matris",
+      "en": "matrix",
+      "esYazimlar": [
+        "iki boyutlu dizi"
+      ],
+      "aciklama": "Satır ve sütun olmak üzere iki indisle erişilen dizidir.",
+      "ornek": "Satranç tahtası 8 satırlı, 8 sütunlu bir matristir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "cokboyut"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 3"
+      }
+    },
+    {
+      "id": "vya-seyrek-matris",
+      "tr": "seyrek matris",
+      "en": "sparse matrix",
+      "esYazimlar": [],
+      "aciklama": "Gözlerinin çoğu sıfır olan matristir. Yer kazanmak için yalnızca sıfırdan farklı gözleri saklanır.",
+      "ornek": "Kişilerin hangi filmleri puanladığını gösteren tabloda gözlerin çoğu boştur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "seyrek"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 1; Veri Yapıları 2020-2021 güz Şube 1, Ders 1"
+      }
+    },
+    {
+      "id": "vya-bagli-liste",
+      "tr": "bağlantılı liste",
+      "en": "linked list",
+      "esYazimlar": [
+        "bağlı liste",
+        "tek bağlantılı liste",
+        "tek yönlü bağlantılı liste"
+      ],
+      "aciklama": "Her elemanın bir sonrakinin adresini taşıdığı yapıdır. Elemanlar bellekte yan yana olmak zorunda değildir.",
+      "ornek": "Her ipucunun sonraki ipucunun yerini söylediği bir hazine avı gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dugum"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 7; Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-dugum",
+      "tr": "düğüm",
+      "en": "node",
+      "esYazimlar": [],
+      "aciklama": "Bağlı yapılarda bir elemanın verisini ve komşularının adresini taşıyan parçadır.",
+      "ornek": "Bir öğrenci kaydı ile sonraki kaydın adresi birlikte bir düğümdür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dugum"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-cift-liste",
+      "tr": "çift bağlantılı liste",
+      "en": "doubly linked list",
+      "esYazimlar": [
+        "çift yönlü bağlantılı liste",
+        "çift yönlü liste"
+      ],
+      "aciklama": "Her düğümün hem öncekinin hem sonrakinin adresini taşıdığı listedir.",
+      "ornek": "Müzik çalarda önceki ve sonraki şarkıya geçmek iki yönlü bağlantı ister.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "cift"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 3; Veri Yapıları 2022-2023 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "vya-dairesel-liste",
+      "tr": "dairesel bağlantılı liste",
+      "en": "circular linked list",
+      "esYazimlar": [
+        "dairesel liste",
+        "çembersel liste"
+      ],
+      "aciklama": "Son düğümün ilk düğümü gösterdiği listedir. Bir ucu yoktur, sürekli dönülebilir.",
+      "ornek": "Masa oyununda sıranın son oyuncudan ilk oyuncuya geçmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dairesel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 8; Veri Yapıları 2022-2023 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "vya-kaydirma",
+      "tr": "dizide kaydırma",
+      "en": "shifting",
+      "esYazimlar": [
+        "eleman kaydırma"
+      ],
+      "aciklama": "Dizide araya eleman eklemek ya da silmek için sonraki elemanları birer göz taşımaktır.",
+      "ornek": "Sıraya araya giren biri için arkadakilerin birer adım gerilemesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "kaydirma"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 2, Ders 7"
+      }
+    },
+    {
+      "id": "vya-bos-isaretci",
+      "tr": "boş işaretçi",
+      "en": "null pointer",
+      "esYazimlar": [
+        "NULL"
+      ],
+      "aciklama": "Hiçbir yeri göstermeyen işaretçidir. Bağlı yapılarda sonu belirtir; gösterdiği yer okunamaz.",
+      "ornek": "Boş bir listenin baş işaretçisi NULL'dur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "dugum"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-dinamik-bellek",
+      "tr": "dinamik bellek ayırma",
+      "en": "dynamic memory allocation",
+      "esYazimlar": [
+        "dinamik ayırma"
+      ],
+      "aciklama": "Bellekte yerin program çalışırken istenip geri verilmesidir. C'de malloc ve free ile yapılır.",
+      "ornek": "Kullanıcının girdiği sayı kadar gözlü bir dizi açmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "statik-dinamik"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "vya-bellek-sizintisi",
+      "tr": "bellek sızıntısı",
+      "en": "memory leak",
+      "esYazimlar": [],
+      "aciklama": "Artık ulaşılamayan belleğin geri verilmeden bırakılmasıdır. Program uzun çalıştıkça boş bellek azalır.",
+      "ornek": "Listeden çıkarılan düğümler için free çağrılmazsa oluşur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "silme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-josephus",
+      "tr": "Josephus problemi",
+      "en": "Josephus problem",
+      "esYazimlar": [],
+      "aciklama": "Çember olmuş kişilerden her seferinde belli sıradakinin elendiği ve son kalanın sorulduğu problemdir.",
+      "ornek": "Çocuk oyunlarında sayışmayla birer birer oyundan çıkarma.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u01",
+        "bolum": "josephus"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 7; Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "vya-yigit",
+      "tr": "yığıt",
+      "en": "stack",
+      "esYazimlar": [
+        "LIFO",
+        "son giren ilk çıkar"
+      ],
+      "aciklama": "Ekleme ve çıkarmanın aynı uçtan yapıldığı yapıdır. En son eklenen eleman ilk çıkar.",
+      "ornek": "Üst üste dizilmiş tabaklardan en üsttekini almak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "yigit"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5; Veri Yapıları 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-kuyruk",
+      "tr": "kuyruk",
+      "en": "queue",
+      "esYazimlar": [],
+      "aciklama": "Elemanların bir uçtan eklenip öbür uçtan çıkarıldığı yapıdır. İlk giren ilk çıkar.",
+      "ornek": "Bilet gişesinde sırada bekleyenler.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "kuyruk"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 9; Veri Yapıları 2022-2023 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-push",
+      "tr": "yığıta atma",
+      "en": "push",
+      "esYazimlar": [
+        "push işlemi"
+      ],
+      "aciklama": "Stack'in üstüne yeni bir eleman koyma işlemidir.",
+      "ornek": "Masadaki kâğıt destesinin üstüne bir kâğıt daha bırakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "yigit"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-pop",
+      "tr": "yığıttan çekme",
+      "en": "pop",
+      "esYazimlar": [
+        "pop işlemi"
+      ],
+      "aciklama": "Stack'in üstündeki elemanı çıkarıp veren işlemdir.",
+      "ornek": "Kâğıt destesinin en üstündeki kâğıdı almak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "yigit"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-bos-cekme",
+      "tr": "boş çekme",
+      "en": "underflow",
+      "esYazimlar": [],
+      "aciklama": "Boş bir yapıdan eleman çıkarılmaya çalışılmasıdır.",
+      "ornek": "Boş tabak destesinden tabak almak istemek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "yigit"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5; Veri Yapıları 2022-2023 Şube 1, Ders 9"
+      }
+    },
+    {
+      "id": "vya-infix",
+      "tr": "ara gösterim",
+      "en": "infix",
+      "esYazimlar": [
+        "infix",
+        "infix notation"
+      ],
+      "aciklama": "İşlemin iki işlenenin arasına yazıldığı alışılmış gösterimdir. Sıra için öncelik ve parantez gerekir.",
+      "ornek": "x + y",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "gosterim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5; Veri Yapıları 2022-2023 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-prefix",
+      "tr": "önek gösterim",
+      "en": "prefix",
+      "esYazimlar": [
+        "prefix",
+        "Polish gösterim",
+        "prefix notation"
+      ],
+      "aciklama": "İşlemin işlenenlerinden önce yazıldığı gösterimdir. Parantez gerektirmez.",
+      "ornek": "+ x y",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "gosterim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-postfix",
+      "tr": "sonek gösterim",
+      "en": "postfix",
+      "esYazimlar": [
+        "postfix",
+        "ters Polish gösterim",
+        "postfix notation"
+      ],
+      "aciklama": "İşlemin işlenenlerinden sonra yazıldığı gösterimdir. Parantez gerektirmez, soldan sağa okunarak hesaplanır.",
+      "ornek": "x y +",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "gosterim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 5; Veri Yapıları 2022-2023 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-dairesel-kuyruk",
+      "tr": "dairesel kuyruk",
+      "en": "circular queue",
+      "esYazimlar": [],
+      "aciklama": "Dizinin son gözünden sonra ilk gözüne dönülen queue'dur. Boşalan gözler kaydırma yapılmadan yeniden kullanılır.",
+      "ornek": "Havaalanındaki bagaj bandının dönüp aynı yere gelmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "dairesel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 9; Veri Yapıları 2020-2021 Şube 3, Ders 9"
+      }
+    },
+    {
+      "id": "vya-oncelik-kuyrugu",
+      "tr": "öncelik kuyruğu",
+      "en": "priority queue",
+      "esYazimlar": [
+        "öncelikli kuyruk"
+      ],
+      "aciklama": "Elemanların geliş sırasına göre değil, önceliğine göre çıktığı queue'dur.",
+      "ornek": "Acil serviste durumu ağır olanın önce alınması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "oncelik"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 15; Veri Yapıları 2022-2023 Şube 2, Ders 15"
+      }
+    },
+    {
+      "id": "vya-cift-uclu-kuyruk",
+      "tr": "çift uçlu kuyruk",
+      "en": "deque",
+      "esYazimlar": [
+        "deque",
+        "double-ended queue"
+      ],
+      "aciklama": "İki ucundan da eleman eklenip çıkarılabilen queue'dur.",
+      "ornek": "İki ucundan da vagon takılıp çıkarılabilen bir tren.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "cift-uclu"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "vya-palindrom",
+      "tr": "palindrom",
+      "en": "palindrome",
+      "esYazimlar": [],
+      "aciklama": "Baştan ve sondan aynı okunan sözcük ya da dizidir.",
+      "ornek": "\"kavak\" ve \"1221\".",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u02",
+        "bolum": "uygulamalar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-ust-dugum",
+      "tr": "üst düğüm",
+      "en": "parent node",
+      "esYazimlar": [],
+      "aciklama": "Ağaçta bir düğümün doğrudan bağlı olduğu, köke bir adım daha yakın düğüm. Kök dışında her düğümün tam bir üst düğümü vardır.",
+      "ornek": "Bir klasörün içinde bulunduğu klasör, onun üst düğümüdür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "tanim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-ikili-agac",
+      "tr": "ikili ağaç",
+      "en": "binary tree",
+      "esYazimlar": [],
+      "aciklama": "Her düğümün en çok iki çocuğu olan ağaçtır. Çocuklar sol ve sağ diye ayrılır; yalnız sağ çocuğu olan düğüm, yalnız sol çocuğu olandan farklıdır.",
+      "ornek": "Aritmetik ifade ağacında işlemci üstte, iki işleneni altındadır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "ikili-turler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-yaprak",
+      "tr": "yaprak düğüm",
+      "en": "leaf node",
+      "esYazimlar": [
+        "yaprak",
+        "leaf"
+      ],
+      "aciklama": "Çocuğu olmayan düğümdür.",
+      "ornek": "Boş bir klasör, klasör ağacında yapraktır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "tanim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-alt-agac",
+      "tr": "alt ağaç",
+      "en": "subtree",
+      "esYazimlar": [],
+      "aciklama": "Bir düğüm ile onun altında kalan bütün düğümlerin oluşturduğu ağaçtır.",
+      "ornek": "Bir kitabın yalnız üçüncü bölümü ve onun alt başlıkları bir alt ağaçtır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "tanim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-agac-yuksekligi",
+      "tr": "ağaç yüksekliği",
+      "en": "tree height",
+      "esYazimlar": [
+        "ağacın yüksekliği"
+      ],
+      "aciklama": "Kökten en uzak yaprağa inen yoldaki kenar sayısıdır. Bazı kaynaklar kenar yerine seviye sayar; o zaman değer bir fazla çıkar.",
+      "ornek": "Bir kök ve onun iki çocuğundan oluşan ağaçta kökten yaprağa tek kenar vardır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "olculer"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-full-agac",
+      "tr": "full ikili ağaç",
+      "en": "full binary tree",
+      "esYazimlar": [
+        "dolu ikili ağaç"
+      ],
+      "aciklama": "Her düğümün ya hiç çocuğu ya da iki çocuğu olan binary tree'dir; tek çocuklu düğüm bulunmaz.",
+      "ornek": "İki işlenenli işlemlerden kurulan ifade ağacı böyledir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "ikili-turler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-complete-agac",
+      "tr": "complete ikili ağaç",
+      "en": "complete binary tree",
+      "esYazimlar": [
+        "tam ikili ağaç"
+      ],
+      "aciklama": "Son seviye dışındaki bütün seviyeleri dolu olan, son seviyesi soldan sağa boşluksuz doldurulan binary tree'dir.",
+      "ornek": "Dört düğümlü bir örnekte son düğüm en soldaki yerdedir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "ikili-turler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2022-2023 Şube 3, Ders 11"
+      }
+    },
+    {
+      "id": "vya-perfect-agac",
+      "tr": "perfect ikili ağaç",
+      "en": "perfect binary tree",
+      "esYazimlar": [
+        "mükemmel ikili ağaç"
+      ],
+      "aciklama": "Bütün iç düğümleri iki çocuklu ve bütün yaprakları aynı seviyede olan binary tree'dir.",
+      "ornek": "Tek maçlı elemelerde 8 takımlık turnuva çizelgesi bu biçimdedir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "ikili-turler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2022-2023 Şube 3, Ders 11"
+      }
+    },
+    {
+      "id": "vya-dejenere-agac",
+      "tr": "dejenere ağaç",
+      "en": "degenerate tree",
+      "esYazimlar": [
+        "skewed tree"
+      ],
+      "aciklama": "Her iç düğümünün tek çocuğu olan, linked list'e benzeyen ağaçtır.",
+      "ornek": "Alfabetik sırayla gelen adlar sıradan bir arama ağacına eklenirse böyle bir zincir oluşur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "ikili-turler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 3, Ders 11"
+      }
+    },
+    {
+      "id": "vya-preorder",
+      "tr": "preorder",
+      "en": "preorder traversal",
+      "esYazimlar": [
+        "kök önde gezinme"
+      ],
+      "aciklama": "Önce kökün, sonra sol alt ağacın, en son sağ alt ağacın gezildiği sıradır.",
+      "ornek": "Kitabın içindekiler listesi böyledir: bölüm başlığı, alt başlıklarından önce yazılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "gezinme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "vya-inorder",
+      "tr": "inorder",
+      "en": "inorder traversal",
+      "esYazimlar": [
+        "kök ortada gezinme"
+      ],
+      "aciklama": "Önce sol alt ağacın, sonra kökün, en son sağ alt ağacın gezildiği sıradır. Binary search tree'de değerleri küçükten büyüğe verir.",
+      "ornek": "Kökü +, çocukları a ve b olan ifade ağacı a + b diye yazılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "gezinme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "vya-postorder",
+      "tr": "postorder",
+      "en": "postorder traversal",
+      "esYazimlar": [
+        "kök sonda gezinme"
+      ],
+      "aciklama": "Önce sol, sonra sağ alt ağacın, en son kökün gezildiği sıradır.",
+      "ornek": "Klasör boyutu hesaplanırken önce alt klasörler toplanır, sonra klasörün kendisi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "gezinme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "vya-seviye-sirali",
+      "tr": "seviye sıralı gezinme",
+      "en": "level-order traversal",
+      "esYazimlar": [
+        "seviye sırası",
+        "level-order"
+      ],
+      "aciklama": "Düğümlerin kökten başlayarak seviye seviye, her seviyede soldan sağa gezilmesidir. Sıra bekleyen düğümler queue'da tutulur.",
+      "ornek": "Bir kurum şemasını önce müdür, sonra bütün şefler, sonra bütün çalışanlar diye okumak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "yinelemeli"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-ikili-arama-agaci",
+      "tr": "ikili arama ağacı",
+      "en": "binary search tree",
+      "esYazimlar": [
+        "BST",
+        "binary search trees"
+      ],
+      "aciklama": "Her düğümün sol alt ağacındaki bütün değerlerin ondan küçük, sağ alt ağacındakilerin büyük olduğu binary tree'dir.",
+      "ornek": "Kökte M harfi varsa A-L arası adlar solda, N-Z arası adlar sağdadır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "bst"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2020-2021 bahar Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-sirali-ardil",
+      "tr": "sıralı ardıl",
+      "en": "inorder successor",
+      "esYazimlar": [
+        "ardıl"
+      ],
+      "aciklama": "Binary search tree'de bir değerden sonra gelen en küçük değeri tutan düğümdür.",
+      "ornek": "Ağaçta yalnız 100, 200 ve 300 varsa 100'ün ardılı 200'dür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "bst-ekleme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 13; Veri Yapıları 2022-2023 Şube 2, Ders 11"
+      }
+    },
+    {
+      "id": "vya-ilk-cocuk-kardes",
+      "tr": "ilk çocuk / sonraki kardeş",
+      "en": "first child / next sibling",
+      "esYazimlar": [
+        "ilk çocuk",
+        "sonraki kardeş",
+        "first child",
+        "next sibling"
+      ],
+      "aciklama": "Çocuk sayısı sınırsız olan genel ağacı düğüm başına iki işaretçiyle saklama yöntemidir: biri ilk çocuğu, öteki sağdaki kardeşi gösterir.",
+      "ornek": "Bir klasör yalnız ilk alt klasörünü bilir; ötekilere onun kardeş zinciriyle ulaşılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "genel-ikili"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 14; Veri Yapıları 2020-2021 bahar Şube 2, Ders 14"
+      }
+    },
+    {
+      "id": "vya-dengeli-agac",
+      "tr": "dengeli ağaç",
+      "en": "balanced tree",
+      "esYazimlar": [],
+      "aciklama": "Yüksekliği düğüm sayısının logaritması mertebesinde kalan ağaçtır. Yükseklik dengesinde her düğümün iki alt ağacının yüksekliği en çok 1 farklıdır.",
+      "ornek": "Bir telefon rehberi dengeli ağaçta tutulursa ad arama, ekleme sırası ne olursa olsun kısa sürer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "denge"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2022-2023 Şube 3, Ders 11"
+      }
+    },
+    {
+      "id": "vya-avl",
+      "tr": "AVL ağacı",
+      "en": "AVL tree",
+      "esYazimlar": [],
+      "aciklama": "Ekleme ve silmeden sonra döndürmelerle yükseklik dengesini koruyan binary search tree'dir.",
+      "ornek": "Artan sırayla gelen ölçümler eklenirken ağaç zincire dönüşmez.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "avl"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6; Veri Yapıları 2022-2023 Şube 3, Ders 11"
+      }
+    },
+    {
+      "id": "vya-dondurme",
+      "tr": "ağaç döndürme",
+      "en": "tree rotation",
+      "esYazimlar": [
+        "sola döndürme",
+        "sağa döndürme"
+      ],
+      "aciklama": "İki düğümün üst-alt ilişkisini değiştirip yüksekliği düzelten, inorder sırasını bozmayan yerel işlemdir.",
+      "ornek": "a < b < c zinciri döndürülünce b üste, a ile c onun altına geçer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u03",
+        "bolum": "avl"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 11; Veri Yapıları 2020-2021 güz Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-graf",
+      "tr": "graf",
+      "en": "graph",
+      "esYazimlar": [
+        "çizge"
+      ],
+      "aciklama": "Nesneleri düğümle, aralarındaki ilişkileri kenarla gösteren yapı. Kenarlar yönlü veya ağırlıklı olabilir.",
+      "ornek": "Şehirler düğüm, aralarındaki yollar kenar olarak çizilebilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kavramlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-yonlu-graf",
+      "tr": "yönlü graf",
+      "en": "directed graph",
+      "esYazimlar": [
+        "digraph"
+      ],
+      "aciklama": "Her kenarının bir başlangıcı ve bir varışı olan graf. Kenar yalnızca ok yönünde izlenir.",
+      "ornek": "Tek yönlü sokaklardan oluşan bir harita yönlü graftır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kavramlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-giris-derecesi",
+      "tr": "giriş derecesi",
+      "en": "in-degree",
+      "esYazimlar": [],
+      "aciklama": "Yönlü grafta bir düğüme gelen kenarların sayısı.",
+      "ornek": "Bir web sayfasına başka sayfalardan verilen bağlantıların sayısı, o sayfanın giriş derecesidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kavramlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-cikis-derecesi",
+      "tr": "çıkış derecesi",
+      "en": "out-degree",
+      "esYazimlar": [],
+      "aciklama": "Yönlü grafta bir düğümden çıkan kenarların sayısı.",
+      "ornek": "Bir web sayfasının içindeki bağlantıların sayısı, o sayfanın çıkış derecesidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kavramlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-komsuluk-matrisi",
+      "tr": "komşuluk matrisi",
+      "en": "adjacency matrix",
+      "esYazimlar": [],
+      "aciklama": "Grafı, satır ve sütunları düğümler olan bir tabloda tutan gösterim. Göz, o iki düğüm arasında kenar olup olmadığını veya kenarın ağırlığını taşır.",
+      "ornek": "Bir uçuş tablosunda satır kalkış, sütun varış şehri olabilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "gosterim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-komsuluk-listesi",
+      "tr": "komşuluk listesi",
+      "en": "adjacency list",
+      "esYazimlar": [],
+      "aciklama": "Grafta her düğüm için komşularının ayrı bir listede tutulduğu gösterim.",
+      "ornek": "Telefon rehberinde her kişinin yanına yalnızca tanıdıklarını yazmak gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "gosterim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-seyrek-graf",
+      "tr": "seyrek graf",
+      "en": "sparse graph",
+      "esYazimlar": [],
+      "aciklama": "Kenar sayısı, olabilecek en çok kenar sayısının çok altında kalan graf.",
+      "ornek": "Karayolu haritasında her kavşak yalnızca birkaç kavşağa bağlıdır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "maliyet"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-bfs",
+      "tr": "genişlik öncelikli arama",
+      "en": "breadth-first search",
+      "esYazimlar": [
+        "BFS"
+      ],
+      "aciklama": "Grafı kaynak düğümden başlayarak yakından uzağa, düzey düzey gezen yöntem.",
+      "ornek": "Suya atılan taşın halkaları gibi yayılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "bfs"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12"
+      }
+    },
+    {
+      "id": "vya-dfs",
+      "tr": "derinlik öncelikli arama",
+      "en": "depth-first search",
+      "esYazimlar": [
+        "DFS"
+      ],
+      "aciklama": "Grafta bir yönde gidebildiği kadar ilerleyen, yol bitince geri dönüp başka yön deneyen gezinti yöntemi.",
+      "ornek": "Labirentte bir koridoru sonuna kadar yürüyüp çıkmazda geri dönmek gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "dfs"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 12"
+      }
+    },
+    {
+      "id": "vya-bagli-bilesen",
+      "tr": "bağlı bileşen",
+      "en": "connected component",
+      "esYazimlar": [
+        "bağlı bileşenler"
+      ],
+      "aciklama": "Yönsüz grafta, içindeki her düğümden ötekilere yol bulunan ve daha fazla büyütülemeyen düğüm grubu.",
+      "ornek": "Aralarında köprü olmayan iki adanın yol ağları iki ayrı bağlı bileşendir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "bilesenler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-guclu-bagli-bilesen",
+      "tr": "güçlü bağlı bileşen",
+      "en": "strongly connected component",
+      "esYazimlar": [
+        "güçlü bağlı bileşenler"
+      ],
+      "aciklama": "Yönlü grafta, içindeki her düğüm çiftinin birbirine iki yönde de yolla ulaşabildiği en büyük düğüm grubu.",
+      "ornek": "Tek yönlü sokaklarla çevrili bir mahallede her köşeden her köşeye dönülebiliyorsa köşeler aynı bileşendedir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "bilesenler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-topolojik-siralama",
+      "tr": "topolojik sıralama",
+      "en": "topological sort",
+      "esYazimlar": [
+        "topolojik sıra",
+        "topological sorting"
+      ],
+      "aciklama": "Yönlü ve çevrimsiz bir grafın düğümlerini, her kenarın başlangıcı varışından önce gelecek biçimde dizme işlemi.",
+      "ornek": "Giyinirken çorabı ayakkabıdan önce giymek bir topolojik sıraya uymaktır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "topolojik"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-mst",
+      "tr": "en küçük kapsayan ağaç",
+      "en": "minimum spanning tree",
+      "esYazimlar": [
+        "MST",
+        "minimum yayılan ağaç",
+        "asgari tarama ağacı",
+        "en küçük yol ağacı"
+      ],
+      "aciklama": "Yönsüz, bağlı ve ağırlıklı bir grafın bütün düğümlerini çevrim oluşturmadan bağlayan ağaçlardan toplam ağırlığı en küçük olanı.",
+      "ornek": "Bütün köyleri birbirine bağlayan en ucuz elektrik hattı böyle bir ağaçtır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "acgozlu"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-kruskal",
+      "tr": "Kruskal algoritması",
+      "en": "Kruskal's algorithm",
+      "esYazimlar": [],
+      "aciklama": "Minimum spanning tree'yi kenarlara bakarak kuran greedy yöntem. Kenarları tek tek inceler ve ayrı parçaları birleştirir.",
+      "ornek": "Başta dağınık duran küçük parçalar, sonunda tek ağaçta birleşir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kruskal"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-prim",
+      "tr": "Prim algoritması",
+      "en": "Prim's algorithm",
+      "esYazimlar": [],
+      "aciklama": "Minimum spanning tree'yi tek bir düğümden başlayıp büyüten greedy yöntem. Her adımda ağaca dışarıdan bir düğüm bağlar.",
+      "ornek": "Tek bir köyden başlayan hat, her adımda en ucuz bağlantıyla yeni bir köye uzatılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "prim"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-dijkstra",
+      "tr": "Dijkstra algoritması",
+      "en": "Dijkstra's algorithm",
+      "esYazimlar": [],
+      "aciklama": "Ağırlıkları negatif olmayan bir grafta, bir kaynaktan öteki düğümlere en kısa yolları bulan yöntem.",
+      "ornek": "Navigasyonda bulunduğun yerden bütün kavşaklara en kısa süreleri hesaplamak buna örnektir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "dijkstra"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 14"
+      }
+    },
+    {
+      "id": "vya-gevsetme",
+      "tr": "gevşetme",
+      "en": "relaxation",
+      "esYazimlar": [],
+      "aciklama": "En kısa yol ararken, bir kenar üzerinden gelen yolun bilinen yoldan kısa olup olmadığına bakma ve kısaysa uzaklığı güncelleme işlemi.",
+      "ornek": "İşe 40 dakikada gidiyorken yeni bir yolun 30 dakika sürdüğünü öğrenince kaydı 30 yaparsın.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "dijkstra"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 14"
+      }
+    },
+    {
+      "id": "vya-ayrik-kume",
+      "tr": "ayrık küme",
+      "en": "disjoint set",
+      "esYazimlar": [
+        "ayrık kümeler"
+      ],
+      "aciklama": "Elemanların ortak elemanı olmayan gruplara ayrıldığı yapı. Bir elemanın grubunu bulma ve iki grubu birleştirme işlemlerini sunar.",
+      "ornek": "Turnuvada oyuncuların takımlarını tutmak ve iki takımı birleştirmek bu yapıyla yapılabilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u04",
+        "bolum": "kruskal"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 13"
+      }
+    },
+    {
+      "id": "vya-asimptotik",
+      "tr": "asimptotik notasyon",
+      "en": "asymptotic notation",
+      "esYazimlar": [
+        "asimptotik gösterim"
+      ],
+      "aciklama": "Bir fonksiyonun büyük girdilerdeki büyümesini sabitleri ve küçük terimleri atarak anlatan yazım biçimidir. Üst, alt ve sıkı sınır için ayrı işaretleri vardır.",
+      "ornek": "$7n + 20$ ile $3n$ aynı mertebede sayılır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "notasyon"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-buyuk-o",
+      "tr": "büyük O",
+      "en": "big O",
+      "esYazimlar": [
+        "Big-O",
+        "büyük-O",
+        "Big-Oh"
+      ],
+      "aciklama": "Bir fonksiyonun asimptotik üst sınırıdır: yeterince büyük girdilerde, verilen fonksiyonun sabit bir katını aşmaz.",
+      "ornek": "$6n + 1 \\in O(n)$",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "notasyon"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-buyuk-omega",
+      "tr": "büyük Omega",
+      "en": "big Omega",
+      "esYazimlar": [
+        "Big-Omega",
+        "büyük-Omega"
+      ],
+      "aciklama": "Bir fonksiyonun asimptotik alt sınırıdır: yeterince büyük girdilerde, verilen fonksiyonun sabit bir katının altına inmez.",
+      "ornek": "$6n + 1 \\in \\Omega(n)$",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "notasyon"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-buyuk-teta",
+      "tr": "büyük Teta",
+      "en": "big Theta",
+      "esYazimlar": [
+        "Big-Theta",
+        "büyük-Teta",
+        "sıkı sınır"
+      ],
+      "aciklama": "Bir fonksiyonu aynı mertebeyle hem alttan hem üstten sınırlar. Alt ve üst sınır çakıştığında kullanılır.",
+      "ornek": "$6n + 1 \\in \\Theta(n)$",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "notasyon"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-zaman-karmasikligi",
+      "tr": "zaman karmaşıklığı",
+      "en": "time complexity",
+      "esYazimlar": [
+        "işlem karmaşıklığı"
+      ],
+      "aciklama": "Bir algoritmanın yaptığı işlem sayısının girdi boyutuna göre nasıl büyüdüğüdür. Saniyeyle değil, büyüme mertebesiyle verilir.",
+      "ornek": "Bir listeyi baştan sona yazdırmak doğrusal zaman ister.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "yurutme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Algorithm Analysis"
+      }
+    },
+    {
+      "id": "vya-bellek-karmasikligi",
+      "tr": "bellek karmaşıklığı",
+      "en": "space complexity",
+      "esYazimlar": [
+        "yer karmaşıklığı",
+        "alan karmaşıklığı"
+      ],
+      "aciklama": "Bir algoritmanın gerektirdiği yerin girdi boyutuna göre nasıl büyüdüğüdür. Çoğunlukla girdi dışındaki yer verilir.",
+      "ornek": "Girdinin bir kopyasını tutan algoritma doğrusal yer kullanır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "bellek"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-ek-bellek",
+      "tr": "ek bellek",
+      "en": "auxiliary space",
+      "esYazimlar": [
+        "yardımcı bellek"
+      ],
+      "aciklama": "Girdinin kendisi dışında algoritmanın kullandığı yerdir: geçici diziler, değişkenler ve bekleyen işlev çağrıları.",
+      "ornek": "İki değişkenin yerini değiştirirken kullanılan `tmp`.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "bellek"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 6"
+      }
+    },
+    {
+      "id": "vya-en-kotu-durum",
+      "tr": "en kötü durum",
+      "en": "worst case",
+      "esYazimlar": [
+        "worst-case"
+      ],
+      "aciklama": "Aynı boyuttaki girdiler içinde algoritmayı en çok çalıştıran girdinin durumudur. Bütün girdiler için bir süre güvencesi verir.",
+      "ornek": "Bir anahtarlıkta doğru anahtarın en son denenmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "durumlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-en-iyi-durum",
+      "tr": "en iyi durum",
+      "en": "best case",
+      "esYazimlar": [
+        "best-case"
+      ],
+      "aciklama": "Aynı boyuttaki girdiler içinde algoritmayı en az çalıştıran girdinin durumudur.",
+      "ornek": "Bir anahtarlıkta doğru anahtarın ilk denemede bulunması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "durumlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-ortalama-durum",
+      "tr": "ortalama durum",
+      "en": "average case",
+      "esYazimlar": [
+        "average-case"
+      ],
+      "aciklama": "Girdilerin olasılıkları hesaba katılarak bulunan beklenen maliyettir. Girdilerin dağılımı hakkında bir varsayım gerektirir.",
+      "ornek": "Her anahtarın doğru olma olasılığı eşitse beklenen deneme sayısı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "durumlar"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-temel-islem",
+      "tr": "temel işlem",
+      "en": "basic operation",
+      "esYazimlar": [
+        "temel operasyon"
+      ],
+      "aciklama": "Algoritmanın süresini belirleyen, en sık yinelenen işlemdir. Analizde bütün satırlar yerine onun sayısı hesaplanır.",
+      "ornek": "Aramada anahtar karşılaştırması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "yurutme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 9"
+      }
+    },
+    {
+      "id": "vya-buyume-derecesi",
+      "tr": "büyüme derecesi",
+      "en": "order of growth",
+      "esYazimlar": [
+        "büyüme oranı",
+        "büyüme hızı",
+        "growth rate"
+      ],
+      "aciklama": "Girdi büyüdükçe maliyetin ne hızla arttığını anlatan fonksiyon türüdür: logaritmik, doğrusal, karesel, üstel gibi.",
+      "ornek": "Bir çarpım tablosunun göz sayısı karesel büyür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "buyume"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Algorithm Analysis"
+      }
+    },
+    {
+      "id": "vya-problem-boyutu",
+      "tr": "problem boyutu",
+      "en": "problem size",
+      "esYazimlar": [
+        "girdi boyutu",
+        "input size"
+      ],
+      "aciklama": "İşin büyüklüğünü anlatan sayıdır ve genellikle $n$ ile gösterilir.",
+      "ornek": "Sıralanacak öğrenci sayısı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "analiz"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Algorithm Analysis"
+      }
+    },
+    {
+      "id": "vya-deneysel-analiz",
+      "tr": "deneysel analiz",
+      "en": "empirical analysis",
+      "esYazimlar": [
+        "empirik analiz",
+        "ampirik analiz"
+      ],
+      "aciklama": "Algoritmayı kodlayıp çalıştırarak süresini ölçmeye dayanan inceleme yoludur. Sonuç makineye, dile ve denenen girdiye bağlıdır.",
+      "ornek": "Bir sıralama işlevini farklı boyutlarda çalıştırıp süreleri tabloya yazmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u05",
+        "bolum": "analiz"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Algorithm Analysis"
+      }
+    },
+    {
+      "id": "vya-ozyineleme",
+      "tr": "özyineleme",
+      "en": "recursion",
+      "esYazimlar": [
+        "rekürsiyon",
+        "rekürsif",
+        "recursive",
+        "özyinelemeli"
+      ],
+      "aciklama": "Bir fonksiyonun problemi, kendisini daha küçük bir girdiyle çağırarak çözmesidir.",
+      "ornek": "Bir klasörün boyutunu bulurken alt klasörlere aynı işlemi uygulamak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-temel-durum",
+      "tr": "temel durum",
+      "en": "base case",
+      "esYazimlar": [
+        "taban durum",
+        "taban koşulu",
+        "base condition",
+        "durma koşulu"
+      ],
+      "aciklama": "Recursive fonksiyonun kendini çağırmadan yanıt verdiği en küçük girdidir. Çağrı zincirini bitirir.",
+      "ornek": "Klasörün içinde hiç alt klasör kalmaması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-ozyinelemeli-durum",
+      "tr": "özyinelemeli durum",
+      "en": "recursive case",
+      "esYazimlar": [
+        "recursive step"
+      ],
+      "aciklama": "Fonksiyonun problemi küçültüp kendini yeniden çağırdığı kısımdır.",
+      "ornek": "`return n % 10 + basamakTopla(n / 10);`",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-dolayli-ozyineleme",
+      "tr": "dolaylı özyineleme",
+      "en": "indirect recursion",
+      "esYazimlar": [
+        "karşılıklı özyineleme",
+        "mutual recursion"
+      ],
+      "aciklama": "Bir fonksiyonun kendini doğrudan değil, çağırdığı başka bir fonksiyon üzerinden yeniden çağırmasıdır.",
+      "ornek": "`tekMi` fonksiyonunun `ciftMi`, onun da `tekMi` fonksiyonunu çağırması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "kavram"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-cagri-yigiti",
+      "tr": "çağrı yığıtı",
+      "en": "call stack",
+      "esYazimlar": [
+        "function call stack",
+        "çağrı yığını"
+      ],
+      "aciklama": "Süren fonksiyon çağrılarının parametrelerini, yerel değişkenlerini ve dönüş adreslerini tutan bellek bölgesidir. En son başlayan çağrı en önce kaldırılır.",
+      "ornek": "`main`, `f` fonksiyonunu çağırınca `f` için yeni bir kayıt eklenir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "cagri-yigiti"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 9"
+      }
+    },
+    {
+      "id": "vya-yigit-tasmasi",
+      "tr": "yığıt taşması",
+      "en": "stack overflow",
+      "esYazimlar": [
+        "yığın taşması"
+      ],
+      "aciklama": "Bekleyen çağrıların, ayrılan bellek bölgesine sığmaması ve programın çökmesidir.",
+      "ornek": "Çok uzun bir listeyi recursion ile gezen işlev, listenin ortasında çökebilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "cagri-yigiti"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 21"
+      }
+    },
+    {
+      "id": "vya-ozyineleme-derinligi",
+      "tr": "özyineleme derinliği",
+      "en": "recursion depth",
+      "esYazimlar": [
+        "recursion depth"
+      ],
+      "aciklama": "Aynı anda bitmeyi bekleyen iç içe çağrıların en büyük sayısıdır. Gereken ek yeri belirler.",
+      "ornek": "İç içe üç klasöre inen aramada derinlik klasör düzeyi kadardır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "cagri-yigiti"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-ozyineleme-agaci",
+      "tr": "çağrı ağacı",
+      "en": "recursion tree",
+      "esYazimlar": [
+        "özyineleme ağacı",
+        "call tree"
+      ],
+      "aciklama": "Her düğümü bir çağrıyı, çocukları da o çağrının yaptığı çağrıları gösteren çizimdir. Yinelenen işi görmeyi sağlar.",
+      "ornek": "Tek çağrı yapan fonksiyonda ağaç bir zincire dönüşür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "fibonacci"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 5"
+      }
+    },
+    {
+      "id": "vya-hizli-us",
+      "tr": "hızlı üs alma",
+      "en": "fast exponentiation",
+      "esYazimlar": [
+        "exponentiation by squaring"
+      ],
+      "aciklama": "Üssü her adımda yarıya indirip ara sonucun karesini alarak kuvvet hesaplama yöntemidir.",
+      "ornek": "$3^8$ için sırayla $3^2$, $3^4$, $3^8$ bulunur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "us"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-hanoi",
+      "tr": "Hanoi kulesi",
+      "en": "Tower of Hanoi",
+      "esYazimlar": [
+        "Hanoi Kuleleri",
+        "Towers of Hanoi"
+      ],
+      "aciklama": "Farklı boyutlu diskleri üç çubuk arasında, her seferinde tek disk oynatıp büyüğü küçüğün üstüne koymadan taşıma problemidir.",
+      "ornek": "Tek diskli kulede disk doğrudan hedefe konur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "hanoi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2021-2022, Ders 2"
+      }
+    },
+    {
+      "id": "vya-yineleme-bagintisi",
+      "tr": "yineleme bağıntısı",
+      "en": "recurrence relation",
+      "esYazimlar": [
+        "özyineleme bağıntısı",
+        "rekürans bağıntısı",
+        "recurrence"
+      ],
+      "aciklama": "Bir değeri ya da süreyi, aynı fonksiyonun daha küçük girdilerdeki değeriyle yazan eşitliktir. Başlangıç değeriyle birlikte verilir.",
+      "ornek": "$a_n = a_{n-1} + 2$ ve $a_0 = 1$ tek sayıları üretir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "baginti"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-geriye-yerine-koyma",
+      "tr": "geriye doğru yerine koyma",
+      "en": "backward substitution",
+      "esYazimlar": [
+        "geriye doğru yerine koyma yöntemi"
+      ],
+      "aciklama": "Bağıntıyı kendi içinde art arda açıp genel biçimi bulan ve temel duruma indiren çözüm yöntemidir.",
+      "ornek": "$a_n = a_{n-1} + 2 = a_{n-2} + 4 = \\dots$",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "baginti"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-master-teoremi",
+      "tr": "Master teoremi",
+      "en": "Master theorem",
+      "esYazimlar": [
+        "Ana teorem"
+      ],
+      "aciklama": "Problemi sabit oranda küçülten yineleme bağıntılarının mertebesini, alt problem sayısı ile çağrı dışı işi karşılaştırarak veren teoremdir.",
+      "ornek": "$16T(n/4) + n$ bağıntısında yaprakların işi baskındır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u06",
+        "bolum": "master"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-kararli-siralama",
+      "tr": "kararlı sıralama",
+      "en": "stable sort",
+      "esYazimlar": [
+        "kararlı sıralama algoritması",
+        "stable sorting",
+        "stable"
+      ],
+      "aciklama": "Anahtarı eşit olan kayıtların girdideki sırasını koruyan sıralama.",
+      "ornek": "Notu aynı olan iki öğrenci, girdide hangi sıradaysa sıralamadan sonra da o sırada kalır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "olcutler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; Şube 3, Ders 22; 2022-2023 Şube 2, Ders 26"
+      }
+    },
+    {
+      "id": "vya-yerinde-siralama",
+      "tr": "yerinde sıralama",
+      "en": "in-place sort",
+      "esYazimlar": [
+        "in-place"
+      ],
+      "aciklama": "Diziyi, eleman sayısıyla büyüyen bir yardımcı dizi kullanmadan sıralama.",
+      "ornek": "Elemanlar yalnız dizinin kendi gözleri arasında yer değiştirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "olcutler"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; Şube 3, Ders 22; 2022-2023 Şube 2, Ders 26"
+      }
+    },
+    {
+      "id": "vya-araya-sokma",
+      "tr": "araya sokma sıralaması",
+      "en": "insertion sort",
+      "esYazimlar": [
+        "eklemeli sıralama",
+        "araya ekleme sıralaması"
+      ],
+      "aciklama": "Her yeni elemanı, solundaki sıralı bölümde kendisinden büyükleri sağa kaydırarak yerine koyan sıralama.",
+      "ornek": "Eldeki sıralı kâğıtların arasına çekilen yeni kâğıdı yerleştirmek gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "araya-sokma"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; 2021 slaytları, Sorting Algorithms"
+      }
+    },
+    {
+      "id": "vya-ters-cift",
+      "tr": "ters çift",
+      "en": "inversion",
+      "esYazimlar": [
+        "inversiyon"
+      ],
+      "aciklama": "Küçükten büyüğe sıralamada, soldaki elemanı sağdakinden büyük olan eleman çifti.",
+      "ornek": "3 1 2 dizisinde (3, 1) ve (3, 2) birer ters çifttir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "araya-sokma"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; 2021 slaytları, Sorting Algorithms"
+      }
+    },
+    {
+      "id": "vya-secmeli-siralama",
+      "tr": "seçmeli sıralama",
+      "en": "selection sort",
+      "esYazimlar": [
+        "seçerek sıralama"
+      ],
+      "aciklama": "Her turda kalan bölgenin en küçüğünü bulup bölgenin başındaki elemanla yer değiştiren sıralama.",
+      "ornek": "Boy sırasına girenler arasından her seferinde en kısayı seçip öne almak gibidir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "secmeli"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-kabarcik-siralamasi",
+      "tr": "kabarcık sıralaması",
+      "en": "bubble sort",
+      "esYazimlar": [
+        "kabarcık sıralama"
+      ],
+      "aciklama": "Komşu elemanları karşılaştırıp yanlış sıradakileri yer değiştiren ve bunu turlar hâlinde yineleyen sıralama.",
+      "ornek": "Soldan sağa giden bir tur, bölgenin en büyüğünü sona taşır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "kabarcik"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; Şube 3, Ders 22"
+      }
+    },
+    {
+      "id": "vya-birlesmeli-siralama",
+      "tr": "birleşmeli sıralama",
+      "en": "merge sort",
+      "esYazimlar": [
+        "birleştirmeli sıralama",
+        "mergesort"
+      ],
+      "aciklama": "Diziyi ikiye bölüp yarıları sıralayan ve iki sıralı parçayı birleştiren sıralama.",
+      "ornek": "1 6 ile 2 3 parçaları birleşince 1 2 3 6 olur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "birlesmeli"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10; 2020-2021 bahar Şube 2, Ders 22; Şube 3, Ders 22"
+      }
+    },
+    {
+      "id": "vya-max-heap",
+      "tr": "max-heap",
+      "en": "max heap",
+      "esYazimlar": [
+        "maks-heap"
+      ],
+      "aciklama": "Her düğümü çocuklarından küçük olmayan, düzeyleri soldan sağa dolu binary tree. En büyük eleman köktedir.",
+      "ornek": "Kökü 9, çocukları 4 ve 7 olan üç düğümlü ağaç.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "heap-yapisi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Heap; Veri Yapıları 2022-2023 Şube 3, Ders 13"
+      }
+    },
+    {
+      "id": "vya-min-heap",
+      "tr": "min-heap",
+      "en": "min heap",
+      "esYazimlar": [],
+      "aciklama": "Her düğümü çocuklarından büyük olmayan, düzeyleri soldan sağa dolu binary tree. En küçük eleman köktedir.",
+      "ornek": "Kökü 2, çocukları 7 ve 4 olan üç düğümlü ağaç.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "heap-yapisi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Heap; Veri Yapıları 2022-2023 Şube 3, Ders 13"
+      }
+    },
+    {
+      "id": "vya-heapify",
+      "tr": "heapify",
+      "en": "heapify",
+      "esYazimlar": [
+        "max-heapify",
+        "min-heapify"
+      ],
+      "aciklama": "İki alt ağacı heap kuralına uyan bir düğümü, gerekirse çocuklarıyla yer değiştirerek aşağı indiren işlem.",
+      "ornek": "Max-heap kurarken kökteki 2, çocukları 5 ve 8 ise 8 ile yer değiştirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "heapify"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7; 2022-2023 Şube 2, Ders 13 ve Ders 15"
+      }
+    },
+    {
+      "id": "vya-heap-sort",
+      "tr": "heap sort",
+      "en": "heap sort",
+      "esYazimlar": [
+        "heap sıralaması",
+        "heapsort"
+      ],
+      "aciklama": "Diziyi önce heap’e çeviren, sonra kökteki elemanı art arda sona taşıyarak yerinde sıralayan yöntem.",
+      "ornek": "Max-heap kullanılınca sıralı bölge dizinin sonundan başa doğru büyür.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "heap-sort"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7; 2022-2023 Şube 1, Ders 13; 2020-2021 bahar Şube 3, Ders 13"
+      }
+    },
+    {
+      "id": "vya-hizli-siralama",
+      "tr": "hızlı sıralama",
+      "en": "quicksort",
+      "esYazimlar": [
+        "quick sort"
+      ],
+      "aciklama": "Seçilen bir pivota göre küçükleri sola, büyükleri sağa ayırıp iki parçayı aynı yolla sıralayan yöntem.",
+      "ornek": "Pivot 5 ise 7 3 9 1 5 dizisinde 3 ve 1 sola, 7 ve 9 sağa geçer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "hizli-bolumleme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22; güz Şube 1, Ders 11; 2024-2025, Ders 3"
+      }
+    },
+    {
+      "id": "vya-pivot",
+      "tr": "pivot",
+      "en": "pivot",
+      "esYazimlar": [],
+      "aciklama": "Quicksort'ta diziyi iki parçaya ayırmak için karşılaştırma ölçütü olarak seçilen eleman.",
+      "ornek": "İlk eleman, son eleman ya da rastgele bir eleman seçilebilir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "hizli-bolumleme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22; güz Şube 1, Ders 11; 2024-2025, Ders 3"
+      }
+    },
+    {
+      "id": "vya-bolumleme",
+      "tr": "bölümleme",
+      "en": "partition",
+      "esYazimlar": [
+        "partition",
+        "partitioning"
+      ],
+      "aciklama": "Quicksort'ta dizinin elemanlarını pivottan küçükler ve büyükler olarak iki yana ayırma adımı.",
+      "ornek": "Hoare ve Lomuto, bu adımı yapmanın bilinen iki yoludur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u07",
+        "bolum": "hizli-bolumleme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22; güz Şube 1, Ders 11; 2024-2025, Ders 3"
+      }
+    },
+    {
+      "id": "vya-ardisil-arama",
+      "tr": "ardışıl arama",
+      "en": "linear search",
+      "esYazimlar": [
+        "doğrusal arama",
+        "linear search",
+        "sequential search"
+      ],
+      "aciklama": "Elemanlara baştan sırayla bakan ve bulunca ya da veri bitince duran arama. Verinin sıralı olması gerekmez.",
+      "ornek": "Karışık bir kâğıt destesinde aranan kâğıdı bulana kadar tek tek çevirmek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "ardisil-arama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 1; Şube 1, Ders 5; 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-basarili-arama",
+      "tr": "başarılı arama",
+      "en": "successful search",
+      "esYazimlar": [],
+      "aciklama": "Aranan anahtarın veride bulunmasıyla biten arama.",
+      "ornek": "Binary search'te en hızlısı, arananın ortadaki elemanda olmasıdır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "ortalama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3; 2020-2021 bahar Şube 1, Ders 5; Şube 3, Ders 2"
+      }
+    },
+    {
+      "id": "vya-erken-durma",
+      "tr": "erken durma",
+      "en": "early termination",
+      "esYazimlar": [
+        "erken çıkış"
+      ],
+      "aciklama": "Sonuç kesinleştiğinde kalan adımları yapmadan işi bitirme.",
+      "ornek": "Sıralı listede arananı aşan bir elemana gelince taramayı bırakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "ortalama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 3; 2020-2021 bahar Şube 1, Ders 5; Şube 3, Ders 2"
+      }
+    },
+    {
+      "id": "vya-ikili-arama",
+      "tr": "ikili arama",
+      "en": "binary search",
+      "esYazimlar": [],
+      "aciklama": "Sıralı bir dizide ortadaki elemana bakıp aranamayacak yarıyı eleyerek ilerleyen arama.",
+      "ornek": "Sözlüğü ortadan açıp aranan sözcüğe göre bir yarıyı bırakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "ikili-arama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 5; Şube 2, Ders 5; Algoritma Analizi 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-ekleme-konumu",
+      "tr": "ekleme konumu",
+      "en": "insertion point",
+      "esYazimlar": [],
+      "aciklama": "Bir değerin, dizinin sırası bozulmadan yerleştirilebileceği göz.",
+      "ornek": "10 20 30 dizisinde 25, son elemanın önüne girer.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "sinir-arama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 5; güz Şube 1, Ders 9 laboratuvarı"
+      }
+    },
+    {
+      "id": "vya-karar-agaci",
+      "tr": "karar ağacı",
+      "en": "decision tree",
+      "esYazimlar": [],
+      "aciklama": "Bir algoritmanın yaptığı karşılaştırmaları düğüm, sonuçlarını dal olarak gösteren ağaç.",
+      "ornek": "Binary search'te kök, ilk bakılan elemandır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "kac-karsilastirma"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 5; Şube 1, Ders 5; Algoritma Analizi 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-kisa-devre",
+      "tr": "kısa devre değerlendirme",
+      "en": "short-circuit evaluation",
+      "esYazimlar": [],
+      "aciklama": "Mantıksal bir ifadede sonuç belli olunca kalan koşulların hesaplanmaması.",
+      "ornek": "C dilinde && işleminin solu yanlışsa sağına bakılmaz.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "ardisil-arama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 1; Şube 1, Ders 5; 2022-2023 Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "vya-basarisiz-arama",
+      "tr": "başarısız arama",
+      "en": "unsuccessful search",
+      "esYazimlar": [],
+      "aciklama": "Aranan anahtarın veride bulunmadığı sonucuyla biten arama.",
+      "ornek": "Ağaçta boş bir bağa ulaşılması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "kac-karsilastirma"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 5; Şube 1, Ders 5; Algoritma Analizi 2020-2021 Şube 2, Ders 9"
+      }
+    },
+    {
+      "id": "vya-arama-yolu",
+      "tr": "arama yolu",
+      "en": "search path",
+      "esYazimlar": [],
+      "aciklama": "Bir ağaçta aranan anahtara giderken kökten başlayarak geçilen düğümler.",
+      "ornek": "Yol ne kadar kısaysa arama o kadar az karşılaştırma ister.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u08",
+        "bolum": "agacta-arama"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 11; Veri Yapıları 2020-2021 bahar Şube 2, Ders 17"
+      }
+    },
+    {
+      "id": "vya-bol-ve-yonet",
+      "tr": "böl ve yönet",
+      "en": "divide and conquer",
+      "esYazimlar": [
+        "böl ve fethet",
+        "böl-ve-yönet"
+      ],
+      "aciklama": "Problemi aynı türden, birbirinden bağımsız küçük parçalara bölüp çözen ve gerekiyorsa sonuçları birleştiren yaklaşımdır.",
+      "ornek": "Birleştirmeli sıralama diziyi ikiye böler, yarıları ayrı sıralar, sonra birleştirir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "bol-yonet"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2024-2025, Ders 3"
+      }
+    },
+    {
+      "id": "vya-azalt-ve-yonet",
+      "tr": "azalt ve yönet",
+      "en": "decrease and conquer",
+      "esYazimlar": [
+        "azalt ve fethet"
+      ],
+      "aciklama": "Problemi daha küçük tek bir probleme indirerek çözen yaklaşımdır. Divide and conquer'ten farkı, parçaların hepsinin çözülmemesidir.",
+      "ornek": "Binary search her adımda dizinin yalnızca bir yarısıyla devam eder.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "bol-yonet"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 20"
+      }
+    },
+    {
+      "id": "vya-tromino",
+      "tr": "tromino",
+      "en": "tromino",
+      "esYazimlar": [
+        "L karo"
+      ],
+      "aciklama": "Üç eş kareden oluşan karodur. Bu ünitede L biçimlisi kullanılır.",
+      "ornek": "Bir gözü dolu 2×2 kare, tek bir L karoyla tamamlanır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "tromino"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "vya-acgozlu-yontem",
+      "tr": "açgözlü yöntem",
+      "en": "greedy",
+      "esYazimlar": [
+        "açgözlü algoritma",
+        "açgözlü seçim",
+        "greedy",
+        "greedy method"
+      ],
+      "aciklama": "Her adımda o an en iyi görünen uygun seçimi yapan ve bu seçimi geri almayan yaklaşımdır. Bazı problemlerde en iyi sonucu verir, bazılarında yalnızca yaklaşık sonuç verir.",
+      "ornek": "Kasiyerin para üstünü en büyük paradan başlayarak vermesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "acgozlu"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10"
+      }
+    },
+    {
+      "id": "vya-kesirli-sirt-cantasi",
+      "tr": "kesirli sırt çantası",
+      "en": "fractional knapsack",
+      "esYazimlar": [],
+      "aciklama": "Eşyaların bir parçasının da alınabildiği knapsack sürümüdür.",
+      "ornek": "Torbadaki pirincin yalnızca bir bölümünü çantaya koymak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "acgozlu-canta"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10"
+      }
+    },
+    {
+      "id": "vya-dinamik-programlama",
+      "tr": "dinamik programlama",
+      "en": "dynamic programming",
+      "esYazimlar": [],
+      "aciklama": "Örtüşen alt problemleri birer kez çözüp sonuçlarını saklayan yaklaşımdır. Buradaki \"programlama\" planlama anlamına gelir.",
+      "ornek": "Fibonacci sayılarını bir diziye küçükten büyüğe yazarak hesaplamak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "dp-temel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 17"
+      }
+    },
+    {
+      "id": "vya-ortusen-alt-problemler",
+      "tr": "örtüşen alt problemler",
+      "en": "overlapping subproblems",
+      "esYazimlar": [
+        "örtüşen alt problem"
+      ],
+      "aciklama": "Recursive çözümde aynı alt problemin birden çok kez ortaya çıkmasıdır. Sonuçlar saklanırsa her biri bir kez çözülür.",
+      "ornek": "F(6) hesaplanırken F(4) hem F(6) hem F(5) için gerekir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "dp-temel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 9"
+      }
+    },
+    {
+      "id": "vya-optimallik-ilkesi",
+      "tr": "optimallik ilkesi",
+      "en": "principle of optimality",
+      "esYazimlar": [
+        "optimal alt yapı"
+      ],
+      "aciklama": "Bir problemin en iyi çözümünün, alt problemlerinin en iyi çözümlerinden kurulabilmesidir.",
+      "ornek": "En kısa yolun üzerindeki her ara parça da kendi uçları arasında en kısa yoldur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "dp-temel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 17"
+      }
+    },
+    {
+      "id": "vya-tablolama",
+      "tr": "tablolama",
+      "en": "tabulation",
+      "esYazimlar": [],
+      "aciklama": "Alt problemlerin döngüyle, küçükten büyüğe çözülüp tabloya yazılmasıdır.",
+      "ornek": "Bir dizinin gözlerini başlangıç değerlerinden başlayarak sırayla doldurmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "dp-temel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 9"
+      }
+    },
+    {
+      "id": "vya-bellege-alma",
+      "tr": "belleğe alma",
+      "en": "memoization",
+      "esYazimlar": [
+        "bellekleme"
+      ],
+      "aciklama": "Recursive çözümde hesaplanan sonucun kaydedilmesi ve yeniden gerektiğinde kayıttan okunmasıdır.",
+      "ornek": "Fonksiyonun başında \"bu değer daha önce hesaplandı mı?\" diye tabloya bakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "dp-temel"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 17"
+      }
+    },
+    {
+      "id": "vya-sirt-cantasi",
+      "tr": "0-1 sırt çantası problemi",
+      "en": "0-1 knapsack problem",
+      "esYazimlar": [
+        "0-1 sırt çantası",
+        "0/1 sırt çantası",
+        "sırt çantası problemi",
+        "0-1 knapsack"
+      ],
+      "aciklama": "Kapasiteyi aşmadan toplam değeri en büyük yapacak eşyaları seçme problemidir. Her eşya ya bütünüyle alınır ya hiç alınmaz.",
+      "ornek": "Bagaj sınırını aşmadan en değerli eşyaları seçmek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "sirt-cantasi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 18"
+      }
+    },
+    {
+      "id": "vya-sozde-polinom",
+      "tr": "sözde polinom zaman",
+      "en": "pseudo-polynomial time",
+      "esYazimlar": [
+        "sözde polinom"
+      ],
+      "aciklama": "Sürenin, girdideki bir sayının yazılış uzunluğuna göre değil sayısal değerine göre polinom olmasıdır.",
+      "ornek": "Kapasite sayısına bir basamak eklenince tablonun yaklaşık on kat büyümesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "sirt-cantasi"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 18"
+      }
+    },
+    {
+      "id": "vya-duzenleme-uzakligi",
+      "tr": "düzenleme uzaklığı",
+      "en": "edit distance",
+      "esYazimlar": [
+        "Levenshtein uzaklığı",
+        "Levenshtein distance"
+      ],
+      "aciklama": "Bir dizgiyi ötekine çevirmek için gereken en az ekleme, silme ve değiştirme sayısıdır.",
+      "ornek": "\"kitap\" ile \"kitab\" arasında tek bir değiştirme vardır.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "duzenleme"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 19"
+      }
+    },
+    {
+      "id": "vya-lcs",
+      "tr": "en uzun ortak alt dizi",
+      "en": "longest common subsequence",
+      "esYazimlar": [
+        "LCS"
+      ],
+      "aciklama": "İki dizide de aynı sırayla geçen en uzun ortak dizidir. Elemanların yan yana olması gerekmez.",
+      "ornek": "\"masal\" ile \"mal\" için \"mal\".",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "lcs"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 19"
+      }
+    },
+    {
+      "id": "vya-huffman-kodlama",
+      "tr": "Huffman kodlama",
+      "en": "Huffman coding",
+      "esYazimlar": [
+        "Huffman kodu",
+        "Huffman kodlaması"
+      ],
+      "aciklama": "Sık geçen sembollere kısa, seyrek geçenlere uzun kod veren kayıpsız sıkıştırma yöntemidir.",
+      "ornek": "Türkçe bir metinde \"a\" harfine \"j\" harfinden daha kısa kod verilmesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "huffman-agaci"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 17"
+      }
+    },
+    {
+      "id": "vya-huffman-agaci",
+      "tr": "Huffman ağacı",
+      "en": "Huffman tree",
+      "esYazimlar": [],
+      "aciklama": "Yapraklarında semboller, ara düğümlerinde frekans toplamları bulunan binary tree'dir. Kökten yaprağa giden yol sembolün kodunu verir.",
+      "ornek": "İki sembollü metinde kökün iki çocuğu birer yapraktır; kodlar 0 ve 1 olur.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "huffman-agaci"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "vya-onek-kodu",
+      "tr": "önek kodu",
+      "en": "prefix code",
+      "esYazimlar": [
+        "önek kod",
+        "önek özelliği"
+      ],
+      "aciklama": "Hiçbir kodun başka bir kodun başlangıcı olmadığı kod kümesidir. Bu sayede kodlar ayırıcı işaret olmadan çözülür.",
+      "ornek": "0, 10, 11 prefix kodudur; 1, 10 değildir.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "huffman-kod"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 17"
+      }
+    },
+    {
+      "id": "vya-kayipsiz-sikistirma",
+      "tr": "kayıpsız sıkıştırma",
+      "en": "lossless compression",
+      "esYazimlar": [],
+      "aciklama": "Açıldığında özgün verinin birebir geri elde edildiği sıkıştırmadır.",
+      "ornek": "Sıkıştırılmış bir metin dosyasının açılınca harfi harfine aynı çıkması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "veri-yapilari",
+        "kaynak": "dis-kaynak",
+        "unite": "u09",
+        "bolum": "huffman-kod"
+      },
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 15"
+      }
+    }
+  ]
+}

@@ -1,0 +1,860 @@
+{
+  "id": "blg-vya-dis-u07-t02",
+  "tur": "test",
+  "baslik": "Sorting (Sıralama Algoritmaları) - Ders notlarından test",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u07-s101",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Insertion Sort (Araya Sokma Sıralaması)",
+      "soru": "`4 1 5 2 6 3` dizisi insertion sort (araya sokma sıralaması) ile küçükten büyüğe sıralanıyor. İç döngü, `temp` solundaki elemandan küçük olduğu sürece o elemanı bir göz sağa **kaydırıyor**. Toplam kaç kaydırma yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "5",
+          "aciklama": "Dış döngünün tur sayısıdır; bir turda birden çok ya da hiç kaydırma olabilir."
+        },
+        {
+          "id": "b",
+          "metin": "10",
+          "aciklama": "Karşılaştırma sayısıdır; kaydırmayla bitmeyen karşılaştırmalar da sayılmış."
+        },
+        {
+          "id": "c",
+          "metin": "6",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "15",
+          "aciklama": "$n(n-1)/2$ değeridir; yalnız ters sıralı dizide bu kadar kaydırma olur."
+        },
+        {
+          "id": "e",
+          "metin": "3",
+          "aciklama": "Yalnız yeri değişen küçük elemanlar (1, 2, 3) sayılmış; her biri birden çok eleman kaydırabilir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Kaydırma sayısı, kendisinden sonra gelen daha küçük eleman çiftlerinin (ters çift) sayısına eşittir. 1 için 1, 2 için 2 (5 ve 4), 3 için 3 (6, 5, 4) kaydırma yapılır; 5 ve 6 yerinde kalır. Toplam 6'dır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s102",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Insertion Sort (Araya Sokma Sıralaması)",
+      "soru": "Insertion sort'un (araya sokma sıralaması) iç döngü koşulu `j > 0 && temp < a[j-1]` iken yanlışlıkla `j > 0 && temp <= a[j-1]` yazılıyor. Küçükten büyüğe sıralamada bunun sonucu ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dizi yine sıralanır, stability kaybolur",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Dizi sıralanmaz, eşit elemanlar yanlış yere gider",
+          "aciklama": "Eşit elemanların kendi aralarındaki yeri sıralı olma koşulunu bozmaz."
+        },
+        {
+          "id": "c",
+          "metin": "Eşit elemanda döngü sonsuza kadar sürer",
+          "aciklama": "Her adımda `j` azalır ve `j > 0` koşulu döngüyü bitirir."
+        },
+        {
+          "id": "d",
+          "metin": "Dizi yine sıralanır, eşit elemanlarda iş azalır",
+          "aciklama": "Tersine artar: tamamı eşit bir dizide her eleman en başa kadar taşınır."
+        },
+        {
+          "id": "e",
+          "metin": "Dizi büyükten küçüğe sıralanır",
+          "aciklama": "Sıralamanın yönünü karşılaştırmanın yönü belirler; o değişmemiştir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "`<=` ile yeni eleman, kendisine eşit olanların da önüne geçer; eşitlerin ilk sırası tersine döner. Sonuç sıralı kalır ama yöntem stable (kararlı) olmaz. Ayrıca tamamı eşit bir dizide maliyet $O(n)$'den $O(n^2)$'ye çıkar.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s103",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Insertion Sort (Araya Sokma Sıralaması)",
+      "soru": "$n$ elemanlı bir dizide her eleman, sıralı hâldeki yerinden en çok $k$ göz uzaktadır ($k \\ge 1$ bir parametredir). Insertion sort'un (araya sokma sıralaması) bu girdideki en kötü durum süresi için en sıkı üst sınır hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(n^2)$",
+          "aciklama": "Genel girdi için sınırdır; elemanların yerlerine yakın olduğu bilgisi kullanılmamış."
+        },
+        {
+          "id": "b",
+          "metin": "$O(n + k)$",
+          "aciklama": "Toplam kaydırma her eleman için ayrı ayrı $k$ mertebesine çıkabilir; bir kez değil $n$ kez eklenir."
+        },
+        {
+          "id": "c",
+          "metin": "$O(n\\log k)$",
+          "aciklama": "Insertion sort, elemanın yerini heap ya da ikili bölmeyle değil komşu kaydırarak bulur."
+        },
+        {
+          "id": "d",
+          "metin": "$O(k^2)$",
+          "aciklama": "Her eleman için en az bir karşılaştırma yapılır; süre $n$'den küçük olamaz."
+        },
+        {
+          "id": "e",
+          "metin": "$O(nk)$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Bir eleman yerleşirken ancak kendisinden büyük olup solunda duran elemanları kaydırır. Herkes yerinden en çok $k$ uzaktaysa böyle en çok $2k$ eleman olabilir. $n$ eleman için toplam $O(nk)$ olur; $k$ sabitse bu doğrusaldır. Neredeyse sıralı dizide yöntemin hızlı olmasının nedeni budur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; Şube 3, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s104",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Selection Sort (Seçmeli Sıralama)",
+      "soru": "50 farklı elemanlı bir dizi selection sort (seçmeli sıralama) ile sıralanıyor. Her turda kalan bölgenin en küçüğü bulunuyor ve yalnız yeri farklıysa bölgenin başındakiyle yer değiştiriliyor. Karşılaştırma ve yer değiştirme sayıları için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En çok 1225 karşılaştırma, tam 49 takas",
+          "aciklama": "Karşılaştırma sayısı girdiye bağlı değildir; takas ise en küçük zaten yerindeyse yapılmaz."
+        },
+        {
+          "id": "b",
+          "metin": "Tam 1225 karşılaştırma, en çok 49 takas",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Tam 1225 karşılaştırma, en çok 1225 takas",
+          "aciklama": "Her karşılaştırmada yer değiştirme olabileceğini varsayar; bu, bubble sort'un özelliğidir."
+        },
+        {
+          "id": "d",
+          "metin": "Tam 2500 karşılaştırma, en çok 50 takas",
+          "aciklama": "Her turda bütün dizinin tarandığını varsayar; bölge her tur bir küçülür."
+        },
+        {
+          "id": "e",
+          "metin": "En çok 49 karşılaştırma, en çok 49 takas",
+          "aciklama": "49 yalnız ilk turun karşılaştırma sayısıdır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Turlarda $49 + 48 + \\dots + 1 = 50 \\cdot 49 / 2 = 1225$ karşılaştırma yapılır; dizinin sırası bunu değiştirmez. Her turda en çok bir takas vardır ve 49 tur dönülür.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s105",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Selection Sort (Seçmeli Sıralama)",
+      "soru": "`5a 3 5b 1` dizisinde `5a` ile `5b` aynı anahtara (5) sahip iki ayrı kayıttır. Selection sort (seçmeli sıralama) her turda kalan bölgedeki en küçüğü (eşitlikte soldakini) bulup bölgenin başındakiyle yer değiştiriyor. Sonuç ve stability (kararlılık) için ne söylenir?",
+      "gorsel": {
+        "dosya": "gorsel/secmeli-kararsiz.svg",
+        "alt": "Dört gözlü dizi: 0. gözde 5a, 1. gözde 3, 2. gözde 5b, 3. gözde 1. Sıfırıncı ve üçüncü gözler vurgulu."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`1 3 5a 5b` çıkar; stable'dır",
+          "aciklama": "İlk takasta 5a en sona gider ve 5b'nin arkasında kalır."
+        },
+        {
+          "id": "b",
+          "metin": "`1 3 5a 5b` çıkar; ama stable değildir",
+          "aciklama": "5a'nın 5b'nin önünde kaldığı varsayılmış; uzak takas onu arkaya atar."
+        },
+        {
+          "id": "c",
+          "metin": "`1 3 5b 5a` çıkar; anahtarlar eşit olduğundan stable'dır",
+          "aciklama": "Stability tam da eşit anahtarlı kayıtların ilk sırasının korunmasıdır."
+        },
+        {
+          "id": "d",
+          "metin": "`1 3 5b 5a` çıkar; stable değildir",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "`5a 5b 3 1` çıkar; stable'dır",
+          "aciklama": "Bu sıra büyükten küçüğedir; en küçüğü başa alan yöntem bunu üretmez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "İlk turda 1 ile 5a yer değiştirir: `1 3 5b 5a`. Sonraki turlarda takas olmaz. 5a, uzaktaki bir gözle yer değiştirirken eşitinin üzerinden atlamıştır; stability'yi bozan budur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s106",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Bubble Sort (Kabarcık Sıralaması)",
+      "soru": "Bubble sort (kabarcık sıralaması) soldan sağa ilerliyor, büyükleri sona taşıyor ve hiç takas olmayan turun sonunda duruyor. $X$ = `6 1 2 3 4 5` ve $Y$ = `2 3 4 5 6 1` dizilerinin ikisinde de tek bir eleman yanlış yerdedir. Tur sayıları (takassız son tur dahil, en çok $n-1$ tur) kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$X$ için 2, $Y$ için 5",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$X$ için 2, $Y$ için 2",
+          "aciklama": "1 başa doğru her turda yalnız bir göz ilerler; tek turda yerine varamaz."
+        },
+        {
+          "id": "c",
+          "metin": "$X$ için 5, $Y$ için 5",
+          "aciklama": "6, ilk turda bütün gözleri geçip sona ulaşır; ikinci tur takassızdır."
+        },
+        {
+          "id": "d",
+          "metin": "$X$ için 5, $Y$ için 2",
+          "aciklama": "Yönler karıştırılmış; soldan sağa giden turda hızlı ilerleyen büyük elemandır."
+        },
+        {
+          "id": "e",
+          "metin": "$X$ için 1, $Y$ için 5",
+          "aciklama": "Dizinin sıralı olduğu ancak takassız bir ikinci turla anlaşılır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "$X$'te 6 birinci turda sona taşınır, ikinci tur takassız geçer. $Y$'de 1 her turda bir göz sola kayar; başa varması 5 tur ister ve tur sınırı da $n-1 = 5$'tir. Yani sonda kalan küçük eleman bu yöntemin zayıf yanıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s107",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Bubble Sort (Kabarcık Sıralaması)",
+      "soru": "Farklı $n$ elemanlı bir dizide soldan sağa ilerleyip büyükleri sona taşıyan bubble sort'un (kabarcık sıralaması) ilk 3 turu bitmiştir ($n > 6$). Girdi ne olursa olsun hangisi **kesindir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Baştaki 3 göz son hâlini almıştır",
+          "aciklama": "En küçükleri başa toplayan selection sort'tur; burada büyükler yerleşir."
+        },
+        {
+          "id": "b",
+          "metin": "Baştaki 4 göz kendi içinde sıralıdır",
+          "aciklama": "Bu, insertion sort'un 3 tur sonraki durumudur."
+        },
+        {
+          "id": "c",
+          "metin": "Baştaki $n-3$ göz kendi içinde sıralıdır",
+          "aciklama": "Öyle olsaydı dizi bitmiş olurdu; genel girdide bu bölge karışıktır."
+        },
+        {
+          "id": "d",
+          "metin": "Sondaki 3 göz son hâlini almıştır",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Dizide en çok 3 eleman yanlış yerdedir",
+          "aciklama": "Her tur bir elemanı kesin yerleştirir ama kalanların çoğu hâlâ yanlış yerde olabilir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Her tur, baktığı bölgenin en büyüğünü bölgenin sonuna getirir. Üç turda dizinin en büyük üç elemanı yerine oturur. Kalan bölge hakkında genel bir güvence yoktur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s108",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Merge Sort (Birleşmeli Sıralama)",
+      "soru": "Sıralı `2 5 8 9` ve `4 10 12 15` parçaları birleştiriliyor. Her adımda iki parçanın başındaki elemanlar karşılaştırılıp küçüğü alınıyor; bir parça bitince kalanlar karşılaştırılmadan kopyalanıyor. Kaç karşılaştırma yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "8",
+          "aciklama": "Kopyalanan her eleman için bir karşılaştırma sayılmış; bir parça bitince karşılaştırma durur."
+        },
+        {
+          "id": "b",
+          "metin": "5",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "7",
+          "aciklama": "$n-1$ en kötü durum değeridir; iki parçanın son elemanları en sona kaldığında görülür."
+        },
+        {
+          "id": "d",
+          "metin": "4",
+          "aciklama": "Bir parçanın boyudur; ikinci parçadan alınan 4 için yapılan karşılaştırma sayılmamış."
+        },
+        {
+          "id": "e",
+          "metin": "16",
+          "aciklama": "Her çiftin karşılaştırıldığını varsayar; birleştirme sıralı olma bilgisini kullanır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Sırayla 2, 4, 5, 8 ve 9 birer karşılaştırmayla alınır. Birinci parça bitince 10, 12 ve 15 doğrudan kopyalanır. Karşılaştırma sayısı 5'tir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10; 2020-2021 bahar Şube 2, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s109",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Merge Sort (Birleşmeli Sıralama)",
+      "soru": "Merge sort'un (birleşmeli sıralama) süresinin $c\\,n\\log_2 n$ biçiminde büyüdüğü ve 1024 elemanı 1 ms'de sıraladığı ölçülüyor. Aynı koşullarda 1 048 576 ($2^{20}$) elemanın sıralanması yaklaşık ne kadar sürer?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1 saniye",
+          "aciklama": "Yalnız eleman sayısındaki 1024 kat hesaba katılmış; logaritma da 10'dan 20'ye çıkar."
+        },
+        {
+          "id": "b",
+          "metin": "20 ms",
+          "aciklama": "Yalnız logaritmik çarpan kullanılmış, $n$ çarpanı unutulmuş."
+        },
+        {
+          "id": "c",
+          "metin": "17 dakika",
+          "aciklama": "Süre $n^2$ ile büyütülmüş: $1024^2$ kat."
+        },
+        {
+          "id": "d",
+          "metin": "20 saniye",
+          "aciklama": "1024 kat ile $\\log_2 n = 20$ çarpılmış; ölçümün içindeki $\\log_2 1024 = 10$ bölünmemiş."
+        },
+        {
+          "id": "e",
+          "metin": "2 saniye",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Oran $\\frac{2^{20}\\cdot 20}{2^{10}\\cdot 10} = 1024 \\cdot 2 = 2048$'dir. $1$ ms $\\times\\ 2048 \\approx 2$ s eder.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s110",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Merge Sort (Birleşmeli Sıralama)",
+      "soru": "`9 2 7 5 8 1 6 3` dizisi aşağıdan yukarı (bottom-up) merge sort (birleşmeli sıralama) ile sıralanıyor: ilk turda 1'er, ikinci turda 2'şer elemanlı komşu parçalar birleştiriliyor. **İkinci turun** sonunda dizi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`2 9 5 7 1 8 3 6`",
+          "aciklama": "Birinci turun sonucudur; yalnız ikililer sıralıdır."
+        },
+        {
+          "id": "b",
+          "metin": "`1 2 3 5 6 7 8 9`",
+          "aciklama": "Üçüncü ve son turun sonucudur."
+        },
+        {
+          "id": "c",
+          "metin": "`2 5 7 9 1 3 6 8`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "`2 5 9 7 1 3 8 6`",
+          "aciklama": "İkililer birleştirilirken büyük elemanlar karşılaştırılmadan sona atılmış."
+        },
+        {
+          "id": "e",
+          "metin": "`2 7 5 9 1 6 3 8`",
+          "aciklama": "Komşu parçalar yerine aralıklı gözler sıralanmış."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Birinci turda `2 9 | 5 7 | 1 8 | 3 6` oluşur. İkinci turda ilk iki parça `2 5 7 9`, son iki parça `1 3 6 8` olur. Üçüncü tur bu iki parçayı birleştirir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22; güz Şube 1, Ders 12 laboratuvarı"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s111",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Heap Sort",
+      "soru": "26 elemanlı bir ikili heap, kökü **1. gözde** olan bir dizide duruyor. 13. gözdeki düğümün çocuk sayısı ve heap'teki yaprak sayısı kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2 çocuk, 13 yaprak",
+          "aciklama": "Çocuklar 26. ve 27. gözlerdir; 27. göz heap'in dışındadır."
+        },
+        {
+          "id": "b",
+          "metin": "0 çocuk, 14 yaprak",
+          "aciklama": "13 çocuğu olan son düğümdür ($\\lfloor 26/2 \\rfloor$); yaprak sayılmaz."
+        },
+        {
+          "id": "c",
+          "metin": "1 çocuk, 13 yaprak",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "1 çocuk, 12 yaprak",
+          "aciklama": "14. gözden 26. göze kadar iki uç dahil 13 göz vardır."
+        },
+        {
+          "id": "e",
+          "metin": "2 çocuk, 12 yaprak",
+          "aciklama": "0 tabanlı formüllerle 1 tabanlı dizi karıştırılmış; sağ çocuğun gözü de sınırın dışındadır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "$i$. gözün çocukları $2i$ ve $2i+1$'dir: 26 vardır, 27 yoktur. Çocuğu olan son düğüm $\\lfloor 26/2 \\rfloor = 13$'tür. Yapraklar 14–26 arasındaki 13 gözdür.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: 2021 slaytları, Heap"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s112",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Heap Sort",
+      "soru": "Farklı anahtarlı, en az 15 elemanlı bir max-heap, kökü 1. gözde olan bir dizide duruyor. **Üçüncü en büyük** elemanın bulunabileceği gözlerin **tamamı** hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2–7. gözler",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "2. ve 3. gözler",
+          "aciklama": "İkinci en büyüğün çocuğu da olabilir; o zaman üçüncü düzeydedir."
+        },
+        {
+          "id": "c",
+          "metin": "4–7. gözler",
+          "aciklama": "İkinci en büyük kökün bir çocuğuyken üçüncü en büyük öteki çocuk olabilir."
+        },
+        {
+          "id": "d",
+          "metin": "Yalnız 3. göz",
+          "aciklama": "Dizinin sıralı olduğunu varsayar; heap'te kardeşler ve dallar arasında sıra yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "2–15. gözler",
+          "aciklama": "8–15. gözlerdeki bir düğümün üç atası vardır; üçü de ondan büyük olmak zorundadır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bir elemanın bütün ataları ondan büyüktür. Üçüncü en büyüğün en çok iki atası olabilir; yani derinliği en çok 2'dir, bu da 2–7. gözlerdir. Kökün çocuğu olduğu ve ikinci en büyüğün altında durduğu örnekler kolayca kurulur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 15; 2021 slaytları, Heap"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s113",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Heap Sort",
+      "soru": "$n$ elemanlı bir diziyi heap'e çevirmek için (I) çocuğu olan son düğümden köke doğru her düğümde heapify çalıştırılır ya da (II) elemanlar boş heap'e tek tek eklenir. En kötü durumda I'in $O(n)$, II'nin $O(n\\log n)$ olmasının nedeni nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "I'de heapify tek karşılaştırma yapar, II'de ekleme iki karşılaştırma yapar",
+          "aciklama": "Tersine heapify her düzeyde iki karşılaştırma ister; fark sabit çarpandan gelmez."
+        },
+        {
+          "id": "b",
+          "metin": "I yalnız düğümlerin yarısını işler, II bütün düğümleri işler",
+          "aciklama": "Yarıya inmek mertebeyi değiştirmez; $n/2$ düğümün her biri $\\log n$ sürseydi toplam yine $n\\log n$ olurdu."
+        },
+        {
+          "id": "c",
+          "metin": "I ek dizi kullanır, II yerinde çalışır ve elemanları yeniden kopyalar",
+          "aciklama": "I de yerinde çalışır; süre farkı bellekten doğmaz."
+        },
+        {
+          "id": "d",
+          "metin": "I sıralı girdi ister, II rastgele girdiyle de çalışır",
+          "aciklama": "İki yöntem de her girdide çalışır; I'in sınırı en kötü durum içindir."
+        },
+        {
+          "id": "e",
+          "metin": "I'de çok sayıdaki alt düğüm az yol iner, II'de ise çok yol çıkar",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "I'de bir düğümün maliyeti yüksekliği kadardır; düğümlerin yarısı yaprak, dörtte biri 1 yüksekliktedir. $\\sum_h \\frac{n}{2^{h+1}} h = O(n)$ olur. II'de maliyet derinlik kadardır ve düğümlerin çoğu derindedir; bu yüzden artan sırada eklemede toplam $n\\log n$ mertebesine çıkar.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 13; Ders 15"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s114",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Heap Sort",
+      "soru": "`20 17 12 9 15 8 3` dizisi (kök 1. göz) bir max-heap'tir. Heap sort'un sıralama aşamasında kök, heap'in son elemanıyla yer değiştiriyor, heap bir küçülüyor ve kökte heapify çalışıyor. **İki** böyle adımdan sonra dizi nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`17 15 12 9 3 8 20`",
+          "aciklama": "Bir adımdan sonraki durumdur."
+        },
+        {
+          "id": "b",
+          "metin": "`15 9 12 8 3 17 20`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "`12 9 3 8 15 17 20`",
+          "aciklama": "Üç adımdan sonraki durumdur; 15 de sona yerleşmiştir."
+        },
+        {
+          "id": "d",
+          "metin": "`8 15 12 9 3 17 20`",
+          "aciklama": "İkinci takas yapılmış ama kökte heapify çalıştırılmamış."
+        },
+        {
+          "id": "e",
+          "metin": "`15 12 9 8 3 17 20`",
+          "aciklama": "Kalan heap sıralı bir dizi gibi yazılmış; heapify kardeşleri sıralamaz."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Birinci adım: 20 ile 3 yer değiştirir, 3 aşağı iner: `17 15 12 9 3 8 | 20`. İkinci adım: 17 ile 8 yer değiştirir; 8, 15 ile, sonra 9 ile yer değiştirir: `15 9 12 8 3 | 17 20`.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s115",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Heap Sort",
+      "soru": "Kökü 1. gözde olan max-heap `16 14 10 8 7 9 3 2 4 1` ile bir priority queue (öncelik kuyruğu) gerçekleniyor. 9. gözdeki 4 değeri 15 yapılıyor ve ardından yalnız `max_heapify(A, 9)` çağrılıyor. `max_heapify`, düğümü **çocuklarıyla** karşılaştırıp aşağı indiren işlevdir. Ne olur?",
+      "gorsel": {
+        "dosya": "gorsel/max-heap-10.svg",
+        "alt": "On düğümlü max-heap. Kök 16; çocukları 14 ve 10. 14 ün çocukları 8 ve 7, 10 un çocukları 9 ve 3. 8 in çocukları 2 ve 4, 7 nin tek çocuğu 1."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dizi heap olur; 15 doğru yerine iner",
+          "aciklama": "15 aşağı inmez; üst düğümü 8'den büyük olduğu için sorun yukarıdadır."
+        },
+        {
+          "id": "b",
+          "metin": "Dizi heap olur; 15 köke kadar çıkar",
+          "aciklama": "`max_heapify` düğümü yukarı taşımaz, yalnız çocuklarına bakar."
+        },
+        {
+          "id": "c",
+          "metin": "Dizi heap olmaz; işlev 1. gözden çağrılmalıydı",
+          "aciklama": "Kökte 16 çocuklarından büyüktür, işlev hiçbir şey yapmadan döner."
+        },
+        {
+          "id": "d",
+          "metin": "Dizi heap olmaz; 15 yukarı taşınmalıydı",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Dizi heap olmaz; heap baştan kurulmalıydı",
+          "aciklama": "Bozulan tek yol 9. gözün üst düğüm zinciridir; bunu düzeltmek logaritmik sürer."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "9. göz yapraktır, `max_heapify` bir şey değiştirmez ve 15 ile üst düğümü 8 kuralı bozuk kalır. Anahtar büyüdüğünde eleman üst düğümleriyle karşılaştırılarak yukarı taşınır (increase key). Doğrusu yapılırsa 15, önce 8 sonra 14 ile yer değiştirip 2. gözde durur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 7; 2022-2023 Şube 3, Ders 15"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s116",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Quicksort (Hızlı Sıralama)",
+      "soru": "Quicksort (hızlı sıralama), pivotu **son eleman** alan Lomuto partition (bölümleme) ile yazılmıştır: `A[j] <= pivot` olan her eleman küçükler bölgesine alınır, sonunda pivot bu bölgenin sağına konur. $n$ elemanın **tamamı eşitse** süre nasıl olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$\\Theta(n^2)$; her bölmede sağ parça boş kalır",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$\\Theta(n)$; eşit elemanlar yer değiştirmez",
+          "aciklama": "Karşılaştırmalar yine yapılır, ayrıca her `<=` bir takas çağrısı doğurur."
+        },
+        {
+          "id": "c",
+          "metin": "$\\Theta(n\\log n)$; eşitler iki parçaya paylaşılır",
+          "aciklama": "İki ucundan tarayan ve eşitte duran Hoare partition'da böyle olur, burada değil."
+        },
+        {
+          "id": "d",
+          "metin": "$\\Theta(n^2)$; ama `<` yazılsaydı $\\Theta(n\\log n)$ olurdu",
+          "aciklama": "`<` ile bu kez bütün elemanlar sağ parçaya düşer, bölme yine dengesiz olur."
+        },
+        {
+          "id": "e",
+          "metin": "$\\Theta(n^2)$; her bölmede pivot ortaya düşer",
+          "aciklama": "Pivot ortaya düşseydi bölme dengeli olur ve süre $n\\log n$ çıkardı."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bütün elemanlar `<=` koşulunu sağlar, pivot parçanın sonunda kalır. Parça her çağrıda yalnız bir küçülür: $(n-1) + (n-2) + \\dots + 1 = n(n-1)/2$ karşılaştırma. Eşit anahtarların çok olduğu veride partition seçimi bu yüzden önemlidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22; güz Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s117",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Quicksort (Hızlı Sıralama)",
+      "soru": "`9 4 7 1 6 3 8` dizisinde pivot, baştaki, ortadaki (3. indis; indisler 0'dan başlar) ve sondaki elemanın **medyanı** olarak seçiliyor. Seçilen pivot ve ilk partition'dan (bölümleme) sonra solunda, sağında kalacak eleman sayıları nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Pivot 6; solda 3, sağda 3",
+          "aciklama": "6 bütün dizinin medyanıdır; yöntem yalnız üç elemana bakar."
+        },
+        {
+          "id": "b",
+          "metin": "Pivot 1; solda 0, sağda 6",
+          "aciklama": "1 ortadaki gözün değeridir; üç değerin medyanı değil en küçüğüdür."
+        },
+        {
+          "id": "c",
+          "metin": "Pivot 9; solda 6, sağda 0",
+          "aciklama": "9, bakılan üç değerin en büyüğüdür."
+        },
+        {
+          "id": "d",
+          "metin": "Pivot 8; solda 5, sağda 1",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Pivot 8; solda 3, sağda 3",
+          "aciklama": "Medyan-3 pivotu bölmenin eşit olmasını güvenceye almaz; 8'den küçük beş eleman vardır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Bakılan değerler 9, 1 ve 8'dir; medyanları 8'dir. Dizide 8'den küçük 4, 7, 1, 6, 3 ve büyük yalnız 9 vardır. Yöntem en uç iki değeri eler ama tam ortayı bulmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 22; güz Şube 1, Ders 11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s118",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Quicksort (Hızlı Sıralama)",
+      "soru": "Quicksort'un (hızlı sıralama) **ilk** partition (bölümleme) bittiğinde dizi `2 1 3 5 4 6 9 8 7` olmuştur. Pivotun hangi eleman olduğu bilinmiyor. Pivot olabilecek değerlerin tamamı hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnız 5",
+          "aciklama": "5'in sağında 4 vardır; partition'dan sonra pivotun sağında küçük eleman kalamaz."
+        },
+        {
+          "id": "b",
+          "metin": "3 ve 6",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "3, 6 ve 8",
+          "aciklama": "8 sıralı dizideki yerindedir ama solunda 9 vardır; pivot olsaydı 9 sağına geçerdi."
+        },
+        {
+          "id": "d",
+          "metin": "Yalnız 4",
+          "aciklama": "Ortadaki gözde durmak yetmez; 4'ün solunda 5 vardır."
+        },
+        {
+          "id": "e",
+          "metin": "1, 3 ve 6",
+          "aciklama": "1'in solunda 2 vardır; pivot olsaydı 2 sağında kalırdı."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Partition'dan sonra pivotun solundaki her eleman ondan küçük (ya da eşit), sağındaki her eleman büyüktür. 3'ün solunda 2, 1; sağında hep büyükler vardır. 6 için de koşul sağlanır. Öteki elemanların hepsinde en az bir eleman yanlış taraftadır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 2, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s119",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Sıralama Algoritmalarının Karşılaştırılması",
+      "soru": "Belleği kısıtlı bir cihazda büyük bir dizi sıralanacaktır. İstenenler: en kötü durumda da $O(n\\log n)$ süre ve sabit ek bellek. Eşit anahtarların sırası önemsizdir. Hangi algoritma uygundur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Merge sort",
+          "aciklama": "Süre güvencesi vardır ama dizide birleştirme $O(n)$ ek alan ister."
+        },
+        {
+          "id": "b",
+          "metin": "Quicksort",
+          "aciklama": "Pivot seçimi kötü giderse süre $O(n^2)$ olur; recursion de stack alanı kullanır."
+        },
+        {
+          "id": "c",
+          "metin": "Insertion sort",
+          "aciklama": "Ek belleği sabittir ama ters sıralı girdide $O(n^2)$ sürer."
+        },
+        {
+          "id": "d",
+          "metin": "Selection sort",
+          "aciklama": "Yerinde çalışır ve az takas yapar, ama her girdide $O(n^2)$ karşılaştırma yapar."
+        },
+        {
+          "id": "e",
+          "metin": "Heap sort",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Heap sort diziyi kendi içinde heap'e çevirir; ek alanı $O(1)$'dir. Kurma $O(n)$, $n-1$ silme $O(n\\log n)$ sürer ve bu sınır girdiye bağlı değildir. Stable (kararlı) değildir, ama burada bu istenmiyor.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 3, Ders 22; 2022-2023 Şube 2, Ders 26"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u07-s120",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Sıralama Algoritmalarının Karşılaştırılması",
+      "soru": "Öğrenci kayıtları bölüme göre, aynı bölümdekiler de **ada göre** sıralı olacaktır. Elde yalnız tek alana göre sıralayan işlevler vardır. Hangi iş sırası doğru sonucu güvenceye alır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Önce bölüme, sonra merge sort ile ada göre",
+          "aciklama": "Son sıralama asıl düzeni belirler; sonuç ada göre sıralı olur."
+        },
+        {
+          "id": "b",
+          "metin": "Önce ada, sonra heap sort ile bölüme göre",
+          "aciklama": "Heap sort stable değildir; bölüm içindeki ad sırası bozulabilir."
+        },
+        {
+          "id": "c",
+          "metin": "Önce ada, sonra merge sort ile bölüme göre",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Önce ada, sonra selection sort ile bölüme göre",
+          "aciklama": "Uzak takaslar aynı bölümdeki kayıtların sırasını değiştirebilir."
+        },
+        {
+          "id": "e",
+          "metin": "Önce bölüme, sonra quicksort ile ada göre",
+          "aciklama": "Hem son anahtar yanlıştır hem de yöntem stable değildir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Asıl anahtar en son sıralanır ve bu son sıralama stable olmalıdır. Merge sort, eşitlikte sol parçadakini önce aldığında bölümü aynı olan kayıtların ada göre sırasını korur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 bahar Şube 1, Ders 3; Şube 3, Ders 22"
+      }
+    }
+  ]
+}

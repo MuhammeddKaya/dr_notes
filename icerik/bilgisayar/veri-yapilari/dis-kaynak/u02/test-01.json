@@ -1,0 +1,814 @@
+{
+  "id": "blg-vya-dis-u02-t01",
+  "tur": "test",
+  "baslik": "Stack (Yığıt) ve Queue (Kuyruk) - Arşiv soruları",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u02",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u02-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "Kod bloğu parantezlerinin dengesini denetleyen şu parça veriliyor; `push`, `pop` ve `isEmpty` doğru yazılmıştır, stack (yığıt) başta boştur:\n\n```c\nfor (i = 0; i < n; i++) {\n  if (input[i] == '{')\n    push(1);\n  else if (input[i] == '}' && !isEmpty())\n    pop();\n  else\n    printf(\"Kod blokları dengesiz.\\n\");\n}\n```\n\nAşağıdaki girdilerin hepsi dengesizdir. Program hangisindeki hatayı **bulamaz**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`{}}{{}`",
+          "aciklama": "Üçüncü karakter geldiğinde stack boştur; `else` kolu ileti yazar."
+        },
+        {
+          "id": "b",
+          "metin": "`{{}}}{}`",
+          "aciklama": "Beşinci karakterde stack boşalmıştır, fazla kapanış yakalanır."
+        },
+        {
+          "id": "c",
+          "metin": "`{{{}{}}}}`",
+          "aciklama": "Son kapanışta stack boştur ve ileti yazılır."
+        },
+        {
+          "id": "d",
+          "metin": "`{{{}}`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "`{{}{}}}`",
+          "aciklama": "Son kapanışın karşılığı yoktur; `!isEmpty()` sağlanmaz ve ileti yazılır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Kapanış fazla olduğunda bir noktada stack boşken `}` gelir ve `else` kolu çalışır. Yalnızca bu girdide **açılış** fazladır: 3 açılış, 2 kapanış. Döngü bitince stack'te bir eleman kalır, ama kod bunu denetlemez.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 2(a)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "Şu parça, bazı dengesiz girdilerde hiçbir ileti yazmıyor; stack (yığıt) işlemleri doğrudur:\n\n```c\nfor (i = 0; i < n; i++) {\n  if (input[i] == '{')\n    push(1);\n  else if (input[i] == '}' && !isEmpty())\n    pop();\n  else\n    printf(\"Kod blokları dengesiz.\\n\");\n}\n```\n\nBunun nedeni nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Döngünün sonunda stack'in boş olup olmadığına bakılmaması",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Kapanış parantezi geldiğinde stack'in boşluğuna bakılmaması",
+          "aciklama": "Bu denetim vardır: `!isEmpty()` koşulu fazla kapanışı yakalar."
+        },
+        {
+          "id": "c",
+          "metin": "Stack'e parantezin kendisi yerine 1 sayısının atılması",
+          "aciklama": "Tek tür parantez olduğu için hangi değerin atıldığı önemsizdir; sayı yeterlidir."
+        },
+        {
+          "id": "d",
+          "metin": "Kapanış parantezlerinin de stack'e atılmaması",
+          "aciklama": "Kapanış, eşini çekmek içindir; atılsaydı denge hiç sağlanamazdı."
+        },
+        {
+          "id": "e",
+          "metin": "Döngünün girdinin son karakterinden önce bitmesi",
+          "aciklama": "`i < n` koşulu bütün karakterleri kapsar."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Fazla açılışlar stack'te kalır ve bu ancak girdi bitince anlaşılır. Döngüden sonra `if (!isEmpty())` ile dengesizlik bildirilmelidir. Yani iki denetim gerekir: kapanışta boşluk, sonda doluluk.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 2(b)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "Parantezlerin dengeli olup olmadığı stack (yığıt) ile denetleniyor. Girdide, **herhangi bir sırada** 4 açılış ve 5 kapanış parantezi var. Denetim sırasında stack'te aynı anda en çok kaç parantez bulunabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1",
+          "aciklama": "Bu, her açılışın hemen kapandığı sıradaki değerdir; soru en yüksek değeri ister."
+        },
+        {
+          "id": "b",
+          "metin": "3",
+          "aciklama": "Son açılışın stack'e atılmadan eşleştiğini varsayar; her açılış önce atılır."
+        },
+        {
+          "id": "c",
+          "metin": "6",
+          "aciklama": "Bazı kapanışların da stack'e atıldığını varsayar."
+        },
+        {
+          "id": "d",
+          "metin": "7",
+          "aciklama": "Açılış ve kapanışların birlikte biriktiğini düşünür; kapanış stack'ten eleman çeker."
+        },
+        {
+          "id": "e",
+          "metin": "4",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Stack'e yalnızca açılış parantezleri atılır. Dört açılış art arda gelirse stack'te 4 eleman birikir. Kapanışlar eleman eklemez; bu nedenle 5 kapanışın varlığı üst sınırı değiştirmez.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 17, vize test sorusu 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Queue (Kuyruk): Dizi ve Liste ile Tasarımı",
+      "soru": "`MAXSIZE` gözlü bir diziyle, **dairesel olmayan** bir queue (kuyruk) tasarlanmıştır. İndisler 0'dan başlar, `rear` son eklenen elemanın indisidir ve elemanlar kaydırılmaz. Queue'ya yeni eleman eklenemeyeceğini hangi koşul gösterir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`front == rear+1`",
+          "aciklama": "Bu, eklenen her eleman çıkarıldığında oluşur; queue'nun boş olduğunu gösterir."
+        },
+        {
+          "id": "b",
+          "metin": "`rear == MAXSIZE-1`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "`rear == front`",
+          "aciklama": "Bu durumda queue'da tek eleman vardır."
+        },
+        {
+          "id": "d",
+          "metin": "`front == (rear+1) % MAXSIZE`",
+          "aciklama": "Circular queue'nun dolma koşuludur; burada başa dönüş yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "`rear == (front+1) % MAXSIZE`",
+          "aciklama": "İki elemanlı bir queue'yu anlatır; dolulukla ilgisi yoktur."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Ekleme `rear`'ı bir artırıp o göze yazar. `rear` son indise varınca gidecek göz kalmaz. Başta çıkarma nedeniyle boşalmış gözler olsa bile bu tasarımda kullanılamaz; circular queue tam bu kaybı önler. Kökteki tanımlar belirsizliği gidermek için açık yazıldı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Queue (Kuyruk): Dizi ve Liste ile Tasarımı",
+      "soru": "Bir queue (kuyruk) iki stack (yığıt) ile kuruluyor:\n\n```text\nenqueue(x):  push(s1, x)\ndequeue():   s2 boşsa: s1 boşalana dek push(s2, pop(s1))\n             pop(s2) döndür\n```\n\nBoş queue'da $n$ `enqueue` ve $m$ `dequeue` karışık sırada yapılıyor. $1 \\le m \\le n$'dir ve hiçbir `dequeue` boş queue'ya rastlamıyor. Toplam `push` sayısı $A$, toplam `pop` sayısı $B$ ise hangisi her sıra için doğrudur ve sınırlarına ulaşılabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$n \\le A \\le 2n$ ve $m \\le B \\le n+m$",
+          "aciklama": "Çıkan her elemanın önce ikinci stack'e geçtiğini unutur; alt sınırlara ulaşılamaz."
+        },
+        {
+          "id": "b",
+          "metin": "$n+m \\le A \\le 2n$ ve $2m \\le B \\le 2n$",
+          "aciklama": "$B$'nin üst sınırı fazla geniştir; $m < n$ iken $2n$ çekme yapılamaz."
+        },
+        {
+          "id": "c",
+          "metin": "$n+m \\le A \\le 2n$ ve $2m \\le B \\le n+m$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$2m \\le A \\le 2n$ ve $2m \\le B \\le n+m$",
+          "aciklama": "$A$'nın alt sınırında, taşınmayan elemanların da birinci stack'e atıldığını gözden kaçırır."
+        },
+        {
+          "id": "e",
+          "metin": "$n+m \\le A \\le 2n+m$ ve $n+m \\le B \\le 2n$",
+          "aciklama": "`dequeue` sonunda bir `push` daha olduğunu varsayar; son adım yalnızca çeker."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İkinci stack'e geçen eleman sayısı $t$ olsun. Çıkan $m$ eleman mutlaka geçer, en çok hepsi geçer: $m \\le t \\le n$. Atma sayısı $A = n + t$, çekme sayısı $B = t + m$'dir; sınırlar buradan çıkar. Özgün şıklarda üst sınırlardan biri eşitliksiz yazılmıştı; $2n$ değerine ulaşılabildiği için burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 6 laboratuvarı, quiz sorusu 6"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Stack (Yığıt) Kavramı ve İşlemleri",
+      "soru": "Dört durum için uygun veri yapısı seçilecek:\n\n1. Çağrılan fonksiyonların dönüş yerlerinin saklanması\n2. Klavyede basılan tuşların işlenene dek bekletilmesi\n3. Dengesiz bir binary tree'nin (ikili ağaç) bellekte saklanması\n4. Satrançta olası sonraki hamlelerin modellenmesi\n\nSırasıyla hangisi en uygundur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Queue, stack, linked list, ağaç",
+          "aciklama": "İlk ikisi ters: son çağrılan önce döner, ilk basılan tuş ise önce işlenir."
+        },
+        {
+          "id": "b",
+          "metin": "Stack, queue, dizi, linked list",
+          "aciklama": "Dengesiz ağaçta dizinin çoğu gözü boş kalır; hamleler de dallanır, tek sıra oluşturmaz."
+        },
+        {
+          "id": "c",
+          "metin": "Stack, linked list, queue, ağaç",
+          "aciklama": "Tuşlar geliş sırasıyla işlenir; bunu queue sağlar. Queue da ağacın dallarını saklamaz."
+        },
+        {
+          "id": "d",
+          "metin": "Stack, queue, linked list, ağaç",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Ağaç, queue, linked list, stack",
+          "aciklama": "Dönüş yerleri tek bir çizgide birikir; hamlelerin dallanması ise ağaç ister."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Son çağrılan fonksiyon ilk döner: stack. Tuşlar basılış sırasıyla işlenir: queue. Dengesiz ağaçta dizi çok boş göz bırakır, bağlı düğümler bırakmaz. Her hamleden birden çok hamle doğduğu için oyun ağaçla modellenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 17, vize test sorusu 3; Veri Yapıları 2020-2021 Şube 3, Ders 17, vize sorusu 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Queue (Kuyruk) Kavramı ve İşlemleri",
+      "soru": "Bir queue'da (kuyruk) baştan sona 5, 2, 1, 4 var. Queue boşalana dek elemanlar sırayla çıkarılıp bir stack'e (yığıt) atılıyor. Sonra stack boşalana dek elemanlar çekilip queue'ya ekleniyor. En son queue'daki elemanlar çıkarılıp yazdırılıyor. Çıktı nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`5 2 1 4`",
+          "aciklama": "İki aktarımın sırayı eski hâline getirdiğini varsayar; queue sırayı çevirmez, yalnızca stack çevirir."
+        },
+        {
+          "id": "b",
+          "metin": "`4 1 2 5`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "`4 5 2 1`",
+          "aciklama": "Yalnızca son elemanın öne geçtiğini düşünür; bütün sıra ters döner."
+        },
+        {
+          "id": "d",
+          "metin": "`1 2 4 5`",
+          "aciklama": "Stack'in elemanları sıraladığını varsayar; değerler karşılaştırılmaz."
+        },
+        {
+          "id": "e",
+          "metin": "`5 4 2 1`",
+          "aciklama": "Büyükten küçüğe bir sıralama bekler; sonuç yalnızca geliş sırasına bağlıdır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Stack'e 5, 2, 1, 4 sırasıyla atılınca üstte 4 olur. Çekme sırası 4, 1, 2, 5'tir ve queue bu sırayı korur. Queue'yu ters çevirmenin kısa yolu bir stack'ten geçirmektir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize sorusu 2; Veri Yapıları 2022-2023 Şube 2, Ders 22, vize sorusu 2; Veri Yapıları 2022-2023 Şube 3, Ders 21, vize sorusu 2"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "`s` boş bir stack'tir (yığıt) ve `n = 20`'dir. Şu parça ne yazar?\n\n```c\nwhile (n > 0) {\n    push(s, n % 2);\n    n = n / 2;\n}\nwhile (!isEmpty(s))\n    printf(\"%d\", pop(s));\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`10100`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "`00101`",
+          "aciklama": "Kalanların üretildiği sıradır; stack bu sırayı ters çevirir."
+        },
+        {
+          "id": "c",
+          "metin": "`1010`",
+          "aciklama": "İlk kalanlardan birini atlar; 20 için beş kalan üretilir."
+        },
+        {
+          "id": "d",
+          "metin": "`11000`",
+          "aciklama": "Bu 24 sayısının ikili karşılığıdır; 20'nin kalanları 0, 0, 1, 0, 1'dir."
+        },
+        {
+          "id": "e",
+          "metin": "`010100`",
+          "aciklama": "`n` sıfır olunca bir kalan daha üretildiğini varsayar; döngü orada durur."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kalanlar sırayla 0, 0, 1, 0, 1 olur ve stack'ten ters sırada çıkar: `10100`. Parça, sayıyı ikili tabana çevirir. Son üretilen kalan en yüksek basamak olduğu için ters çevirme gerekir, stack bunu kendiliğinden yapar. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize sorusu 1; Veri Yapıları 2022-2023 Şube 2, Ders 22, vize sorusu 1; Veri Yapıları 2022-2023 Şube 3, Ders 21, vize sorusu 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Stack (Yığıt) Kavramı ve İşlemleri",
+      "soru": "`i`, 1'den 5'e kadar artarken her sayı ya hemen yazdırılıyor ya da stack'e (yığıt) atılıyor. Döngü sürerken stack'ten hiç eleman çekilmiyor. Döngü bitince stack boşalana dek çekilip yazdırılıyor. Hangisi bu programın çıktısı **olabilir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`1 3 5 2 4`",
+          "aciklama": "Stack'te 2'nin üstünde 4 vardır; 4, 2'den önce çıkar."
+        },
+        {
+          "id": "b",
+          "metin": "`1 5 3 4 2`",
+          "aciklama": "5 yazıldıysa kalan 2, 3, 4 stack'ten 4 3 2 sırasıyla çıkar."
+        },
+        {
+          "id": "c",
+          "metin": "`2 4 3 5 1`",
+          "aciklama": "2 ve 4 yazıldıysa kalan 1, 3, 5 stack'ten 5 3 1 sırasıyla çıkar."
+        },
+        {
+          "id": "d",
+          "metin": "`5 4 1 2 3`",
+          "aciklama": "5 yazıldıysa ondan önce yazılan yoktur; kalanlar 4 3 2 1 sırasıyla çıkar."
+        },
+        {
+          "id": "e",
+          "metin": "`1 3 5 4 2`",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Hemen yazdırılanlar artan sırada görünür, stack'e atılanlar ise en sonda azalan sırada çıkar. Çıktı bu iki parçaya ayrılabilmelidir. `1 3 5` yazılıp 2 ve 4 atılırsa stack'ten 4, sonra 2 çıkar.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize sorusu 10-11; Veri Yapıları 2022-2023 Şube 2, Ders 22, vize sorusu 10-11"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Queue (Kuyruk): Dizi ve Liste ile Tasarımı",
+      "soru": "Bir queue (kuyruk) tek yönlü linked list (bağlantılı liste) ile kurulmuştur ve yalnızca **ilk düğümün** adresi tutulmaktadır. Queue'nun başı, listenin ilk düğümüdür. $n$ elemanlı queue'da ekleme ve çıkarmanın karmaşıklığı sırasıyla nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(1)$ ve $O(1)$",
+          "aciklama": "Son düğümün adresi de tutulsaydı doğru olurdu; burada sona varmak için yürünür."
+        },
+        {
+          "id": "b",
+          "metin": "$O(1)$ ve $O(n)$",
+          "aciklama": "Eklemenin başa yapıldığını varsayar; queue'nun başı ilk düğüm olduğundan ekleme sona yapılır."
+        },
+        {
+          "id": "c",
+          "metin": "$O(n)$ ve $O(1)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$O(n)$ ve $O(n)$",
+          "aciklama": "Çıkarmada yürümek gerekmez; ilk düğüm zaten bilinir."
+        },
+        {
+          "id": "e",
+          "metin": "$O(\\log n)$ ve $O(1)$",
+          "aciklama": "Listede sona atlamanın kısa yolu yoktur; düğümler tek tek geçilir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Ekleme listenin sonuna yapılır ve sona varmak için $n$ düğüm geçilir. Çıkarmada yalnızca baş işaretçisi ilerler. Bir de `rear` işaretçisi tutulursa ekleme de $O(1)$ olur. Başın hangi uçta olduğu, belirsizlik kalmasın diye köke eklendi.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 1, Ders 23, vize sorusu (listeyle kuyruk); Veri Yapıları 2022-2023 Şube 2, Ders 22, vize sorusu (listeyle kuyruk)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "tasarım",
+      "mufredatKonusu": "Queue (Kuyruk): Dizi ve Liste ile Tasarımı",
+      "soru": "`push` ve `pop` yanında, içindeki elemanların sırasını ters çeviren `reverse` işlemi olan bir stack (yığıt) var. `enqueue(x)`, `push(x)` ile yapılıyor. **Yalnızca bu stack** kullanılarak `dequeue` nasıl yazılmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`reverse`, `pop`, `reverse`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "`pop`, `reverse`, `reverse`",
+          "aciklama": "`pop` en son ekleneni çıkarır; queue'da ilk eklenen çıkmalıdır."
+        },
+        {
+          "id": "c",
+          "metin": "`reverse`, `pop`",
+          "aciklama": "Doğru eleman çıkar, ama sıra ters kalır; sonraki `push` yanlış uca ekler."
+        },
+        {
+          "id": "d",
+          "metin": "`reverse`, `reverse`, `pop`",
+          "aciklama": "İki `reverse` birbirini götürür; yine en son eklenen çıkar."
+        },
+        {
+          "id": "e",
+          "metin": "`pop`, `pop`, `reverse`",
+          "aciklama": "İki eleman birden çıkarır ve ikisi de en son eklenenlerdendir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "İlk `reverse` en eski elemanı üste getirir, `pop` onu çıkarır. İkinci `reverse` sırayı eski hâline döndürür; böylece sonraki `push` yine queue'nun sonuna ekler. Örneğin dipten üste 1, 2, 3 iken 1 çıkar ve 2, 3 kalır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 13, quiz 2 sorusu 3; Veri Yapıları 2020-2021 Şube 1, Ders 14, quiz sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "Bir şifrede harfler olduğu gibi yazılıyor, her $k$ rakamı ise kendisinden önce **kalan** son $k$ harfin silindiğini gösteriyor. `abcde2fgh1ijk0lmn3oprs1` bir stack (yığıt) ile çözülüyor: harf gelince `push`, $k$ rakamı gelince $k$ kez `pop` yapılıyor. Metin bittiğinde kaç `push` ve kaç `pop` yapılmıştır, stack'te kaç harf kalır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "23 `push`, 7 `pop`, 16 harf",
+          "aciklama": "Rakamları da stack'e atar; rakamlar yalnızca kaç harf silineceğini söyler."
+        },
+        {
+          "id": "b",
+          "metin": "18 `push`, 5 `pop`, 13 harf",
+          "aciklama": "Her rakam için tek `pop` sayar; 2 ve 3 rakamları birden çok harf siler."
+        },
+        {
+          "id": "c",
+          "metin": "18 `push`, 4 `pop`, 14 harf",
+          "aciklama": "Yalnızca sıfırdan farklı rakamların sayısını verir, değerlerini toplamaz."
+        },
+        {
+          "id": "d",
+          "metin": "18 `push`, 7 `pop`, 11 harf",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "18 `push`, 8 `pop`, 10 harf",
+          "aciklama": "0 rakamı için de bir harf siler; 0 hiçbir harf silmez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Harf sayısı $5+3+3+3+4 = 18$, rakamların toplamı $2+1+0+3+1 = 7$'dir. Stack'te $18 - 7 = 11$ harf kalır: `abcfgijkopr`. Kalanlar yazdırılmak için çekilirse 11 `pop` daha yapılır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 13, quiz 2 sorusu 4; Veri Yapıları 2020-2021 Şube 1, Ders 14, quiz sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "tasarım",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "Bir fare labirentte çıkışı arıyor. Çıkmaza girdiğinde **son** yaptığı hamleyi geri alıp başka yön deniyor. Hamleleri saklamak için en uygun yapı hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Queue",
+          "aciklama": "İlk hamleyi önce verir; geri dönüş için en son hamle gerekir."
+        },
+        {
+          "id": "b",
+          "metin": "Priority queue",
+          "aciklama": "Hamleler önem sırasına göre değil, yapılış sırasının tersine alınır."
+        },
+        {
+          "id": "c",
+          "metin": "Stack",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Sıralı dizi",
+          "aciklama": "Değere göre sıralamak hamlelerin zaman sırasını bozar."
+        },
+        {
+          "id": "e",
+          "metin": "Circular queue",
+          "aciklama": "Yalnızca dizi gözlerini yeniden kullanır; çıkış sırası yine ilk giren ilk çıkardır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Geri alınacak hamle her zaman en son yapılandır; son giren ilk çıkar. Her hamle stack'e atılır, çıkmazda `pop` ile geri dönülür. Metin düzenleyicilerdeki geri alma komutu da aynı düzenle çalışır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 13, quiz 2 sorusu 8; Veri Yapıları 2020-2021 Şube 1, Ders 14, quiz sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Circular Queue (Dairesel Kuyruk)",
+      "soru": "Dairesel bir queue (kuyruk), indisleri 0'dan başlayan $n$ gözlü bir diziyle kuruluyor. `rear` son eklenen elemanın indisidir ve queue'da boş yer olduğu biliniyor. Yeni eleman hangi indise yazılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`rear % n + 1`",
+          "aciklama": "`rear = n-1` iken $n$ verir; bu göz dizinin dışındadır."
+        },
+        {
+          "id": "b",
+          "metin": "`(rear + 1) % n`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "`(rear + 1) % (n - 1)`",
+          "aciklama": "Son gözü hiç kullanmaz ve `rear = n-2` iken erken başa döner."
+        },
+        {
+          "id": "d",
+          "metin": "`(rear + 1) % n + 1`",
+          "aciklama": "0. göze hiç dönmez, `rear = n-2` iken dizinin dışına çıkar."
+        },
+        {
+          "id": "e",
+          "metin": "`(rear - 1) % n`",
+          "aciklama": "Ters yönde ilerler ve `rear = 0` iken C'de eksi sonuç verir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "`rear` bir artırılır; sonuç $n$ olursa mod işlemi onu 0'a çevirir. Böylece başta boşalan gözler yeniden kullanılır. Örneğin $n = 5$, `rear = 4` için yeni indis 0'dır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 13, quiz 2 sorusu 10"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Prefix ve Postfix (Polish ve Ters Polish) İfadeler",
+      "soru": "`^` üs alma işlemidir ve önceliği en yüksektir. `A / B ^ C + D * E - A * C` ifadesinin prefix (önek) ve postfix (sonek) gösterimi hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prefix: `+ / A ^ B C - * D E * A C`; postfix: `A B C ^ / D E * A C * - +`",
+          "aciklama": "Toplama ile çıkarmayı sağdan gruplar; eşit öncelikte soldaki önce yapılır."
+        },
+        {
+          "id": "b",
+          "metin": "Prefix: `- + ^ / A B C * D E * A C`; postfix: `A B / C ^ D E * + A C * -`",
+          "aciklama": "Bölmeyi üs almadan önce yapar; üs almanın önceliği daha yüksektir."
+        },
+        {
+          "id": "c",
+          "metin": "Prefix: `- * A C + / A ^ B C * D E`; postfix: `A C * A B C ^ / D E * + -`",
+          "aciklama": "Çıkarmanın iki tarafını yer değiştirir; çıkarmada sıra sonucu değiştirir."
+        },
+        {
+          "id": "d",
+          "metin": "Prefix: `/ A + ^ B C - * D E * A C`; postfix: `A B C ^ D E * A C * - + /`",
+          "aciklama": "Bölmenin sağına ifadenin bütün kalanını alır; bölme toplamadan önce gelir."
+        },
+        {
+          "id": "e",
+          "metin": "Prefix: `- + / A ^ B C * D E * A C`; postfix: `A B C ^ / D E * + A C * -`",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Parantezle gösterilirse ifade $((A / (B ^ C)) + (D * E)) - (A * C)$ olur. En son yapılan çıkarma prefix'te başa, postfix'te sona gelir. İki gösterimde de işlenenlerin sırası değişmez, parantez gerekmez. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 9, derste sorulan soru 4"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Prefix ve Postfix (Polish ve Ters Polish) İfadeler",
+      "soru": "`^` üs alma işlemidir. `4^2*3-3+8/4/(1+1)` ifadesi postfix (sonek) biçime çevrilip stack (yığıt) ile hesaplanıyor. Eşit öncelikli `*`, `/`, `+`, `-` işlemleri soldan sağa yapılır. Sonuç nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "46",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "49",
+          "aciklama": "`8/4/2` ifadesini `8/(4/2)` olarak gruplar; bölme soldan sağa yapılır."
+        },
+        {
+          "id": "c",
+          "metin": "44",
+          "aciklama": "Toplama ile çıkarmanın sırasını bozar ve `48-(3+1)` hesaplar."
+        },
+        {
+          "id": "d",
+          "metin": "45",
+          "aciklama": "Son bölümü hiç eklemez; `48-3` değerinde kalır."
+        },
+        {
+          "id": "e",
+          "metin": "47",
+          "aciklama": "`(1+1)` ile bölmeyi atlar ve `45+8/4` hesaplar."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Postfix biçim `4 2 ^ 3 * 3 - 8 4 / 1 1 + / +` olur. Hesap: $16 \\cdot 3 = 48$, $48 - 3 = 45$, $8/4 = 2$, $2/2 = 1$, $45 + 1 = 46$. Stack'te en sonda tek değer kalır ve sonuç odur. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 9, ekrandaki soru 8; Veri Yapıları 2022-2023 Şube 3, Ders 9, ekrandaki soru 6"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Circular Queue (Dairesel Kuyruk)",
+      "soru": "6 gözlü bir circular queue'da (dairesel kuyruk) A, B, C, D elemanları 0-3 indislerindedir; `front = 0`, `rear = 3`. Sırayla şunlar yapılıyor: iki çıkarma, E ekleme, F ekleme, bir çıkarma, G ekleme. `front` ilk, `rear` son elemanın indisidir. Son değerleri nedir?",
+      "gorsel": {
+        "dosya": "gorsel/s017-kuyruk.svg",
+        "alt": "Başlangıçtaki dizi. 0, 1, 2 ve 3 numaralı gözlerde sırayla A, B, C, D var; 4 ve 5 numaralı gözler boş."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`front = 3`, `rear = 6`",
+          "aciklama": "Başa dönüşü uygulamaz; 6 indisi dizide yoktur."
+        },
+        {
+          "id": "b",
+          "metin": "`front = 0`, `rear = 3`",
+          "aciklama": "Her çıkarmada elemanların başa kaydırıldığını varsayar; circular queue'da kaydırma yoktur."
+        },
+        {
+          "id": "c",
+          "metin": "`front = 2`, `rear = 0`",
+          "aciklama": "İkinci gruptaki çıkarmayı saymaz; toplam üç çıkarma yapılır."
+        },
+        {
+          "id": "d",
+          "metin": "`front = 3`, `rear = 0`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "`front = 3`, `rear = 1`",
+          "aciklama": "Eklemeleri dört sayar; E, F ve G olmak üzere üç ekleme vardır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Üç çıkarma `front`'u 0'dan 3'e getirir. E ve F, 4. ve 5. gözlere yazılır; G için $(5+1) \\bmod 6 = 0$ bulunur. Queue'da (kuyruk) D, E, F, G vardır; `rear`'ın `front`'tan küçük olması circular queue'da olağandır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 9, ekrandaki soru 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Stack (Yığıt) Uygulamaları",
+      "soru": "En küçük elemanı $O(1)$'de veren stack (yığıt) için yardımcı bir stack tutuluyor. Atılan eleman yardımcı stack'in üstündekinden küçük ya da ona eşitse oraya da atılıyor. Çekilen eleman yardımcı stack'in üstündekine eşitse oradan da çekiliyor. Sırayla 3, 5, 1, 2, 4, -5 atılıp iki kez çekiliyor. Yardımcı stack'te dipten üste ne kalır, en küçük eleman nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3, 1, -5; en küçük -5",
+          "aciklama": "İlk çekmede -5 çıkar ve yardımcı stack'ten da silinir."
+        },
+        {
+          "id": "b",
+          "metin": "3, 1; en küçük 1",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "3; en küçük 3",
+          "aciklama": "İkinci çekmede yardımcı stack'ten da eleman siler; çıkan 4, oradaki 1'e eşit değildir."
+        },
+        {
+          "id": "d",
+          "metin": "3, 1, 2; en küçük 2",
+          "aciklama": "2'yi de atar; 2, o anki en küçük olan 1'den büyüktür."
+        },
+        {
+          "id": "e",
+          "metin": "1; en küçük 1",
+          "aciklama": "3'ün silindiğini varsayar; 3, asıl stack'te durdukça yardımcı stack'te da kalır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Atmalardan sonra yardımcı stack'te 3, 1, -5 vardır. İlk çekme -5'i iki stack'ten da çıkarır, ikincisi yalnızca asıl stack'ten 4'ü alır. Yardımcı stack'in üstü, kalan elemanların en küçüğüdür. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 7, derste sorulan soru 10"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u02-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Circular Queue (Dairesel Kuyruk)",
+      "soru": "Circular queue'da (dairesel kuyruk) boşluk `front == -1` ile gösteriliyor ve başta `front = rear = -1`. Ekleme işlevi şöyle yazılmış:\n\n```c\nvoid enQueue(int x) {\n    if (isFull()) return;\n    rear = (rear + 1) % SIZE;\n    items[rear] = x;\n}\n```\n\n`isFull()` doğru yazılmıştır ve boş queue'da (kuyruk) 0 döndürür. Boş queue'ya bir eleman eklenirse ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Eleman diziye yazılır ve sonraki çıkarmada doğru alınır.",
+          "aciklama": "Çıkarma önce boşluğa bakar; `front` hâlâ -1 olduğu için eleman alınamaz."
+        },
+        {
+          "id": "b",
+          "metin": "Eleman `items[-1]` gözüne yazılır ve bellek bozulur.",
+          "aciklama": "`rear` yazmadan önce artırılır; eleman 0. göze gider."
+        },
+        {
+          "id": "c",
+          "metin": "Eleman diziye yazılır, ama queue boş görünmeyi sürdürür.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Queue dolu sanılır ve eleman hiç yazılmaz.",
+          "aciklama": "Doluluk denetimi boş queue'da sağlanmaz; atama yapılır."
+        },
+        {
+          "id": "e",
+          "metin": "Eleman yazılır, ikinci eleman ise onun üzerine yazılır.",
+          "aciklama": "`rear` her eklemede ilerler; ikinci eleman 1. göze gider."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İlk eklemede `front` da 0 yapılmalıdır: `if (front == -1) front = 0;`. Bu satır eksik olduğunda `isEmpty()` hep doğru döner ve eklenen hiçbir elemana ulaşılamaz. `front` ve `rear`'ı değiştiren her işlev, boşluk tanımını da korumalıdır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 9, derste sorulan soru 7"
+      }
+    }
+  ]
+}

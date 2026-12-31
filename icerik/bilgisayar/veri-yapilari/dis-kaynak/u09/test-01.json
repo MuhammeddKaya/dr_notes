@@ -1,0 +1,894 @@
+{
+  "id": "blg-vya-dis-u09-t01",
+  "tur": "test",
+  "baslik": "Algoritma Tasarım Yaklaşımları - Arşiv soruları",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u09",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u09-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Huffman Coding (Huffman Kodlama)",
+      "soru": "Bir Huffman ağacından okunan kodlar aşağıdadır. Ağaçta her iç düğümün tam iki çocuğu vardır, semboller yalnızca yapraklardadır ve ağaçta tabloda olmayan başka sembol yoktur.\n\n| Sembol | Kod |\n|---|---|\n| A | 00 |\n| B | 01100 |\n| E | 10 |\n| P | 0111 |\n| R | 01101 |\n| S | ? |\n| T | 11 |\n\nS sembolünün kodu nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "011",
+          "aciklama": "P, B ve R kodları 011 ile başlar; burası bir iç düğümdür."
+        },
+        {
+          "id": "b",
+          "metin": "01",
+          "aciklama": "B, P ve R kodları 01 ile başlar; S iç düğüme konmuş olurdu."
+        },
+        {
+          "id": "c",
+          "metin": "0100",
+          "aciklama": "010 düğümünün öteki çocuğu boş kalır; tabloda oraya konacak sembol yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "010",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "110",
+          "aciklama": "T sembolünün kodu 11 bunun başıdır; prefix özelliği bozulur."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "00, 10 ve 11 yapraktır; geriye yalnızca 01 dalı kalır. 011 tarafı P, B ve R ile tamamen doludur. Boş kalan tek yer 010 yaprağıdır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 22, quiz sorusu 7; YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 22, quiz sorusu 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "Aşağıdaki işlerden hangisi divide and conquer (böl ve yönet) yaklaşımıyla çözülmeye uygundur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bir diziyi küçükten büyüğe sıralamak",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Stack'e yeni bir eleman eklemek",
+          "aciklama": "Eleman doğrudan tepeye konur; bölünecek bir iş yoktur."
+        },
+        {
+          "id": "c",
+          "metin": "FIFO queue'ya yeni bir eleman eklemek",
+          "aciklama": "Eleman queue'nun sonuna konur; bölmek queue'nun çalışmasına aykırıdır."
+        },
+        {
+          "id": "d",
+          "metin": "N sayısına kadar bütün Fibonacci sayılarını üretmek",
+          "aciklama": "Her sayı önceki ikisine bağlıdır; parçalar bağımsız çözülemez."
+        },
+        {
+          "id": "e",
+          "metin": "n! değerini 1 ile n arasını sırayla çarparak bulmak",
+          "aciklama": "Bölmek çarpma sayısını azaltmaz; yalnızca çağrı yükü ekler."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Divide and conquer'te parçalar birbirinden bağımsız çözülebilmeli ve bölmek bir kazanç sağlamalıdır. Dizinin iki yarısı ayrı ayrı sıralanıp birleştirilebilir ve maliyet $n^2$ mertebesinden $n \\log n$ mertebesine iner. Her recursive (özyinelemeli) çözüm divide and conquer değildir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 22, quiz sorusu 10; YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 22, quiz çözümleri"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "$n$ yarışmacının bitirme süreleri bir dizidedir. En kısa süre divide and conquer (böl ve yönet) ile aranıyor: dizi ikiye bölünür, iki yarının en küçüğü recursion (özyineleme) ile bulunur, sonra bu iki değer bir kez karşılaştırılır. Tek elemanlı parçada karşılaştırma yapılmaz. Karşılaştırma sayısı $C(n)$ için bağıntı ve çözüm hangisidir ($n$, 2'nin kuvveti)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$C(n)=C(n/2)+1$, çözüm $\\log_2 n$",
+          "aciklama": "Bu binary search'ün bağıntısıdır; burada iki yarı da çözülür."
+        },
+        {
+          "id": "b",
+          "metin": "$C(n)=2C(n/2)+n$, çözüm $n\\log_2 n$",
+          "aciklama": "Birleştirmenin $n$ işlem tuttuğunu varsayar; burada tek karşılaştırma yeter."
+        },
+        {
+          "id": "c",
+          "metin": "$C(n)=2C(n/2)+1$, çözüm $2n-1$",
+          "aciklama": "$2n-1$ fonksiyon çağrısı sayısıdır; yaprak çağrılarında karşılaştırma yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "$C(n)=2C(n/2)+1$, çözüm $\\log_2 n$",
+          "aciklama": "Bağıntı doğrudur, ama her düzeyde yalnızca bir karşılaştırma yapıldığını sanır."
+        },
+        {
+          "id": "e",
+          "metin": "$C(n)=2C(n/2)+1$, çözüm $n-1$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "İki yarı için $2C(n/2)$, sonuçları birleştirmek için 1 karşılaştırma yapılır ve $C(1)=0$ alınır. Yerine koyunca $2^{k-1}+\\dots+2+1 = 2^k-1 = n-1$ bulunur. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, vize sorusu 14 (b)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "$n$ koşucunun bitirme süreleri arasından altın madalyayı kazanan aranıyor. Divide and conquer (böl ve yönet) ile iki yarının en küçüğünü bulup karşılaştırmak yerine dizi bir döngüyle dolaşılırsa ne değişir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Karmaşıklık $O(n^2)$ olur; divide and conquer bu yüzden daha iyidir.",
+          "aciklama": "Tek dolaşma yeter; her eleman bir kez karşılaştırılır."
+        },
+        {
+          "id": "b",
+          "metin": "Karşılaştırma sayısı aynı kalır, çağrı yükü ortadan kalkar.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Karşılaştırma sayısı $\\log n$ mertebesinden $n$ mertebesine çıkar.",
+          "aciklama": "Divide and conquer de bütün elemanlara bakar; $n-1$ karşılaştırma yapar."
+        },
+        {
+          "id": "d",
+          "metin": "Dizi önce sıralanmalıdır, bu yüzden maliyet $O(n\\log n)$ olur.",
+          "aciklama": "En küçüğü bulmak için sıralamaya gerek yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "Eşit sürelerde döngü yanlış sonuç verebilir, divide and conquer vermez.",
+          "aciklama": "Eşitlikte ikisi de en küçük değeri bulur; yalnızca hangi indisin döneceği kurala bağlıdır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "İki yöntem de $n-1$ karşılaştırma yapar. Divide and conquer ayrıca $2n-1$ fonksiyon çağrısının yükünü ve recursion stack'ini taşır. Büyüme derecesinde kazanç yoksa basit döngü tercih edilir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 27, vize sorusu 14 (c); YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 27, ara sınav sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "Fonksiyon `fonksiyon(A, 0, n-1)` biçiminde çağrılıyor. Ne döndürür?\n\n```c\nint fonksiyon(int A[], int l, int r) {\n    if (l == r)\n        return l;\n    int temp1 = fonksiyon(A, l, (l + r) / 2);\n    int temp2 = fonksiyon(A, (l + r) / 2 + 1, r);\n    if (A[temp1] >= A[temp2])\n        return temp1;\n    else\n        return temp2;\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En büyük elemanın değerini",
+          "aciklama": "`return l` bir indis döndürür; değer `A[...]` ile okunur."
+        },
+        {
+          "id": "b",
+          "metin": "En küçük elemanın indisini",
+          "aciklama": "`>=` karşılaştırması büyük olanın indisini seçer."
+        },
+        {
+          "id": "c",
+          "metin": "En büyük elemanın indisini",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Ortadaki elemanın indisini",
+          "aciklama": "Orta nokta yalnızca bölmek için kullanılır."
+        },
+        {
+          "id": "e",
+          "metin": "Sıralı dizinin son elemanını",
+          "aciklama": "Dizide hiçbir eleman yer değiştirmez; sıralama yapılmaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Tek elemanda o elemanın indisi döner. Her birleştirmede iki yarıdan gelen indislerin gösterdiği değerler karşılaştırılır ve büyük değerin indisi yukarı taşınır. Eşitlikte `>=` nedeniyle soldaki indis seçilir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 finali, soru 2 (a)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "analiz",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "Bir fonksiyon, $n$ elemanlı dizinin en büyüğünü bulmak için diziyi tek elemana inene kadar ikiye bölüyor ve iki yarıdan gelen sonuçları bir kez karşılaştırıyor. Süresi için $O(n)$ yerine $\\Theta(n)$ yazmak neden daha uygundur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O$ yalnızca döngülü, $\\Theta$ yalnızca recursive kodlar için kullanılır.",
+          "aciklama": "Gösterimler kodun biçimine değil fonksiyonun büyümesine aittir."
+        },
+        {
+          "id": "b",
+          "metin": "$O(n)$ yazmak yanlış olurdu, çünkü süre üst sınırla sınırlanamaz.",
+          "aciklama": "$O(n)$ da doğrudur; yalnızca daha az bilgi verir."
+        },
+        {
+          "id": "c",
+          "metin": "En iyi durumda süre sabittir; $\\Theta$ iki durumu birlikte gösterir.",
+          "aciklama": "En iyi durumda da bütün elemanlara bakılır; süre sabit değildir."
+        },
+        {
+          "id": "d",
+          "metin": "$\\Theta$ en kötü durumu, $O$ ise ortalama durumu gösterir.",
+          "aciklama": "İkisi de sınır gösterimidir; belirli bir girdi durumuna bağlı değildir."
+        },
+        {
+          "id": "e",
+          "metin": "Her girdide aynı sayıda çağrı yapılır; alt ve üst sınır aynı mertebededir.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Erken çıkış koşulu yoktur; dizi ne olursa olsun $2n-1$ çağrı ve $n-1$ karşılaştırma yapılır. En iyi ve en kötü durum aynı olduğu için sıkı sınır olan $\\Theta(n)$ yazılabilir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 finali, soru 2 (c)"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Divide and Conquer (Böl ve Yönet)",
+      "soru": "$8 \\times 8$ panonun yalnızca bir gözü doludur ve bu göz **sol üst** çeyrektedir. Kalan gözler, üç kareden oluşan L biçimli karolarla (tromino) divide and conquer (böl ve yönet) yöntemiyle kaplanacak. Pano dört çeyreğe bölündükten sonra ilk karo nereye konur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Dolu gözün hemen yanına; sol üst çeyreği bitirecek biçimde",
+          "aciklama": "Böyle yapılırsa öteki üç çeyrekte dolu göz olmaz, alt problemler aynı türden kalmaz."
+        },
+        {
+          "id": "b",
+          "metin": "Merkeze; sol üst çeyrekten bir göz ve komşu iki çeyrekten birer göz kapatarak",
+          "aciklama": "Sol üst çeyrekte iki dolu göz olur, sağ alt çeyrekte hiç olmaz."
+        },
+        {
+          "id": "c",
+          "metin": "Merkeze; öteki üç çeyreğin her birinden bir gözü kapatacak biçimde",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Sağ alt köşeye; dolu göze en uzak gözlerden başlayacak biçimde",
+          "aciklama": "Bu yerleşim çeyrekleri tek dolu gözlü alt problemlere çevirmez."
+        },
+        {
+          "id": "e",
+          "metin": "Rastgele bir yere; sığmazsa geri alınıp başka yer denenerek",
+          "aciklama": "Bu kaba kuvvettir; deneme sayısı çok büyür."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Karo merkeze bu şekilde konunca dört çeyreğin her birinde tam bir dolu göz olur. Böylece her çeyrek aynı türden, daha küçük bir probleme dönüşür. $2 \\times 2$ parçada kalan üç göz tek karoyla kapanır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 11, derste çözülen soru 2; YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 22"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Greedy (Açgözlü) Yöntemler",
+      "soru": "Elde 50, 25, 24, 10, 5 ve 1 kuruşluk paralardan yeterince var. 48 kuruş, her adımda verilebilecek en büyük para verilerek ödeniyor. Greedy (açgözlü) yöntem kaç para verir, en az kaç para yeterdi?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "6 para verir, 6 para gerekirdi",
+          "aciklama": "24 kuruşluk para olmasaydı böyle olurdu."
+        },
+        {
+          "id": "b",
+          "metin": "6 para verir, 2 para yeterdi",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "2 para verir, 2 para yeterdi",
+          "aciklama": "İlk adımda 24 değil 25 seçilir ve bu seçim geri alınmaz."
+        },
+        {
+          "id": "d",
+          "metin": "5 para verir, 2 para yeterdi",
+          "aciklama": "25 + 10 + 10 sonrasında kalan 3 kuruş için üç para gerekir."
+        },
+        {
+          "id": "e",
+          "metin": "4 para verir, 3 para yeterdi",
+          "aciklama": "İki tane 24 kuruş 48 eder; en az sayı 2'dir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Greedy yöntem 25 + 10 + 10 + 1 + 1 + 1 verir. En iyi çözüm 24 + 24'tür. Yapılan seçim geri alınamadığı için ilk adımdaki 25 en iyi çözümü kaçırtır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10, derste çözülen soru 1 ve 2"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Greedy (Açgözlü) Yöntemler",
+      "soru": "Kapasitesi 5 kg olan çantaya bölünemeyen eşyalar konacak; her eşyadan bir tane var.\n\n| Eşya | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Ağırlık (kg) | 2 | 1 | 3 | 4 | 5 |\n| Değer | 10 | 20 | 15 | 50 | 90 |\n\nEşyalar değer/ağırlık oranı büyükten küçüğe denenip sığan alınırsa toplam değer kaç olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "70",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "90",
+          "aciklama": "Bu en iyi çözümdür; ama oranı en yüksek eşya 5 değil 2'dir."
+        },
+        {
+          "id": "c",
+          "metin": "110",
+          "aciklama": "2. ve 5. eşya birlikte 6 kg tutar, sığmaz."
+        },
+        {
+          "id": "d",
+          "metin": "45",
+          "aciklama": "Kapasiteyi aşan bir seçimdir: 1, 2 ve 3 birlikte 6 kg tutar."
+        },
+        {
+          "id": "e",
+          "metin": "35",
+          "aciklama": "2. eşyadan sonra 4'ü atlayıp 3'ü alır; 4. eşyanın oranı daha yüksektir ve sığar."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Oranlar sırasıyla 5, 20, 5, 12,5 ve 18'dir. Önce 2. eşya alınır (1 kg, 20). 5. eşya artık sığmaz. 4. eşya sığar ve toplam 70 olur. En iyi değer 90 olduğu için oran ölçütü burada en iyi çözümü kaçırır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 9, derste sorulan soru 6; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 17, derste sorulan soru 9"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Dört eşyadan her biri en çok bir kez alınabilir ve bölünemez.\n\n| Eşya | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Ağırlık | 2 | 3 | 4 | 5 |\n| Değer | 3 | 4 | 5 | 8 |\n\nKapasite 8 ise taşınabilecek en büyük toplam değer kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "11",
+          "aciklama": "1. ve 4. eşyanın değeridir; oranı en yüksek olanları seçen greedy sonuçtur."
+        },
+        {
+          "id": "b",
+          "metin": "9",
+          "aciklama": "2. ve 3. eşyanın değeridir; 4. eşyanın katkısını atlar."
+        },
+        {
+          "id": "c",
+          "metin": "13",
+          "aciklama": "3. ve 4. eşya birlikte 9 birimdir; kapasiteyi aşar."
+        },
+        {
+          "id": "d",
+          "metin": "12",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "8",
+          "aciklama": "Yalnızca en değerli eşyayı alır; geriye 3 birim yer kalır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$P(4,8)=\\max\\{P(3,8),\\ 8+P(3,3)\\}=\\max\\{9,\\ 8+4\\}=12$ bulunur; 2. ve 4. eşya alınır, ağırlık tam 8'dir. Arşivdeki soruda kapasite yazmadığı için 8 değeri burada verilmiştir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 birinci vizesi, sırt çantası (kargo) sorusu"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Bir robot tablonun sol üst gözünden sağ alt gözüne yalnızca sağa veya aşağı giderek en çok parayı toplayacak. $c_{ij}$, $(i,j)$ gözündeki para; $F(i,j)$, bu göze kadar toplanabilen en büyük miktardır. $i,j>1$ için hangi bağıntı doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$F(i,j)=F(i-1,j)+F(i,j-1)+c_{ij}$",
+          "aciklama": "İki yolun paralarını toplar; robot göze yalnızca bir komşudan gelir."
+        },
+        {
+          "id": "b",
+          "metin": "$F(i,j)=\\max\\{F(i-1,j),\\,F(i,j-1)\\}+c_{ij}$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "$F(i,j)=\\max\\{c_{i-1,j},\\,c_{i,j-1}\\}+c_{ij}$",
+          "aciklama": "Komşuya kadar birikeni değil, yalnızca komşudaki parayı kullanır."
+        },
+        {
+          "id": "d",
+          "metin": "$F(i,j)=\\max\\{F(i-1,j),\\,F(i,j-1)+c_{ij}\\}$",
+          "aciklama": "Yukarıdan gelindiğinde gözdeki parayı saymaz."
+        },
+        {
+          "id": "e",
+          "metin": "$F(i,j)=F(i-1,j-1)+c_{ij}$",
+          "aciklama": "Çapraz hareket kabul eder; robot yalnızca sağa ve aşağı gider."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Göze ya yukarıdan ya soldan gelinir; ikisinden büyük birikim seçilir. Robot gözden mutlaka geçtiği için $c_{ij}$ her durumda eklenir. İlk satıra yalnızca soldan, ilk sütuna yalnızca yukarıdan gelinir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 birinci vizesi, robotla para toplama sorusu; YTÜ arşivi: Algoritma Analizi 2020-2021 bahar Şube 1, Ders 12, sınav sorusu 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Değerleri sırayla 5, 1, 2, 10, 6, 2 olan paralar yan yana dizilidir ve 1'den 6'ya numaralanmıştır. Yan yana iki para alınamaz. En büyük toplam ve alınan paralar hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "15; 1. ve 4. paralar",
+          "aciklama": "Son para da alınabilir; 5. para alınmadığı için 6. serbesttir."
+        },
+        {
+          "id": "b",
+          "metin": "13; 2., 4. ve 6. paralar",
+          "aciklama": "Yalnızca çift numaralıları alır; 2. para yerine 1. para alınırsa toplam 17 olur."
+        },
+        {
+          "id": "c",
+          "metin": "11; 1. ve 5. paralar",
+          "aciklama": "En değerli olan 10 değerindeki 4. parayı atlar."
+        },
+        {
+          "id": "d",
+          "metin": "17; 1., 4. ve 6. paralar",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "13; 1., 3. ve 5. paralar",
+          "aciklama": "Yalnızca tek numaralıları alır; bir atlayarak almak en iyi sonucu garanti etmez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "$F(i)=\\max\\{c_i+F(i-2),\\,F(i-1)\\}$ ile $F=0,5,5,7,15,15,17$ bulunur. Geriye giderken $F(6)\\ne F(5)$, $F(4)\\ne F(3)$ ve $F(1)\\ne F(0)$ olduğu için 6., 4. ve 1. paralar alınmıştır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 13, derste çözülen soru 1; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 17, derste çözülen soru 5 ve 6"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Ağırlıkları 2, 1, 3, 2 ve değerleri 12, 10, 20, 15 olan dört eşya (sırayla 1-4) ile kapasitesi 5 olan çanta için doldurulan 0-1 knapsack (sırt çantası) tablosunun son üç satırı şöyledir. $P[i,w]$, ilk $i$ eşya ve $w$ kapasite için en büyük değerdir.\n\n| $w$ | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| $P[2,w]$ | 0 | 10 | 12 | 22 | 22 | 22 |\n| $P[3,w]$ | 0 | 10 | 12 | 22 | 30 | 32 |\n| $P[4,w]$ | 0 | 10 | 15 | 25 | 30 | 37 |\n\n$P[4,5]$ gözünden geriye izleme hangi eşyaları verir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3 ve 4",
+          "aciklama": "Ağırlığı 5, değeri 35'tir; tablodaki 37 değildir."
+        },
+        {
+          "id": "b",
+          "metin": "1, 3 ve 4",
+          "aciklama": "Ağırlığı 7'dir; kapasite 5'tir."
+        },
+        {
+          "id": "c",
+          "metin": "2, 3 ve 4",
+          "aciklama": "Ağırlığı 6'dır; $P[3,3]=P[2,3]$ olduğundan 3. eşya alınmamıştır."
+        },
+        {
+          "id": "d",
+          "metin": "1 ve 3",
+          "aciklama": "Ağırlığı 5, değeri 32'dir; bu $P[3,5]$ gözünün çözümüdür."
+        },
+        {
+          "id": "e",
+          "metin": "1, 2 ve 4",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "$37 \\ne 32$ olduğu için 4. eşya alınmıştır; $5-2=3$ sütununa geçilir. $P[3,3]=P[2,3]=22$, yani 3. eşya alınmamıştır. 22 değeri ancak 1. ve 2. eşyayla elde edilir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 18, derste çözülen soru 1; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 18, derste çözülen soru 4 ve 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Ekleme, silme ve değiştirmenin maliyeti 1, eşleşen harfin maliyeti 0'dır. \"kartal\" ile \"karar\" arasındaki düzenleme uzaklığı (edit distance) kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "1",
+          "aciklama": "Uzunluk farkıdır; son harflerin farkını saymaz."
+        },
+        {
+          "id": "c",
+          "metin": "3",
+          "aciklama": "Harfleri konum konum karşılaştırıp fazladan harfi ekler; araya boşluk koymayı hesaba katmaz."
+        },
+        {
+          "id": "d",
+          "metin": "5",
+          "aciklama": "\"kar\" dışındaki harflerin hepsini silip yeniden ekler; eşleşen a harfini ve değiştirmeyi kullanmaz."
+        },
+        {
+          "id": "e",
+          "metin": "0",
+          "aciklama": "Uzaklık yalnızca aynı dizgiler için 0 olur."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "\"kartal\" sözcüğünden t silinir, \"karal\" kalır; son harf l, r ile değiştirilir. Tek işlem yetmez: uzunluk farkı bir silmeyi zorunlu kılar ve tek silmeyle \"karar\" elde edilemez. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2026 finali, soru 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "analiz",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "HONDA sözcüğü HYUNDAI sözcüğüne en az sayıda işlemle dönüştürülüyor. Ekleme, silme ve değiştirmenin her biri 1 birimdir. Hangi işlemler kullanılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2 değiştirme ve 1 ekleme",
+          "aciklama": "Uzunluklar 5 ve 7'dir; bir ekleme ile 7 harfe ulaşılamaz."
+        },
+        {
+          "id": "b",
+          "metin": "2 ekleme",
+          "aciklama": "HONDA'daki O, hedefte bulunmaz; ona da bir işlem gerekir."
+        },
+        {
+          "id": "c",
+          "metin": "1 değiştirme ve 2 ekleme",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "3 ekleme ve 1 silme",
+          "aciklama": "O silinip Y, U ve I eklenir; geçerlidir ama 4 işlem tutar."
+        },
+        {
+          "id": "e",
+          "metin": "4 değiştirme ve 2 ekleme",
+          "aciklama": "Harfleri konum konum eşler; NDA üçlüsünün kaydığını görmez."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "H, N, D ve A eşleşir. O, Y ya da U ile değiştirilir; öteki harf ve sondaki I eklenir. Uzaklık 3'tür ve iki farklı en iyi hizalama vardır. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 19, derste çözülen soru 9; YTÜ arşivi: Algoritma Analizi 2021-2022, Ders 14"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "$X$ = ATCTGAT ve $Y$ = TGCATA için aşağıdakilerden hangisi bir en uzun ortak alt dizidir (LCS)? Harflerin sırası korunmalıdır, yan yana olmaları gerekmez.",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "CAT",
+          "aciklama": "Ortak alt dizidir, ama uzunluğu 3'tür; 4 uzunluklu olanı vardır."
+        },
+        {
+          "id": "b",
+          "metin": "TGCAT",
+          "aciklama": "$Y$ içinde geçer, ama $X$ içinde G'den sonra C gelmez."
+        },
+        {
+          "id": "c",
+          "metin": "ATGA",
+          "aciklama": "$X$ içinde geçer, ama $Y$ içinde A ve T'den sonra G yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "TCTA",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "TCTGA",
+          "aciklama": "$X$ içinde geçer, ama $Y$ içinde C ve T'den sonra G yoktur."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "TCTA iki dizide de sırası bozulmadan geçer ve uzunluğu 4'tür. 5 uzunluklu ortak alt dizi yoktur. TCAT ve TGAT da aynı uzunlukta çözümlerdir; en iyi çözüm tek olmak zorunda değildir. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 19, derste çözülen soru 10; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 19, derste çözülen soru 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "$X$ = BACDB (satırlar, $i$) ve $Y$ = BDCB (sütunlar, $j$) için LCS tablosu $C$ dolduruluyor. Sağ alt gözden geriye şu kurallarla gidiliyor:\n\n- $x_i = y_j$ ise harf alınır, çapraza geçilir.\n- Değilse ve $C[i-1,j] \\ge C[i,j-1]$ ise yukarı, aksi hâlde sola geçilir.\n\nHangi alt dizi bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "BDB",
+          "aciklama": "Bu da uzunluğu 3 olan bir çözümdür; ama eşitlikte yukarı değil sola gidilirse bulunur."
+        },
+        {
+          "id": "b",
+          "metin": "BCB",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "BCDB",
+          "aciklama": "$Y$ içinde C, D'den sonra gelir; ortak alt dizi değildir."
+        },
+        {
+          "id": "d",
+          "metin": "BDCB",
+          "aciklama": "$Y$ dizisinin kendisidir; $X$ içinde D, C'den sonra gelir."
+        },
+        {
+          "id": "e",
+          "metin": "BB",
+          "aciklama": "Uzunluğu 2'dir; ortadaki eşleşmeyi atlar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Son B eşleşir ve $(4,3)$ gözüne geçilir. D ile C farklıdır, $C[3,3]=C[4,2]=2$ eşit olduğu için yukarı çıkılır. Orada C harfleri eşleşir, sonunda da ilk B alınır. Sola gidilseydi BDB çıkardı. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 2, Ders 21, derste çözülen soru 1; YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 21, derste çözülen soru 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s018",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "A ve B takımları, biri yeterli galibiyete ulaşana kadar maç yapıyor. A'nın her maçı kazanma olasılığı $p = 0{,}4$'tür, beraberlik yoktur. $P(i,j)$, A'nın $i$, B'nin $j$ galibiyete daha ihtiyacı varken A'nın seriyi kazanma olasılığıdır; $P(0,j)=1$ ve $P(i,0)=0$'dır. $P(2,2)$ kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0,16",
+          "aciklama": "Yalnızca art arda iki galibiyeti sayar; bu $P(2,1)$ değeridir."
+        },
+        {
+          "id": "b",
+          "metin": "0,4",
+          "aciklama": "Tek maçlık olasılıktır, $P(1,1)$ değeridir."
+        },
+        {
+          "id": "c",
+          "metin": "0,352",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "0,64",
+          "aciklama": "B'nin iki, A'nın bir galibiyete ihtiyacı olduğu $P(1,2)$ değeridir."
+        },
+        {
+          "id": "e",
+          "metin": "0,648",
+          "aciklama": "$p$ ile $1-p$ çarpanlarını ters kullanır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bağıntı $P(i,j)=p\\,P(i-1,j)+(1-p)\\,P(i,j-1)$ olur. $P(1,1)=0{,}4$; $P(1,2)=0{,}4+0{,}6\\cdot0{,}4=0{,}64$; $P(2,1)=0{,}4\\cdot0{,}4=0{,}16$. Buradan $P(2,2)=0{,}4\\cdot0{,}64+0{,}6\\cdot0{,}16=0{,}352$ bulunur. Ödevde aynı tablonun $P(4,4)\\approx0{,}29$ gözü isteniyordu. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Algoritma Analizi 2020-2021 Şube 1, Ders 24, ödev problemi 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s019",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Dynamic Programming (Dinamik Programlama)",
+      "soru": "Aşağıdaki fonksiyon `fib(5)` için, ilk çağrı da sayılırsa toplam kaç kez çağrılır?\n\n```c\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "5",
+          "aciklama": "`fib(5)` değeridir; çağrı sayısı değildir."
+        },
+        {
+          "id": "b",
+          "metin": "6",
+          "aciklama": "Her alt problemin bir kez çözüldüğünü varsayar; sonuçlar saklansaydı böyle olurdu."
+        },
+        {
+          "id": "c",
+          "metin": "9",
+          "aciklama": "`fib(4)` için yapılan çağrı sayısıdır."
+        },
+        {
+          "id": "d",
+          "metin": "31",
+          "aciklama": "Ağacın bütün düzeylerinin dolu olduğunu varsayar; sağ dallar daha kısadır."
+        },
+        {
+          "id": "e",
+          "metin": "15",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "$C(n)=1+C(n-1)+C(n-2)$ ve $C(0)=C(1)=1$ ile sırayla 1, 1, 3, 5, 9, 15 bulunur. Yalnızca 6 farklı alt problem vardır; kalan çağrılar aynı işi yineler. Dynamic programming (dinamik programlama) bu tekrarı önler. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 20, derste sorulan soru 5"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s020",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Huffman Coding (Huffman Kodlama)",
+      "soru": "Beş karakterin görülme olasılıkları şöyledir:\n\n| A | B | C | D | boşluk |\n|---|---|---|---|---|\n| 0,35 | 0,10 | 0,20 | 0,20 | 0,15 |\n\nHuffman kodunun karakter başına ortalama bit sayısı ve sabit uzunluklu en kısa koda göre kazancı nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2,25 bit; %25",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "2,25 bit; yaklaşık %72",
+          "aciklama": "Sabit kodu 8 bit alır; beş karakter için 3 bit yeter."
+        },
+        {
+          "id": "c",
+          "metin": "2,40 bit; %20",
+          "aciklama": "B ve boşluğa 2, C ve D'ye 3 bit verir; kısa kod daha sık olanlara verilmelidir."
+        },
+        {
+          "id": "d",
+          "metin": "2,00 bit; yaklaşık %33",
+          "aciklama": "Bütün kodları 2 bit sayar; 2 bitle en çok 4 karakter ayırt edilir."
+        },
+        {
+          "id": "e",
+          "metin": "2,25 bit; %10",
+          "aciklama": "2,25 değerini 2,5 bitlik bir kodla karşılaştırır; sabit kod tam sayıda bit kullanır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Birleştirmeler 0,25; 0,40; 0,60 ve 1,00 olur; toplamları ortalama uzunluk olan 2,25 bittir. A, C ve D 2 bit, B ve boşluk 3 bit alır. Sabit uzunlukta $\\lceil \\log_2 5\\rceil = 3$ bit gerekir; kazanç $(3-2{,}25)/3 = \\%25$ bulunur. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 10, derste çözülen soru 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u09-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Huffman Coding (Huffman Kodlama)",
+      "soru": "Frekansları A = 5, B = 9, C = 12, D = 13, E = 16, F = 45 olan metin için Huffman ağacı kuruluyor. FDFEADFC metni bu kodla kaç bit tutar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "24",
+          "aciklama": "Her karakteri 3 bitlik sabit kodla sayar."
+        },
+        {
+          "id": "b",
+          "metin": "64",
+          "aciklama": "Her karakteri 8 bit sayar."
+        },
+        {
+          "id": "c",
+          "metin": "19",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "22",
+          "aciklama": "F sembolüne 1 yerine 2 bit verir."
+        },
+        {
+          "id": "e",
+          "metin": "18",
+          "aciklama": "A sembolünü 4 yerine 3 bit sayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Birleştirmeler 14, 25, 30, 55 ve 100'dür. Kod uzunlukları F için 1; C, D ve E için 3; A ve B için 4 bittir. Metinde 3 tane F, 2 tane D, birer tane E, A ve C vardır: $3\\cdot1+2\\cdot3+3+4+3=19$. Özgün soru açık uçluydu, çoktan seçmeliye uyarlandı.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 15, derste çözülen soru 5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,856 @@
+{
+  "id": "blg-vya-dis-u01-t02",
+  "tur": "test",
+  "baslik": "Diziler ve Linked List (Bağlantılı Liste) - Ders notlarından test",
+  "alan": "bilgisayar",
+  "ders": "veri-yapilari",
+  "kaynak": "dis-kaynak",
+  "unite": "u01",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-vya-dis-u01-s101",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Dizi Gösterimi ve Çok Boyutlu Diziler",
+      "soru": "12 elemanlı sıralı bir dizide (indisler 0-11, dizide boş yer var) önce indis 4'e yeni bir eleman ekleniyor, ardından indis 2'deki eleman siliniyor. Boşluk bırakılmıyor ve sıra korunuyor. İki işlemde **toplam** kaç eleman kaydırılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "17",
+          "aciklama": "Ekleme sonrası dizinin 13 elemanlı olduğunu unutup silmede 9 kaydırma sayar."
+        },
+        {
+          "id": "b",
+          "metin": "18",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "16",
+          "aciklama": "Eklemede, yerine yazılan eski 4. elemanı ve silmede uzayan diziyi hesaba katmaz."
+        },
+        {
+          "id": "d",
+          "metin": "6",
+          "aciklama": "Gözden önceki elemanları sayar; kaydırılanlar sonrakilerdir."
+        },
+        {
+          "id": "e",
+          "metin": "25",
+          "aciklama": "Her işlemde bütün dizinin kaydırıldığını varsayar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Eklemede indis 4-11 arasındaki 8 eleman birer göz sağa gider. Dizi 13 elemanlı olur. Silmede indis 3-12 arasındaki 10 eleman birer göz sola gelir. Toplam $8 + 10 = 18$. Konum başa yaklaştıkça maliyet büyür; en kötü durum $O(n)$'dir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 2, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s102",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Dizi Gösterimi ve Çok Boyutlu Diziler",
+      "soru": "`a` dizisinin ilk 5 gözünde `2 3 6 8 10` var, 6. göz boş. İndis 2'ye 5 eklemek için şu kod yazılmış:\n\n```c\nfor (i = 2; i < 5; i++)\n    a[i + 1] = a[i];\na[2] = 5;\n```\n\nSonuçta dizide ne bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`2 3 5 6 8 10`",
+          "aciklama": "Döngü sondan başa doğru kursaydı böyle olurdu; burada değerler okunmadan ezilir."
+        },
+        {
+          "id": "b",
+          "metin": "`2 3 5 6 8 8`",
+          "aciklama": "Yalnızca sondaki değerin kaybolduğunu varsayar; 8 daha ilk adımda 6 ile ezilir."
+        },
+        {
+          "id": "c",
+          "metin": "`2 3 5 5 5 5`",
+          "aciklama": "5'in döngüden önce yazıldığını varsayar; o satır en sondadır."
+        },
+        {
+          "id": "d",
+          "metin": "`2 3 5 6 6 6`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "`2 3 5 6 6 10`",
+          "aciklama": "Son adımın 10'u koruduğunu sanır; `a[4]` de 6 ile ezilir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "İlk adımda `a[3] = a[2]` ile 8 kaybolur ve yerine 6 gelir. Sonraki adımlar bu 6'yı sağa taşır. Kaydırma, ezilecek değerin önce taşınması için **sondan** başlamalıdır: `for (i = 4; i >= 2; i--)`.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s103",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Dizi Gösterimi ve Çok Boyutlu Diziler",
+      "soru": "Bir akış diyagramında dizinin elemanları \"$i = 1$'den $n$'e kadar $A[i]$'yi topla\" diye yazılmıştır ve orada ilk eleman $A[1]$'dir. Bu döngü C'ye `for (i = 1; i <= n; i++) t += A[i];` olarak çevriliyor; dizi `int A[n]` ile tanımlıdır. Sonuç ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İlk eleman atlanır ve dizinin dışındaki bir göz okunur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Son eleman atlanır, geri kalan elemanlar doğru toplanır.",
+          "aciklama": "`i <= n` koşulu sonu aşar; atlanan, `A[0]` gözündeki ilk elemandır."
+        },
+        {
+          "id": "c",
+          "metin": "Derleyici sınır aşımını bulur ve program derlenmez.",
+          "aciklama": "C, dizi sınırını denetlemez; bu programcının sorumluluğudur."
+        },
+        {
+          "id": "d",
+          "metin": "Toplam doğru çıkar, yalnızca elemanların sırası kayar.",
+          "aciklama": "Bir eleman hiç toplanmaz ve yerine ilgisiz bir değer eklenir."
+        },
+        {
+          "id": "e",
+          "metin": "Bütün elemanlar toplanır ve sonda fazladan bir 0 eklenir.",
+          "aciklama": "`A[0]` toplanmaz; dizinin dışındaki değerin 0 olacağı da güvence altında değildir."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "C'de geçerli indisler $0$ ile $n-1$ arasındadır. Döngü `A[0]`'ı hiç okumaz, `A[n]` ise dizinin dışındadır ve orada ne bulunacağı bilinemez. Doğru çeviri `for (i = 0; i < n; i++)` olur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 2, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s104",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Dizi Gösterimi ve Çok Boyutlu Diziler",
+      "soru": "C'de `char s[] = \"kuyruk\";` tanımı yapılıyor. Her karakter 1 bayt ise `s` dizisi bellekte kaç bayt kaplar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "6",
+          "aciklama": "Yalnızca görünen harfleri sayar; dizginin sonundaki `'\\0'` karakterini unutur."
+        },
+        {
+          "id": "b",
+          "metin": "8",
+          "aciklama": "İki ayrı bitiş işareti olduğunu varsayar; yalnızca bir tane eklenir."
+        },
+        {
+          "id": "c",
+          "metin": "24",
+          "aciklama": "Her karakteri 4 baytlık tamsayı gibi sayar."
+        },
+        {
+          "id": "d",
+          "metin": "28",
+          "aciklama": "Bitiş karakterini sayar, ama göz genişliğini 4 bayt alır."
+        },
+        {
+          "id": "e",
+          "metin": "7",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Çift tırnakla verilen dizginin sonuna derleyici bir bitiş karakteri (`'\\0'`) ekler: $6 + 1 = 7$. Boyut yazılmadığı için dizi tam bu kadar gözle açılır. Harfler tek tek verilseydi bitiş karakterini koymak programcının işi olurdu.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s105",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "analiz",
+      "mufredatKonusu": "Dizi Gösterimi ve Çok Boyutlu Diziler",
+      "soru": "İki $n \\times n$ matris, satır-sütun çarpımlarını toplayan üç iç içe döngüyle çarpılıyor. $n$, 100'den 200'e çıkarılırsa yapılan çarpma sayısı kaç katına çıkar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "2",
+          "aciklama": "İşin $n$ ile doğru orantılı olduğunu varsayar."
+        },
+        {
+          "id": "b",
+          "metin": "4",
+          "aciklama": "Yalnızca sonuç matrisinin göz sayısını hesaba katar; her göz için de $n$ çarpma yapılır."
+        },
+        {
+          "id": "c",
+          "metin": "8",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "6",
+          "aciklama": "Üç döngünün katkısını çarpmak yerine toplar."
+        },
+        {
+          "id": "e",
+          "metin": "16",
+          "aciklama": "İşin $n^4$ ile büyüdüğünü varsayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Sonuç matrisinin $n^2$ gözü vardır ve her göz için $n$ çarpma yapılır; toplam $n^3$ eder. $n$ iki katına çıkınca iş $2^3 = 8$ katına çıkar: 1 milyondan 8 milyona.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s106",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Sparse Matrix (Seyrek Matris)",
+      "soru": "$500 \\times 500$ boyutunda bir matrisin yalnızca ilk sütunu, son sütunu ve ana köşegeni sıfırdan farklıdır. Her dolu göz (satır, sütun, değer) üçlüsü olarak saklanırsa toplam kaç sayı tutulur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "4500",
+          "aciklama": "İki köşe gözünü iki kez sayar; bunlar hem sütunda hem köşegendedir."
+        },
+        {
+          "id": "b",
+          "metin": "1498",
+          "aciklama": "Dolu göz sayısıdır; her göz için üç sayı saklanır."
+        },
+        {
+          "id": "c",
+          "metin": "2996",
+          "aciklama": "Göz başına yalnızca iki indisi sayar, değeri unutur."
+        },
+        {
+          "id": "d",
+          "metin": "4494",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "250000",
+          "aciklama": "Matrisin tamamını saklamanın bedelidir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Üç çizginin her biri 500 gözdür. Köşegen, ilk ve son sütunla birer köşe gözünde kesişir: $3 \\cdot 500 - 2 = 1498$ dolu göz. Her biri için üç sayı: $1498 \\cdot 3 = 4494$. Bu, 250000 gözün yaklaşık %1,8'idir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 1; Veri Yapıları 2020-2021 güz Şube 1, Ders 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s107",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Sparse Matrix (Seyrek Matris)",
+      "soru": "$100 \\times 100$ boyutunda bir matris ya tam olarak ya da yalnızca dolu gözlerin (satır, sütun, değer) üçlüleriyle saklanacak. Satır, sütun ve değer aynı boyda yer kaplıyor; bağlantı ve başka ek bilgi sayılmıyor. Üçlü gösterimin **daha az** yer kapladığı en büyük dolu göz sayısı kaçtır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "5000",
+          "aciklama": "\"Yarısından fazlası sıfır\" tanımını kazanç sınırı sanır; 5000 dolu göz 15000 sayı eder."
+        },
+        {
+          "id": "b",
+          "metin": "3333",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "4999",
+          "aciklama": "Seyrek sayılmanın sınırına bakar; göz başına üç sayı saklandığını hesaba katmaz."
+        },
+        {
+          "id": "d",
+          "metin": "3334",
+          "aciklama": "$3 \\cdot 3334 = 10002$ sayı eder ve tam gösterimi aşar."
+        },
+        {
+          "id": "e",
+          "metin": "9999",
+          "aciklama": "Tek bir sıfır olmasının yettiğini düşünür; bu durumda 29997 sayı saklanır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Tam gösterim 10000 sayı tutar. $k$ dolu göz için üçlüler $3k$ sayı eder ve $3k < 10000$ koşulu $k \\le 3333$ verir. Yani matrisin seyrek sayılması tek başına kazanç demek değildir. Linked list'te (bağlantılı liste) her düğüm bir de işaretçi taşır; sınır daha da düşer.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 1; Veri Yapıları 2022-2023 Şube 3, Ders 1"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s108",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Sparse Matrix (Seyrek Matris)",
+      "soru": "$k$ dolu gözü olan bir sparse matrix (seyrek matris), sırasız bir üçlü listesinde tutuluyor; matrisin $M$ sütunu var. Tümü sıfır olan sütunları bulmak için iki yöntem öneriliyor:\n\n- **A:** Her sütun için liste baştan sona gezilir.\n- **B:** $M$ gözlü bir işaret dizisi açılır, liste bir kez gezilir, sonra dizi okunur.\n\nEn kötü durum süreleri sırasıyla nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$O(k \\cdot M)$ ve $O(k + M)$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "$O(k + M)$ ve $O(k + M)$",
+          "aciklama": "A yönteminde listenin her sütun için yeniden gezildiğini gözden kaçırır."
+        },
+        {
+          "id": "c",
+          "metin": "$O(k \\cdot M)$ ve $O(k)$",
+          "aciklama": "İşaret dizisini hazırlamak ve okumak için geçen $M$ adımı unutur; sütun sayısı $k$'den büyük olabilir."
+        },
+        {
+          "id": "d",
+          "metin": "$O(k \\cdot M)$ ve $O(k \\cdot M)$",
+          "aciklama": "B'de liste bir kez gezilir ve her düğümde tek bir göz işaretlenir."
+        },
+        {
+          "id": "e",
+          "metin": "$O(M^2)$ ve $O(M)$",
+          "aciklama": "Listenin uzunluğunu hiç hesaba katmaz; süre dolu göz sayısına da bağlıdır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "A, $M$ kez $k$ düğüm gezer. B, $k$ düğümü bir kez gezer ve $M$ gözlük diziyi hazırlayıp okur. B, $M$ gözlük ek bellek karşılığında listeyi yinelemeli gezmekten kurtulur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 17; Veri Yapıları 2020-2021 Şube 3, Ders 17"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s109",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Sparse Matrix (Seyrek Matris)",
+      "soru": "4 satırlı, 4 sütunlu bir sparse matrix'in (seyrek matris) dolu gözleri (satır, sütun, değer) olarak şöyledir: `(0,2,5) (1,0,4) (1,3,-4) (3,2,1)`. İndisler 0'dan başlar. Tümü sıfır olan **satırları** yazdırmak için şu kod kullanılıyor (`t` başta sıfırlanmıştır):\n\n```c\nfor (p = head; p != NULL; p = p->next)\n    t[p->satir] += p->deger;\nfor (i = 0; i < 4; i++)\n    if (t[i] == 0) printf(\"%d \", i);\n```\n\nKod ne yazar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`2`; sonuç doğrudur.",
+          "aciklama": "1. satırda $4 + (-4) = 0$ olduğu için o satır da yazdırılır."
+        },
+        {
+          "id": "b",
+          "metin": "`1`; oysa 2 yazmalıydı.",
+          "aciklama": "2. satırın gözü hiç değişmez ve 0 kalır, yani 2 de yazdırılır."
+        },
+        {
+          "id": "c",
+          "metin": "`0 1 3`; oysa 2 yazmalıydı.",
+          "aciklama": "Koşulu ters okur; toplamı sıfırdan farklı olanlar yazdırılmaz."
+        },
+        {
+          "id": "d",
+          "metin": "`1 2`; sonuç doğrudur.",
+          "aciklama": "Çıktı doğru, yorum yanlıştır: 1. satırda iki dolu göz vardır."
+        },
+        {
+          "id": "e",
+          "metin": "`1 2`; oysa 2 yazmalıydı.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Toplamlar 5, 0, 0 ve 1 olur; kod 1 ve 2 yazar. 1. satırda birbirini götüren iki değer vardır, satır boş değildir. Değer toplamak yerine dolu göz **sayılmalıdır**: `t[p->satir]++`.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 17; Veri Yapıları 2020-2021 Şube 3, Ders 17"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s110",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Singly Linked List (Tek Bağlantılı Liste)",
+      "soru": "Tek yönlü listede `cur` ile ondan sonraki düğüm arasına `yeni` ekleniyor, ama atamalar şu sırayla yazılmış:\n\n```c\ncur->next = yeni;\nyeni->next = cur->next;\n```\n\nSonra liste baştan `NULL` görülene kadar gezilirse ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Liste doğru gezilir, atamaların sırası önemsizdir.",
+          "aciklama": "İlk atama `cur->next`'in eski değerini siler; ikinci atama artık başka bir adresi okur."
+        },
+        {
+          "id": "b",
+          "metin": "Gezinti `cur` düğümünde `NULL` görüp biter.",
+          "aciklama": "`cur->next` artık `yeni`'yi gösterir, `NULL` değildir."
+        },
+        {
+          "id": "c",
+          "metin": "Gezinti `yeni` düğümünde sonsuza dek döner.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Gezinti `yeni`'den sonra `NULL` görüp biter.",
+          "aciklama": "`yeni->next` değeri `NULL` olmaz; `cur->next`'ten, yani `yeni`'nin kendisinden gelir."
+        },
+        {
+          "id": "e",
+          "metin": "`yeni` atlanır, eski liste olduğu gibi gezilir.",
+          "aciklama": "`cur` artık `yeni`'ye bağlıdır; kaybolan, listenin geri kalanıdır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İlk atamadan sonra `cur->next`, `yeni`'dir. İkinci atama bu yüzden `yeni->next = yeni` anlamına gelir: düğüm kendini gösterir ve eski devamın adresi kaybolur. Doğru sıra önce `yeni->next = cur->next`, sonra `cur->next = yeni` olur.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 güz Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s111",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Singly Linked List (Tek Bağlantılı Liste)",
+      "soru": "Küçükten büyüğe sıralı `3 -> 5 -> 7 -> 9 -> 12` listesinden bir değer siliniyor. `head`'in kendisinin silindiği durum ayrıca ele alınmış, kalanı şöyle yazılmış (`cur = head` ile başlanır):\n\n```c\nwhile (cur != NULL && cur->value < x) {\n    prev = cur; cur = cur->next;\n}\nif (cur == NULL) printf(\"yok\");\nelse { prev->next = cur->next; free(cur); }\n```\n\n`x = 8` için ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "9 silinir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "\"yok\" yazar.",
+          "aciklama": "Döngü `NULL`'a varmadan, 9'da durur; bu yüzden ilk koşul sağlanmaz."
+        },
+        {
+          "id": "c",
+          "metin": "7 silinir.",
+          "aciklama": "7, durulan düğümden öncekidir; çıkarılan `cur` düğümüdür."
+        },
+        {
+          "id": "d",
+          "metin": "Liste değişmez.",
+          "aciklama": "`else` kolu çalışır ve `cur` hangi düğümdeyse onu çıkarır."
+        },
+        {
+          "id": "e",
+          "metin": "12 silinir.",
+          "aciklama": "Döngü ilk büyük değerde durur; o da 12 değil 9'dur."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Döngü, 8'den küçük olmayan ilk düğümde yani 9'da durur. Kod yalnızca listenin sonuna gelinip gelinmediğine baktığı için 9'u siler. Koşul `cur == NULL || cur->value != x` olmalıydı. Sıralı listede erken durmak kazançtır, ama durulan düğümün aranan değer olduğu ayrıca denetlenmelidir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s112",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Singly Linked List (Tek Bağlantılı Liste)",
+      "soru": "Sıralı bir liste iki diziyle tutuluyor: `A` değerleri, `L` sonraki elemanın indisini verir. İndisler 0'dan başlar, son `-1`'dir.\n\n| indis | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| `A` | 4 | 9 | 2 | 7 | 5 |\n| `L` | 4 | -1 | 0 | 1 | 3 |\n\n`head = 2`. Sıra korunarak önce 6 ekleniyor (dizilerin sonuna, indis 5'e yazılır), sonra 2 siliniyor. Son `head` ve `L[4]`, `L[5]` değerleri nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`head = 2`, `L[4] = 5`, `L[5] = 3`",
+          "aciklama": "2 silinince baş değişmelidir; `head`, `L[2]` olan 0'ı alır."
+        },
+        {
+          "id": "b",
+          "metin": "`head = 0`, `L[4] = 5`, `L[5] = 3`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "`head = 0`, `L[4] = 3`, `L[5] = 5`",
+          "aciklama": "Eklemede iki bağlantıyı ters yazar; 6 kendini gösterir."
+        },
+        {
+          "id": "d",
+          "metin": "`head = 0`, `L[4] = 6`, `L[5] = 7`",
+          "aciklama": "Bağlantı dizisine indis yerine değer yazar."
+        },
+        {
+          "id": "e",
+          "metin": "`head = 3`, `L[4] = 5`, `L[5] = 3`",
+          "aciklama": "Silinen elemanın sağındaki göze geçer; oysa sonraki eleman `L[2] = 0` indisindedir."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Gezinti 2, 4, 5, 7, 9 sırasındadır. 6, 5 (indis 4) ile 7 (indis 3) arasına girer: `L[5] = 3`, `L[4] = 5`. İlk eleman 2 silinince `head = L[2] = 0` olur. Dizide hiçbir değer yer değiştirmez; silinen 2 gözünde durur, ama artık ona ulaşılamaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 7; Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s113",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Doubly Linked List (Çift Bağlantılı Liste)",
+      "soru": "Çift bağlantılı, dairesel olmayan bir listede `p` düğümünü silmek için şu kod yazılmış:\n\n```c\np->prev->next = p->next;\np->next->prev = p->prev;\nfree(p);\n```\n\nListede en az üç düğüm varken kod hangi düğümler için doğru çalışır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün düğümler",
+          "aciklama": "İlk düğümün `prev`'i, son düğümün `next`'i `NULL`'dur; bunlarda boş işaretçiye erişilir."
+        },
+        {
+          "id": "b",
+          "metin": "İlk düğüm dışındaki bütün düğümler",
+          "aciklama": "Son düğümde `p->next->prev` satırı boş işaretçiye erişir."
+        },
+        {
+          "id": "c",
+          "metin": "Son düğüm dışındaki bütün düğümler",
+          "aciklama": "İlk düğümde `p->prev->next` satırı boş işaretçiye erişir."
+        },
+        {
+          "id": "d",
+          "metin": "İki komşusu da olan düğümler",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnızca ilk ve son düğüm",
+          "aciklama": "Tersidir: tam bu ikisinde kod boş işaretçiye erişir."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Kod iki komşunun da var olduğunu varsayar. Uçlarda komşulardan biri `NULL` olduğu için atamalar denetimle yapılmalı, silinen düğüm uçtaysa `head` ya da `tail` da güncellenmelidir. Circular linked list'te (dairesel bağlantılı liste) her düğümün iki komşusu bulunduğundan bu sorun doğmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 14; Veri Yapıları 2020-2021 güz Şube 1, Ders 3"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s114",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Doubly Linked List (Çift Bağlantılı Liste)",
+      "soru": "Bir listede hem ilk düğümün (`head`) hem son düğümün (`tail`) adresi tutuluyor. Liste tek yönlüyken çift yönlü yapılırsa, hangi işlemin en kötü durum karmaşıklığı $O(n)$'den $O(1)$'e iner?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sona düğüm eklemek",
+          "aciklama": "`tail` tutulduğu için tek yönlü listede de $O(1)$'dir."
+        },
+        {
+          "id": "b",
+          "metin": "İlk düğümü silmek",
+          "aciklama": "İki listede de $O(1)$'dir; `head` bir ilerletilir."
+        },
+        {
+          "id": "c",
+          "metin": "Son düğümü silmek",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Verilen değeri aramak",
+          "aciklama": "Çift yön aramayı mertebe olarak hızlandırmaz; yine $O(n)$ kalır."
+        },
+        {
+          "id": "e",
+          "metin": "Baştan $k$. düğüme gitmek",
+          "aciklama": "İndisle doğrudan erişim iki listede de yoktur; düğüm düğüm gidilir."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Son düğümü silmek için yeni son düğüm, yani sondan bir önceki gerekir. Tek yönlü listede onu bulmak için baştan yürünür; çift yönlüde `tail->prev` yeter. Bedeli, düğüm başına bir işaretçi daha ve güncellenecek daha çok bağlantıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 3, Ders 7; Veri Yapıları 2020-2021 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s115",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Doubly Linked List (Çift Bağlantılı Liste)",
+      "soru": "Çift bağlantılı bir listede ileri yönde sıra A, B, C, D'dir; `head` A'yı, `p` C'yi gösteriyor. Şu satırlar çalıştırılıyor:\n\n```c\np->prev->next = p->next;\np->next->prev = p->prev;\np->prev = NULL;\np->next = head;\nhead->prev = p;\nhead = p;\n```\n\nİleri yönde sıra ne olur?",
+      "gorsel": {
+        "dosya": "gorsel/s115-cift.svg",
+        "alt": "Başlangıçtaki liste: A, B, C ve D düğümleri soldan sağa dizili. Komşu düğümler arasında iki yönlü oklar var; C düğümü vurgulu, p işaretçisi onu gösteriyor."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "C, D, A, B",
+          "aciklama": "C'nin ardındaki düğümlerin de onunla taşındığını varsayar; D, ikinci satırda B'ye bağlanır."
+        },
+        {
+          "id": "b",
+          "metin": "C, B, A, D",
+          "aciklama": "Aradaki düğümlerin yönünü ters çevirir; A ile B arasındaki bağlantı hiç değişmez."
+        },
+        {
+          "id": "c",
+          "metin": "A, B, D",
+          "aciklama": "C'nin silindiğini sanır; son dört satır onu başa ekler."
+        },
+        {
+          "id": "d",
+          "metin": "C, A, B",
+          "aciklama": "D'nin kaybolduğunu düşünür; `p->prev->next = p->next` B'yi D'ye bağlar."
+        },
+        {
+          "id": "e",
+          "metin": "C, A, B, D",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "İlk iki satır C'yi yerinden çıkarıp B ile D'yi birbirine bağlar. Sonraki dört satır C'yi başa ekler ve `head`'i günceller. Böylece düğüm, yeniden arama yapılmadan sabit sayıda atamayla başa taşınır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 güz Şube 1, Ders 3; Veri Yapıları 2022-2023 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s116",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Circular Linked List (Dairesel Bağlantılı Liste)",
+      "soru": "Dairesel tek yönlü listede yalnızca son düğümün adresi `last` tutuluyor. Boş listeye sırayla şunlar yapılıyor: başa 8 ekle, sona 5 ekle, başa 3 ekle, sona 9 ekle. Son durumda `last` ve `last->next` düğümlerindeki değerler nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3 ve 9",
+          "aciklama": "İkisini ters verir; `last` ilk düğümü değil son düğümü gösterir."
+        },
+        {
+          "id": "b",
+          "metin": "9 ve 3",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "9 ve 8",
+          "aciklama": "Başa eklemenin `last->next`'i değiştirdiğini unutur; 3, 8'in önüne geçmiştir."
+        },
+        {
+          "id": "d",
+          "metin": "5 ve 3",
+          "aciklama": "Sona eklemede `last`'ın yeni düğüme kaydırıldığını unutur."
+        },
+        {
+          "id": "e",
+          "metin": "9 ve 5",
+          "aciklama": "Son düğümden önceki elemanı verir; `last->next` dairenin başına gider."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Liste sırayla `8`, `8 5`, `3 8 5`, `3 8 5 9` olur. Son düğüm 9'dur; onun `next`'i ilk düğüm olan 3'ü gösterir. İki ekleme de aynı iki atamayı yapar; sona eklemenin tek farkı `last = yeni` satırıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 1, Ders 8; Veri Yapıları 2022-2023 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s117",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hata bulma",
+      "mufredatKonusu": "Circular Linked List (Dairesel Bağlantılı Liste)",
+      "soru": "`last` son düğümü gösteren circular linked list'te (dairesel bağlantılı liste) sıra 9, 7, 4, 2'dir (`last` 2'dedir). Şu kod ne yazar?\n\n```c\np = last->next;\nwhile (p->next != last->next) {\n    printf(\"%d \", p->value);\n    p = p->next;\n}\n```",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`9 7 4 2`",
+          "aciklama": "Döngü son düğüme gelince, onu yazmadan biter."
+        },
+        {
+          "id": "b",
+          "metin": "`7 4 2`",
+          "aciklama": "Yazdırmanın ilerlemeden sonra yapıldığını varsayar; ilk yazılan 9'dur."
+        },
+        {
+          "id": "c",
+          "metin": "Hiçbir şey yazmaz",
+          "aciklama": "Koşul `p` ile değil `p->next` ile kurulmuştur; başta 7, 9'dan farklıdır."
+        },
+        {
+          "id": "d",
+          "metin": "`9 7 4`",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "Hiç durmadan yazar",
+          "aciklama": "`p` 2'ye varınca `p->next` ilk düğüm olur ve döngü biter."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Koşul, `p`'nin sonraki düğümü ilk düğüm olunca durur; bu, `p` son düğümdeyken olur. Son düğüm yazılmadan çıkıldığı için 2 eksik kalır. Döngüden sonra bir kez daha yazdırmak ya da `do-while` kullanmak gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2022-2023 Şube 2, Ders 5; Veri Yapıları 2022-2023 Şube 1, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s118",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Circular Linked List (Dairesel Bağlantılı Liste)",
+      "soru": "Circular linked list (dairesel bağlantılı liste) ile çözülen Josephus probleminde her elemede `x`, `x->next` ile $M-1$ kez ilerletiliyor, sonra bir düğüm çıkarılıyor. $N = 12$ kişi ve $M = 4$ için tek kişi kalana kadar kaç kez `x = x->next` yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "33",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "36",
+          "aciklama": "12 eleme sayar; son kişi elenmediği için 11 eleme vardır."
+        },
+        {
+          "id": "c",
+          "metin": "44",
+          "aciklama": "Her elemede $M$ adım ilerlendiğini varsayar; çıkarılacak düğümün **öncesinde** durulur."
+        },
+        {
+          "id": "d",
+          "metin": "48",
+          "aciklama": "Hem fazladan bir eleme hem fazladan bir adım sayar."
+        },
+        {
+          "id": "e",
+          "metin": "11",
+          "aciklama": "Yalnızca eleme sayısını verir; her elemede 3 adım yürünür."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "$N - 1 = 11$ eleme yapılır ve her birinde $M - 1 = 3$ adım yürünür: $11 \\cdot 3 = 33$. Genelde çıkarma aşaması $(N-1)(M-1)$ adımdır, yani $O(N \\cdot M)$. $M$ sabit kabul edilirse $O(N)$'e iner.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 7; Veri Yapıları 2022-2023 Şube 3, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s119",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Linked List (Bağlantılı Liste) Uygulamaları",
+      "soru": "`1 -> 2 -> 3 -> 4 -> NULL` listesini ters çevirmek için şu işlev yazılmış:\n\n```c\nNode *ters(Node *cur) {\n    Node *prev = NULL;\n    while (cur != NULL) {\n        cur->next = prev;\n        prev = cur;\n        cur = cur->next;\n    }\n    return prev;\n}\n```\n\nDönen işaretçiden başlayarak gezilirse hangi elemanlar görülür?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`4 3 2 1`",
+          "aciklama": "Doğru yazılmış işlevin sonucudur; burada sonraki düğümün adresi saklanmamıştır."
+        },
+        {
+          "id": "b",
+          "metin": "`1 2 3 4`",
+          "aciklama": "Bağlantıların hiç değişmediğini varsayar; ilk düğümün `next`'i `NULL` yapılmıştır."
+        },
+        {
+          "id": "c",
+          "metin": "`4`",
+          "aciklama": "Döngünün listenin sonuna vardığını sanır; ikinci düğüme bile geçilmez."
+        },
+        {
+          "id": "d",
+          "metin": "`2 1`",
+          "aciklama": "Döngünün iki kez döndüğünü varsayar; bir kez döner."
+        },
+        {
+          "id": "e",
+          "metin": "`1`",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "`cur->next = prev` satırı ikinci düğümün adresini siler ve `cur->next` değerini `NULL` yapar. Bu yüzden `cur = cur->next` ile döngü hemen biter ve geriye yalnızca 1 kalır; öteki üç düğüm kaybolur. Bağlantı değiştirilmeden önce `sonraki = cur->next` saklanmalıdır.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 8; Veri Yapıları 2020-2021 Şube 2, Ders 7"
+      }
+    },
+    {
+      "id": "blg-vya-dis-u01-s120",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Linked List (Bağlantılı Liste) Uygulamaları",
+      "soru": "Bir listede tek sayılar başa, çift sayılar sona toplanacak ve her grup **ilk sırasını koruyacaktır**. Bir öğrenci listeyi baştan gezip gördüğü her tek sayıyı yerinden çıkarıyor ve **listenin en başına** ekliyor. `4 -> 5 -> 8 -> 3 -> 9` için sonuç ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "`5 3 9 4 8`; istenen sonuç elde edilir.",
+          "aciklama": "Tekler ilk çiftin hemen önüne eklenseydi böyle olurdu; başa ekleme sırayı ters çevirir."
+        },
+        {
+          "id": "b",
+          "metin": "`9 3 5 8 4`; iki grubun da sırası bozulur.",
+          "aciklama": "Çift sayılara hiç dokunulmaz, 4 yine 8'den önce gelir."
+        },
+        {
+          "id": "c",
+          "metin": "`9 3 5 4 8`; teklerin sırası bozulur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "`3 5 9 4 8`; tekler büyüklüğe göre dizilir.",
+          "aciklama": "Değerler karşılaştırılmaz; sıra yalnızca geliş sırasına bağlıdır."
+        },
+        {
+          "id": "e",
+          "metin": "`5 3 9 8 4`; çiftlerin sırası bozulur.",
+          "aciklama": "Ters dönen grup çiftler değil teklerdir; çiftler yerinden oynamaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "5 başa gider, sonra 3 onun önüne, 9 da ikisinin önüne geçer: tekler ters sırada kalır. Sırayı korumak için her tek sayı **ilk çift düğümün hemen önüne**, yani son yerleştirilen tekin arkasına bağlanmalıdır. Başa ekleme bir stack (yığıt) gibi sırayı ters çevirir.",
+      "kaynakYeri": {
+        "belge": "YTÜ arşivi: Veri Yapıları 2020-2021 Şube 2, Ders 8"
+      }
+    }
+  ]
+}

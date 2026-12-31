@@ -1,0 +1,576 @@
+{
+  "id": "blg-isl-dis-u07-t01",
+  "tur": "test",
+  "baslik": "Ölümcül Kilitlenme - Dış kaynak testi 1",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u07-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Bir proses kümesi ne zaman kilitlenmiştir (deadlock)?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her proses, kümedeki başka bir prosesin yol açacağı olayı sonsuza dek bekliyorsa"
+        },
+        {
+          "id": "b",
+          "metin": "Her proses sonlanmışsa"
+        },
+        {
+          "id": "c",
+          "metin": "Prosesler birbirini sonlandırmaya çalışıyorsa"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kümedeki herkes yine kümedeki birini bekler; dışarıdan müdahale olmadan kimse ilerleyemez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 17"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Yeniden kullanılabilir kaynak (reusable resource) nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bir anda tek proses tarafından kullanılan ve kullanımla tükenmeyen kaynak"
+        },
+        {
+          "id": "b",
+          "metin": "Aynı anda birden çok prosesin kullanabildiği kaynak"
+        },
+        {
+          "id": "c",
+          "metin": "İplikler arasında paylaşılabilen kaynak"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "CPU, bellek ve aygıtlar böyledir: kullanılır, bırakılır, yeniden kullanılır. Mesaj ve sinyal gibi tüketilebilir kaynaklar ise kullanılınca biter.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 57; deadlock soruları, sayfa 2, soru 1"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Doğru mu, yanlış mı? \"Tek iplikli bir proses, elinde tuttuğu ve yeniden girilemeyen (non-recursive) bir kilidi yeniden isteyerek kendi kendini kilitleyebilir.\"",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Doğru"
+        },
+        {
+          "id": "b",
+          "metin": "Yanlış"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Proses, elinde tuttuğu ve yeniden girilemeyen bir kilidi yeniden isterse kendisini sonsuza dek bekler. Döngüsel bekleme tek prosesle kurulmuş olur. Ders kitabındaki tanım birden çok prosesi anlatır; özgün cümle kısa olduğu için iki yöne de çekilebiliyordu, burada koşul açık yazıldı.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 17"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Bir prosesin istediği kaynak sayısı için hangisi geçerlidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sistemdeki toplamdan her zaman az olmalıdır"
+        },
+        {
+          "id": "b",
+          "metin": "Sistemdeki toplama her zaman eşit olmalıdır"
+        },
+        {
+          "id": "c",
+          "metin": "Sistemdeki toplamı aşmamalıdır"
+        },
+        {
+          "id": "d",
+          "metin": "Sistemdeki toplamı aşmalıdır"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Toplama eşit istek karşılanabilir, toplamı aşan istek hiçbir zaman karşılanamaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 1"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Kaynak isteme ve bırakma işlemleri neyle yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Komut satırı deyimleriyle"
+        },
+        {
+          "id": "b",
+          "metin": "Interrupt'larla"
+        },
+        {
+          "id": "c",
+          "metin": "Sistem çağrılarıyla"
+        },
+        {
+          "id": "d",
+          "metin": "Özel programlarla"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "open() ile close(), allocate() ile free() gibi çağrılar kullanılır; böylece işletim sistemi kaynağın kimde olduğunu izler.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 2"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Çok iplikli programlar kilitlenme açısından nasıldır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenmeye daha az yatkındır"
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenmeye daha yatkındır"
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenmeleri olanaksızdır"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "İplikler ortak kaynaklar için birçok kilit kullanır; kilitler farklı sırayla alınırsa kilitlenme doğabilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 3"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Kavramı",
+      "soru": "Bir prosesin gerekli kaynağı sürekli alamamasına ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme (deadlock)"
+        },
+        {
+          "id": "b",
+          "metin": "Açlık (starvation)"
+        },
+        {
+          "id": "c",
+          "metin": "Öncelik terslenmesi (inversion)"
+        },
+        {
+          "id": "d",
+          "metin": "Yaşlandırma (aging)"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Açlıkta sistem ilerler ama o proses sıra bulamaz. Kilitlenmede kümedeki hiçbir proses ilerleyemez. Yaşlandırma açlığın çözümüdür.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 64; deadlock soruları, sayfa 2, soru 8"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s008",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumları",
+      "soru": "Kilitlenmenin olabilmesi için hangisi gereklidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Karşılıklı dışlama"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesin elindeki kaynakları tutarken başkasını beklemesi"
+        },
+        {
+          "id": "c",
+          "metin": "Kaynağın prosesten zorla alınamaması"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Bu üçüne döngüsel bekleme de eklenince dört gerekli koşul tamamlanır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 58; deadlock soruları, sayfa 2, soru 2"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s009",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumları",
+      "soru": "Kilitlenmenin doğması için hangi koşullar aynı anda sağlanmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca karşılıklı dışlama ile döngüsel bekleme"
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca tut ve bekle ile geri alamama"
+        },
+        {
+          "id": "c",
+          "metin": "Karşılıklı dışlama, tut ve bekle, açlık, döngüsel bekleme"
+        },
+        {
+          "id": "d",
+          "metin": "Karşılıklı dışlama, tut ve bekle, geri alamama, döngüsel bekleme"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Dört koşulun hepsi gereklidir; biri bozulursa kilitlenme olmaz. Açlık bu koşullardan biri değildir. Özgün soru koşulları ayrı şıklarda verip \"hepsi\" diyordu.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 4"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s010",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumları",
+      "soru": "Karşılıklı dışlama koşulunun oluşması için ne gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "En az bir kaynak paylaşılamaz biçimde tutulmalıdır"
+        },
+        {
+          "id": "b",
+          "metin": "Sistem tek işlemcili olmalıdır"
+        },
+        {
+          "id": "c",
+          "metin": "En az bir kaynak paylaşılabilir olmalıdır"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kaynağı bir anda tek proses kullanabiliyorsa isteyen öteki proses beklemek zorundadır. İşlemci sayısının bununla ilgisi yoktur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 5"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s011",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumları",
+      "soru": "\"Tut ve bekle\" (hold and wait) koşulu ne zaman sağlanır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses elinde kaynak yokken bir kaynağın boşalmasını beklerse"
+        },
+        {
+          "id": "b",
+          "metin": "Proses en az bir kaynağı tutarken başkasının elindeki kaynağı beklerse"
+        },
+        {
+          "id": "c",
+          "metin": "Proses en az bir kaynağı tutar ama başka kaynak beklemezse"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Koşulun iki parçası vardır: hem tutmak hem beklemek. Biri eksikse koşul oluşmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 6"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s012",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Kilitlenmeyi önleme (deadlock prevention) nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Gerekli koşullardan en az birinin oluşmamasını sağlayan yöntemler"
+        },
+        {
+          "id": "b",
+          "metin": "Gerekli koşulların hiçbirinin oluşmamasını şart koşan yöntemler"
+        },
+        {
+          "id": "c",
+          "metin": "İstenen kaynağın verilip verilmeyeceğine her istekte karar veren yöntemler"
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenmeden kurtulma yöntemleri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Dört koşuldan birini bozmak yeter. Her istekte karar vermek kaçınma (avoidance), sonradan düzeltmek kurtarmadır (recovery).",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 7"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s013",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Yazıcı gibi paylaşılamayan kaynaklarda karşılıklı dışlama için ne söylenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sağlanmak zorundadır"
+        },
+        {
+          "id": "b",
+          "metin": "Sağlanmamalıdır"
+        },
+        {
+          "id": "c",
+          "metin": "İsteğe bağlıdır"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "İki proses yazıcıyı aynı anda kullanamaz. Bu yüzden önleme çoğu zaman karşılıklı dışlamayı bozarak yapılamaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 8"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s014",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Salt okunur dosya gibi paylaşılabilen kaynaklarda karşılıklı dışlama gerekir mi?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Her zaman gerekir"
+        },
+        {
+          "id": "b",
+          "metin": "Gerekmez"
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca tek işlemcide gerekir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Birçok proses salt okunur dosyayı aynı anda okuyabilir. Böyle kaynaklar kilitlenmeye katılmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 9"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s015",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "\"Tut ve bekle\" koşulunun hiç oluşmaması için hangisi uygulanabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses kaynak isterken elinde başka kaynak tutmamalıdır"
+        },
+        {
+          "id": "b",
+          "metin": "Proses çalışmaya başlamadan bütün kaynaklarını almalıdır"
+        },
+        {
+          "id": "c",
+          "metin": "Proses yalnızca elinde hiç kaynak yokken istekte bulunabilmelidir"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Hepsi aynı ilkeye dayanır: tutarken beklemek engellenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 10"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s016",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "Prosese çalışmadan önce bütün kaynaklarını vermenin sakıncası nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme olasılığının artması"
+        },
+        {
+          "id": "b",
+          "metin": "Kaynak kullanımının düşmesi"
+        },
+        {
+          "id": "c",
+          "metin": "Kaynak kullanımının aşırı yükselmesi"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Yalnızca sonda gerekecek kaynak baştan ayrılır ve boş bekler. Çok istenen kaynakları bekleyen proseslerde açlık da görülebilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 11"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s017",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Durumlarını Önleme",
+      "soru": "\"Geri alamama\" (no preemption) koşulunu bozmak için, kaynak tutan bir proses hemen verilemeyen başka bir kaynak isterse ne yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses kaynaklarını tutarak bekler"
+        },
+        {
+          "id": "b",
+          "metin": "Proses istek karşılanana kadar yeniden dener"
+        },
+        {
+          "id": "c",
+          "metin": "Proses kaynağı almadan çalışmaya devam eder"
+        },
+        {
+          "id": "d",
+          "metin": "Elindeki bütün kaynaklar geri alınır"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Alınan kaynaklar prosesin beklediği listeye eklenir. Proses eski ve yeni kaynaklarının hepsini alınca yeniden başlar.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 4, soru 12"
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "id": "blg-isl-dis-u05-t01",
+  "tur": "test",
+  "baslik": "Senkronizasyon - Dış kaynak testi",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u05",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u05-s001",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Birkaç proses aynı veriye eşzamanlı erişip değiştiriyor ve sonuç erişimlerin sırasına bağlı kalıyor. Bu duruma ne denir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Ortak bellek bölütü"
+        },
+        {
+          "id": "b",
+          "metin": "Giriş bölümü (entry section)"
+        },
+        {
+          "id": "c",
+          "metin": "Yarış durumu (race condition)"
+        },
+        {
+          "id": "d",
+          "metin": "Proses eşzamanlaması"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Yarış durumunda sonuç, işlemlerin hangi sırayla iç içe geçtiğine bağlıdır. Eşzamanlama bunu önlemek için yapılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 45"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s002",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Aşağıdakilerden hangisi yarış durumu (race condition) kavramını tarif eder?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Aynı zamanda tamamlanması gereken birden fazla proses"
+        },
+        {
+          "id": "b",
+          "metin": "Birden fazla prosesin birbirini engelleyerek yavaş çalışması"
+        },
+        {
+          "id": "c",
+          "metin": "Sonucun, proseslerin çalışma sırasındaki zamanlamasına bağlı olması"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Belirleyici olan sonucun zamanlamaya bağlı olmasıdır. Proseslerin aynı anda bitmesi gerekmez.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 3"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s003",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Yarış durumunu önlemek için bir kritik kısımda (critical section) aynı anda en çok kaç proses bulunmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "8"
+        },
+        {
+          "id": "b",
+          "metin": "1"
+        },
+        {
+          "id": "c",
+          "metin": "16"
+        },
+        {
+          "id": "d",
+          "metin": "0"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Karşılıklı dışlama, kritik kısımda bir anda en çok bir prosesin olmasını ister. Sıfır olsaydı hiçbir proses ilerleyemezdi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 1"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s004",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Aşağıdakilerden hangisi karşılıklı dışlamayı (mutual exclusion) tarif eder?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yüksek öncelikli proseslerin düşük önceliklileri engellemesi"
+        },
+        {
+          "id": "b",
+          "metin": "Birden fazla prosesin devam etmek için tek bir prosesi beklemesi"
+        },
+        {
+          "id": "c",
+          "metin": "Birden fazla prosesin paylaşılan veriye aynı anda erişmesinin engellenmesi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Karşılıklı dışlama paylaşılan veriye erişimi sıraya koyar. Öncelik ve bekleme ilişkileri bunu tek başına sağlamaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 12"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s005",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "Karşılıklı dışlama gereken bir kritik kısım, s adlı semaforla (semaphore) nasıl korunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "s, 0 ile başlatılır; P(s) ile girilir, V(s) ile çıkılır"
+        },
+        {
+          "id": "b",
+          "metin": "s, 1 ile başlatılır; P(s) ile girilir, V(s) ile çıkılır"
+        },
+        {
+          "id": "c",
+          "metin": "s, 0 ile başlatılır; V(s) ile girilir, P(s) ile çıkılır"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "1 değeriyle ilk proses P(s) işlemini geçer, sonrakiler V(s) yapılana kadar bekler. 0 ile başlasaydı ilk gelen bile giremezdi. Girişte V(s) yapmak ise kimseyi bekletmez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: 2013 vizesi, soru 15"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s006",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Semaforlar",
+      "soru": "Sayan semaforlar (counting semaphores) için hangisi doğru **değildir**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkili semaforun genelleştirilmiş hâlidir"
+        },
+        {
+          "id": "b",
+          "metin": "Bir kaynağın birden çok kopyasını yönetmek için kullanılır"
+        },
+        {
+          "id": "c",
+          "metin": "Artırma ve azaltma işlemleri vardır"
+        },
+        {
+          "id": "d",
+          "metin": "Değeri, her saat vuruşunda kendiliğinden bir artar veya azalır"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Semaforun değeri zamanla değil yalnızca P ve V işlemleriyle değişir. Özgün soru birden çok işaret istiyordu, tek cevaplıya çevrildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 24"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u05-s007",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Kritik Kısım Problemi",
+      "soru": "Bir kod parçasının aynı anda birden fazla proses tarafından paylaşılabilmesi için nasıl olması gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Karşılıklı dışlamalı (mutually exclusive)"
+        },
+        {
+          "id": "b",
+          "metin": "Sırayla yeniden kullanılabilir (serially reusable)"
+        },
+        {
+          "id": "c",
+          "metin": "Yeniden girilebilir (reentrant)"
+        },
+        {
+          "id": "d",
+          "metin": "Herhangi bir özelliği olması gerekmez"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Yeniden girilebilir kod çalışırken kendini değiştirmez, değişen veriyi her prosesin kendi alanında tutar. Sırayla kullanılabilir kodda ise bir proses bitmeden öteki başlayamaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: tarihsiz vize, soru 23"
+      }
+    }
+  ]
+}

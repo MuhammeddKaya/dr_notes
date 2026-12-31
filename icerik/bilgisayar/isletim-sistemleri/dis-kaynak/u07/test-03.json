@@ -1,0 +1,618 @@
+{
+  "id": "blg-isl-dis-u07-t03",
+  "tur": "test",
+  "baslik": "Ölümcül Kilitlenme - Dış kaynak testi 3",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "dis-kaynak",
+  "unite": "u07",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-dis-u07-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Banker Algoritması",
+      "soru": "m proses aynı türden n kaynağı paylaşıyor. Her prosesin en çok ihtiyacı n'yi aşmıyor ve ihtiyaçların toplamı m + n'den küçük. Kilitlenme için ne söylenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Hiçbir zaman olmaz"
+        },
+        {
+          "id": "b",
+          "metin": "Olabilir"
+        },
+        {
+          "id": "c",
+          "metin": "Kesinlikle olur"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kilitlenmede n kaynağın hepsi dağıtılmıştır ve takılan her proses en az 1 kaynak daha ister. Bu, ihtiyaç toplamının en az $n + m$ olmasını gerektirir (ihtiyacı biten proses zaten kaynağını bırakır); koşulla çelişir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 10"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bekleme grafı (wait-for graph) ile kilitlenme tespiti ne zaman uygulanabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün kaynak türlerinden tek örnek varsa"
+        },
+        {
+          "id": "b",
+          "metin": "Bütün kaynak türlerinden birden çok örnek varsa"
+        },
+        {
+          "id": "c",
+          "metin": "Kaynak sayısından bağımsız olarak her zaman"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Tek örnekte döngü kilitlenme demektir. Birden çok örnekte Banker'a benzeyen, matris kullanan tespit algoritması gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 1"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bekleme grafında Pi'den Pj'ye giden kenar ne anlatır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Pi, ihtiyaç duyduğu kaynağı Pj'nin bırakmasını bekliyor"
+        },
+        {
+          "id": "b",
+          "metin": "Pj, ihtiyaç duyduğu kaynağı Pi'nin bırakmasını bekliyor"
+        },
+        {
+          "id": "c",
+          "metin": "Pi, Pj'nin sistemden çıkmasını bekliyor"
+        },
+        {
+          "id": "d",
+          "metin": "Pj, Pi'nin sistemden çıkmasını bekliyor"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Kenar bekleyenden bekletene çizilir. Kaynak tahsis grafındaki kaynak düğümleri kaldırılarak elde edilir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 2"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s039",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Her kaynaktan tek örnek var ve bekleme grafında döngü bulundu. Ne söylenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme yoktur"
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme vardır"
+        },
+        {
+          "id": "c",
+          "metin": "Sistem güvenli durumdadır"
+        },
+        {
+          "id": "d",
+          "metin": "Kilitlenme de olabilir, güvenli durum da"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Tek örnekte döngü hem gerekli hem yeterli koşuldur. Belirsizlik yalnızca birden çok örnekte olur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 3"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s040",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Tespit algoritması ne zaman çalıştırılabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Yalnızca bir istek hemen karşılanamadığında"
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca belirli aralıklarla"
+        },
+        {
+          "id": "c",
+          "metin": "Her iki seçenek de kullanılabilir"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Sık çalıştırmak kilitlenmeyi erken bulur ama pahalıdır; aralıklı çalıştırmak ucuzdur ama kilitlenme bir süre fark edilmez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: İngilizce çoktan seçmeli sorular, soru 63; deadlock soruları, sayfa 2, soru 7"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s041",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kilitlenme sık oluyorsa tespit algoritması nasıl çalıştırılmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Seyrek"
+        },
+        {
+          "id": "b",
+          "metin": "Sık"
+        },
+        {
+          "id": "c",
+          "metin": "Hiç"
+        },
+        {
+          "id": "d",
+          "metin": "Yalnızca açılışta"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kilitlenen prosesler kaynakları boşa tutar ve kümeye yenileri katılabilir. Sık kilitlenmede sık denetim gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 4"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s042",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Tespit algoritmasını her istekte çalıştırmanın sakıncası nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Çok bellek tüketmesi"
+        },
+        {
+          "id": "b",
+          "metin": "Bellek isteğinin uzun sürmesi"
+        },
+        {
+          "id": "c",
+          "metin": "Hesaplama süresinde büyük ek yük getirmesi"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Algoritma her seferinde $O(m \\cdot n^2)$ mertebesinde işlem ister. Bu yüzden saatte bir veya CPU kullanımı düşünce çalıştırmak gibi seçenekler vardır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 5"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s043",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kilitlenme, iş çıkarma oranıyla birlikte CPU kullanımını nasıl etkiler?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Artırır"
+        },
+        {
+          "id": "b",
+          "metin": "Düşürür"
+        },
+        {
+          "id": "c",
+          "metin": "Değiştirmez"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Kilitlenen prosesler beklemede kalır ve ellerindeki kaynaklar başkalarını da bekletir. CPU kullanımındaki düşüş tespit için bir işaret olarak kullanılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 6"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s044",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bir istek hemen karşılanamadığında tespit algoritması çalıştırılıyor. Bu neyi bulmaya yarar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenen prosesler kümesini"
+        },
+        {
+          "id": "b",
+          "metin": "Hazır kuyruğundaki prosesleri"
+        },
+        {
+          "id": "c",
+          "metin": "En yüksek öncelikli prosesi"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Algoritma kilitlenen kümeyi bulur. Döngüyü tamamlayan son istek de görülebilir ama kümedeki her proses kilitlenmeye katkı verir. Özgün şıklardan biri tartışmalı olduğu için değiştirildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 5, soru 7"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s045",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kilitlenmeyi, gereğinden çok iş kaybetmeden bozmanın yolu hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Döngüsel beklemeyi kıracak bir veya daha çok proses sonlandırılarak"
+        },
+        {
+          "id": "b",
+          "metin": "Sistemdeki bütün prosesler sonlandırılarak"
+        },
+        {
+          "id": "c",
+          "metin": "Bütün proseslerden bütün kaynaklar geri alınarak"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Döngüyü kırmaya yetecek kadar proses sonlandırmak yeter. Bütün prosesleri sonlandırmak ilgisiz işleri de yok eder.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 1"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s046",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kilitlenmeyi proses sonlandırarak gidermenin iki yolu hangi çiftte doğru verilmiştir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bütün sistemi kapatmak; en eski prosesi sonlandırmak"
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenen bütün prosesleri sonlandırmak; bütün prosesleri sonlandırmak"
+        },
+        {
+          "id": "c",
+          "metin": "Kilitlenen bütün prosesleri sonlandırmak; döngü bitene kadar birer birer sonlandırmak"
+        },
+        {
+          "id": "d",
+          "metin": "Birer birer sonlandırmak; bütün prosesleri askıya almak"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "İlki kesindir ama çok iş kaybettirir. İkincisinde her adımdan sonra tespit algoritması yeniden çalışır. Kaynakta yollardan yalnızca biri işaretlenmişti; soru çiftlere çevrildi.\n\n**Not:** Arşivde işaretli cevap yanlıştı ya da eksikti; burada düzeltildi.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 2"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s047",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kilitlenmede hangi proses kurban seçilmelidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sonlandırılması en çok zaman alan"
+        },
+        {
+          "id": "b",
+          "metin": "Sonlandırılması en az maliyetli olan"
+        },
+        {
+          "id": "c",
+          "metin": "En çok geri alınmış olan"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Amaç en az maliyettir. Hep aynı prosesi seçmek açlığa yol açtığı için geri alınma sayısı da maliyete katılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 3"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s048",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Sonlandırılacak proses seçilirken hangisine bakılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesin önceliğine"
+        },
+        {
+          "id": "b",
+          "metin": "Etkileşimli mi toplu mu olduğuna"
+        },
+        {
+          "id": "c",
+          "metin": "Ne kadar süredir çalıştığına"
+        },
+        {
+          "id": "d",
+          "metin": "Yukarıdakilerin hepsi"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Bunlara kullandığı kaynaklar, bitmek için gereken kaynaklar ve sonlandırılacak proses sayısı da eklenir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 4"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s049",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Sonlandırma maliyetine hangisi katılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenen prosesin tutmadığı kaynak sayısı"
+        },
+        {
+          "id": "b",
+          "metin": "Kilitlenme anındaki CPU kullanımı"
+        },
+        {
+          "id": "c",
+          "metin": "Prosesin o ana kadar harcadığı çalışma süresi"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Uzun süre çalışmış prosesi sonlandırmak daha çok iş kaybettirir. Tuttuğu kaynaklar maliyete katılır, tutmadıkları katılmaz.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 5"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s050",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Bir prosesten kaynağı geri alınırsa proses normal biçimde sürdürülemez. Ona ne yapılmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sistemden silinmelidir"
+        },
+        {
+          "id": "b",
+          "metin": "Güvenli bir duruma geri sarılmalıdır (rollback)"
+        },
+        {
+          "id": "c",
+          "metin": "Önceliği artırılmalıdır"
+        },
+        {
+          "id": "d",
+          "metin": "Kuyruğa alınıp kaldığı yerden sürdürülmelidir"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Proses kaynağı aldığı andan önceki güvenli bir duruma döndürülür ve oradan yeniden başlatılır.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 6"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s051",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Sistemin proseslerin durumu hakkında daha çok bilgi tutması hangi işlem için gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Prosesi sonlandırmak"
+        },
+        {
+          "id": "b",
+          "metin": "Prosesi yalnızca gerektiği kadar geri sarmak"
+        },
+        {
+          "id": "c",
+          "metin": "Prosesi kuyruğa almak"
+        },
+        {
+          "id": "d",
+          "metin": "Hiçbiri"
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Baştan başlatmak bilgi istemez. Yalnızca kilitlenmeyi çözecek kadar geri gitmek için ara durumların kaydı gerekir.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 7"
+      },
+      "sabitSik": true
+    },
+    {
+      "id": "blg-isl-dis-u07-s052",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kaynaklar hep aynı prosesten geri alınırsa ne olabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Kilitlenme"
+        },
+        {
+          "id": "b",
+          "metin": "Sistemin çökmesi"
+        },
+        {
+          "id": "c",
+          "metin": "Yaşlandırma"
+        },
+        {
+          "id": "d",
+          "metin": "Açlık (starvation)"
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Hep kurban seçilen proses işini hiç bitiremez.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 8"
+      }
+    },
+    {
+      "id": "blg-isl-dis-u07-s053",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hatirlama",
+      "mufredatKonusu": "Ölümcül Kilitlenme Tespit ve Kurtarma",
+      "soru": "Kurban seçiminde doğan açlık nasıl önlenir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Geri sarma sayısı maliyet hesabına katılarak"
+        },
+        {
+          "id": "b",
+          "metin": "Kaynak sayısı maliyetten çıkarılarak"
+        },
+        {
+          "id": "c",
+          "metin": "Her zaman en genç proses seçilerek"
+        },
+        {
+          "id": "d",
+          "metin": "Hepsi"
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Her geri sarma maliyeti artırır; proses bir süre sonra kurban seçilmez olur.",
+      "kaynakYeri": {
+        "belge": "YTÜ Bilgisayar Mühendisliği arşivi: deadlock soruları, sayfa 3, soru 9"
+      },
+      "sabitSik": true
+    }
+  ]
+}
