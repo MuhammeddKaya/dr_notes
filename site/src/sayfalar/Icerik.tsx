@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import type { Kaynak, Unite } from '../lib/tipler'
+import type { Kaynak, SoruOzeti, Unite, Veri } from '../lib/tipler'
 import { Bulunamadi, useKatalog } from '../Uygulama'
-import { acikCevaplari, useDepo } from '../lib/depo'
-import { bosDeneme, dersSorulari, hakimiyet, sonCevaplar } from '../lib/hesap'
-import { TerimAnahtari, TerimSoru } from '../parcalar/Terim'
+import { acikCevaplari, bolumOkundu, useDepo } from '../lib/depo'
+import { anaKaynaklar, bosDeneme, dersSorulari, hakimiyet, konuGruplari, sonCevaplar } from '../lib/hesap'
+import { TerimAnahtari, TerimliAd } from '../parcalar/Terim'
 import { Cubuk, Satir, useBaslat, useBaslik } from '../parcalar/ortak'
 
 export function useDers() {
@@ -14,11 +15,12 @@ export function useDers() {
 }
 
 export const SEKMELER = [
-  { id: 'test', ad: 'Test', var: (u: Unite) => u.testler.length > 0 },
   { id: 'konu', ad: 'Konu', var: (u: Unite) => !!u.konu },
+  { id: 'test', ad: 'Test', var: (u: Unite) => u.testler.length > 0 },
   { id: 'acik-uclu', ad: 'Açık uçlu', var: (u: Unite) => !!u.acikUclu },
 ]
 export const uniteNo = (u: Unite) => `Ünite ${Number(u.id.replace(/\D/g, ''))}`
+const okunanSayisi = (v: Veri, u: Unite) => u.konu?.bolumler.filter(b => bolumOkundu(v, u.konu!.id, b)).length ?? 0
 const kaynakSorulari = (k: Kaynak) => k.uniteler.flatMap(u => u.testler.flatMap(t => t.sorular))
 
 export function Iz({ unite: son }: { unite?: boolean }) {
@@ -33,7 +35,6 @@ export function DersSayfasi() {
   useBaslik(ders?.ad ?? '')
   if (!alan || !ders) return <Bulunamadi />
   const son = sonCevaplar(veri), hepsi = dersSorulari(ders), h = hakimiyet(hepsi, son)
-  const konular = [...Map.groupBy(hepsi, s => s.konu)].sort((a, b) => a[0].localeCompare(b[0], 'tr'))
   return (
     <>
       <Iz />
@@ -48,17 +49,36 @@ export function DersSayfasi() {
             </Link></li>)}
           </ul>
         </section>
-        {konular.length > 0 && <section>
-          <h2>Müfredat konusuna göre test çöz</h2>
-          <TerimAnahtari />
-          <ul className="liste">
-            {konular.map(([konu, s]) => (
-              <li key={konu}><Satir ad={konu} sag={<small>{s.length} soru</small>} onClick={() => baslat({ idler: s.map(x => x.id), tur: 'konu', baslik: konu, mod: 'calisma' })} /></li>
-            ))}
-          </ul>
-        </section>}
+        {hepsi.length > 0 && <KonuListesi basla={(konu, s) => void baslat({ idler: s.map(x => x.id), tur: 'konu', baslik: konu, mod: 'calisma' })} />}
       </div>
     </>
+  )
+}
+
+/** Müfredat konuları: öğrenme sırasıyla ünite ünite ya da alfabetik. */
+function KonuListesi({ basla }: { basla: (konu: string, s: SoruOzeti[]) => void }) {
+  const ders = useDers().ders!, { veri } = useDepo(), [alfabetik, setAlfabetik] = useState(false)
+  const son = sonCevaplar(veri), gruplar = konuGruplari(ders), tek = anaKaynaklar(ders).length === 1
+  // İlk açılışta yalnızca sıradaki ünite açıktır; sonrasını kullanıcı açıp kapatır.
+  const [ilk] = useState(() => (gruplar.find(g => hakimiyet(g.konular.flatMap(k => k.sorular), son).oran < 1) ?? gruplar[0])?.anahtar)
+  const satir = (konu: string, s: SoruOzeti[]) => <li key={konu}><Satir ad={konu} sag={<small>{s.length} soru</small>} onClick={() => basla(konu, s)} /></li>
+  return (
+    <section>
+      <h2>Müfredat konusuna göre test çöz</h2>
+      <div className="gecis" role="group" aria-label="Sıralama">
+        <button aria-pressed={!alfabetik} onClick={() => setAlfabetik(false)}>Üniteye göre</button>
+        <button aria-pressed={alfabetik} onClick={() => setAlfabetik(true)}>Alfabetik</button>
+      </div>
+      <TerimAnahtari />
+      {alfabetik
+        ? <ul className="liste">{[...Map.groupBy(dersSorulari(ders), s => s.konu)].sort((a, b) => a[0].localeCompare(b[0], 'tr')).map(([k, s]) => satir(k, s))}</ul>
+        : <div className="liste gruplar">{gruplar.map(g => (
+          <details key={g.anahtar} open={g.anahtar === ilk}>
+            <summary><span>{uniteNo(g.unite)}: {g.unite.ad}<small>{!tek && `${g.kaynak.ad}, `}{g.konular.length} konu</small></span></summary>
+            <ul>{g.konular.map(k => satir(k.konu, k.sorular))}</ul>
+          </details>
+        ))}</div>}
+    </section>
   )
 }
 
@@ -69,18 +89,20 @@ export function KaynakSayfasi() {
   const acik = SEKMELER.filter(s => kaynak.uniteler.some(s.var)), secili = sekme ? acik.find(s => s.id === sekme) : acik[0]
   if (!secili) return <Bulunamadi />
   const yol = `/ders/${alan.id}/${ders.id}/${kaynak.id}`, son = sonCevaplar(veri)
+  const bolum = kaynak.uniteler.reduce((n, u) => n + (u.konu?.bolumler.length ?? 0), 0), okunan = kaynak.uniteler.reduce((n, u) => n + okunanSayisi(veri, u), 0)
   return (
     <>
       <Iz />
       <h1>{kaynak.ad}</h1>{kaynak.yazar && <p className="soluk">{kaynak.yazar}</p>}
       <nav className="sekmeler" aria-label="İçerik türü">{acik.map(s => <Link key={s.id} to={`${yol}/${s.id}`} replace aria-current={s === secili ? 'page' : undefined}>{s.ad}</Link>)}</nav>
+      {secili.id === 'konu' && <p className="soluk okuma-ozet">{bolum} bölümden {okunan} tanesini okudun.</p>}
       <ul className="liste">
         {kaynak.uniteler.filter(secili.var).map(u => {
           const s = u.testler.flatMap(t => t.sorular)
           const puanli = u.acikUclu?.sorular.map(q => acikCevaplari(veri, q.id).find(c => c.puan !== null)).filter(c => !!c) ?? []
           return <li key={u.id}><Satir to={`${yol}/${secili.id}/${u.id}`} ad={`${uniteNo(u)}: ${u.ad}`}
-            alt={secili.id === 'test' ? `${u.testler.length} test, ${s.length} soru` : secili.id === 'konu' ? `${u.konu!.bolumSayisi} bölüm` : `${u.acikUclu!.sorular.length} soru, ${puanli.length} tanesini puanladın`}
-            sag={secili.id === 'test' && <Cubuk oran={hakimiyet(s, son).oran} etiket={`${u.ad} test hâkimiyeti`} />} /></li>
+            alt={secili.id === 'test' ? `${u.testler.length} test, ${s.length} soru` : secili.id === 'konu' ? `${u.konu!.bolumler.length} bölüm, ${okunanSayisi(veri, u)} tanesi okundu` : `${u.acikUclu!.sorular.length} soru, ${puanli.length} tanesini puanladın`}
+            sag={secili.id === 'test' ? <Cubuk oran={hakimiyet(s, son).oran} etiket={`${u.ad} test hâkimiyeti`} /> : secili.id === 'konu' && <Cubuk oran={okunanSayisi(veri, u) / u.konu!.bolumler.length} etiket={`${u.ad} okuma ilerlemesi`} />} /></li>
         })}
       </ul>
     </>
@@ -104,7 +126,7 @@ export function UniteSayfasi() {
   return (
     <>
       <Iz unite />
-      <div className="bolum-bas"><div><h1>{unite.ad}<TerimSoru metin={unite.ad} /></h1><p className="soluk">{kaynak.ad}</p></div><Cubuk oran={hakimiyet(unite.testler.flatMap(t => t.sorular), son).oran} etiket="Ünite hâkimiyeti" /></div>
+      <div className="bolum-bas"><div><h1><TerimliAd metin={unite.ad} /></h1><p className="soluk">{kaynak.ad}</p></div><Cubuk oran={hakimiyet(unite.testler.flatMap(t => t.sorular), son).oran} etiket="Ünite hâkimiyeti" /></div>
       <p className="soluk olcu">Çalışma modunda açıklama her cevaptan sonra gelir. Sınav modunda süre tutulur, açıklamalar sonda gösterilir.</p>
       <TerimAnahtari />
       {hata}
@@ -116,7 +138,7 @@ export function UniteSayfasi() {
           const basla = (mod: 'calisma' | 'sinav') => baslat({ idler: t.sorular.map(s => s.id), tur: 'test', baslik: t.baslik, mod, testId: t.id })
           return (
             <li key={t.id} className="test">
-              <div className="satir-ad">{t.baslik}<TerimSoru metin={t.baslik} /><small>{t.sorular.length} soru{enIyi !== null && `, en iyi sonuç %${Math.round(enIyi)}`}</small></div>
+              <div className="satir-ad"><TerimliAd metin={t.baslik} /><small>{t.sorular.length} soru{enIyi !== null && `, en iyi sonuç %${Math.round(enIyi)}`}</small></div>
               <Cubuk oran={hakimiyet(t.sorular, son).oran} etiket={`${t.baslik} hâkimiyeti`} />
               <div className="arac-sira">
                 {yarim && <Link className="dugme" to={`/coz/${yarim.id}`}>Devam et</Link>}

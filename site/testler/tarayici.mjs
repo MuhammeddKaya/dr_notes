@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const U = process.env.ADRES ?? 'http://localhost:5173', kayit = process.argv[2]
-const un = process.env.UNITE ?? 'u06', TASLAK_UNITE = ['u08'] // onay bekleyen üniteler yayın sürümünde bulunmamalı
+const un = process.env.UNITE ?? 'u06', TASLAK_UNITE = [] // onay bekleyen üniteler yayın sürümünde bulunmamalı
 const testler = []
 for (const t of ['t01', 't02']) { const y = await fetch(`${U}/icerik/testler/blg-isl-silb9-${un}-${t}.json`); const t2 = y.ok && y.headers.get('content-type')?.includes('json') ? await y.json() : null; if (t2?.sorular.length) testler.push(t2) }
 const N = testler[0].sorular.length
@@ -27,14 +27,49 @@ const tasma = async (p, ad) => { const f = await p.evaluate(() => document.docum
 const menu = async (p, ad) => { if (await p.evaluate(() => { const n = document.querySelector('.ust nav'); return n.scrollWidth > n.clientWidth })) sorun.push(ad + ': menü sığmıyor') }
 const kucuk = async (p, ad) => { const k = await p.evaluate(() => [...document.querySelectorAll('main button, main .satir, main input, header a, header button')].filter(e => e.offsetParent && !e.closest('.secenek') && !e.closest('dialog') && !e.matches('.atla')).map(e => [e.textContent.slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.9 || r.width < 43.9).map(([t, r]) => `${t} ${r.width | 0}x${r.height | 0}`)); if (k.length) sorun.push(`${ad} küçük dokunma alanı: ${k.join('; ')}`) }
 const gorselBak = async (p, ad, bekle = true) => { const k = await p.evaluate(() => [...document.querySelectorAll('.sekil')].map(e => { const t = [...e.querySelectorAll('text')], kutu = e.getBoundingClientRect(); return { alt: e.getAttribute('aria-label'), px: Math.min(...t.map(x => x.getBoundingClientRect().height)), disari: t.some(x => { const b = x.getBoundingClientRect(); return b.left < kutu.left - 1 || b.right > kutu.right + 1 || b.bottom > kutu.bottom + 1 }), n: t.length } })); if (!k.length && bekle) sorun.push(ad + ': görsel yok'); k.forEach(x => { if (!x.alt || !x.n || x.px < 15 || x.disari) sorun.push(`${ad} görsel sorunu ${JSON.stringify(x)}`) }) }
+const tekSayfa = p => p.evaluate(() => localStorage.setItem('yeterlilik:okuma', 'tek'))
 const akislar = {
+  async okuma() {
+    const p = await ac(1366, 850), konu = U + kaynak + `/konu/${un}`, B = JSON.parse(readFileSync(new URL(`../../icerik/bilgisayar/isletim-sistemleri/silberschatz9-slayt/${un}/konu.json`, import.meta.url), 'utf8')).bolumler, no = Number(un.slice(1))
+    const bolum = p.locator('.konu-bolum'), acikId = () => bolum.getAttribute('id')
+    await p.goto(konu); await bolum.waitFor(); assert.equal(await bolum.count(), 1); assert.equal(await acikId(), B[0].id)
+    assert.deepEqual(await p.locator('.icindekiler li .bolum-no').allInnerTexts(), B.map((_, i) => `${no}.${i + 1}`)); assert.equal(await p.locator('.icindekiler .terim-soru').count(), 0)
+    const uzun = await p.evaluate(() => document.documentElement.scrollHeight)
+    // Okudum: işaretler, sonrakine geçer, başa kaydırır; yenileyince ve yeniden girince kaldığı yerden açılır.
+    await p.click('text=Okudum, sonraki bölüm'); await p.waitForSelector(`#${B[1].id}`); assert.equal(await bolum.count(), 1); assert.equal(await p.locator('.okundu').count(), 1)
+    await p.waitForFunction(() => { const y = document.querySelector('.konu-bolum h2').getBoundingClientRect().top; return y >= 0 && y < 200 || scrollY === 0 }); assert.ok(await p.evaluate(() => document.activeElement.tagName === 'H2'))
+    await p.reload(); await bolum.waitFor(); assert.equal(await acikId(), B[1].id); await p.goto(U + '/'); await p.goto(konu); await bolum.waitFor(); assert.equal(await acikId(), B[1].id)
+    // İçindekiler okundu saymaz, geri tuşu önceki bölüme döner, not yazısı bölüm değişince durur.
+    await p.click('text=Yeni not'); await p.waitForSelector('.not-editor'); await p.click('.not-editor'); await p.keyboard.type('bölüm notu')
+    await p.click('.icindekiler li a >> nth=3'); await p.waitForSelector(`#${B[3].id}`); assert.equal(await p.locator('.okundu').count(), 1); assert.ok((await p.innerText('.notlarim')).includes('bölüm notu'))
+    await p.click('.icindekiler li a >> nth=4'); await p.waitForSelector(`#${B[4].id}`); await p.goBack(); await p.waitForSelector(`#${B[3].id}`)
+    await p.click('text=Önceki bölüm'); await p.waitForSelector(`#${B[2].id}`); await p.goto(`${konu}#${B[5].id}`); await p.waitForSelector(`#${B[5].id}`)
+    await p.evaluate(() => { location.hash = 'icerik' }); await p.waitForTimeout(150); assert.equal(await acikId(), B[5].id)
+    // Son bölüm: bitirme düğmesi ve test bağlantısı
+    assert.equal(await p.locator('text=Şimdi kendini dene').count(), 0); await p.click('.icindekiler li a >> nth=-1'); await p.waitForSelector('text=Şimdi kendini dene'); await p.click('text=Okudum, üniteyi bitir'); await p.waitForFunction(() => document.querySelectorAll('.okundu').length === 2)
+    // Tek sayfa seçimi hatırlanır; kutu işareti kaldırır.
+    await p.click('text=Tek sayfa'); await p.waitForFunction(n => document.querySelectorAll('.konu-bolum').length === n, B.length); assert.ok(await p.evaluate(() => document.documentElement.scrollHeight) > uzun * 2)
+    await p.reload(); await bolum.first().waitFor(); assert.equal(await bolum.count(), B.length); await p.locator('.okudum input').last().uncheck(); await p.waitForFunction(() => document.querySelectorAll('.okundu').length === 1)
+    // Listede ilerleme, yedekle taşıma
+    const oran = `%${Math.round(100 / B.length)}`; await p.goto(U + kaynak); await p.waitForSelector('.okuma-ozet'); assert.match(await p.innerText('.okuma-ozet'), /tanesini okudun/); assert.ok((await p.locator('.satir').filter({ has: p.locator(`a[href$="/konu/${un}"]`) }).innerText()).includes(oran))
+    await p.goto(U + '/ayarlar'); const [ind] = await Promise.all([p.waitForEvent('download'), p.click('text=Verilerimi indir')]); const y = await ac(360, 740); await y.goto(U + '/ayarlar'); await y.setInputFiles('main input[type=file]', await ind.path()); await y.waitForSelector('text=Yedek yüklendi'); await y.goto(konu); await y.locator('.konu-bolum').waitFor(); assert.equal(await y.locator('.konu-bolum').getAttribute('id'), B[1].id)
+    // Eski sürümden kalan kayıtta okuma alanı yoktur; site yine açılır.
+    const e = await ac(1366, 850); await e.goto(U + '/ayarlar'); await e.evaluate(() => localStorage.setItem('yeterlilik:veri:misafir', JSON.stringify({ profil: { ad: '', guncel: '2026-12-28T10:00:00Z' }, denemeler: {}, tekrar: {}, isaretler: {}, bildirimler: {}, acik: {}, kirli: [] }))); await e.goto(konu); await e.locator('.konu-bolum').waitFor()
+    // Ders sayfası: üniteye göre / alfabetik
+    const kat = await (await fetch(U + '/icerik/katalog.json')).json(), ders = kat.alanlar[0].dersler[0], muf = ders.mufredat
+    await p.goto(U + '/ders/bilgisayar/isletim-sistemleri'); await p.waitForSelector('.gruplar'); assert.equal(await p.locator('.gruplar details').count(), ders.kaynaklar[0].uniteler.length); assert.equal(await p.locator('.gruplar details[open]').count(), 1)
+    for (const g of await p.locator('.gruplar details').all()) { const s = (await g.locator('.ortu').evaluateAll(x => x.map(o => o.getAttribute('aria-label')))).map(k => muf.indexOf(k)); assert.ok(s.length && s.every((x, i) => x >= 0 && (!i || x > s[i - 1])), String(s)) }
+    await p.click('text=Alfabetik'); await p.waitForFunction(() => !document.querySelector('.gruplar')); const a = await p.locator('main section:last-of-type .ortu').evaluateAll(x => x.map(o => o.getAttribute('aria-label'))); assert.deepEqual(a, [...a].sort((x, y) => x.localeCompare(y, 'tr'))); assert.ok(a.length > 50)
+    // "?" hiçbir yerde tek başına alt satıra düşmez
+    for (const w of [360, 768, 1366]) for (const y of ['/ders/bilgisayar/isletim-sistemleri', kaynak + `/konu/${un}`]) { await p.setViewportSize({ width: w, height: 850 }); await p.goto(U + y); await p.waitForSelector('main h1'); assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.bitisik')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())).filter(e => { const r = document.createRange(); r.selectNode(e.firstChild); const m = r.getBoundingClientRect(), d = e.querySelector('button')?.getBoundingClientRect(); return d && Math.abs((m.top + m.bottom) / 2 - (d.top + d.bottom) / 2) > 10 }).map(e => e.textContent)), []) }
+  },
   async acik() {
     const p = await ac(1366, 850)
     await p.goto(U + kaynak); await p.waitForSelector('main h1')
     if (yayin) for (const t of TASLAK_UNITE) { for (const s of ['test', 'konu', 'acik-uclu']) { await p.goto(`${U}${kaynak}/${s}/${t}`); await p.waitForSelector('text=Bu sayfa bulunamadı') } await p.goto(U + kaynak); await p.waitForSelector('main h1'); assert.equal(await p.locator('text=Taslak').count(), 0) }
-    assert.deepEqual(await p.locator('.sekmeler a').allInnerTexts(), ['Test', 'Konu', 'Açık uçlu'])
+    assert.deepEqual(await p.locator('.sekmeler a').allInnerTexts(), ['Konu', 'Test', 'Açık uçlu']); assert.equal(await p.locator('.sekmeler a[aria-current]').innerText(), 'Konu')
     await p.click('.sekmeler >> text=Konu'); await p.click(`main .liste a[href*="${un}"]`); await p.waitForSelector('.konu-bolum'); assert.equal(await p.locator('.katex-error').count(), 0)
-    await p.click('article >> text=Açık uçlu soruları yaz'); await p.click('main .liste a >> nth=0'); await p.fill('.cevap', 'Türkçe cevabım: ığüşöç İ')
+    await p.click('.icindekiler li a >> nth=-1'); await p.click('article >> text=Açık uçlu soruları yaz'); await p.click('main .liste a >> nth=0'); await p.fill('.cevap', 'Türkçe cevabım: ığüşöç İ')
     await p.reload(); await p.waitForSelector('.cevap'); assert.equal(await p.inputValue('.cevap'), 'Türkçe cevabım: ığüşöç İ') // hemen yenileme: yazı kaybolmamalı
     assert.equal(await p.locator('text=Kendini puanla').count(), 0)
     await p.click('text=Bitirdim, örnek cevabı aç'); await p.waitForSelector('.olcutler'); assert.equal(await p.locator('.cevap').count(), 0)
@@ -59,7 +94,7 @@ const akislar = {
     await p.click('text=Sonucu gör'); await p.waitForSelector('dialog[open]'); await p.click('dialog[open] button >> nth=0'); await p.waitForSelector('.puan')
     assert.match(await p.innerText('.puan'), new RegExp(`%${Math.round((N - 3) / N * 100)}\\s*Başarılı`, 'i')); assert.match(await p.innerText('main'), new RegExp(`${N - 3} doğru, 2 yanlış, 1 boş`))
     const v = await veri(p); assert.equal(Object.keys(v.tekrar).length, 3); assert.ok(Object.values(v.tekrar).every(t => t.aralik === 1))
-    await p.click('text=Yalnızca yanlışları tekrar çöz'); await p.waitForSelector('.sik'); assert.equal(await p.locator('.kutu').count(), 3)
+    await p.click('text=Yalnızca yanlışları tekrar çöz'); await p.waitForSelector('.kutu'); assert.equal(await p.locator('.kutu').count(), 3)
     await p.click('.arac-sira >> text=İşaretle'); await p.fill('.araclar textarea', 'notum'); await p.click('text=Bu soruda hata var'); await p.fill('dialog[open] textarea', 'deneme'); await p.click('dialog[open] button >> nth=0'); await p.waitForSelector('text=bu cihazda saklandı')
     const w = await veri(p); assert.equal(Object.values(w.isaretler)[0].not, 'notum'); assert.equal(Object.keys(w.bildirimler).length, 1)
     await p.goto(U + '/'); await p.waitForSelector('text=Kaldığın yerden devam et'); await p.goto(U + '/tekrar'); await p.waitForSelector('text=3 soru')
@@ -106,7 +141,9 @@ const akislar = {
     await p.click('button:text("Çalışma modu") >> nth=0'); await p.waitForSelector('.sik .ortu')
     const no = await p.evaluate(async N => { for (let n = 0; n < N; n++) { document.querySelectorAll('.kutu')[n].click(); await new Promise(r => setTimeout(r, 60)); if (document.querySelector('.sik .terim')) return n } return -1 }, N)
     assert.ok(no >= 0); const id = (await simdiki(p)).s.soru, cevapVar = async () => !!(await simdiki(p)).d.cevaplar[id]
-    const t = p.locator('.sik .terim').first(); await t.click(); await kutu.waitFor(); assert.equal(await cevapVar(), false); assert.ok((await kutu.innerText()).includes('Örnek:'))
+    const t = p.locator('.sik .terim').first()
+    await t.focus(); await p.waitForTimeout(2300); assert.ok(await t.evaluate(e => e === document.activeElement), 'süre işlerken terimin odağı kayboldu')
+    await t.click(); await kutu.waitFor(); assert.equal(await cevapVar(), false); assert.ok((await kutu.innerText()).includes('Örnek:'))
     await p.keyboard.press('2'); assert.equal(await cevapVar(), false) // kutu açıkken kısayol şık seçmesin
     await p.keyboard.press('Escape'); await kutu.waitFor({ state: 'hidden' }); assert.ok(await t.evaluate(e => e === document.activeElement))
     await p.keyboard.press('Enter'); await kutu.waitFor(); await p.mouse.click(5, 500); await kutu.waitFor({ state: 'hidden' }); assert.equal(await cevapVar(), false)
@@ -115,15 +152,15 @@ const akislar = {
     await p.locator('.sik').filter({ has: p.locator('.terim') }).first().locator('.harf').click({ force: true }); assert.equal(await cevapVar(), true)
     await p.click('text=Testi bitir'); await p.click('dialog[open] button >> nth=0'); await p.waitForSelector('text=Bu test terim açıklamaları açıkken çözüldü')
     // Listede "?" sayfayı değiştirmez, satır değiştirir.
-    await p.goto(U + '/ders/bilgisayar/isletim-sistemleri'); await p.click('.tiklanir .terim-soru >> nth=0'); await kutu.waitFor(); assert.ok(p.url().endsWith('/isletim-sistemleri')); await p.keyboard.press('Escape')
+    await p.goto(U + '/ders/bilgisayar/isletim-sistemleri'); await p.click('.tiklanir .terim-soru:visible >> nth=0'); await kutu.waitFor(); assert.ok(p.url().endsWith('/isletim-sistemleri')); await p.keyboard.press('Escape')
     await p.locator('.tiklanir').first().click(); await p.waitForURL('**/coz/**')
     // Konu: her bölümde terim bir kez; kod ve formülde yok; ekranın içinde açılır.
-    await p.goto(U + kaynak + `/konu/${un}`); await p.waitForSelector('.konu-bolum .terim')
+    await tekSayfa(p); await p.goto(U + kaynak + `/konu/${un}`); await p.waitForSelector('.konu-bolum .terim')
     const k = await p.evaluate(() => ({ kod: document.querySelectorAll('code .terim, pre .terim, .katex .terim').length, bolum: [...document.querySelectorAll('.konu-bolum')].map(b => [...b.querySelectorAll('.terim')].map(x => x.textContent.toLocaleLowerCase('tr'))) }))
     assert.equal(k.kod, 0); for (const b of k.bolum) assert.equal(new Set(b).size, b.length)
     const T = p.locator('.konu-bolum .terim')
     for (let i = 0; i < await T.count(); i += 6) { await T.nth(i).click(); await kutu.waitFor(); const r = await kutu.boundingBox(); assert.ok(r.x >= 0 && r.x + r.width <= 1366 && r.y >= 0 && r.y + r.height <= 850, JSON.stringify(r)); await p.keyboard.press('Escape'); await kutu.waitFor({ state: 'hidden' }) }
-    const tel = await ac(360, 740, { hasTouch: true }); await tel.goto(U + kaynak + `/konu/${un}`); await tel.locator('.konu-bolum .terim').first().tap(); await tel.waitForSelector('.terim-kutu:popover-open'); await tel.waitForTimeout(100)
+    const tel = await ac(360, 740, { hasTouch: true }); await tel.goto(U); await tekSayfa(tel); await tel.goto(U + kaynak + `/konu/${un}`); await tel.locator('.konu-bolum .terim').first().tap(); await tel.waitForSelector('.terim-kutu:popover-open'); await tel.waitForTimeout(100)
     const r = await tel.locator('.terim-kutu').boundingBox(); assert.ok(Math.abs(r.y + r.height - 740) < 2 && r.width === 360, JSON.stringify(r)); await tel.touchscreen.tap(180, 40); await tel.locator('.terim-kutu').waitFor({ state: 'hidden' })
   },
   async notlar() {
@@ -178,7 +215,7 @@ for (const [ad, w, h, dokunma] of [['telefon', 360, 740, 1], ['tablet-dik', 768,
     }
   }
   {
-    await p.goto(U + kaynak + `/konu/${un}`); await p.waitForSelector('.konu-bolum'); await gorselBak(p, ad + ' konu')
+    await tekSayfa(p); await p.goto(U + kaynak + `/konu/${un}`); await p.waitForSelector('.konu-bolum'); await tasma(p, ad + ' konu tek sayfa'); await gorselBak(p, ad + ' konu')
     if (kayit) for (const b of ['karar', 'algoritma', 'ornek', 'kuyruk']) { await p.evaluate(x => document.getElementById(x).scrollIntoView(), b); await p.screenshot({ path: `${kayit}/${ad}-konu-${b}.png` }) }
     await p.goto(U + kaynak + `/acik-uclu/${un}/blg-isl-silb9-${un}-a001`); await p.click('text=Yazmadan örnek cevabı aç'); await p.waitForSelector('.olcutler'); await gorselBak(p, ad + ' açık', un === 'u06'); await tasma(p, ad + ' açık cevap'); await kucuk(p, ad + ' açık cevap')
     if (kayit) await p.screenshot({ path: `${kayit}/${ad}-acik-cevap.png`, fullPage: true })

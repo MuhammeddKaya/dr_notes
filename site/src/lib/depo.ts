@@ -1,11 +1,9 @@
 import { useSyncExternalStore } from 'react'
-import type { User } from '@supabase/supabase-js'
 import type { AcikCevap, AcikSoru, Cevap, Deneme, DenemeTuru, Mod, Profil, Soru, Veri } from './tipler'
 import { birlestir, bosVeri } from './birlestir'
-import { sunucudanAl, sunucuyaGonder } from './esitle'
-import { supabase } from './supabase'
+import { sunucu, type Kullanici } from './sunucu'
 import { karistir, tekrarGuncelle } from './hesap'
-import { MISAFIR, notHesabi, notlariDisa, notlariEsitle, notlariIce, sunucudakiGorselleriSil, yerelNotlariKaldir, type NotYedegi } from './notlar'
+import { MISAFIR, notHesabi, notlariDisa, notlariEsitle, notlariIce, yerelNotlariKaldir, type NotYedegi } from './notlar'
 import { terimTercihi } from './terim'
 
 /*
@@ -13,10 +11,10 @@ import { terimTercihi } from './terim'
  * Bağlantı yoksa kayıt "kirli" listesinde bekler ve bağlantı gelince gider.
  */
 export type EsitDurumu = 'yerel' | 'bekliyor' | 'tamam' | 'cevrimdisi' | 'hata'
-type Durum = { veri: Veri; kullanici: User | null; hazir: boolean; esit: EsitDurumu }
+type Durum = { veri: Veri; kullanici: Kullanici | null; hazir: boolean; esit: EsitDurumu }
 
 const ANAHTAR = 'yeterlilik:veri:'
-const adres = (u: User | null) => ANAHTAR + (u?.id ?? MISAFIR)
+const adres = (u: Kullanici | null) => ANAHTAR + (u?.id ?? MISAFIR)
 
 function diskten(a: string): Veri {
   try { const s = localStorage.getItem(a); return s ? birlestir(bosVeri(), { ...bosVeri(), ...JSON.parse(s) }) : bosVeri() } catch { return bosVeri() }
@@ -25,7 +23,7 @@ function diske(a: string, v: Veri) {
   try { localStorage.setItem(a, JSON.stringify(v)) } catch (e) { console.error('Cihaza kaydedilemedi', e) }
 }
 
-let durum: Durum = { veri: diskten(adres(null)), kullanici: null, hazir: !supabase, esit: 'yerel' }
+let durum: Durum = { veri: diskten(adres(null)), kullanici: null, hazir: !sunucu, esit: 'yerel' }
 const dinleyenler = new Set<() => void>()
 function ayarla(p: Partial<Durum>) { durum = { ...durum, ...p }; dinleyenler.forEach(f => f()) }
 export const durumAl = () => durum
@@ -45,24 +43,24 @@ function degistir(f: (v: Veri) => Partial<Veri>, kirli: string[]) {
 let zamanlayici: ReturnType<typeof setTimeout> | undefined
 let calisan: Promise<void> | null = null
 function planla(ms = 1200) {
-  if (!supabase || !durum.kullanici) return
+  if (!sunucu || !durum.kullanici) return
   if (durum.veri.kirli.length && durum.esit === 'tamam') ayarla({ esit: 'bekliyor' })
   clearTimeout(zamanlayici)
   zamanlayici = setTimeout(() => { void gonder() }, ms)
 }
 
 const guncelBilgi = (v: Veri, k: string) => k === 'p' ? v.profil.guncel
-  : k[0] === 'd' ? v.denemeler[k.slice(2)]?.guncel : k[0] === 't' ? v.tekrar[k.slice(2)]?.guncel : k[0] === 'i' ? v.isaretler[k.slice(2)]?.guncel : k[0] === 'a' ? v.acik[k.slice(2)]?.guncel : ''
+  : k[0] === 'd' ? v.denemeler[k.slice(2)]?.guncel : k[0] === 't' ? v.tekrar[k.slice(2)]?.guncel : k[0] === 'i' ? v.isaretler[k.slice(2)]?.guncel : k[0] === 'a' ? v.acik[k.slice(2)]?.guncel : k[0] === 'o' ? v.okunan[k.slice(2)]?.guncel : ''
 
 export function gonder(): Promise<void> {
   calisan ??= (async () => {
     const u = durum.kullanici
-    if (!supabase || !u) return
+    if (!sunucu || !u) return
     const anlik = durum.veri
     if (!anlik.kirli.length) return ayarla({ esit: 'tamam' })
     if (!navigator.onLine) return ayarla({ esit: 'cevrimdisi' })
     try {
-      await sunucuyaGonder(supabase, u.id, anlik, anlik.kirli)
+      await sunucu.veriGonder(anlik, anlik.kirli)
       if (durum.kullanici?.id !== u.id) return
       // Gönderim sürerken yeniden değişen kayıt beklemeye devam eder.
       const kirli = durum.veri.kirli.filter(k => !anlik.kirli.includes(k) || guncelBilgi(durum.veri, k) !== guncelBilgi(anlik, k))
@@ -80,29 +78,29 @@ export function gonder(): Promise<void> {
   return calisan
 }
 
-async function kullaniciDegisti(u: User | null) {
+async function kullaniciDegisti(u: Kullanici | null) {
   if (u?.id === durum.kullanici?.id && durum.hazir) return
-  if (!u || !supabase) { if (supabase) void notHesabi(supabase, null); return ayarla({ kullanici: null, veri: diskten(adres(null)), hazir: true, esit: 'yerel' }) }
+  if (!u) { void notHesabi(null); return ayarla({ kullanici: null, veri: diskten(adres(null)), hazir: true, esit: 'yerel' }) }
   // Girişsizken yapılanlar hesaba taşınır.
   const misafir = diskten(adres(null))
   const tasinan: Veri = {
     ...misafir,
-    kirli: [...Object.keys(misafir.denemeler).map(k => 'd:' + k), ...Object.keys(misafir.tekrar).map(k => 't:' + k), ...Object.keys(misafir.isaretler).map(k => 'i:' + k), ...Object.keys(misafir.acik).map(k => 'a:' + k),
+    kirli: [...Object.keys(misafir.denemeler).map(k => 'd:' + k), ...Object.keys(misafir.tekrar).map(k => 't:' + k), ...Object.keys(misafir.isaretler).map(k => 'i:' + k), ...Object.keys(misafir.acik).map(k => 'a:' + k), ...Object.keys(misafir.okunan).map(k => 'o:' + k),
       ...misafir.kirli.filter(k => k === 'p' || k.startsWith('b:'))],
   }
   const veri = birlestir(diskten(adres(u)), tasinan)
   diske(adres(u), veri)
   localStorage.removeItem(adres(null))
   ayarla({ kullanici: u, veri, hazir: true, esit: 'bekliyor' })
-  notHesabi(supabase, u.id).catch(e => console.error('Notlar hesaba aktarılamadı', e))
+  notHesabi(u.id).catch(e => console.error('Notlar hesaba aktarılamadı', e))
   await sunucuyuBirlestir()
 }
 
 async function sunucuyuBirlestir() {
   const u = durum.kullanici
-  if (!supabase || !u) return
+  if (!sunucu || !u) return
   try {
-    const uzak = await sunucudanAl(supabase)
+    const uzak = await sunucu.veriAl()
     if (durum.kullanici?.id !== u.id) return
     const veri = birlestir(durum.veri, uzak)
     diske(adres(u), veri)
@@ -112,8 +110,7 @@ async function sunucuyuBirlestir() {
 }
 
 export function baslat() {
-  // Auth dinleyicisi içinde doğrudan sorgu yapmak kilitlenmeye yol açabilir; bir sonraki tura bırakılır.
-  supabase?.auth.onAuthStateChange((_olay, oturum) => { setTimeout(() => { void kullaniciDegisti(oturum?.user ?? null) }, 0) })
+  sunucu?.kullaniciDinle(u => { void kullaniciDegisti(u) })
   window.addEventListener('online', () => { void sunucuyuBirlestir(); notlariEsitle().catch(e => console.error('Notlar eşitlenemedi', e)) })
   window.addEventListener('offline', () => { if (durum.kullanici) ayarla({ esit: 'cevrimdisi' }) })
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') void gonder() })
@@ -122,22 +119,20 @@ export function baslat() {
 }
 
 export async function cikisYap(): Promise<void> {
-  if (!supabase) return
+  if (!sunucu) return
   await gonder(); await notlariEsitle().catch(() => {})
   const u = durum.kullanici
   const temiz = !durum.veri.kirli.length
-  await supabase.auth.signOut({ scope: 'local' })
+  await sunucu.cikisYap()
   if (u) await yerelNotlariKaldir(u.id)
   if (u && temiz) localStorage.removeItem(adres(u)) // ortak bilgisayarda iz kalmasın; gönderilmemiş kayıt varsa korunur
 }
 export async function hesabiSil() {
-  if (!supabase || !durum.kullanici) return
+  if (!sunucu || !durum.kullanici) return
   const a = adres(durum.kullanici), id = durum.kullanici.id
-  await sunucudakiGorselleriSil(supabase, id) // depolama dosyaları hesapla birlikte kendiliğinden silinmez
-  const { error } = await supabase.rpc('hesabimi_sil')
-  if (error) throw error
+  await sunucu.hesabiSil()
   clearTimeout(zamanlayici)
-  await supabase.auth.signOut({ scope: 'local' })
+  await sunucu.cikisYap()
   localStorage.removeItem(a)
   await yerelNotlariKaldir(id, true)
 }
@@ -149,7 +144,7 @@ export function denemeBaslat(p: { sorular: Soru[]; tur: DenemeTuru; baslik: stri
   const id = crypto.randomUUID()
   const d: Deneme = {
     id, testId: p.testId ?? null, tur: p.tur, baslik: p.baslik, mod: p.mod, baslangic: simdi(), bitis: null, puan: null,
-    sira: karistir(p.sorular).map(s => ({ soru: s.id, siklar: karistir(s.siklar.map(x => x.id)) })),
+    sira: karistir(p.sorular).map(s => ({ soru: s.id, siklar: s.sabitSik ? s.siklar.map(x => x.id) : karistir(s.siklar.map(x => x.id)) })),
     konum: 0, gecenMs: 0, sinirMs: p.sinirMs ?? null, terim: terimTercihi(), cevaplar: {}, guncel: simdi(),
   }
   degistir(v => ({ denemeler: { ...v.denemeler, [id]: d } }), ['d:' + id])
@@ -229,6 +224,13 @@ export function olcutPuanla(id: string, soru: AcikSoru, olcut: string, puan: num
   acikDegis(id, { puanlar, puan: tamam ? soru.olcutler.reduce((n, o) => n + puanlar[o.id], 0) : null })
 }
 
+// --- Konu okuma takibi ---
+export const bolumOkundu = (v: Veri, konu: string, bolum: string) => !!v.okunan[`${konu}/${bolum}`]?.okundu
+export function okunduYaz(konu: string, bolum: string, okundu: boolean) {
+  const k = `${konu}/${bolum}`
+  degistir(v => ({ okunan: { ...v.okunan, [k]: { okundu, guncel: simdi() } } }), ['o:' + k])
+}
+
 export function isaretle(soru: string, p: { silindi?: boolean; not?: string }) {
   degistir(v => ({ isaretler: { ...v.isaretler, [soru]: { ...(v.isaretler[soru] ?? { not: '', silindi: false }), ...p, guncel: simdi() } } }), ['i:' + soru])
 }
@@ -264,6 +266,7 @@ export async function yedekYukle(dosya: Blob): Promise<{ test: number; not: numb
     tekrar: al(y.tekrar, k => tarihli(k) && metin(k.sonraki) && [1, 3, 7, 16, 35].includes(k.aralik)),
     isaretler: al(y.isaretler, k => tarihli(k) && metin(k.not)),
     acik: al(y.acik, k => tarihli(k) && metin(k.id) && metin(k.soruId) && metin(k.metin) && nesne(k.puanlar)),
+    okunan: al(y.okunan, k => tarihli(k) && typeof k.okundu === 'boolean'),
     bildirimler: al(y.bildirimler, k => metin(k.id) && metin(k.soruId) && metin(k.aciklama)),
   }
   const silinen = new Set(durum.veri.kirli.filter(k => k.startsWith('x:')).map(k => k.slice(2)))
@@ -272,7 +275,7 @@ export async function yedekYukle(dosya: Blob): Promise<{ test: number; not: numb
   const not = await notlariIce(durum.kullanici?.id ?? MISAFIR, y)
   degistir(v => { const { kirli: _, ...b } = birlestir(v, gelen); return b }, [
     ...Object.keys(gelen.denemeler).map(k => 'd:' + k), ...Object.keys(gelen.tekrar).map(k => 't:' + k), ...Object.keys(gelen.isaretler).map(k => 'i:' + k),
-    ...Object.keys(gelen.acik).map(k => 'a:' + k), ...Object.keys(gelen.bildirimler).map(k => 'b:' + k)])
+    ...Object.keys(gelen.acik).map(k => 'a:' + k), ...Object.keys(gelen.bildirimler).map(k => 'b:' + k), ...Object.keys(gelen.okunan).map(k => 'o:' + k)])
   return { test: yeniTest, not }
 }
 export const devamEdilecekler = (v: Veri) => Object.values(v.denemeler).filter(d => !d.bitis).sort((a, b) => Date.parse(b.guncel) - Date.parse(a.guncel))

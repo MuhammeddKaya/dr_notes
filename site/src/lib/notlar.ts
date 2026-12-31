@@ -1,5 +1,5 @@
 import DOMPurify from 'dompurify'
-import type { SupabaseClient } from '@supabase/supabase-js'
+import { sunucu } from './sunucu'
 
 /* Kişisel notlar ve görseller IndexedDB'de durur. Not, değişmeyen ünite yoluna bağlıdır: alan/ders/kaynak/ünite. */
 export type Not = {
@@ -134,12 +134,12 @@ export async function notlariIce(sahip: string, y: Partial<NotYedegi>): Promise<
   return sayi
 }
 
-// --- Hesapla eşitleme (Supabase bağlanınca çalışır) ---
-let hesap: { sb: SupabaseClient; id: string } | null = null, bekleyen: ReturnType<typeof setTimeout> | undefined, suren: Promise<void> | null = null
+// --- Hesapla eşitleme (sunucu varsa çalışır) ---
+let hesap: string | null = null, bekleyen: ReturnType<typeof setTimeout> | undefined, suren: Promise<void> | null = null
 function planla() { if (!hesap) return; clearTimeout(bekleyen); bekleyen = setTimeout(() => { notlariEsitle().catch(e => console.error('Notlar eşitlenemedi', e)) }, 2000) }
 /** Girişte cihazdaki misafir notları hesaba taşınır. */
-export async function notHesabi(sb: SupabaseClient, id: string | null) {
-  hesap = id ? { sb, id } : null
+export async function notHesabi(id: string | null) {
+  hesap = id
   if (!id) return duyur()
   const n = await hepsi(MISAFIR), g = await gorselleri(MISAFIR), var_ = new Map((await hepsi(id)).map(x => [x.id, x]))
   await islem('readwrite', (ns, gs) => {
@@ -151,33 +151,29 @@ export async function notHesabi(sb: SupabaseClient, id: string | null) {
 }
 export function notlariEsitle(): Promise<void> {
   return suren ??= (async () => {
-    if (!hesap || !navigator.onLine) return
-    const { sb, id } = hesap, depo = sb.storage.from('notlar'), yol = (g: string) => `${id}/${g}`
-    const at = <T extends { error: unknown }>(s: T) => { if (s.error) throw s.error; return s }
+    if (!sunucu || !hesap || !navigator.onLine) return
+    const id = hesap
     const yerel = new Map((await hepsi(id)).map(n => [n.id, n]))
-    for (let i = 0; ; i += 500) {
-      const uzak = at(await sb.from('notlar').select('*').order('id').range(i, i + 499)).data ?? []
-      for (const u of uzak) {
-        const e = yerel.get(u.id)
-        if (e && Date.parse(e.guncel) >= Date.parse(u.guncellendi)) continue
-        const n: Not = { sahip: id, id: u.id, unite: u.unite, sira: u.sira, html: temizle(u.html), gorseller: u.gorseller ?? [], olusturuldu: u.olusturuldu, guncel: u.guncellendi, silindi: u.silindi, kirli: false }
-        for (const g of n.gorseller) if (!(await gorselOku(id, g.id))) {
-          const blob = at(await depo.download(yol(g.id))).data
-          await islem('readwrite', (_, gs) => { gs.put({ sahip: id, id: g.id, blob, gonderildi: true } as NotGorseli) })
-        }
-        await islem('readwrite', ns => { ns.put(n) }); yerel.set(n.id, n)
+    for (const u of await sunucu.notlariAl()) {
+      const e = yerel.get(u.id)
+      if (e && Date.parse(e.guncel) >= Date.parse(u.guncel)) continue
+      const n: Not = { ...u, sahip: id, html: temizle(u.html), kirli: false }
+      for (const g of n.gorseller) if (!(await gorselOku(id, g.id))) {
+        const blob = await sunucu.gorselAl(g.id)
+        await islem('readwrite', (_, gs) => { gs.put({ sahip: id, id: g.id, blob, gonderildi: true } as NotGorseli) })
       }
-      if (uzak.length < 500) break
+      await islem('readwrite', ns => { ns.put(n) })
     }
     for (const g of await gorselleri(id)) { // önce görsel, sonra not: sunucudaki not eksik görsele bakmasın
-      if (g.blob && !g.gonderildi) { at(await depo.upload(yol(g.id), g.blob, { upsert: true, contentType: g.blob.type })); await islem('readwrite', (_, gs) => { gs.put({ ...g, gonderildi: true }) }) }
+      if (g.blob && !g.gonderildi) { await sunucu.gorselGonder(g.id, g.blob); await islem('readwrite', (_, gs) => { gs.put({ ...g, gonderildi: true }) }) }
     }
     for (const n of (await hepsi(id)).filter(x => x.kirli)) {
-      at(await sb.from('notlar').upsert({ kullanici_id: id, id: n.id, unite: n.unite, sira: n.sira, html: n.html, gorseller: n.gorseller, silindi: n.silindi, olusturuldu: n.olusturuldu, guncellendi: n.guncel }, { onConflict: 'kullanici_id,id' }))
+      const { sahip: _s, kirli: _k, ...uzak } = n
+      await sunucu.notGonder(uzak)
       const son = await islem<Not | undefined>('readonly', ns => ns.get([id, n.id]))
       if (son?.guncel === n.guncel) await islem('readwrite', ns => { ns.put({ ...n, kirli: false }) })
     }
-    for (const g of await gorselleri(id)) if (!g.blob) { at(await depo.remove([yol(g.id)])); await islem('readwrite', (_, gs) => { gs.delete([id, g.id]) }) }
+    for (const g of await gorselleri(id)) if (!g.blob) { await sunucu.gorselSil(g.id); await islem('readwrite', (_, gs) => { gs.delete([id, g.id]) }) }
     dinleyen.forEach(f => f())
   })().finally(() => { suren = null })
 }
@@ -186,14 +182,4 @@ export async function yerelNotlariKaldir(sahip: string, zorla = false) {
   if (!zorla && ((await hepsi(sahip)).some(n => n.kirli) || (await gorselleri(sahip)).some(g => !g.gonderildi))) return
   for (const k of taslaklar(sahip)) localStorage.removeItem(k)
   await islem('readwrite', (n, g) => { n.delete(aralik(sahip)); g.delete(aralik(sahip)) })
-}
-export async function sunucudakiGorselleriSil(sb: SupabaseClient, id: string) {
-  for (;;) {
-    const { data, error } = await sb.storage.from('notlar').list(id, { limit: 100 })
-    if (error) throw error
-    if (!data.length) return
-    const s = await sb.storage.from('notlar').remove(data.map(d => `${id}/${d.name}`))
-    if (s.error) throw s.error
-    if (!s.data?.length) throw new Error('Görseller silinemedi') // sonsuz döngüye girme
-  }
 }

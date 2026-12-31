@@ -6,7 +6,7 @@ import { useDepo } from '../lib/depo'
 import { sorulariYukle } from '../lib/icerik'
 import { BASARI_ESIGI, bosDeneme, sureMetni } from '../lib/hesap'
 import { Aciklama, Siklar, soruMetinleri } from '../parcalar/Siklar'
-import { TerimAnahtari, TerimBolum, TerimSoru } from '../parcalar/Terim'
+import { TerimAnahtari, TerimBolum, TerimliAd } from '../parcalar/Terim'
 import { SoruAraclari } from '../parcalar/SoruAraclari'
 import { Govde } from '../parcalar/Metin'
 import { Cubuk, useBaslat, useBaslik } from '../parcalar/ortak'
@@ -30,7 +30,7 @@ export default function Sonuc() {
     .map(([konu, s]) => ({ konu, dogru: s.filter(x => d.cevaplar[x.soru].dogru).length, toplam: s.length })).sort((a, b) => a.dogru / a.toplam - b.dogru / b.toplam)
   return (
     <>
-      <p className="soluk">{d.baslik}<TerimSoru metin={d.baslik} />, {d.mod === 'sinav' ? 'sınav modu' : 'çalışma modu'}</p>
+      <p className="soluk"><TerimliAd metin={d.baslik} />, {d.mod === 'sinav' ? 'sınav modu' : 'çalışma modu'}</p>
       <h1 className="puan">%{puan}<span>{puan >= BASARI_ESIGI ? 'Başarılı' : `Başarı eşiği %${BASARI_ESIGI}`}</span></h1>
       <p>{dogru} doğru, {yanlis} yanlış, {bos} boş. Süre {sureMetni(d.gecenMs)}.</p>
       {d.terim && <p>Bu test terim açıklamaları açıkken çözüldü.</p>}
@@ -41,7 +41,7 @@ export default function Sonuc() {
       {hatali.length > 0 && <TerimAnahtari />}
       {hata}
       {yuklenemedi && <p className="uyari" role="alert">Açıklamalar yüklenemedi. Sayfayı yenileyerek yeniden dene.</p>}
-      {konular && <section><h2>Konulara göre</h2><ul className="liste konu-liste">{konular.map(k => <li key={k.konu} className="satir"><span className="satir-ad">{k.konu}<TerimSoru metin={k.konu} /><small>{k.dogru} / {k.toplam} doğru</small></span><Cubuk oran={k.dogru / k.toplam} etiket={k.konu} /></li>)}</ul></section>}
+      {konular && <section><h2>Konulara göre</h2><ul className="liste konu-liste">{konular.map(k => <li key={k.konu} className="satir"><span className="satir-ad"><TerimliAd metin={k.konu} /><small>{k.dogru} / {k.toplam} doğru</small></span><Cubuk oran={k.dogru / k.toplam} etiket={k.konu} /></li>)}</ul></section>}
       {sorular && (
         <section><h2>{hatali.length || !dogru ? 'Yanlış ve boş bıraktıkların' : 'Hepsi doğru'}</h2>
           {hatali.filter(s => sorular.has(s.soru)).map(s => {

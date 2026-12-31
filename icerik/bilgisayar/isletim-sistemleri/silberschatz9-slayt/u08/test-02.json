@@ -1,0 +1,876 @@
+{
+  "id": "blg-isl-silb9-u08-t02",
+  "tur": "test",
+  "baslik": "Ana Bellek - Test 2",
+  "alan": "bilgisayar",
+  "ders": "isletim-sistemleri",
+  "kaynak": "silberschatz9-slayt",
+  "unite": "u08",
+  "surum": 1,
+  "sorular": [
+    {
+      "id": "blg-isl-silb9-u08-s021",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bitişik tahsis kullanan bir sistemde 60 KB boş bellek var, ama 50 KB'lık bir proses yüklenemiyor. En olası neden hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Proses, diskte takas alanına ayrılmamıştır.",
+          "aciklama": "Belleğe yüklenmek için takas alanı gerekmez."
+        },
+        {
+          "id": "b",
+          "metin": "Boş yer, birbirinden ayrı küçük parçalardadır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Boş yer, çalışan proseslere ayrılmış blokların içindedir.",
+          "aciklama": "Bu iç parçalanmadır; o yer boş bellek olarak sayılmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Prosesin adresleri çalışma anında bağlanmaktadır.",
+          "aciklama": "Çalışma anında bağlama yüklemeyi engellemez; tersine, sıkıştırmaya olanak verir."
+        },
+        {
+          "id": "e",
+          "metin": "Proses, boş belleğin yarısından büyüktür.",
+          "aciklama": "Böyle bir kural yoktur; 60 KB bitişik olsaydı proses sığardı."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Bitişik tahsiste proses tek parça yer ister. Toplam boş yer yettiği hâlde bitişik olmaması dış parçalanmadır (external fragmentation). Boşlukları birleştirmek ya da bitişik yer istemeyen sayfalamayı kullanmak sorunu çözer.",
+      "kaynakYeri": {
+        "bolum": "8.25-8.26",
+        "sayfa": "462-463"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s022",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "kavrama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Sayfalama, **dış** parçalanmayı neden ortadan kaldırır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Boş çerçevelerin her biri herhangi bir sayfaya verilebilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Her prosese kendi en büyük boyutu kadar yer ayrılır.",
+          "aciklama": "Bu, belleği boşa harcar ve dış parçalanmayı çözmez."
+        },
+        {
+          "id": "c",
+          "metin": "Boş bellek, belirli aralıklarla sıkıştırılarak birleştirilir.",
+          "aciklama": "Sayfalamada sıkıştırmaya gerek kalmaz."
+        },
+        {
+          "id": "d",
+          "metin": "Prosesin sayfaları bellekte art arda yerleştirilir.",
+          "aciklama": "Sayfalar dağınık olabilir; gereken bitişiklik değildir."
+        },
+        {
+          "id": "e",
+          "metin": "Sayfaların boyutu, prosesin boyutuna göre ayarlanır.",
+          "aciklama": "Sayfa boyutu sabittir; iç parçalanma da bu yüzden oluşur."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Bütün çerçeveler aynı boydadır ve bir prosesin sayfaları farklı yerlerde durabilir. Bu yüzden \"boş ama küçük\" bir parça kalmaz; boş çerçeve sayısı yetiyorsa proses yüklenir. Bedeli, sayfa tablosu ve son sayfadaki iç parçalanmadır.",
+      "kaynakYeri": {
+        "bolum": "8.33",
+        "sayfa": "470"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s023",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "hesap",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "32 bitlik mantıksal adres ve 8 KB sayfa boyutu için tek düzeyli sayfa tablosunda kaç girdi bulunur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$2^{20}$",
+          "aciklama": "4 KB sayfa boyutu için geçerlidir."
+        },
+        {
+          "id": "b",
+          "metin": "$2^{32}$",
+          "aciklama": "Her bayt için bir girdi ayırır."
+        },
+        {
+          "id": "c",
+          "metin": "$2^{19}$",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "$2^{24}$",
+          "aciklama": "8 KB'ı $2^8$ sayar."
+        },
+        {
+          "id": "e",
+          "metin": "$2^{13}$",
+          "aciklama": "Bir sayfadaki bayt sayısıdır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "$8$ KB = $2^{13}$ bayttır; ofset 13 bit kaplar. Sayfa numarasına $32 - 13 = 19$ bit kalır, tabloda $2^{19}$ girdi olur. Sayfa boyutu iki katına çıkınca girdi sayısı yarıya iner.",
+      "kaynakYeri": {
+        "bolum": "8.34, 8.49",
+        "sayfa": "471, 486"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s024",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Takas İşlemi (Swapping)",
+      "soru": "Bellek doludur. Yüksek öncelikli $P_9$ gelince sistem, düşük öncelikli $P_2$'yi diske çıkarıyor; $P_9$ bitince $P_2$'yi geri alıp sürdürüyor. Bu uygulama hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Sayfaların paylaşılması (shared pages)",
+          "aciklama": "İki prosesin ortak kullandığı bir çerçeve yoktur."
+        },
+        {
+          "id": "b",
+          "metin": "Çift tamponlama (double buffering)",
+          "aciklama": "Bu, I/O verisinin önce çekirdek alanına alınmasıdır."
+        },
+        {
+          "id": "c",
+          "metin": "Dinamik yükleme (dynamic loading)",
+          "aciklama": "Bu, bir yordamı ancak çağrıldığında belleğe almaktır."
+        },
+        {
+          "id": "d",
+          "metin": "Boşlukların birleştirilmesi (compaction)",
+          "aciklama": "Boş yer birleştirilmiyor; bir proses diske alınıyor."
+        },
+        {
+          "id": "e",
+          "metin": "Dışarı ve içeri yuvarlama (roll out, roll in)",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Dışarı ve içeri yuvarlama, takasın önceliğe dayalı biçimidir. $P_2$ sonlandırılmaz, bellek görüntüsü yedek depoda (backing store) saklanır. Geri geldiğinde kaldığı yerden sürer.",
+      "kaynakYeri": {
+        "bolum": "8.14",
+        "sayfa": "451"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s025",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "kolay",
+      "duzey": "analiz",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Bir proses diske çıkarılıyor ve sonra belleğin **başka** bir bölgesine geri alınıyor. Sorunsuz sürebilmesi için adresleri ne zaman bağlanmış olmalıdır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Derleme anında",
+          "aciklama": "Kod mutlak adres içerir; başka yerde çalışmaz."
+        },
+        {
+          "id": "b",
+          "metin": "Bağlayıcı (linker) çalışırken",
+          "aciklama": "Bu aşama yüklemeden öncedir; sonraki taşınmayı bilemez."
+        },
+        {
+          "id": "c",
+          "metin": "Çalışma anında",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "Yükleme anında",
+          "aciklama": "Adresler ilk yüklemede sabitlenir; yeni konumla uyuşmaz."
+        },
+        {
+          "id": "e",
+          "metin": "Kaynak kod yazılırken",
+          "aciklama": "Kaynak kodda adresler çoğunlukla semboliktir, bağlanmamıştır."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Çalışma anında bağlamada mantıksal adres her erişimde donanımca çevrilir. Proses taşınınca yalnızca konumlandırma değeri değişir, program aynı kalır. Öteki yöntemlerde proses eski adresine dönmek zorundadır.",
+      "kaynakYeri": {
+        "bolum": "8.8, 8.10-8.11, 8.15",
+        "sayfa": "445, 447-448, 452"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s026",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Boş bellek 12, 16 ve 8 KB'lık üç ayrı parçadır; hepsi 4 KB'lık çerçeve sınırlarına oturuyor. 30 KB'lık bir proses gelirse bitişik tahsis ve 4 KB sayfalı sayfalama ne yapar?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkisi de yükleyemez; toplam boş yer bitişik değildir.",
+          "aciklama": "Sayfalama için bitişiklik gerekmez."
+        },
+        {
+          "id": "b",
+          "metin": "Bitişik tahsis yükleyemez; sayfalama yükler ve 1 çerçeve boş kalır.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Bitişik tahsis yükler; sayfalama 2 KB eksik kaldığı için yükleyemez.",
+          "aciklama": "En büyük parça 16 KB'tır; bitişik 30 KB yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "İkisi de yükler; sayfalama 2 KB fazla yer ayırır.",
+          "aciklama": "Sayfalama doğru, ama bitişik tahsis tek parça yer ister."
+        },
+        {
+          "id": "e",
+          "metin": "Bitişik tahsis yükleyemez; sayfalama yükler ve boş çerçeve kalmaz.",
+          "aciklama": "36 KB'ta 9 çerçeve vardır; 30 KB için 8 çerçeve yeter."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "30 KB için 8 çerçeve gerekir; $3 + 4 + 2 = 9$ boş çerçeve vardır. Son çerçevenin 2 KB'ı iç parçalanmayla kaybolur. Bitişik tahsiste ise 36 KB boş yer olduğu hâlde en büyük parça 16 KB'tır.",
+      "kaynakYeri": {
+        "bolum": "8.25, 8.33, 8.38-8.39",
+        "sayfa": "462, 470, 475-476"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s027",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "görsel yorumlama",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Şekilde bir prosesin sayfa tablosu var. Sayfa boyutu **8 bayttır**. Proses 21 numaralı mantıksal adresi okuyor. Hangi fiziksel adrese gidilir?",
+      "gorsel": {
+        "dosya": "gorsel/s027-tablo.svg",
+        "alt": "Sayfa tablosu: sayfa 0 çerçeve 5, sayfa 1 çerçeve 2, sayfa 2 çerçeve 6, sayfa 3 çerçeve 1."
+      },
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "53",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "45",
+          "aciklama": "Ofseti 5 sayar ama her zaman ilk girdiyi kullanır: $5 \\times 8 + 5$."
+        },
+        {
+          "id": "c",
+          "metin": "48",
+          "aciklama": "Çerçevenin başlangıcıdır; ofset 5 eklenmemiştir."
+        },
+        {
+          "id": "d",
+          "metin": "21",
+          "aciklama": "Sayfaları 1'den sayar ve çerçeve 2'yi kullanır: $2 \\times 8 + 5$."
+        },
+        {
+          "id": "e",
+          "metin": "13",
+          "aciklama": "Sayfa numarasını yukarı yuvarlar ve sayfa 3'ü kullanır: $1 \\times 8 + 5$."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "$21 = 2 \\times 8 + 5$; sayfa 2, ofset 5'tir. Şekle göre sayfa 2, çerçeve 6'dadır: $6 \\times 8 + 5 = 53$. İkilik yazımda işlem, `10|101` içindeki `10` yerine `110` yazmaktır.",
+      "kaynakYeri": {
+        "bolum": "8.34-8.37",
+        "sayfa": "471-474"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s028",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "İki düzeyli sayfa tablosu kullanan bir sistemde program 1000 bellek başvurusu yapıyor; 950'sinde çeviri TLB'de bulunuyor. TLB'de bulunmayanlar için iki tablo da **bellekten** okunuyor. Toplam kaç bellek erişimi yapılır?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "1150",
+          "aciklama": "Iska başına üç **ek** erişim sayar; üçüncüsü verinin kendisidir."
+        },
+        {
+          "id": "b",
+          "metin": "1100",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "3000",
+          "aciklama": "TLB'nin hiç kullanılmadığı durumdur."
+        },
+        {
+          "id": "d",
+          "metin": "950",
+          "aciklama": "Yalnızca isabet eden başvuruları sayar."
+        },
+        {
+          "id": "e",
+          "metin": "1050",
+          "aciklama": "Tek düzeyli tablo gibi, ıska başına bir ek erişim sayar."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "İsabette yalnızca veri okunur: 950 erişim. Iskada dış tablo, iç tablo ve veri okunur: $50 \\times 3 = 150$. Toplam 1100'dür. Düzey sayısı arttıkça ıskanın bedeli büyür, bu yüzden isabet oranı daha önemli olur.",
+      "kaynakYeri": {
+        "bolum": "8.40-8.42, 8.50",
+        "sayfa": "477-479, 487"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s029",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Prosesler ortalama 2 MB'tır, sayfa tablosu girdisi 4 bayttır. Proses başına kayıp; tek düzeyli tablonun boyu ile ortalama yarım sayfalık iç parçalanmanın toplamı sayılıyor. Tablo yalnızca prosesin sayfalarını içeriyor. Hangi sayfa boyutu kaybı en aza indirir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "8 KB",
+          "aciklama": "Tablo 1024, parçalanma 4096 bayt; toplam 5120 bayttır."
+        },
+        {
+          "id": "b",
+          "metin": "16 KB",
+          "aciklama": "Tablo 512, parçalanma 8192 bayt; toplam 8704 bayttır."
+        },
+        {
+          "id": "c",
+          "metin": "1 KB",
+          "aciklama": "Tablo 8192, parçalanma 512 bayt; toplam 8704 bayttır."
+        },
+        {
+          "id": "d",
+          "metin": "2 KB",
+          "aciklama": "Tablo 4096, parçalanma 1024 bayt; toplam 5120 bayttır."
+        },
+        {
+          "id": "e",
+          "metin": "4 KB",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "4 KB sayfada 512 girdi vardır: tablo 2048, parçalanma 2048, toplam 4096 bayttır. Sayfa küçüldükçe tablo, büyüdükçe iç parçalanma artar; en iyi nokta ikisinin eşit olduğu yerdedir. Bu ölçüt slayttaki \"küçük çerçeve mi?\" tartışmasından çıkarılmıştır.",
+      "kaynakYeri": {
+        "bolum": "8.38",
+        "sayfa": "475"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s030",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "hesap",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Bir sistemde mantıksal adres 48 bit, sayfa boyutu 4 KB, tablo girdisi 8 bayttır. Her düzeydeki tablonun **bir sayfaya** sığması isteniyor. En az kaç düzey gerekir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "3",
+          "aciklama": "Üç düzey $3 \\times 9 = 27$ bit çözer; 36 bit gerekir."
+        },
+        {
+          "id": "b",
+          "metin": "6",
+          "aciklama": "12 bitlik ofseti ayırmadan 48 biti 9'a böler."
+        },
+        {
+          "id": "c",
+          "metin": "4",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "8",
+          "aciklama": "Girdinin bayt sayısını düzey sayısı sanır."
+        },
+        {
+          "id": "e",
+          "metin": "2",
+          "aciklama": "İki düzey 18 bit çözer; dış tablo bir sayfaya sığmaz."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Bir sayfaya $4096 / 8 = 512 = 2^9$ girdi sığar; her düzey 9 bit çözer. Sayfa numarası $48 - 12 = 36$ bittir: $36 / 9 = 4$ düzey. Her düzey, TLB ıskasında bir bellek erişimi daha demektir.",
+      "kaynakYeri": {
+        "bolum": "8.52-8.55",
+        "sayfa": "489-492"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s031",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Bir sistem, her çerçeve için **tek** girdi tutan ters sayfa tablosuna geçiyor. Hangi özellik zorlaşır ve neden?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Bağlam değiştirme; her geçişte tablonun bütünü değiştirilir.",
+          "aciklama": "Tablo ortaktır; proses değişince yerinde kalır."
+        },
+        {
+          "id": "b",
+          "metin": "Büyük adres alanları; tablo mantıksal adres alanıyla birlikte büyür.",
+          "aciklama": "Tablonun boyu fiziksel bellekle orantılıdır."
+        },
+        {
+          "id": "c",
+          "metin": "Sayfa koruması; girdide izin bitleri için yer kalmaz.",
+          "aciklama": "Girdiye koruma biti eklemenin önünde engel yoktur."
+        },
+        {
+          "id": "d",
+          "metin": "Bellek paylaşımı; girdi, çerçeveyi tek bir mantıksal sayfaya bağlar.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "TLB kullanımı; TLB yalnızca proses başına tabloyla çalışabilir.",
+          "aciklama": "TLB çeviriyi saklar; ters tabloda da aramayı hızlandırır."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Paylaşımda aynı çerçeve iki prosesin farklı sayfalarına karşılık gelir. Ters tabloda çerçeve başına tek (proses, sayfa) çifti yazılabildiği için ikinci eşleme sığmaz. Proses başına tablolarda ise iki tablo aynı çerçeve numarasını içerebilir.",
+      "kaynakYeri": {
+        "bolum": "8.47, 8.58",
+        "sayfa": "484, 495"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s032",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Özetlenmiş (hashed) sayfa tablosunda $h(p) = p \\bmod 8$ kullanılıyor. 3 numaralı konumdaki zincir sırasıyla şöyledir: (sayfa 19, çerçeve 4) → (sayfa 11, çerçeve 9) → (sayfa 43, çerçeve 7). Sayfa 43 ve sayfa 27 aranınca ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "43 ilk karşılaştırmada bulunur; 27 üç karşılaştırmadan sonra bulunamaz.",
+          "aciklama": "Özet yalnızca zinciri verir; zincirde baştan başlanır."
+        },
+        {
+          "id": "b",
+          "metin": "43 ve 27, zincirin yalnızca ilk öğesine bakılarak bulunamaz sayılır.",
+          "aciklama": "Çakışan sayfalar zincirin tamamında aranır."
+        },
+        {
+          "id": "c",
+          "metin": "43 üçüncü karşılaştırmada bulunur; 27 hiç karşılaştırma yapılmadan elenir.",
+          "aciklama": "$27 \\bmod 8 = 3$ olduğu için aynı zincir taranır."
+        },
+        {
+          "id": "d",
+          "metin": "43 üçüncü karşılaştırmada bulunur; 27 üç karşılaştırmadan sonra bulunamaz.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "43 üçüncü karşılaştırmada bulunur; 27 için çerçeve 4 kullanılır.",
+          "aciklama": "Özetin aynı olması sayfanın aynı olduğunu göstermez."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Dört sayfanın da özeti 3'tür. Zincirde sayfa numarası tek tek karşılaştırılır: 19, 11, 43. 27 zincirde olmadığı için sona gelinir ve geçerli bir eşleme bulunmaz. Zincirler uzadıkça çeviri yavaşlar.",
+      "kaynakYeri": {
+        "bolum": "8.56-8.57",
+        "sayfa": "493-494"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s033",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "karşılaştırma",
+      "mufredatKonusu": "Takas İşlemi (Swapping)",
+      "soru": "Bir telefonda bellek azalınca sistem, arka plandaki uygulamanın kısa **durum bilgisini** kaydedip uygulamayı sonlandırıyor. Uygulamanın bütün belleğini takas etmeye göre bu yolun üstünlüğü nedir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Flash belleğe çok daha az yazılır; yer ve yazma ömrü korunur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Uygulama, bellekteki bütün verisiyle kaldığı yerden sürer.",
+          "aciklama": "Bu, takasın özelliğidir; burada yalnızca durum bilgisi korunur."
+        },
+        {
+          "id": "c",
+          "metin": "Bekleyen I/O işlemleri de durum bilgisiyle birlikte sürdürülür.",
+          "aciklama": "Sonlandırılan uygulamanın işlemleri sürmez."
+        },
+        {
+          "id": "d",
+          "metin": "Uygulama yeniden başlatılırken flash belleğe erişilmez.",
+          "aciklama": "Durum bilgisi ve kod yine flash bellekten okunur."
+        },
+        {
+          "id": "e",
+          "metin": "Uygulamanın kullandığı bellek boşaltılmadan yer açılmış olur.",
+          "aciklama": "Yer, tam da uygulamanın belleği boşaltıldığı için açılır."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "Flash bellek küçüktür, yazma sayısı sınırlıdır ve CPU ile arasındaki aktarım yavaştır. Yüzlerce MB'ı takas etmek yerine küçük bir durum kaydı yazmak bu üç sorunu da hafifletir. Bedeli, uygulamanın yeniden başlatılması ve durumunu kendisinin geri kurmasıdır.",
+      "kaynakYeri": {
+        "bolum": "8.19",
+        "sayfa": "456"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s034",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "kod izleme",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "Bir TLB'nin içeriği şöyledir:\n\n| ASID | Sayfa | Çerçeve |\n|---|---|---|\n| 1 | 3 | 8 |\n| 2 | 5 | 6 |\n| 1 | 5 | 2 |\n\nASID değeri 2 olan proses önce sayfa 5'e, sonra sayfa 3'e erişiyor. Ne olur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "İkisi de isabettir; çerçeve 6 ve 8.",
+          "aciklama": "Sayfa 3 girdisi ASID 1'e aittir; 2 numaralı proses kullanamaz."
+        },
+        {
+          "id": "b",
+          "metin": "İkisi de ıskadır; TLB önce temizlenir.",
+          "aciklama": "ASID bulunduğu için bağlam değiştirmede temizlemeye gerek yoktur."
+        },
+        {
+          "id": "c",
+          "metin": "İlki isabettir, çerçeve 2; ikincisi ıskadır.",
+          "aciklama": "Çerçeve 2, ASID 1'in sayfa 5'idir."
+        },
+        {
+          "id": "d",
+          "metin": "İlki ıskadır; ikincisi isabettir, çerçeve 8.",
+          "aciklama": "Sayfa 5 için ASID 2 girdisi vardır, sayfa 3 için yoktur."
+        },
+        {
+          "id": "e",
+          "metin": "İlki isabettir, çerçeve 6; ikincisi ıskadır.",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "İsabet için hem ASID hem sayfa numarası eşleşmelidir. (2, 5) vardır, (2, 3) yoktur. Iskada çeviri bellekteki sayfa tablosundan alınır ve TLB'ye (2, 3, çerçeve) olarak eklenir. Proses kimliği, farklı proseslerin girdilerinin birlikte durmasını sağlar.",
+      "kaynakYeri": {
+        "bolum": "8.41-8.42",
+        "sayfa": "478-479"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s035",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "orta",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Bellek Tahsisi",
+      "soru": "Konumlandırma register'ı 5000, limit 900 olan bir proses çalışırken belleğin 2000 adresine kaydırılıyor. Kaydırmadan sonra proses 420 numaralı mantıksal adresi okuyor. Hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "Program aynı kalır; adres 2420'ye çevrilir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "b",
+          "metin": "Program aynı kalır; adres 5420'ye çevrilir.",
+          "aciklama": "Konumlandırma register'ı yeni başlangıçla güncellenir."
+        },
+        {
+          "id": "c",
+          "metin": "Programdaki 420 değeri 2420 olarak yeniden yazılır.",
+          "aciklama": "Mantıksal adresler değişmez; ekleme donanımda yapılır."
+        },
+        {
+          "id": "d",
+          "metin": "Program aynı kalır; adres 3420'ye çevrilir.",
+          "aciklama": "Eski ile yeni başlangıcın farkını kullanır: $3000 + 420$."
+        },
+        {
+          "id": "e",
+          "metin": "Limit 2000 olur; adres 420'ye çevrilir.",
+          "aciklama": "Limit prosesin boyudur ve taşınmayla değişmez."
+        }
+      ],
+      "dogru": "a",
+      "aciklama": "İşletim sistemi veriyi kopyalar ve konumlandırma register'ına 2000 yazar. MMU her adrese bu değeri ekler: $2000 + 420 = 2420$. Program fiziksel adresleri hiç görmediği için taşındığını da anlamaz.",
+      "kaynakYeri": {
+        "bolum": "8.11, 8.21-8.22, 8.26",
+        "sayfa": "448, 458-459, 463"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s036",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hatalı akıl yürütme",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "32 bitlik adres 10 + 10 + 12 bit bölünüyor, girdiler 4 bayttır. Bir öğrenci \"İki düzeyli tablo her proses için tek düzeyliden az yer kaplar\" diyor. Bu iddia hangi durumda **yanlıştır**?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "TLB isabet oranı düşükse; ıskalarda tabloların kopyası çıkarılır.",
+          "aciklama": "Iska, erişim sayısını artırır, tabloların boyunu değil."
+        },
+        {
+          "id": "b",
+          "metin": "Proses adres alanının tamamını kullanıyorsa; toplam 4 MB yerine 4 MB + 4 KB olur.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "c",
+          "metin": "Proses yalnızca birkaç sayfa kullanıyorsa; iç tablolar boş yere ayrılır.",
+          "aciklama": "Bu durumda en çok birkaç iç tablo gerekir; kazanç en büyüktür."
+        },
+        {
+          "id": "d",
+          "metin": "Fiziksel bellek 4 GB'tan küçükse; dış tablo bütünüyle dolar.",
+          "aciklama": "Tabloların boyu fiziksel belleğin boyuna bağlı değildir."
+        },
+        {
+          "id": "e",
+          "metin": "Prosesin sayfaları belleğe dağınıksa; her çerçeve için bir iç tablo gerekir.",
+          "aciklama": "İç tablo sayısı fiziksel değil mantıksal adreslere bağlıdır."
+        }
+      ],
+      "dogru": "b",
+      "aciklama": "Bütün alan kullanılıyorsa 1024 iç tablonun hepsi gerekir: $1024 \\times 4$ KB = 4 MB, yani tek düzeyli tablo kadar. Dış tablo bunun üstüne 4 KB ekler. İki düzeyin kazancı, büyük kullanılmayan bölgeler bulunmasına dayanır.",
+      "kaynakYeri": {
+        "bolum": "8.49-8.52",
+        "sayfa": "486-489"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s037",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Sayfalama (Paging)",
+      "soru": "64 girdili bir TLB, dolunca en uzun süredir kullanılmayan girdiyi atıyor. Bir döngü, 300 KB'lık diziyi baştan sona **4 KB'lık adımlarla** okuyor ve bunu defalarca yineliyor. Sayfa boyutu 4 KB'tan 8 KB'a çıkarılırsa, **ilk turdan sonraki** turlarda tur başına ıska sayısı nasıl değişir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "0'dan 0'a; değişmez.",
+          "aciklama": "4 KB sayfada 75 sayfa vardır; TLB 64 sayfa tutar."
+        },
+        {
+          "id": "b",
+          "metin": "11'den 0'a iner.",
+          "aciklama": "75 - 64 = 11 sayfanın ıska olacağını varsayar; sırayla dönüldüğünde hepsi atılmış olur."
+        },
+        {
+          "id": "c",
+          "metin": "75'ten 38'e iner.",
+          "aciklama": "38 sayfa 64 girdiye sığar; ilk turdan sonra ıska olmaz."
+        },
+        {
+          "id": "d",
+          "metin": "75'ten 0'a iner.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "75'ten 75'e; değişmez.",
+          "aciklama": "Erişim sayısı aynı kalır, ama iki erişim artık aynı sayfaya düşer."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "4 KB sayfayla dizi 75 sayfadır. Sırayla dönüldüğünde her sayfa, yeniden gerekmeden hemen önce atılır ve her erişim ıska olur. 8 KB sayfayla dizi 38 sayfaya iner ve TLB'ye sığar. Büyük sayfanın bir yararı, TLB'nin kapsadığı belleği büyütmesidir. Sonuç benzetimle doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "8.38, 8.41-8.42",
+        "sayfa": "475, 478-479"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s038",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "hesap",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Sayfa boyutu 2 KB olan bir sistemde sayfa tablosu girdisi 16 bittir: 1 geçerlilik biti, 2 koruma biti ve çerçeve numarası. Bu sistem en çok kaç MB fiziksel bellek kullanabilir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "128",
+          "aciklama": "16 bitin tamamını çerçeve numarası sayar."
+        },
+        {
+          "id": "b",
+          "metin": "32",
+          "aciklama": "Yalnızca iki koruma bitini düşer; 14 bit kullanır."
+        },
+        {
+          "id": "c",
+          "metin": "16",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "d",
+          "metin": "64",
+          "aciklama": "Yalnızca geçerlilik bitini düşer; 15 bit kullanır."
+        },
+        {
+          "id": "e",
+          "metin": "8",
+          "aciklama": "Çerçeve boyutunu 1 KB sayar."
+        }
+      ],
+      "dogru": "c",
+      "aciklama": "Çerçeve numarasına $16 - 3 = 13$ bit kalır: $2^{13}$ çerçeve $\\times\\ 2$ KB = 16 MB. Mantıksal adresin uzunluğu bu sınırı değiştirmez. Aynı girdi boyuyla daha çok belleğe ulaşmanın yolu, sayfa boyutunu büyütmektir.",
+      "kaynakYeri": {
+        "bolum": "8.34, 8.45",
+        "sayfa": "471, 482"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s039",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "tasarım",
+      "mufredatKonusu": "Page Tablosunun Yapısı",
+      "soru": "Mantıksal adres 36 bit, sayfa boyutu 8 KB, girdi 8 bayttır. Bir tasarımcı iki düzeyli tablo kuruyor ve **iç** tabloları birer sayfaya sığdırıyor. Dış tablo için hangisi doğrudur?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "8 KB'tır, ama girdileri iç tablolardan büyük olduğu için sığmaz.",
+          "aciklama": "Girdi boyu iki düzeyde de 8 bayttır."
+        },
+        {
+          "id": "b",
+          "metin": "64 KB'tır, ama iç tablolar iki sayfaya çıkarılırsa bir sayfaya iner.",
+          "aciklama": "Bir bit kazandırır; dış tablo yalnızca 32 KB'a iner."
+        },
+        {
+          "id": "c",
+          "metin": "8 KB'tır, bir sayfaya sığar; başka düzeye gerek yoktur.",
+          "aciklama": "Dış tabloya 10 değil 13 bit kalır: $36 - 13 - 10$."
+        },
+        {
+          "id": "d",
+          "metin": "64 KB'tır, 8 sayfa kaplar; tek sayfa isteniyorsa üçüncü düzey gerekir.",
+          "aciklama": "Doğru."
+        },
+        {
+          "id": "e",
+          "metin": "512 KB'tır, 64 sayfa kaplar; üçüncü düzey de yetmez.",
+          "aciklama": "İç tabloya 10 yerine 7 bit ayrıldığını varsayar."
+        }
+      ],
+      "dogru": "d",
+      "aciklama": "Ofset 13 bittir. Bir sayfaya $8192 / 8 = 2^{10}$ girdi sığar; iç tablo 10 bit çözer. Dış tabloya 13 bit kalır: $2^{13} \\times 8$ bayt = 64 KB. Bitişik 8 sayfa istemek, sayfalamanın kaçındığı sorunu geri getirir; üçüncü düzey bunu önler ama ıskada bir erişim daha ekler.",
+      "kaynakYeri": {
+        "bolum": "8.49-8.55",
+        "sayfa": "486-492"
+      }
+    },
+    {
+      "id": "blg-isl-silb9-u08-s040",
+      "surum": 1,
+      "durum": "yayinda",
+      "tip": "coktan-secmeli",
+      "zorluk": "zor",
+      "duzey": "uygulama",
+      "mufredatKonusu": "Takas İşlemi (Swapping)",
+      "soru": "Yeni gelen, öncelik değeri 3 olan proses için 120 MB yer açılacak. **Küçük sayı yüksek önceliktir.** Kurallar: yalnızca yeni prosesten **düşük** öncelikliler takas edilir; doğrudan kendi belleğine I/O bekleyen proses takas edilmez; sayfalama kullanıldığından boşalan yerin bitişik olması gerekmez.\n\n| Proses | Öncelik | Kullandığı bellek | Bekleyen I/O |\n|---|---|---|---|\n| $P_1$ | 5 | 125 MB | Var |\n| $P_2$ | 4 | 90 MB | Yok |\n| $P_3$ | 2 | 40 MB | Yok |\n| $P_4$ | 6 | 140 MB | Yok |\n| $P_5$ | 7 | 70 MB | Yok |\n\nKurallara uyan ve **en az veri aktaran** seçim hangisidir?",
+      "siklar": [
+        {
+          "id": "a",
+          "metin": "$P_2$ ve $P_3$",
+          "aciklama": "130 MB aktarır, ama $P_3$ yeni prosesten yüksek önceliklidir."
+        },
+        {
+          "id": "b",
+          "metin": "Yalnızca $P_5$",
+          "aciklama": "En düşük önceliklidir, ama yalnızca 70 MB yer açar."
+        },
+        {
+          "id": "c",
+          "metin": "Yalnızca $P_1$",
+          "aciklama": "125 MB ile daha az aktarır, ama I/O sürerken belleği başkasına verilemez."
+        },
+        {
+          "id": "d",
+          "metin": "$P_2$ ve $P_5$",
+          "aciklama": "Kurallara uyar, ama 160 MB aktarır."
+        },
+        {
+          "id": "e",
+          "metin": "Yalnızca $P_4$",
+          "aciklama": "Doğru."
+        }
+      ],
+      "dogru": "e",
+      "aciklama": "Uygun adaylar $P_2$ (90), $P_4$ (140) ve $P_5$ (70) prosesleridir. 120 MB'a ulaşan seçimler $P_4$ (140), $P_2 + P_5$ (160) ve daha büyükleridir. Aktarım süresi miktarla orantılı olduğu için $P_4$ seçilir. Bütün seçimler denenerek doğrulanmıştır.",
+      "kaynakYeri": {
+        "bolum": "8.14-8.18",
+        "sayfa": "451-455"
+      }
+    }
+  ]
+}

@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "scripts": {
     "test": "vitest run",
-    "icerik": "node ../araclar/dogrula.mjs && node ../araclar/icerik-derle.mjs --taslak",
+    "icerik": "node ../araclar/dogrula.mjs && node ../araclar/icerik-derle.mjs --taslak --kisisel",
     "dev": "npm run icerik && vite",
     "build": "tsc && vite build && node ../araclar/dogrula.mjs && node ../araclar/icerik-derle.mjs dist/icerik",
+    "build:kisisel": "tsc && vite build --outDir dist-kisisel && node ../araclar/dogrula.mjs && node ../araclar/icerik-derle.mjs --kisisel dist-kisisel/icerik",
     "preview": "vite preview"
   },
   "private": "true",
@@ -13,7 +14,6 @@
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
     "@fontsource-variable/literata": "^6.0.1",
-    "@supabase/supabase-js": "^2.109.0",
     "dompurify": "^3.5.2",
     "katex": "^0.19.4",
     "react": "^19.3.1",

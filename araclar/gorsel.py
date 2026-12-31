@@ -39,6 +39,75 @@ def yazi(x, y, s, sinif='', capa='middle'):
     if not s: return ''
     return f'<text x="{x:g}" y="{y:g}" font-size="16" text-anchor="{capa}" class="g-yazi {sinif}">{escape(s)}</text>'
 
+def cizge(dugum, kenar, yukseklik, ad='', yaricap=18, vurgu=()):
+    """Çizge veya ağaç. dugum: {etiket: (x, y)}; kenar: [(a, b[, ağırlık])]. ad verilirse kenarlar yönlüdür (ok).
+    vurgu: farklı renkle gösterilecek düğüm etiketleri. Aynı etiket iki kez gerekiyorsa sonuna boşluk eklenir."""
+    ic = ''
+    for a, b, *w in kenar:
+        (x1, y1), (x2, y2) = dugum[a], dugum[b]; u = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** .5; dx, dy = (x2 - x1) / u, (y2 - y1) / u
+        r2 = yaricap + (3 if ad else 0)
+        ic += f'<path class="g-cizgi"' + (f' marker-end="url(#ok-{ad})"' if ad else '') + f' d="M{x1 + dx * yaricap:.1f} {y1 + dy * yaricap:.1f}L{x2 - dx * r2:.1f} {y2 - dy * r2:.1f}"/>'
+        if w: ic += yazi((x1 + x2) / 2 + dy * 13, (y1 + y2) / 2 - dx * 13 + 6, str(w[0]))
+    for e, (x, y) in dugum.items(): ic += f'<circle class="{"g-p2" if e in vurgu else "g-p1"}" cx="{x}" cy="{y}" r="{yaricap}"/>' + yazi(x, y + 6, e.strip())
+    return svg(yukseklik, ic, ad)
+
+def agac(a, adim=56, ust=26, vurgu=()):
+    """İkili ağaç: a = (etiket, sol, sağ) iç içe; yaprak yalnızca etiket, boş çocuk None. En çok 8-9 düğüm genişliği telefona sığar."""
+    d, k, sira = {}, [], [0]
+    def gez(x, der):
+        if x is None: return None
+        e, l, r = x if isinstance(x, tuple) else (x, None, None); e = str(e)
+        while e in d: e += ' '
+        d[e] = None; s = gez(l, der + 1); d[e] = (sira[0], ust + der * adim); sira[0] += 1; t = gez(r, der + 1)
+        for c in (s, t):
+            if c: k.append((e, c))
+        return e
+    gez(a, 0); n = sira[0]; w = min(44, 288 / max(1, n - 1)); bas = 164 - w * (n - 1) / 2
+    d = {e: (round(bas + i * w, 1), y) for e, (i, y) in d.items()}
+    return cizge(d, k, int(max(y for _, y in d.values()) + 26), yaricap=min(18, int(w / 2 + 6)) if n > 8 else 18, vurgu=vurgu)
+
+def dizi(deger, vurgu=(), indis=True, ust=''):
+    """Dizi kutuları; en çok 10 göz. vurgu: renkli gözlerin indisleri."""
+    n = len(deger); w = min(44, 308 / n); x0 = 164 - w * n / 2; y0 = 26 if ust else 4; ic = yazi(164, 18, ust, 'g-soluk')
+    for i, v in enumerate(deger):
+        ic += f'<rect class="{"g-p2" if i in vurgu else "g-kutu"}" x="{x0 + i * w:.1f}" y="{y0}" width="{w:.1f}" height="36"/>' + yazi(x0 + (i + .5) * w, y0 + 24, str(v))
+        if indis: ic += yazi(x0 + (i + .5) * w, y0 + 56, str(i), 'g-soluk')
+    return svg(y0 + (64 if indis else 40), ic)
+
+def kareler(adimlar):
+    """Dizinin adım adım hâli, alt alta. adimlar: [(açıklama, değerler, renkli, eldeki eleman ya da None)].
+    renkli: baştan kaç gözün renkleneceği (sayı) ya da {indis: 1..4} renk sözlüğü. Değer None ise göz boştur.
+    Eldeki eleman sağda ayrı durur. Açıklama en çok 36 karakter; en çok 10 göz."""
+    ic, y = '', 0; elli = any(e is not None for *_, e in adimlar); n = max(len(d) for _, d, *_ in adimlar); w = min(42, (236 if elli else 316) / n)
+    for ac, deg, renk, el in adimlar:
+        ic += yazi(6, y + 20, ac, '', 'start'); renk = renk if isinstance(renk, dict) else {i: 1 for i in range(renk) if deg[i] is not None}
+        for i, v in enumerate(deg):
+            ic += f'<rect class="{"g-p%d" % renk[i] if i in renk else "g-kutu"}" x="{6 + i * w:.1f}" y="{y + 30}" width="{w:.1f}" height="38"/>' + yazi(6 + (i + .5) * w, y + 55, '' if v is None else str(v))
+        if el is not None: ic += yazi(260, y + 55, 'elde', 'g-soluk') + f'<rect class="g-p2" x="280" y="{y + 30}" width="42" height="38"/>' + yazi(301, y + 55, str(el))
+        y += 92
+    return svg(y - 16, ic)
+
+def liste(deger, vurgu=(), ad='l', cift=False, dairesel=False, bas='head'):
+    """Bağlı liste: kutular ve oklar; en çok 5 düğüm. vurgu: renkli düğüm indisleri. cift: iki yönlü, dairesel: sondan başa ok."""
+    n = len(deger); w = 44; ara = min(34, (300 - n * w) / max(1, n - (0 if dairesel else 0))); x0 = 10; ic = yazi(x0 + w / 2, 18, bas, 'g-soluk') if bas else ''; ok = f'marker-end="url(#ok-{ad})"'; ic += f'<path class="g-cizgi" {ok} d="M{x0 + w / 2} 24L{x0 + w / 2} 40"/>' if bas else ''
+    for i, v in enumerate(deger):
+        x = x0 + i * (w + ara); ic += f'<rect class="{"g-p2" if i in vurgu else "g-p1"}" x="{x:.1f}" y="42" width="{w}" height="38"/>' + yazi(x + w / 2, 67, str(v))
+        if i < n - 1:
+            ic += f'<path class="g-cizgi" {ok} d="M{x + w:.1f} {54 if cift else 61}L{x + w + ara - 1:.1f} {54 if cift else 61}"/>'
+            if cift: ic += f'<path class="g-cizgi" {ok} d="M{x + w + ara:.1f} 69L{x + w + 1:.1f} 69"/>'
+        elif dairesel: ic += f'<path class="g-cizgi" {ok} d="M{x + w / 2:.1f} 80L{x + w / 2:.1f} 102L{x0 + w / 2} 102L{x0 + w / 2} 82"/>'
+        else: ic += f'<path class="g-cizgi" {ok} d="M{x + w:.1f} 61L{x + w + 12:.1f} 61"/>' + yazi(x + w + 15, 67, '∅', 'g-soluk', 'start')
+    return svg(112 if dairesel else 88, ic, ad)
+
+def altalta(parcalar):
+    """Birkaç çizimi başlıklarıyla alt alta tek görsel yapar (ağaç, çizge, liste adımları). parcalar: [(başlık, svg metni)]. Başlık en çok 36 karakter."""
+    import re
+    ic, y = '', 0
+    for baslik, s in parcalar:
+        h = int(re.search(r'viewBox="0 0 \d+ (\d+)"', s)[1]); govde = re.sub(r'^<svg[^>]*>|</svg>\s*$', '', s)
+        ic += yazi(6, y + 20, baslik, '', 'start') + f'<g transform="translate(0 {y + 30})">{govde}</g>'; y += h + 42
+    return svg(y - 8, ic)
+
 def gantt(seg):
     """Her prosese bir satır; dikey çizgiler birer ms."""
     adlar = sorted({s[0] for s in seg}); son = max(s[2] for s in seg)

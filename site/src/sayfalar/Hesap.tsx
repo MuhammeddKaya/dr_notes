@@ -2,17 +2,16 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { Bulunamadi } from '../Uygulama'
 import { cikisYap, hesabiSil, profilYaz, useDepo, verimiIndir, yedekYukle } from '../lib/depo'
-import { supabase } from '../lib/supabase'
+import { sunucu } from '../lib/sunucu'
 import { useBaslik } from '../parcalar/ortak'
 
 const HATA: Record<string, string> = {
-  invalid_credentials: 'E-posta veya şifre hatalı.',
-  email_not_confirmed: 'Önce e-postana gelen bağlantıyla adresini doğrula.',
-  user_already_exists: 'Bu e-postayla bir hesap var. Giriş yapmayı dene.',
-  weak_password: 'Şifre çok zayıf. En az 8 karakterli, tahmin edilmesi zor bir şifre seç.',
-  same_password: 'Yeni şifre eskisinden farklı olmalı.',
-  over_email_send_rate_limit: 'Çok sık denendi. Birkaç dakika sonra yeniden dene.',
-  over_request_rate_limit: 'Çok sık denendi. Birkaç dakika sonra yeniden dene.',
+  hatali_giris: 'E-posta veya şifre hatalı.',
+  dogrulanmamis: 'Önce e-postana gelen bağlantıyla adresini doğrula.',
+  hesap_var: 'Bu e-postayla bir hesap var. Giriş yapmayı dene.',
+  zayif_sifre: 'Şifre çok zayıf. En az 8 karakterli, tahmin edilmesi zor bir şifre seç.',
+  ayni_sifre: 'Yeni şifre eskisinden farklı olmalı.',
+  cok_sik: 'Çok sık denendi. Birkaç dakika sonra yeniden dene.',
 }
 const cevir = (e: unknown) => HATA[(e as { code?: string })?.code ?? ''] ?? 'İşlem tamamlanamadı. Bağlantını kontrol edip yeniden dene.'
 
@@ -21,18 +20,16 @@ function Giris() {
   const [mesaj, setMesaj] = useState(''), [hata, setHata] = useState(''), [bekle, setBekle] = useState(false)
   const gonder = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!sunucu) return
     const f = new FormData(e.currentTarget), email = String(f.get('eposta')).trim(), password = String(f.get('sifre') ?? '')
     setHata(''); setMesaj(''); setBekle(true)
     try {
-      const a = supabase!.auth
-      if (kip === 'giris') { const { error } = await a.signInWithPassword({ email, password }); if (error) throw error }
+      if (kip === 'giris') await sunucu.girisYap(email, password)
       else if (kip === 'kayit') {
-        const { data, error } = await a.signUp({ email, password, options: { emailRedirectTo: location.origin + '/ayarlar' } })
-        if (error) throw error
-        if (!data.session) setMesaj('E-postana bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsin.')
+        const { dogrulamaGerekli } = await sunucu.kayitOl(email, password)
+        if (dogrulamaGerekli) setMesaj('E-postana bir doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsin.')
       } else {
-        const { error } = await a.resetPasswordForEmail(email, { redirectTo: location.origin + '/sifre-yenile' })
-        if (error) throw error
+        await sunucu.sifreBaglantisiGonder(email)
         setMesaj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderildi.')
       }
     } catch (x) { setHata(cevir(x)) } finally { setBekle(false) }
@@ -57,14 +54,14 @@ function Giris() {
 }
 
 export function Ayarlar() {
-  useBaslik(supabase ? 'Hesap' : 'Ayarlar')
+  useBaslik(sunucu ? 'Hesap' : 'Ayarlar')
   const { veri, kullanici } = useDepo(), p = veri.profil
   const [hata, setHata] = useState(''), [mesaj, setMesaj] = useState(''), dosya = useRef<HTMLInputElement>(null)
   const dene = async (f: () => Promise<string>) => { setHata(''); setMesaj(''); try { setMesaj(await f()) } catch (e) { setHata(e instanceof Error && !(e instanceof DOMException) ? e.message : 'İşlem tamamlanamadı. Cihazda yer olduğundan emin olup yeniden dene.') } }
   return (
     <>
-      <h1>{supabase ? 'Hesap' : 'Ayarlar'}</h1>
-      {supabase && !kullanici && <Giris />}
+      <h1>{sunucu ? 'Hesap' : 'Ayarlar'}</h1>
+      {sunucu && !kullanici && <Giris />}
       {kullanici && <section><h2>Profil</h2>
         <div className="form"><label className="alan">Görünen ad<input key={p.ad} maxLength={80} autoComplete="nickname" defaultValue={p.ad} onBlur={e => { if (e.target.value !== p.ad) profilYaz({ ad: e.target.value }) }} /></label></div>
       </section>}
@@ -88,13 +85,13 @@ export function SifreYenile() {
   useBaslik('Yeni şifre')
   const { kullanici, hazir } = useDepo()
   const [hata, setHata] = useState(''), [bitti, setBitti] = useState(false)
-  if (!supabase) return <Bulunamadi />
+  if (!sunucu) return <Bulunamadi />
   if (!hazir) return <p className="bos" role="status">Yükleniyor…</p>
   if (bitti) return <div className="bos"><h1>Şifren değişti</h1><Link className="dugme" to="/">Derslere dön</Link></div>
   if (!kullanici) return <div className="bos"><h1>Bağlantı geçersiz</h1><p>Süresi dolmuş veya başka bir tarayıcıda açılmış olabilir. Yeni bir bağlantı iste.</p><Link className="dugme" to="/ayarlar">Hesap sayfasına git</Link></div>
   return (
     <><h1>Yeni şifre belirle</h1>
-      <form className="form" onSubmit={async e => { e.preventDefault(); setHata(''); const { error } = await supabase!.auth.updateUser({ password: String(new FormData(e.currentTarget).get('sifre')) }); if (error) setHata(cevir(error)); else setBitti(true) }}>
+      <form className="form" onSubmit={async e => { e.preventDefault(); setHata(''); try { await sunucu?.sifreDegistir(String(new FormData(e.currentTarget).get('sifre'))); setBitti(true) } catch (x) { setHata(cevir(x)) } }}>
         <label className="alan">Yeni şifre<input name="sifre" type="password" minLength={8} autoComplete="new-password" required /><small>En az 8 karakter</small></label>
         {hata && <p className="uyari" role="alert">{hata}</p>}<button className="dugme">Şifreyi değiştir</button>
       </form></>

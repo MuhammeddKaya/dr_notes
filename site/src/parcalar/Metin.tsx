@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import DOMPurify from 'dompurify'
-import Markdown from 'react-markdown'
+import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
@@ -10,12 +10,13 @@ import type { Blok, Gorsel } from '../lib/tipler'
 import { parcala } from '../lib/terim'
 import { TerimYazi, useIsaretli } from './Terim'
 
-/** "$P_1$'in" gibi yazımda formül ile eki satır sonunda ayrılmasın. */
+const uzunluk = (d: any): number => d.type === 'text' ? d.value.length : [d.properties?.className].flat().includes('katex-mathml') ? 0 : (d.children ?? []).reduce((n: number, c: any) => n + uzunluk(c), 0)
+/** "$P_1$'in" gibi yazımda formül ile eki satır sonunda ayrılmasın. Uzun formül bölünebilmeli, yoksa telefonda taşar. */
 function ekiBirlestir() {
   const gez = (d: any) => {
     for (let i = 0; i < (d.children?.length ?? 0); i++) {
       const a = d.children[i], b = d.children[i + 1]
-      const ek = b?.type === 'text' && [a.properties?.className].flat().includes('katex') && /^['’]\p{L}+/u.exec(b.value)
+      const ek = b?.type === 'text' && [a.properties?.className].flat().includes('katex') && uzunluk(a) <= 20 && /^['’]\p{L}+/u.exec(b.value)
       if (ek) {
         b.value = b.value.slice(ek[0].length)
         d.children[i] = { type: 'element', tagName: 'span', properties: { className: ['bitisik'] }, children: [a, { type: 'text', value: ek[0] }] }
@@ -40,19 +41,24 @@ function terimIsaretle({ idler }: { idler: string[] }) {
 }
 // Önce temizle, sonra formül ve kodu çiz: içerikten gelen HTML ekrana ulaşmaz.
 const sema = { ...defaultSchema, attributes: { ...defaultSchema.attributes, code: [['className', /^language-./, 'math-inline', 'math-display']] } } as typeof defaultSchema
+// Bileşenler sabit durmalı: her çizimde yeniden tanımlanırsa süre sayacı işledikçe
+// terimler ve tablolar baştan oluşur, klavye odağı ve yatay kaydırma kaybolur.
+const TAM = {
+  table: ({ node: _, ...p }: any) => <div className="kaydir" tabIndex={0} role="region" aria-label="Tablo"><table {...p} /></div>,
+  terim: ({ id, children: c }: any) => <TerimYazi id={id}>{c}</TerimYazi>,
+} as Components
+const SATIR = { ...TAM, p: ({ children: c }) => <>{c}</> } as Components
+/** "2. adımda..." diye başlayan cümle liste maddesi değildir: sıra sayısından sonra küçük harf gelirse nokta düz yazıdır. */
+const siraSayisi = (m: string) => m.replace(/^( {0,3}\d+)\. (?=[a-zçğıöşü])/gm, '$1\\. ')
 export function Metin({ children, satir }: { children: string; satir?: boolean }) {
   const idler = useIsaretli(children)
-  return (
+  return useMemo(() => (
     <Markdown
       remarkPlugins={[[remarkGfm, { singleTilde: false }], remarkMath]}
       rehypePlugins={[[rehypeSanitize, sema], [rehypeKatex, { trust: false }], ekiBirlestir, [rehypeHighlight, { detect: false }], [terimIsaretle, { idler }]]}
-      components={{
-        table: ({ node: _, ...p }) => <div className="kaydir" tabIndex={0} role="region" aria-label="Tablo"><table {...p} /></div>,
-        ...({ terim: ({ id, children: c }: any) => <TerimYazi id={id}>{c}</TerimYazi> } as object),
-        ...(satir ? { p: ({ children: c }) => <>{c}</> } : {}),
-      }}
-    >{children}</Markdown>
-  )
+      components={satir ? SATIR : TAM}
+    >{siraSayisi(children)}</Markdown>
+  ), [children, satir, idler])
 }
 
 export function Sekil({ gorsel }: { gorsel: Gorsel }) {

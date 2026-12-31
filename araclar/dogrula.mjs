@@ -1,4 +1,5 @@
 // Kullanım: node araclar/dogrula.mjs   (icerik/ altındaki bütün test dosyalarını denetler)
+import { katalogOku } from './katalog.mjs'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,6 +7,7 @@ const kok = join(dirname(fileURLToPath(import.meta.url)), '..', 'icerik')
 const hatalar = [], uyarilar = []
 const kimlikler = new Set(), metinler = new Map()
 const dolu = v => typeof v === 'string' && v.trim() !== ''
+const yerVar = x => dolu(x.kaynakYeri?.bolum) || dolu(x.kaynakYeri?.sayfa) || dolu(x.kaynakYeri?.belge)
 const sade = s => s.toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim()
 const IZINLI = new Set(['svg', 'g', 'defs', 'marker', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'tspan'])
 const gorseller = new Set()
@@ -24,7 +26,7 @@ function gorsel(g, y, h) {
   if ((s.match(/<text/g) ?? []).length !== (s.match(/<text [^>]*font-size=/g) ?? []).length) h(`${g.dosya}: yazı boyutu belirtilmemiş`)
 }
 const YASAK = /çıkmış soru|gerçek sınav soru|geçen yıl(ki)? sınav/i
-let konu = 0, acik = 0, soru = 0, enUzun = 0
+let konu = 0, acik = 0, soru = 0, enUzun = 0, disSoru = 0
 function kimlik(id, yer) {
   if (!dolu(id)) return hatalar.push(`${yer}: kimlik yok`)
   if (kimlikler.has(id)) hatalar.push(`${yer}: tekrar eden kimlik ${id}`)
@@ -47,7 +49,9 @@ for (const y of dosyalar.filter(f => /test-\d+\.json$/.test(f))) {
     if (s.tip !== 'coktan-secmeli') h('geçersiz tip')
     if (!['kolay', 'orta', 'zor'].includes(s.zorluk)) h('geçersiz zorluk')
     for (const a of ['duzey', 'mufredatKonusu', 'soru', 'aciklama']) if (!dolu(s[a])) h(`"${a}" eksik`)
-    if (!dolu(s.kaynakYeri?.bolum) && !dolu(s.kaynakYeri?.sayfa)) h('kaynak yeri eksik')
+    // Dış kaynak sorusu özgün biçimini korur: şık sayısı değişebilir, "hepsi" olabilir, tek toplu açıklaması vardır.
+    const belge = dolu(s.kaynakYeri?.belge), dis = belge && !s.siklar?.some(x => dolu(x.aciklama)) // şık açıklaması varsa nottan yazılmış özgün sorudur, bütün kurallar uygulanır
+    if (!belge && !dolu(s.kaynakYeri?.bolum) && !dolu(s.kaynakYeri?.sayfa)) h('kaynak yeri eksik')
     gorsel(s.gorsel, y, h)
     if (dolu(s.soru)) {
       const m = sade(s.soru)
@@ -55,16 +59,18 @@ for (const y of dosyalar.filter(f => /test-\d+\.json$/.test(f))) {
       metinler.set(m, s.id)
     }
     const k = Array.isArray(s.siklar) ? s.siklar : []
-    if (k.length !== 5) h('5 şık olmalı')
+    if (dis ? k.length < 2 || k.length > 8 : k.length !== 5) h(dis ? '2-8 şık olmalı' : '5 şık olmalı')
     if (new Set(k.map(x => x.id)).size !== k.length) h('şık kimlikleri tekrar ediyor')
     if (new Set(k.map(x => sade(x.metin ?? ''))).size !== k.length) h('aynı metinli şıklar var')
     for (const x of k) {
       if (!dolu(x.metin)) h(`${x.id} şıkkı boş`)
+      if (dis) continue
       if (!dolu(x.aciklama)) h(`${x.id} şıkkının açıklaması yok`)
       if (/^(hepsi|hiçbiri|yukarıdakilerin|[a-e] ve [a-e]\b)/i.test(x.metin ?? '')) h(`${x.id}: yasak şık kalıbı`)
     }
     const d = k.find(x => x.id === s.dogru)
     if (!d) { h('doğru şık geçersiz'); continue }
+    if (dis) { disSoru++; continue }
     const diger = k.filter(x => x !== d).map(x => (x.metin ?? '').length)
     const uz = (d.metin ?? '').length
     if (uz > Math.max(...diger)) enUzun++
@@ -85,7 +91,7 @@ for (const y of dosyalar.filter(f => /(konu|acik-uclu)\.json$/.test(f))) {
     for (const b of t.bolumler) {
       const h = m => hatalar.push(`${t.id}#${b.id}: ${m}`)
       if (!dolu(b.id) || !dolu(b.baslik)) h('kimlik veya başlık eksik')
-      if (!dolu(b.kaynakYeri?.bolum) && !dolu(b.kaynakYeri?.sayfa)) h('kaynak yeri eksik')
+      if (!yerVar(b)) h('kaynak yeri eksik')
       bloklar(b.bloklar, y, h)
     }
   } else for (const s of t.sorular) {
@@ -95,7 +101,7 @@ for (const y of dosyalar.filter(f => /(konu|acik-uclu)\.json$/.test(f))) {
     if (!Number.isInteger(s.surum) || s.tip !== 'klasik' || !['yayinda', 'inceleme', 'arsiv'].includes(s.durum)) h('surum, tip veya durum geçersiz')
     for (const a of ['duzey', 'mufredatKonusu', 'soru']) if (!dolu(s[a])) h(`"${a}" eksik`)
     if (!(s.sureDk > 0)) h('önerilen süre eksik')
-    if (!dolu(s.kaynakYeri?.bolum) && !dolu(s.kaynakYeri?.sayfa)) h('kaynak yeri eksik')
+    if (!yerVar(s)) h('kaynak yeri eksik')
     if (!s.olcutler?.length || s.olcutler.some(o => !dolu(o.id) || !dolu(o.metin) || !(o.puan > 0))) h('ölçüt eksik')
     else if (s.olcutler.reduce((n, o) => n + o.puan, 0) !== s.puan) h('ölçüt puanlarının toplamı soru puanına eşit değil')
     if (!(s.devamSorulari?.length >= 2 && s.devamSorulari.length <= 3) || s.devamSorulari.some(d => !dolu(d.soru) || !dolu(d.yon))) h('2-3 devam sorusu ve yönü olmalı')
@@ -105,8 +111,9 @@ for (const y of dosyalar.filter(f => /(konu|acik-uclu)\.json$/.test(f))) {
 for (const y of dosyalar.filter(f => f.endsWith('.json'))) if (YASAK.test(readFileSync(join(kok, y), 'utf8'))) hatalar.push(`${y}: gerçek sınav sorusu izlenimi veren ifade`)
 for (const y of dosyalar.filter(f => f.endsWith('.svg'))) if (!gorseller.has(y)) uyarilar.push(`${y}: kullanılmayan görsel`)
 let terimSayisi = 0
+const alanAdlari = new Map() // aynı sözlükte bir yazım tek terime aittir; iki sözlükte ortaksa site dış kaynağınkini seçer
 for (const y of dosyalar.filter(f => f.endsWith('terimler.json'))) {
-  const adlar = new Map(), al = dirname(y)
+  const al = y.split('/')[0], adlar = alanAdlari.get(al) ?? new Map(); alanAdlari.set(al, adlar)
   for (const t of JSON.parse(readFileSync(join(kok, y), 'utf8')).terimler) {
     terimSayisi++
     const h = m => hatalar.push(`terim ${t.id}: ${m}`)
@@ -114,8 +121,8 @@ for (const y of dosyalar.filter(f => f.endsWith('terimler.json'))) {
     if (!['yayinda', 'inceleme', 'arsiv'].includes(t.durum)) h('geçersiz durum')
     for (const a of ['tr', 'en', 'aciklama', 'ornek']) if (!dolu(t[a])) h(`"${a}" eksik`)
     if ((t.aciklama?.match(/[.!?](\s|$)/g) ?? []).length > 3) h('açıklama en çok 3 cümle olmalı')
-    if (!dolu(t.kaynakYeri?.bolum) && !dolu(t.kaynakYeri?.sayfa)) h('kaynak yeri eksik')
-    for (const a of new Set([t.tr, t.en, ...(t.esYazimlar ?? [])].map(sade))) { if (adlar.has(a)) h(`"${a}" yazımı ${adlar.get(a)} teriminde de var`); adlar.set(a, t.id) }
+    if (!yerVar(t)) h('kaynak yeri eksik')
+    for (const a of new Set([t.tr, t.en, ...(t.esYazimlar ?? [])].map(sade))) { if (adlar.get(a)?.y === y) h(`"${a}" yazımı ${adlar.get(a).id} teriminde de var`); adlar.set(a, { id: t.id, y }) }
     if (t.konu) {
       const k = join(kok, al, t.konu.ders, t.konu.kaynak, t.konu.unite, 'konu.json')
       if (!existsSync(k) || !JSON.parse(readFileSync(k, 'utf8')).bolumler.some(b => b.id === t.konu.bolum)) h(`konu bölümü yok: ${t.konu.bolum}`)
@@ -124,11 +131,14 @@ for (const y of dosyalar.filter(f => f.endsWith('terimler.json'))) {
 }
 // Katalog ile dosyalar birbirini tutmalı.
 const listelenen = new Set()
-for (const al of JSON.parse(readFileSync(join(kok, 'katalog.json'), 'utf8')).alanlar) for (const d of al.dersler) for (const ka of d.kaynaklar) for (const u of ka.uniteler) for (const y of [...(u.testler ?? []), u.konu, u.acikUclu]) if (y) listelenen.add(y)
+for (const al of katalogOku(kok, true).alanlar) for (const d of al.dersler) for (const ka of d.kaynaklar) for (const u of ka.uniteler) for (const y of [...(u.testler ?? []), u.konu, u.acikUclu]) if (y) listelenen.add(y)
 const bulunan = new Set(dosyalar.filter(f => /(test-\d+|konu|acik-uclu)\.json$/.test(f)))
+// Derste müfredat sırası verilmişse soru etiketleri o listeden olmalı; yoksa konu, sıralamada sona düşer.
+for (const al of katalogOku(kok, true).alanlar) for (const d of al.dersler) if (d.mufredat) for (const ka of d.kaynaklar) for (const u of ka.uniteler) for (const y of [...(u.testler ?? []), u.acikUclu]) if (y && bulunan.has(y))
+  for (const s of JSON.parse(readFileSync(join(kok, y), 'utf8')).sorular) if (s.durum !== 'arsiv' && !d.mufredat.includes(s.mufredatKonusu)) hatalar.push(`${s.id}: "${s.mufredatKonusu}" katalogdaki müfredat listesinde yok`)
 for (const y of listelenen) if (!bulunan.has(y)) hatalar.push(`katalog: dosya yok ${y}`)
 for (const y of bulunan) if (!listelenen.has(y)) hatalar.push(`${y}: katalogda yok`)
-if (soru >= 10 && enUzun / soru > 0.35) uyarilar.push(`Doğru şık soruların %${Math.round(100 * enUzun / soru)}'inde en uzun şık`)
+if (soru - disSoru >= 10 && enUzun / (soru - disSoru) > 0.35) uyarilar.push(`Doğru şık soruların %${Math.round(100 * enUzun / (soru - disSoru))}'inde en uzun şık`)
 uyarilar.forEach(u => console.log('UYARI', u)); hatalar.forEach(h => console.log('HATA ', h))
-console.log(`${soru} test sorusu, ${konu} konu, ${acik} açık uçlu soru, ${gorseller.size} görsel, ${terimSayisi} terim: ${hatalar.length} hata, ${uyarilar.length} uyarı (doğru şıkkın en uzun olduğu soru: ${enUzun})`)
+console.log(`${soru - disSoru} test sorusu${disSoru ? ` (ayrıca ${disSoru} dış kaynak sorusu)` : ''}, ${konu} konu, ${acik} açık uçlu soru, ${gorseller.size} görsel, ${terimSayisi} terim: ${hatalar.length} hata, ${uyarilar.length} uyarı (doğru şıkkın en uzun olduğu soru: ${enUzun})`)
 process.exit(hatalar.length ? 1 : 0)

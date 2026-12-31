@@ -6,7 +6,7 @@ import { bitir, cevapla, konumYaz, useDepo } from '../lib/depo'
 import { sorulariYukle } from '../lib/icerik'
 import { sureYaz } from '../lib/hesap'
 import { Aciklama, Siklar, soruMetinleri } from '../parcalar/Siklar'
-import { TerimBolum, TerimSoru } from '../parcalar/Terim'
+import { TerimBolum, TerimliAd } from '../parcalar/Terim'
 import { SoruAraclari } from '../parcalar/SoruAraclari'
 import { Govde } from '../parcalar/Metin'
 import { Taslak, useBaslik } from '../parcalar/ortak'
@@ -96,7 +96,7 @@ export default function Coz() {
     <div className="coz">
       <article className="soru">
         <h1 ref={baslik} tabIndex={-1} className="soru-no">Soru {konum + 1}<span> / {sira.length}</span></h1>
-        <p className="soluk etiketler">{ZORLUK[soru.zorluk]}{goster && <>, {soru.mufredatKonusu}<TerimSoru metin={soru.mufredatKonusu} /></>}{soru.durum === 'inceleme' && <Taslak />}</p>
+        <p className="soluk etiketler">{ZORLUK[soru.zorluk]}{goster && <>, <TerimliAd metin={soru.mufredatKonusu} /></>}{soru.durum === 'inceleme' && <Taslak />}</p>
         <TerimBolum metinler={soruMetinleri(soru, simdiki.siklar, !!d.terim, goster)}>
         <Govde metin={soru.soru} gorsel={soru.gorsel} />
         <Siklar key={soru.id} soru={soru} sira={simdiki.siklar} cevap={cevap} goster={goster} sec={sec} />

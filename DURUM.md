@@ -1,6 +1,6 @@
 # Durum
 
-Son güncelleme: 28 Aralık 2026
+Son güncelleme: 31 Aralık 2026
 
 ## Şu an neredeyiz
 
@@ -11,9 +11,9 @@ Son güncelleme: 28 Aralık 2026
 - [x] Öğrenme odaklı düzenleme: Notlarım, terim açıklamaları (57 terim), derinleştirilmiş gerçek zamanlı bölüm, ilerleme düzeltmeleri. 
 - [x] Ünite 1 (Giriş): 2 test (40 soru), 15 bölümlük konu anlatımı, 3 açık uçlu soru, 6 görsel, 47 yeni terim yazıldı ve doğrulandı (`yayinda`)
 - [x] Ünite 2, 3, 5, 7 (40'ar soru) ve Ünite 4 (20 soru): test, konu anlatımı ve 3'er açık uçlu soru yazıldı (`yayinda`; proje sahibi 28.12.2026'da yayına alınmasını istedi)
-- [ ] Aşama 3: Site yerelde çalışıyor; Test, Konu ve Açık uçlu sekmeleri eklendi. Giriş ve hesaba kaydetme kodu hazır ama **denenmedi** (Supabase projesi yok)
-- [ ] Aşama 4: Kalan içerik: yalnızca Ünite 8 (Main Memory). Soruları taslak hâlinde, projeye henüz eklenmedi
-- [ ] Aşama 5: Yayın dosyaları `site/dist/` içinde hazır (Ünite 1-7); sunucuya yüklenmedi, canlı adreste denenmedi
+- [x] Aşama 3: Site yerelde çalışıyor; Test, Konu ve Açık uçlu sekmeleri var. Kullanıcı girişi yok
+- [x] Aşama 4: Ünite 8 (Ana Bellek) yazıldı ve doğrulandı: 40 soru, 11 bölümlük konu, 3 açık uçlu soru, 25 terim (`yayinda`; proje sahibi 29.12.2026'da onayladı). İşletim Sistemleri kaynağının sekiz ünitesi de tamamlandı
+- [ ] Aşama 5: Yayın dosyaları `site/dist/` içinde hazır (Ünite 1-8); sunucuya yüklenmedi, canlı adreste denenmedi
 
 ## Dosyalar
 
@@ -46,7 +46,7 @@ Sayılar üst sınırdır; ünite ayrıntılı okununca zayıf soru yazmamak iç
 
 - İşletim Sistemleri 9, Dosya Sistemi (dosya yapıları, erişim yöntemleri, dosya paylaşımı): yalnızca 39. sayfada kısa değinme var.
 - Kısmen karşılananlar: prosesi askıya alma (s. 138-139), hibrit iplik gerçeklemesi (s. 215-216, 242).
-- Hiç kaynağı olmayan dersler: Sayısal Tasarım ve Bilgisayar Mimarisi, Veri Yapıları ve Algoritmalar, Yazılım Mühendisliği, Veri Tabanı Yönetim Sistemleri.
+- Hiç kaynağı olmayan dersler: Sayısal Tasarım ve Bilgisayar Mimarisi, Veri Yapıları ve Algoritmalar (yalnızca dış kaynak var), Yazılım Mühendisliği, Veri Tabanı Yönetim Sistemleri.
 
 ## Kaynakta görülen hatalar (bu noktalardan soru yazılmayacak)
 
@@ -80,6 +80,7 @@ Slayt 6.44-6.60 müfredatın 5. maddesiyle karşılaştırıldı.
 - Ünite 3: 3.13, 3.19, 3.60 (Mach), 3.63-3.64 (Windows LPC), 3.68 (Java soket kodu)
 - Ünite 4: 4.24-4.26, 4.28-4.29, 4.35-4.41, 4.43-4.47
 - Ünite 5: 5.57-5.65 (Solaris, Windows, Linux, Pthreads örnekleri; alternatif yaklaşımlar)
+- Ünite 8: 8.12-8.13 (dinamik yükleme ve bağlama), 8.27-8.32 (segmentasyon), 8.60-8.70 (Solaris, Intel, ARM). 8.44 (Effective Access Time) kaynaktaki hata nedeniyle kullanılmadı; TLB yalnızca bellek erişimi sayısıyla anlatıldı
 
 ## Ünite 1
 
@@ -91,8 +92,13 @@ Slayt 6.44-6.60 müfredatın 5. maddesiyle karşılaştırıldı.
 ## Ünite 2-5 ve 7
 
 - 180 sorunun hepsi anahtarı görmeyen bir çözücüye çözdürüldü; bütün cevaplar anahtarla aynı. Konu, açık uçlu ve terimler ayrıca denetlendi.
-- Denetimde bulunan kusurlar düzeltildi. **Düzeltilen sorular yeniden kör çözdürülmedi**; Ünite 5'te s012, s016, s020, s021 ve Ünite 7'de s005, s031, s032, s034 bunlardandır.
+- Denetimde bulunan kusurlar düzeltildi. 29.12.2026'da Ünite 2-4'ün 100 sorusu ile Ünite 5, 6 ve 7'de düzeltilen 16 soru yeniden kör çözdürüldü; 116 cevap da anahtarla aynı. Ardından u02-s016'nın bir yanlış şıkkı düzeltildi.
 - Proje sahibi bu üniteleri soru soru incelemeden yayına aldırdı. Bundan sonraki düzeltmelerde bölüm 12'deki kimlik ve sürüm kuralları geçerlidir.
+
+## Ünite 8
+
+- 40 sorunun hepsi kör çözüldü, cevaplar anahtarla aynı. Kökü, şıkları veya sayıları değişen s003, s004, s019, s021 ve s035 yeniden kör çözüldü; sonuç yine aynı.
+- `takas` sözcüğü, Ünite 1'deki `takaslama` teriminin eş yazımıdır.
 
 ## Pilot (Ünite 6)
 
@@ -100,27 +106,47 @@ Slayt 6.44-6.60 müfredatın 5. maddesiyle karşılaştırıldı.
 - Çizelgeleme hesapları benzetimle, öteki sayılar elle ve bağımsız çözücüyle doğrulandı. 40 sorunun hepsi anahtarı görmeyen bir çözücüye çözdürüldü; sonuçlar anahtarla aynı.
 - Kör çözümden sonra s014, s029, s030 ve s036 denetim notlarına göre düzeltildi. s036'nın kökü ve şıkları yeniden yazıldı ve yeniden kör çözüldü; sonuç anahtarla aynı.
 - s025, s035 ve s036 kaynaktaki ilkeden çıkarım ister; açıklamalarında belirtildi.
-- Yayın derlemesi (28.12.2026): 7 ünite, 260 test sorusu, 7 konu, 21 açık uçlu soru, 205 terim.
+- Yayın derlemesi (29.12.2026): 8 ünite, 300 test sorusu, 8 konu, 24 açık uçlu soru, 230 terim.
 
 ## Site
 
 - Çalıştırma: `cd site && npm run dev`, adres http://localhost:5173
 - Denetim: `node araclar/dogrula.mjs`, `cd site && npm test`, site açıkken `node testler/tarayici.mjs`
 - Tarayıcı testi 360, 768, 1024 ve 1440 px genişlikte çalışır.
-- Supabase bağlanınca: `supabase/migrations/` içindeki SQL çalıştırılacak, `.env.example` örneğiyle `site/.env` doldurulacak, iki ayrı hesapla erişim kuralları denenecek.
 - Başka üniteyi sınamak için: `UNITE=u01 node testler/tarayici.mjs`. Yayın sınamasında onaysız üniteler dosyanın başındaki `TASLAK_UNITE` listesine yazılır.
 - Tek akışı koşmak için: `AKIS=terim,notlar node testler/tarayici.mjs`
-- Yazıldı ama Supabase olmadığı için **denenmedi**: notların hesaba aktarılması, özel görsel deposu (`20261228210000_notlar.sql`), hesap silinince görsellerin silinmesi.
-- Aydınlatma metni (KVKK) 5. aşamada yazılacak.
 
 ## Önizleme ve yayın
 
 - `npm run dev`: `inceleme` durumundakileri de "Taslak" etiketiyle gösterir. `npm run build`: yalnızca `yayinda` olanları alır, çıktı `site/dist/`.
 - Yayın: `site/dist/` içeriği proje sahibinin sunucusuna yüklenir. Sunucuda bulunamayan adresler `index.html` dosyasına yönlendirilmelidir; site alan adının kökünde durmalıdır.
+- Kişisel derleme (dış kaynak testleriyle): `npm run build:kisisel`, çıktı `site/dist-kisisel/`.
 - Yayın sürümünü sınama: `npm run preview`, sonra `YAYIN=1 ADRES=http://localhost:4173 node testler/tarayici.mjs`
 
 ## Kararlar
 
+- **Dış kaynak testleri** (31.12.2026): YTÜ Bilgisayar Mühendisliği öğrenci arşivindeki beş dosyadan, tekrarlar birleştirilerek 182 soru Türkçeye çevrildi (`icerik/bilgisayar/isletim-sistemleri/dis-kaynak/`). Ders başarısına, konu listesine ve karma denemeye katılmaz; yanlışları tekrar listesine girer. Depoda lisans yok, bu yüzden git'e ve yayın derlemesine girmez.
+  - Metinler `kaynaklar/bilgisayar/dis-kaynak/*.txt` içinde, `araclar/dis-kaynak.py` ile çevrilir. Yayındaki sorunun kimliği sırasına bağlıdır; yeni soru ilgili ünitenin sonuna eklenmeli.
+  - Alınmayanlar: Red Hat soruları (müfredat dışı), ağ/akış ve disk biçimlendirme soruları (B89-101, B112-115, B118-120), cevabı belirsiz veya bozuk olanlar (B5, B21, B31, B32, B42, B85, B103, B109, B110; D1-1; V13-14; VT9, VT21; VI7, VI8, VI10), fotoğrafı arşivde olmayan VI1, VI4 ve VT14-20.
+  - Anahtarı görmeden yapılan çözümde 182 sorunun 181'i anahtarla uyuştu; uyuşmayan soru ve belirsiz bulunan 11 soru daha açık yazıldı.
+- **Veri Yapıları ve Algoritmalar dersi eklendi, dış kaynak olarak** (proje sahibinin isteği, 31.12.2026). Tek kaynağı YTÜ arşividir; yalnızca kişisel derlemede görünür, git'e ve yayına girmez. 9 ünite, her birinde konu anlatımı, 326 test sorusu, 26 açık uçlu soru, 130 terim.
+  - Her ünitede iki test var: "Arşiv soruları" (arşivdeki quiz, vize, final, ödev ve ders içi sorular; açık uçlular çoktan seçmeliye uyarlandı) ve "Ders notlarından test" (notlara dayanarak yazılan özgün sorular). Arşivde bu ders için hazır çoktan seçmeli test yoktur.
+  - İçerik `icerik/bilgisayar/veri-yapilari/dis-kaynak/`, okunan notlar `kaynaklar/bilgisayar/dis-kaynak/veri-yapilari/` içindedir. Ünite listesini `python3 araclar/dis-ders.py` kurar; terimleri aynı klasördeki `terimler.json` dosyasındadır.
+  - Bütün sorular anahtar görülmeden yeniden çözüldü; kalan soruların hepsi anahtarla uyuştu, belirsiz bulunan 20 soru düzeltildi, iki ünitede birden bulunan 6 soru çıkarıldı. Sonradan düzeltilen sorular yeniden kör çözdürülmedi.
+  - Notlar ders kaydından yazıya dökülmüş; bulunan hatalar kullanılmadı (ör. O/Θ/Ω'nın durumlarla eşlenmesi, Kruskal'da ters koşul, fib(5) için 17 çağrı).
+  - Notlarda olmayıp "Kaynak dışı ek bilgi" diye anlatılanlar: 2-3 ağacı, ağırlık dengesi, AVL çift döndürme, Bellman-Ford, Floyd, Sollin, satır/sütun öncelikli adres. Bunlardan test sorusu yok.
+  - Müfredatta olmadığı için alınmayanlar: hashing, metin arama, counting/radix/shell sort, geri izleme, dal-sınır, NP.
+  - Konu anlatımı ilk hâliyle çok kısaydı ve anlaşılmıyordu; proje sahibinin isteğiyle bütün bölümler adım adım, çizimli ve kodu satır satır açıklanmış biçimde yeniden yazıldı (31.12.2026). Bölüm kimlikleri aynı kaldı.
+  - Bu derste önce İngilizce ad, parantezde Türkçesi yazılır; ünite adları, konu etiketleri ve sorular da buna çevrildi (soru kimliği ve sürümü aynı).
+  - Aynı yazım iki sözlükte varsa ("stack": İşletim Sistemleri'nde yığın, burada yığıt) kişisel derlemede dış kaynağın terimi açılır.
+  - Derste özgün kaynak bulunmadığı için ders başarısı ve konu listesi dış kaynaktan hesaplanır; ileride özgün kaynak eklenirse yalnızca o sayılır.
+- **Okuma ve gezinme düzeni değişti** (proje sahibinin ilettiği yorumlar, 31.12.2026): konu bölüm bölüm açılır, "Tek sayfa" seçeneği vardır; bölümler numaralıdır; "okudum" işareti ve okuma ilerlemesi eklendi, yedek dosyasına girer. Kaynak sayfasında önce Konu sekmesi açılır. Müfredat konuları ünite başlıkları altında müfredat PDF'indeki sırayla durur, alfabetik sıraya geçilebilir.
+- Yeni ders eklerken `katalog.json` içindeki derse `mufredat` listesi (müfredat sırasıyla konu adları) yazılır; `dogrula.mjs` listede olmayan etiketi hata sayar.
+- Konu bölümü numarası (1.4) ile kaynaktaki slayt numarası (slayt 1.4) ayrı şeylerdir. Yayınlanan bölümün `id` değeri değişmemeli; okuma işareti ona bağlıdır.
+- Canlı site https://impalatools.com/yeterlilik/ adresindedir; sunucu ve yükleme işi proje sahibinindir, karışılmayacak (29.12.2026).
+- **Supabase kullanılmayacak** (proje sahibi, 29.12.2026, kesin). Paketi, bağlantı kodu ve `supabase/` klasörü silindi. İlerleme ve notlar tarayıcıda durur, yedek dosyasıyla taşınır.
+- **Giriş ekranı kodda kaldı** (proje sahibi, 29.12.2026): `site/src/sayfalar/Hesap.tsx`. Arkasında sunucu olmadığı için sitede görünmez; ileride bir sunucu yazılırsa `site/src/lib/sunucu.ts` içindeki ara birimi karşılaması yeter. Geçici sahte sunucuyla kayıt, giriş, şifre yenileme, çıkış ve hesap silme denendi; gerçek sunucuyla denenmedi.
+- Test çözerken terimler ve tablolar her saniye (süre sayacı işledikçe) yeniden oluşuyor, klavye odağı kayboluyordu; `site/src/parcalar/Metin.tsx` içinde düzeltildi, tarayıcı testine denetimi eklendi (29.12.2026). 28.12.2026 tarihli `dist` bu hatayı içerir.
 - Notlar önce anında yazılan yerel depoya, sonra asıl depoya kaydedilir. Yazdıktan veya sildikten hemen sonra sayfa yenilenince değişiklik kayboluyordu; düzeltildi (28.12.2026).
 - Sınav tarihi, sınava kalan gün ve günlük hedef kaldırıldı. Ana sayfada bugün çözülen soru sayısı kaldı.
 - Kaynak dışı kullanım oranı bilgisi Liu ve Layland (1973) makalesine dayanır.
@@ -136,12 +162,10 @@ Slayt 6.44-6.60 müfredatın 5. maddesiyle karşılaştırıldı.
 - Gantt şemaları `araclar/gorsel.py` benzetiminden üretilir.
 
 - Bilgisayara yerel sunucu veya Supabase kurulmayacak; site webde çalışacak (proje sahibi, 28.12.2026). İzinsiz dosya silinmeyecek.
-- Supabase ayarı yokken giriş ekranı gösterilmez, ilerleme tarayıcıda tutulur.
-- Girişsiz yapılan çalışma hem yeni kayıtta hem var olan hesaba girişte hesaba aktarılır.
 - Tekrar aralığı yalnızca sorunun günü gelmişse uzar; aynı gün yeniden çözmek uzatmaz.
 - Karma denemede soru başına 1,5 dakika verilir.
 
-- Kapsam şimdilik yalnızca İşletim Sistemleri; müfredattaki diğer dersler ileride eklenecek (proje sahibi, 28.12.2026).
+- Yayın kapsamı şimdilik yalnızca İşletim Sistemleri (proje sahibi, 28.12.2026); Veri Yapıları kişisel derlemede dış kaynakla başladı (31.12.2026).
 - Sorularda müfredatın terimleri kullanılıyor (proses, iplik, çizelgeleme); İngilizcesi ilk geçişte parantez içinde.
 - s. 338'deki şemanın üstü çizilip "hata var" yazılmış; kontrol edildi, şema ve 8,2 ms doğru (küçük sayı = yüksek öncelik).
 
@@ -151,6 +175,4 @@ Slayt 6.44-6.60 müfredatın 5. maddesiyle karşılaştırıldı.
 
 ## Onay bekleyenler
 
-1. Ünite 8 (Main Memory): yazılıp doğrulanınca onaya sunulacak.
-2. Supabase projesi (hesap açma). Bağlanana kadar kullanıcı girişi yoktur, ilerleme tarayıcıda tutulur.
-3. Aydınlatma metni (KVKK): kullanıcı girişi açılmadan önce yazılmalı.
+1. `site/dist/` içeriğinin sunucuya yüklenmesi (proje sahibi yapacak); ardından canlı adreste deneme.

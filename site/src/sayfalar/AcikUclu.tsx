@@ -8,7 +8,7 @@ import { sureMetni, sureYaz } from '../lib/hesap'
 import { Bloklar, Govde, Metin } from '../parcalar/Metin'
 import { Kaynakta } from '../parcalar/Siklar'
 import { SoruAraclari } from '../parcalar/SoruAraclari'
-import { DuzYazi, TerimAnahtari, TerimBolum, TerimSoru } from '../parcalar/Terim'
+import { DuzYazi, TerimAnahtari, TerimBolum, TerimliAd } from '../parcalar/Terim'
 import { useTerimTercihi } from '../lib/terim'
 import { Satir, Taslak, tarihYaz, useBaslik } from '../parcalar/ortak'
 import { Iz, UniteBaglantilari, useDers } from './Icerik'
@@ -29,7 +29,7 @@ export function AcikUnite() {
   return (
     <>
       <Iz unite />
-      <h1>{unite.ad}<TerimSoru metin={unite.ad} /></h1>
+      <h1><TerimliAd metin={unite.ad} /></h1>
       <p className="soluk olcu">Cevabını yaz, örnek cevabı aç ve ölçütlere göre kendini puanla. Buradaki puanlar test başarına katılmaz.</p>
       <TerimAnahtari />
       <ul className="liste ust-bosluk">

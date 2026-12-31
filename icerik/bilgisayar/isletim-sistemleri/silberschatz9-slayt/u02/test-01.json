@@ -680,8 +680,8 @@
         },
         {
           "id": "d",
-          "metin": "Sıralama uygundur; bellek yönetimi diske donanım üzerinden yazar.",
-          "aciklama": "Kökte diske yalnızca sürücünün işlevleriyle yazılabildiği veriliyor; sürücü ise üst katmandadır."
+          "metin": "Sıralama uygundur; çekirdek modundaki kod katman kuralına bağlı değildir.",
+          "aciklama": "Çekirdek modu donanım yetkisidir; katman kuralı çekirdeğin kendi içindeki bağımlılıkları da sınırlar."
         },
         {
           "id": "e",

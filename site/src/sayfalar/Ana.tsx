@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { useKatalog } from '../Uygulama'
 import { devamEdilecekler, useDepo } from '../lib/depo'
-import { bugunCevaplanan, dersSorulari, gun, hakimiyet, sonCevaplar, tumSorular } from '../lib/hesap'
+import { anaKaynaklar, bugunCevaplanan, dersSorulari, gun, hakimiyet, sonCevaplar, tumSorular } from '../lib/hesap'
 import { TerimAnahtari } from '../parcalar/Terim'
 import { Cubuk, useBaslat, useBaslik } from '../parcalar/ortak'
 
@@ -43,7 +43,7 @@ export function Ana() {
                 const s = dersSorulari(d), x = hakimiyet(s, son)
                 return (
                   <li key={d.id}><Link to={`/ders/${a.id}/${d.id}`} className="satir">
-                    <span className="satir-ad">{d.ad}<small>{d.kaynaklar.reduce((n, k) => n + k.uniteler.length, 0)} ünite, {s.length} test sorusu</small></span>
+                    <span className="satir-ad">{d.ad}<small>{anaKaynaklar(d).reduce((n, k) => n + k.uniteler.length, 0)} ünite, {s.length} test sorusu</small></span>
                     <Cubuk oran={x.oran} etiket={`${d.ad} hâkimiyeti`} />
                   </Link></li>
                 )

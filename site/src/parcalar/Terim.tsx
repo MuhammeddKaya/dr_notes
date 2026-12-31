@@ -38,7 +38,7 @@ export function TerimKutusu() {
             <h2>{t.tr}{t.en !== t.tr && <small lang="en">{t.en}</small>}</h2>
             <p>{t.aciklama}</p>
             <p><strong>Örnek:</strong> {t.ornek}</p>
-            <p className="soluk">Kaynakta: slayt {t.kaynakYeri.bolum}, PDF sayfası {t.kaynakYeri.sayfa}</p>
+            <p className="soluk">{t.kaynakYeri.belge ? `Kaynak: ${t.kaynakYeri.belge}` : `Kaynakta: slayt ${t.kaynakYeri.bolum}, PDF sayfası ${t.kaynakYeri.sayfa}`}</p>
             {t.konu && <Link to={`${t.konu.yol}#${t.konu.bolum}`} onClick={kapat} {...(testte ? { target: '_blank' } : {})}>Konu anlatımında oku{testte && ' (yeni sekme)'}</Link>}
           </section>
         )
@@ -59,6 +59,13 @@ export function TerimSoru({ metin }: { metin: string }) {
   const idler = useMemo(() => [...new Set(terimBul(metin).map(b => b.id))], [metin])
   if (!idler.length) return null
   return <button type="button" className="terim-soru" aria-haspopup="dialog" aria-label={`Terim açıklaması: ${idler.map(i => terim(i)!.tr).join(', ')}`} onClick={e => kutuyuAc({ idler, capa: e.currentTarget, fare: e.detail > 0 })}><span aria-hidden="true">?</span></button>
+}
+
+/** Ad ve yanındaki "?": düğme son sözcüğe bağlıdır, tek başına alt satıra düşmez. */
+export function TerimliAd({ metin }: { metin: string }) {
+  if (!terimBul(metin).length) return <>{metin}</>
+  const n = metin.lastIndexOf(' ') + 1
+  return <>{metin.slice(0, n)}<span className="bitisik">{metin.slice(n)}<TerimSoru metin={metin} /></span></>
 }
 
 // --- İşaretleme ---

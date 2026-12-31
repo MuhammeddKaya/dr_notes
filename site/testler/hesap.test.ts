@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dengeliSec, gun, hakimiyet, konuDurumlari, sonCevaplar, sureYaz, tekrarGuncelle } from '../src/lib/hesap'
+import { dengeliSec, gun, hakimiyet, konuDurumlari, konuGruplari, sonCevaplar, sureYaz, tekrarGuncelle } from '../src/lib/hesap'
 import { birlestir, bosVeri } from '../src/lib/birlestir'
 import type { Cevap, Deneme } from '../src/lib/tipler'
 
@@ -26,6 +26,15 @@ describe('aralıklı tekrar', () => {
     expect(tekrarGuncelle(d, true, t)).toMatchObject({ aralik: 1, sonraki: '2026-01-02', sonDogru: true })
   })
   it('hiç yanlış yapılmamış soru listeye girmez', () => expect(tekrarGuncelle(undefined, true)).toBeNull())
+})
+
+describe('konu grupları', () => {
+  it('ünite sırasını korur, ünite içinde müfredat sırasını izler, listede olmayanı sona koyar', () => {
+    const s = (...k: string[]) => [{ id: 't', baslik: 't', sorular: k.map((konu, i) => ({ id: konu + i, surum: 1, konu })) }]
+    const g = konuGruplari({ id: 'd', ad: 'd', mufredat: ['Z', 'B', 'A'], kaynaklar: [{ id: 'k', ad: 'k', uniteler: [{ id: 'u01', ad: '1', testler: s('Yok', 'A', 'Z', 'A') }, { id: 'u02', ad: '2', testler: [] }, { id: 'u03', ad: '3', testler: s('B') }] }] })
+    expect(g.map(x => [x.anahtar, x.konular.map(k => k.konu)])).toEqual([['k/u01', ['Z', 'A', 'Yok']], ['k/u03', ['B']]])
+    expect(g[0].konular[1].sorular).toHaveLength(2)
+  })
 })
 
 describe('hâkimiyet', () => {

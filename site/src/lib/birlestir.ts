@@ -2,7 +2,7 @@ import type { Veri } from './tipler'
 
 export const bosVeri = (): Veri => ({
   profil: { ad: '', guncel: new Date(0).toISOString() },
-  denemeler: {}, tekrar: {}, isaretler: {}, bildirimler: {}, acik: {}, kirli: [],
+  denemeler: {}, tekrar: {}, isaretler: {}, bildirimler: {}, acik: {}, okunan: {}, kirli: [],
 })
 
 const zaman = (s: string) => Date.parse(s) || 0
@@ -24,6 +24,7 @@ export function birlestir(a: Veri, b: Veri): Veri {
     isaretler: sec(a.isaretler, b.isaretler),
     bildirimler: { ...a.bildirimler, ...b.bildirimler },
     acik: sec(a.acik, b.acik),
+    okunan: sec(a.okunan, b.okunan),
     kirli,
   }
 }

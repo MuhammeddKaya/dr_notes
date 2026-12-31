@@ -1732,7 +1732,9 @@
       "id": "takaslama",
       "tr": "takaslama",
       "en": "swapping",
-      "esYazimlar": [],
+      "esYazimlar": [
+        "takas"
+      ],
       "aciklama": "Prosesleri çalıştırmak için belleğe alma ve bellekten çıkarma.",
       "ornek": "Dar bir masada çalıştığın dosyayı koymak için ötekini rafa kaldırmak gibi.",
       "durum": "yayinda",
@@ -4316,6 +4318,521 @@
         "kaynak": "silberschatz9-slayt",
         "bolum": "7.20",
         "sayfa": "410"
+      }
+    },
+    {
+      "id": "mantiksal-adres",
+      "tr": "mantıksal adres",
+      "en": "logical address",
+      "esYazimlar": [
+        "sanal adres",
+        "virtual address"
+      ],
+      "aciklama": "CPU'nun ürettiği, programın gördüğü adres.",
+      "ornek": "Otelde \"3. kattaki odam\" demek; binanın şehirdeki yerini söylemez.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "adres"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.10",
+        "sayfa": "447"
+      }
+    },
+    {
+      "id": "fiziksel-adres",
+      "tr": "fiziksel adres",
+      "en": "physical address",
+      "esYazimlar": [],
+      "aciklama": "Bellek donanımının gördüğü gerçek adres.",
+      "ornek": "Bir evin haritadaki koordinatı.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "adres"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.10",
+        "sayfa": "447"
+      }
+    },
+    {
+      "id": "mmu",
+      "tr": "MMU",
+      "en": "memory-management unit",
+      "esYazimlar": [
+        "bellek yönetim birimi"
+      ],
+      "aciklama": "Programın adreslerini bellek adreslerine çalışma anında çeviren donanım.",
+      "ornek": "Dahili numarayı gerçek telefon hattına bağlayan santral.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "adres"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.11",
+        "sayfa": "448"
+      }
+    },
+    {
+      "id": "limit-register",
+      "tr": "limit register'ı",
+      "en": "limit register",
+      "esYazimlar": [],
+      "aciklama": "Prosesin kullanabileceği adres aralığının uzunluğunu tutan donanım register'ı.",
+      "ornek": "Otoparkta size ayrılan yerin kaç araçlık olduğu.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "adres"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.21",
+        "sayfa": "458"
+      }
+    },
+    {
+      "id": "konumlandirma",
+      "tr": "konumlandırma register'ı",
+      "en": "relocation register",
+      "esYazimlar": [],
+      "aciklama": "Prosesin bellekte başladığı yeri tutan register.",
+      "ornek": "Sokaktaki ilk evin numarası.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "adres"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.11, 8.21",
+        "sayfa": "448, 458"
+      }
+    },
+    {
+      "id": "yedek-depo",
+      "tr": "yedek depo",
+      "en": "backing store",
+      "esYazimlar": [],
+      "aciklama": "Bellekten çıkarılan proseslerin saklandığı hızlı disk alanı.",
+      "ornek": "Vitrine sığmayan ürünlerin durduğu depo.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "takas"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.14",
+        "sayfa": "451"
+      }
+    },
+    {
+      "id": "cift-tampon",
+      "tr": "çift tamponlama",
+      "en": "double buffering",
+      "esYazimlar": [],
+      "aciklama": "I/O verisini önce çekirdek alanına, sonra prosese kopyalamak.",
+      "ornek": "Kargoyu komşuya değil, binanın danışmasına bırakmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "takas"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.18",
+        "sayfa": "455"
+      }
+    },
+    {
+      "id": "bitisik-tahsis",
+      "tr": "bitişik tahsis",
+      "en": "contiguous allocation",
+      "esYazimlar": [],
+      "aciklama": "Her prosese bellekte tek parça yer ayırma.",
+      "ornek": "Sinemada bir gruba yan yana koltuk vermek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "bitisik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.20",
+        "sayfa": "457"
+      }
+    },
+    {
+      "id": "first-fit",
+      "tr": "first-fit",
+      "en": "first-fit",
+      "esYazimlar": [],
+      "aciklama": "Boşlukları sırayla gezip ilk uygun olanı kullanan yerleştirme yöntemi.",
+      "ornek": "İlk bulduğun boş park yerine girmek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "bitisik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.24",
+        "sayfa": "461"
+      }
+    },
+    {
+      "id": "best-fit",
+      "tr": "best-fit",
+      "en": "best-fit",
+      "esYazimlar": [],
+      "aciklama": "İsteğe boyca en yakın boşluğu kullanan yerleştirme yöntemi.",
+      "ornek": "Kitabı, boyuna en uygun rafa koymak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "bitisik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.24",
+        "sayfa": "461"
+      }
+    },
+    {
+      "id": "worst-fit",
+      "tr": "worst-fit",
+      "en": "worst-fit",
+      "esYazimlar": [],
+      "aciklama": "En büyük boşluğu kullanan yerleştirme yöntemi.",
+      "ornek": "Küçük bir kutuyu en geniş dolaba koymak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "bitisik"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.24",
+        "sayfa": "461"
+      }
+    },
+    {
+      "id": "dis-parcalanma",
+      "tr": "dış parçalanma",
+      "en": "external fragmentation",
+      "esYazimlar": [],
+      "aciklama": "Boş belleğin bölümler arasında dağınık kalması.",
+      "ornek": "Sinemada boş koltukların tek tek dağılmış olması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "parcalanma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.25",
+        "sayfa": "462"
+      }
+    },
+    {
+      "id": "ic-parcalanma",
+      "tr": "iç parçalanma",
+      "en": "internal fragmentation",
+      "esYazimlar": [],
+      "aciklama": "Ayrılan bölümün içinde kullanılmayan yer kalması.",
+      "ornek": "İki kişinin dört kişilik masaya oturması.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "parcalanma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.25",
+        "sayfa": "462"
+      }
+    },
+    {
+      "id": "sikistirma",
+      "tr": "bellek sıkıştırma",
+      "en": "compaction",
+      "esYazimlar": [
+        "sıkıştırma"
+      ],
+      "aciklama": "Dolu bölümleri kaydırarak boş yerleri birleştirme.",
+      "ornek": "Raftaki kitapları bir yana itip yer açmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "parcalanma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.26",
+        "sayfa": "463"
+      }
+    },
+    {
+      "id": "sayfalama",
+      "tr": "sayfalama",
+      "en": "paging",
+      "esYazimlar": [],
+      "aciklama": "Mantıksal ve fiziksel belleği eşit boylu parçalar hâlinde eşleyen bellek yönetimi yöntemi.",
+      "ornek": "Bir romanı yapraklara ayırıp hangi yaprağın nerede olduğunu listelemek.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "sayfalama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.33",
+        "sayfa": "470"
+      }
+    },
+    {
+      "id": "cerceve",
+      "tr": "çerçeve",
+      "en": "frame",
+      "esYazimlar": [],
+      "aciklama": "Fiziksel belleğin sabit boylu parçası.",
+      "ornek": "Eşit boylu posta kutularından biri.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "sayfalama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.33",
+        "sayfa": "470"
+      }
+    },
+    {
+      "id": "sayfa-tablosu",
+      "tr": "sayfa tablosu",
+      "en": "page table",
+      "esYazimlar": [],
+      "aciklama": "Prosesin her sayfasının bellekte nerede olduğunu tutan tablo.",
+      "ornek": "Hangi dosyanın hangi çekmecede olduğunu gösteren liste.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "sayfalama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.33-8.34",
+        "sayfa": "470-471"
+      }
+    },
+    {
+      "id": "ofset",
+      "tr": "ofset",
+      "en": "offset",
+      "esYazimlar": [
+        "page offset"
+      ],
+      "aciklama": "Bir adresin, bulunduğu parçanın başına uzaklığı.",
+      "ornek": "Kitapta sayfanın kaçıncı satırı olduğu.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "sayfalama"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.34",
+        "sayfa": "471"
+      }
+    },
+    {
+      "id": "tlb",
+      "tr": "TLB",
+      "en": "translation look-aside buffer",
+      "esYazimlar": [],
+      "aciklama": "Son adres çevirilerini tutan küçük ve hızlı donanım önbelleği.",
+      "ornek": "Sık aradığın numaraları masadaki kâğıda yazmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "tlb"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.40-8.42",
+        "sayfa": "477-479"
+      }
+    },
+    {
+      "id": "asid",
+      "tr": "ASID",
+      "en": "address-space identifier",
+      "esYazimlar": [
+        "adres alanı tanımlayıcısı"
+      ],
+      "aciklama": "TLB girdisinin sahibini belirten kimlik.",
+      "ornek": "Ortak buzdolabındaki kaplara isim yazmak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "tlb"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.41",
+        "sayfa": "478"
+      }
+    },
+    {
+      "id": "gecerlilik-biti",
+      "tr": "geçerlilik biti",
+      "en": "valid-invalid bit",
+      "esYazimlar": [],
+      "aciklama": "Sayfanın, prosesin adres alanında olup olmadığını gösteren işaret.",
+      "ornek": "Kimlik kartındaki \"geçerli\" damgası.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "koruma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.45",
+        "sayfa": "482"
+      }
+    },
+    {
+      "id": "reentrant",
+      "tr": "yeniden girişli kod",
+      "en": "reentrant code",
+      "esYazimlar": [
+        "reentrant"
+      ],
+      "aciklama": "Çalışırken kendini değiştirmeyen kod.",
+      "ornek": "Herkesin okuyabildiği, üzerine yazılmayan yemek tarifi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "koruma"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.47",
+        "sayfa": "484"
+      }
+    },
+    {
+      "id": "cok-duzeyli-tablo",
+      "tr": "çok düzeyli sayfa tablosu",
+      "en": "hierarchical page table",
+      "esYazimlar": [
+        "iki düzeyli sayfa tablosu"
+      ],
+      "aciklama": "Sayfa tablosunun kendisini de parçalara ayıran yapı.",
+      "ornek": "Her ilin ayrı telefon rehberi ve hangi rehbere bakılacağını gösteren dizin.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "cok-duzeyli"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.50-8.51",
+        "sayfa": "487-488"
+      }
+    },
+    {
+      "id": "ozet-tablo",
+      "tr": "özetlenmiş sayfa tablosu",
+      "en": "hashed page table",
+      "esYazimlar": [],
+      "aciklama": "Sayfaların yerini özet fonksiyonuyla arayan tablo.",
+      "ornek": "Dosyayı, adının ilk harfine göre ayrılmış çekmecede aramak.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "ozet-ters"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.56",
+        "sayfa": "493"
+      }
+    },
+    {
+      "id": "ters-tablo",
+      "tr": "ters sayfa tablosu",
+      "en": "inverted page table",
+      "esYazimlar": [],
+      "aciklama": "Sayfalar yerine belleğin parçalarını listeleyen tablo.",
+      "ornek": "\"Kim hangi odada?\" yerine \"hangi odada kim var?\" listesi.",
+      "durum": "yayinda",
+      "konu": {
+        "ders": "isletim-sistemleri",
+        "kaynak": "silberschatz9-slayt",
+        "unite": "u08",
+        "bolum": "ozet-ters"
+      },
+      "kaynakYeri": {
+        "kaynak": "silberschatz9-slayt",
+        "bolum": "8.58",
+        "sayfa": "495"
       }
     }
   ]

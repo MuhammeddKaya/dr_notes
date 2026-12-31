@@ -23,7 +23,8 @@ function bicimDeseni(b: string): string {
 let sozluk = new Map<string, Terim>(), desen: RegExp | null = null, sahipler: { id: string; bicim: string }[] = []
 export function terimleriKur(liste: Terim[]) {
   sozluk = new Map(liste.map(t => [t.id, t]))
-  sahipler = liste.flatMap(t => [...new Set([t.tr, t.en, ...t.esYazimlar])].map(bicim => ({ id: t.id, bicim }))).sort((a, b) => b.bicim.length - a.bicim.length)
+  // Aynı yazım iki sözlükte varsa (ör. "stack") sonradan gelen dersin terimi geçerlidir.
+  sahipler = [...new Map(liste.flatMap(t => [t.tr, t.en, ...t.esYazimlar].map(bicim => [katla(bicim), { id: t.id, bicim }] as const))).values()].sort((a, b) => b.bicim.length - a.bicim.length)
   try { desen = liste.length ? new RegExp(`(?<![\\p{L}\\p{N}_'])(?:${sahipler.map(s => `(${bicimDeseni(s.bicim)})`).join('|')})(?![\\p{L}\\p{N}_])`, 'gu') : null }
   catch { desen = null } // çok eski tarayıcı: site terimsiz çalışır
 }

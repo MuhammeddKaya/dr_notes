@@ -5,7 +5,7 @@ import { katalogYukle, terimleriYukle } from './lib/icerik'
 import { terimleriKur } from './lib/terim'
 import { TerimKutusu } from './parcalar/Terim'
 import { useDepo, type EsitDurumu } from './lib/depo'
-import { supabase } from './lib/supabase'
+import { sunucu } from './lib/sunucu'
 import { Ana } from './sayfalar/Ana'
 import { DersSayfasi, KaynakSayfasi, UniteSayfasi } from './sayfalar/Icerik'
 import { Tekrar } from './sayfalar/Tekrar'
@@ -65,7 +65,7 @@ export function Uygulama() {
             <NavLink to="/tekrar">Tekrar</NavLink>
             <NavLink to="/deneme">Deneme</NavLink>
             <NavLink to="/ilerleme">İlerleme</NavLink>
-            <NavLink to="/ayarlar">{supabase ? 'Hesap' : 'Ayarlar'}</NavLink>
+            <NavLink to="/ayarlar">{sunucu ? 'Hesap' : 'Ayarlar'}</NavLink>
           </nav>
           <TemaDugmesi />
         </div>

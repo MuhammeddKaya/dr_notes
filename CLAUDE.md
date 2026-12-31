@@ -4,7 +4,7 @@ Bu dosya projenin ana talimatıdır. Her oturumda önce bunu, sonra `DURUM.md` d
 
 ## 1. Amaç
 
-Doktora yeterlilik sınavına hazırlananlar için bir web platformu kur. Ana klasördeki müfredata ve `kaynaklar/` içindeki dökümanlara dayanarak her ders için ünite ünite test, konu anlatımı ve açık uçlu sorular üret ve bunları kullanıcı girişi olan, ilerleme tutan bir sitede yayınla.
+Doktora yeterlilik sınavına hazırlananlar için bir web platformu kur. Ana klasördeki müfredata ve `kaynaklar/` içindeki dökümanlara dayanarak her ders için ünite ünite test, konu anlatımı ve açık uçlu sorular üret ve bunları ilerlemeyi tarayıcıda tutan bir sitede yayınla.
 
 Sistemin amacı öğrenmektir. Hedef ezber ölçmek değildir. Sorular kavramayı, karşılaştırmayı, uygulamayı ve yorumlamayı ölçmelidir.
 
@@ -18,14 +18,14 @@ Site, tarayıcıdan kullanılan bir **web uygulamasıdır**. Derlenen dosyaları
 |---|---|
 | Platform adı | Yeterlilik (geçici) |
 | İlk alan | Bilgisayar |
-| Arayüz ve soru dili | Türkçe; teknik terimlerin İngilizcesi ilk geçişte parantez içinde |
+| Arayüz ve soru dili | Türkçe; teknik terimlerin İngilizcesi ilk geçişte parantez içinde. Veri Yapıları dersinde tersi: önce İngilizce ad, parantezde Türkçesi: "Selection Sort (seçmeli sıralama)" (proje sahibinin kararı, 31.12.2026) |
 | Test başına soru | 20 |
 | Ünite başına test | 2 (kaynak yeterli değilse daha az) |
 | Şık sayısı | 5 |
 | Zorluk dağılımı | %25 kolay, %50 orta, %25 zor |
 | Yanlış doğruyu götürür mü | Hayır |
 | Başarı eşiği | %70 |
-| Sorulara erişim | Herkese açık; ilerleme kaydı için giriş gerekir |
+| Sorulara erişim | Herkese açık; giriş yoktur, ilerleme kullanılan tarayıcıda tutulur |
 
 ## 3. İçerik hiyerarşisi
 
@@ -33,12 +33,12 @@ Site, tarayıcıdan kullanılan bir **web uygulamasıdır**. Derlenen dosyaları
 Alan (Bilgisayar)
 └── Ders (İşletim Sistemleri)
     └── Kaynak (ders kitabı, ders notu, makale)
-        ├── Test       → Ünite → Test → Soru
         ├── Konu       → Ünite → Konu anlatımı
+        ├── Test       → Ünite → Test → Soru
         └── Açık uçlu  → Ünite → Soru
 ```
 
-- Kaynak sayfasında Test, Konu ve Açık uçlu sekmeleri olur; her sekmede üniteler listelenir. İçeriği olmayan sekme ve ünite gösterilmez.
+- Kaynak sayfasında sırayla Konu, Test ve Açık uçlu sekmeleri olur, önce Konu açılır; her sekmede üniteler listelenir. İçeriği olmayan sekme ve ünite gösterilmez.
 - Her ünitenin Konu sayfasında, konu anlatımının altında kullanıcının kendi "Notlarım" alanı bulunur.
 - Her soru tek bir kaynağa bağlıdır ve müfredattaki bir konuyla etiketlenir. Böylece kullanıcı hem kaynağa göre hem de konuya göre, bütün kaynaklardan karışık çalışabilir.
 - Üniteler kaynağın kendi bölümlerinden alınır. Kaynakta bölüm yoksa müfredat konularına göre ayrılır.
@@ -62,8 +62,7 @@ Alan (Bilgisayar)
 │       ├── test-01.json, konu.json, acik-uclu.json
 │       └── gorsel/*.svg
 ├── araclar/               doğrulama ve içerik betikleri
-├── site/                  web uygulaması
-└── supabase/              veritabanı şeması ve erişim kuralları
+└── site/                  web uygulaması
 ```
 
 Müfredat dosyasını ana klasörde kendin bul. Birden fazla aday varsa veya hiç yoksa sor. Kaynaklar derslere ayrılmadan konmuşsa eşleştirmeyi öner, onay almadan dosya taşıma.
@@ -74,7 +73,7 @@ Her aşamanın sonunda `DURUM.md` dosyasını güncelle.
 
 1. **İnceleme.** Müfredatı ve kaynakları oku. Şu tabloyu çıkar: ders, kaynak, ünite, sayfa aralığı, karşıladığı müfredat konusu, planlanan soru sayısı. Kaynağı olmayan müfredat konularını ayrıca listele. **Dur, onay al.**
 2. **Pilot.** Tek üniteden 10 soru üret, bölüm 6 ve 7'yi uygula, soruları okunur biçimde göster. **Dur, soruların düzeyi ve üslubu için onay al.**
-3. **Site.** Pilot sorularla çalışan siteyi kur: test çözme, sonuç, giriş, ilerleme. Yerelde çalıştır ve göster.
+3. **Site.** Pilot sorularla çalışan siteyi kur: test çözme, sonuç, ilerleme. Yerelde çalıştır ve göster.
 4. **Kalan içerik.** Üniteleri sırayla işle. Bir üniteyi doğrulanıp kaydedilmeden bitmiş sayma. Oturum kesilirse `DURUM.md` üzerinden kaldığın yerden devam et.
 5. **Yayın.** Bölüm 13'teki kontrolleri yap, yayınlama adımlarını anlat. Hesap açma, ücretli hizmet ve canlıya alma için **onay al.**
 
@@ -106,6 +105,7 @@ Her aşamanın sonunda `DURUM.md` dosyasını güncelle.
 - Her yanlış şık için neden yanlış olduğunu bir cümleyle yaz.
 
 **Konu anlatımı**
+- Konuyu ilk kez gören biri tek başına anlayabilmeli (proje sahibinin kararı, 31.12.2026): ne işe yarar, günlük hayattan fikir, adım adım çizimli örnek, satır satır Türkçesi verilen kod, maliyetin sayarak anlatımı. Örnek bölüm: Veri Yapıları, Insertion Sort. Özet not biçiminde yazma.
 - Kaynağa dayalı ama özgün cümlelerle yaz. Şunları içersin: ana fikirler, karşılaştırma tablosu, çözümlü örnek, sık yapılan hatalar. Her bölümde kaynak sayfası olsun.
 - Ders kaynağında olmayan bilgi `ekBilgi` bloğuna yazılır; sitede "Kaynak dışı ek bilgi" diye görünür ve güvenilir kaynağı belirtilir.
 - Kaynakta olup müfredatta olmayan bölüm anlatılmaz, atlandığı `DURUM.md` dosyasına yazılır.
@@ -129,6 +129,7 @@ Her aşamanın sonunda `DURUM.md` dosyasını güncelle.
 
 **Çıkmış sorular**
 - `kaynaklar/bilgisayar/cikmis-sorular/` klasöründeki soruları yayınlama ve uyarlayıp çoğaltma; yalnızca biçim, düzey ve konu ağırlığını örnek al.
+- **Dış kaynak testleri** bu kuralın istisnasıdır (proje sahibinin kararı, 31.12.2026): yalnızca kendi çalışması içindir. Sorular Türkçeye çevrilir, cevapları yeniden çözülür, ayrı bir kaynak olarak durur. `icerik/.../dis-kaynak/` klasörü git'e girmez; `npm run build` bunları almaz, `npm run build:kisisel` alır.
 - Klasör boşsa sitede "gerçek sınav sorusu" veya "çıkmış soru" izlenimi veren ifade kullanma.
 
 ## 7. Soru doğrulama
@@ -191,36 +192,26 @@ Aşağıdaki kaynak yeri yalnızca biçim örneğidir.
 ## 9. Teknik yapı
 
 - **Arayüz:** Vite + React + TypeScript. Çıktı statik HTML/CSS/JS olur ve her statik barındırma hizmetinde çalışır.
-- **Giriş ve veritabanı:** Supabase (Auth + PostgreSQL).
-- **İçerik:** `icerik/` klasöründeki JSON dosyaları derleme sırasında siteye kopyalanır. Kullanıcı verisi veritabanında, içerik dosyalarda durur.
-- **Kişisel notlar:** Yazı ve görseller tarayıcının IndexedDB deposunda durur. Kullanıcı girişi gelince hesaba aktarılır; görseller yalnızca sahibinin erişebildiği özel depolama alanında saklanır.
+- **Sunucu ve veritabanı yoktur.** Supabase kullanılmayacak (proje sahibinin kesin kararı, 29.12.2026); önerme, bağlama, bunun için hesap açtırma.
+- **Giriş ekranı kodda kalır** (proje sahibinin kararı, 29.12.2026); silme. Arkasında sunucu olmadığı için sitede görünmez. Bağlantı noktası `site/src/lib/sunucu.ts` dosyasıdır.
+- **İçerik:** `icerik/` klasöründeki JSON dosyaları derleme sırasında siteye kopyalanır. Kullanıcı verisi tarayıcıda, içerik dosyalarda durur.
+- **Kişisel notlar:** Yazı ve görseller tarayıcının IndexedDB deposunda durur. Başka cihaza "Verilerimi indir" dosyasıyla taşınır.
 - **Formül ve kod:** KaTeX ve sözdizimi renklendirme. İçerikten gelen HTML'yi temizlemeden ekrana basma.
 - Sürümleri ezberden yazma; kurulumda güncel kararlı sürümleri ve resmî belgeleri kontrol et.
 
-İçerik statik olduğu için soru dosyalarını teknik bilgisi olan biri doğrudan görebilir. Bu, bireysel çalışma için kabul edilmiştir. Sorular yalnızca üyelere açılacaksa içerik erişim kurallı veritabanına taşınmalıdır.
-
-### Veritabanı
-
-| Tablo | İçerik |
-|---|---|
-| `profiller` | kullanıcı, görünen ad |
-| `denemeler` | kullanıcı, test, mod, başlangıç, bitiş, puan, yarım kalan durum, terim açıklaması seçimi |
-| `cevaplar` | deneme, soru, soru sürümü, seçilen şık, doğru mu, süre |
-| `soru_durumu` | kullanıcı, soru, tekrar aralığı, sonraki tekrar tarihi, son sonuç |
-| `acik_cevaplar` | kullanıcı, açık uçlu soru, soru sürümü, yazılan cevap, ölçüt puanları, süre |
-| `isaretler` | kullanıcı, soru, kişisel not |
-| `notlar` | kullanıcı, ünite yolu, yazı, görsel listesi, sıra (görseller özel `notlar` depolama alanında) |
-| `hata_bildirimleri` | kullanıcı, soru, açıklama, durum |
-
-- Bütün tablolarda satır düzeyi güvenlik (RLS) açık olsun; kullanıcı yalnızca kendi verisini okuyup yazabilsin. Bunu iki ayrı test hesabıyla dene.
-- `service_role` anahtarı tarayıcı koduna veya depoya asla girmesin.
+İçerik statik olduğu için soru dosyalarını teknik bilgisi olan biri doğrudan görebilir. Bu, bireysel çalışma için kabul edilmiştir.
 
 ## 10. Özellikler
 
 **Gezinme**
-- Alan → Ders → Kaynak → [Test | Konu | Açık uçlu] → Ünite. Test tarafında her düzeyde ilerleme çubuğu.
+- Alan → Ders → Kaynak → [Konu | Test | Açık uçlu] → Ünite. Test tarafında her düzeyde ilerleme çubuğu, Konu tarafında okuma ilerlemesi.
+- Müfredat konuları öğrenme sırasıyla ünite başlıkları altında listelenir; istenirse alfabetik sıraya geçilir. Sıra `katalog.json` içindeki dersin `mufredat` listesinden gelir.
 - Ana sayfada en üstte "Kaldığın yerden devam et", bugün çözülen soru sayısı ve bugünkü tekrarlar.
 - Sınav tarihi, sınava kalan gün ve günlük soru hedefi yoktur.
+
+**Konu okuma**
+- Konu anlatımı bölüm bölüm açılır; istenirse tek sayfa görünümüne geçilir, seçim hatırlanır.
+- Bölümler numaralıdır (1.1, 1.2). Okunan bölüm işaretlenir; konu kaldığı bölümden açılır.
 
 **Test çözme**
 - *Çalışma modu:* cevaptan hemen sonra açıklama gösterilir.
@@ -236,8 +227,7 @@ Aşağıdaki kaynak yeri yalnızca biçim örneğidir.
 - "Yalnızca yanlışları tekrar çöz" düğmesi.
 
 **Kullanıcı ve ilerleme**
-- E-posta ve şifreyle kayıt, giriş, şifre sıfırlama. Google ile giriş isteğe bağlı.
-- Giriş yapmadan da test çözülebilsin; ilerleme cihazda tutulsun ve kayıt olunca hesaba aktarılsın.
+- Kayıt ve giriş yoktur; ilerleme kullanılan tarayıcıda tutulur, "Verilerimi indir" dosyasıyla yedeklenir ve taşınır.
 - *Ünite hâkimiyeti* = son cevabı doğru olan soru sayısı / ünitedeki toplam yayındaki soru sayısı.
 - Zayıf konular listesi. 5'ten az cevap verilmiş konuda "yeterli veri yok" yaz. Boş bırakılan soru cevap sayılmaz, ayrı gösterilir: "1 cevap, 3 boş".
 - Bitirilen testlerde tarih ve süre etiketli yazılır: "28 Aralık 2026, süre 1 dk 37 sn".
@@ -252,7 +242,7 @@ Aşağıdaki kaynak yeri yalnızca biçim örneğidir.
 **Terim açıklamaları**
 - Sitenin her yerinde çalışır: konu, test ve açık uçlu sorular, şıklar, açıklamalar, sonuç, tekrar, ilerleme ve notlar. Hepsi aynı sözlüğü ve aynı bileşeni kullanır.
 - Metinde terimin altı noktalı çizgilidir. Her bölümde yalnızca ilk geçtiği yerde işaretlenir; her soru ayrı bölüm sayılır. Türkçe ekler tanınır; kod ve formül içinde işaretlenmez.
-- Başlık, düğme ve bağlantı satırlarında terim adının yanında küçük "?" düğmesi olur; satıra tıklamak yine sayfaya götürür.
+- Başlık, düğme ve bağlantı satırlarında terim adının yanında küçük "?" düğmesi olur; satıra tıklamak yine sayfaya götürür. Düğme tek başına alt satıra düşmez. Konu anlatımının içindekiler listesinde "?" bulunmaz.
 - Kutu bilgisayarda terimin yanında, telefonda ekranın altından açılır. Dışına dokununca ve Esc ile kapanır, klavyeyle kullanılır.
 - Teste başlamadan önceki her ekranda "Terim açıklamaları: Açık / Kapalı" anahtarı ve "Açıklamalar bazı soruların cevabını ele verebilir." notu bulunur. İlk değer kapalıdır, sonra son seçim hatırlanır. Seçim o test boyunca geçerlidir ve yarım kalan testte korunur.
 - Kapalıyken soru ve şıklar düz metindir; cevap açıklamalarında ve sonuç sayfasında terimler her durumda açılır. Terimler açıkken çözülen testin sonucunda bu yazar.
@@ -302,12 +292,10 @@ Proje sahibi "yeni kaynak ekledim, güncelle" dediğinde:
 
 - [ ] `kaynaklar/` klasörü `.gitignore` içinde; ne depoda ne derlenen sitede var.
 - [ ] İçerik doğrulama hatasız geçiyor.
-- [ ] Kayıt, giriş, şifre sıfırlama, test çözme ve devam etme canlı adreste denendi.
-- [ ] Bir kullanıcı başka kullanıcının verisine erişemiyor.
+- [ ] Test çözme, yarıda bırakıp devam etme ve yedek indirip geri yükleme canlı adreste denendi.
 - [ ] Telefon, tablet ve bilgisayar genişliklerinde denendi.
 - [ ] Sayfa yenilenince veya doğrudan bağlantı açılınca hata vermiyor.
-- [ ] Aydınlatma metni (KVKK), hesap silme ve verisini indirme var. Hukuki metin taslaktır, proje sahibi kontrol ettirmeli.
-- [ ] Veritabanı yedeği için bir yöntem belirlendi.
+- [ ] Verisini indirme ve silme var; site kullanıcı verisini sunucuya göndermiyor.
 
 ## 14. Sonraki sürümler (şimdi yapma)
 

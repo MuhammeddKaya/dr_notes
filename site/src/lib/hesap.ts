@@ -1,4 +1,4 @@
-import type { Cevap, Deneme, Ders, Katalog, SoruDurumu, SoruOzeti, Veri } from './tipler'
+import type { Cevap, Deneme, Ders, Katalog, Kaynak, SoruDurumu, SoruOzeti, Unite, Veri } from './tipler'
 
 export const ARALIKLAR = [1, 3, 7, 16, 35]
 export const BASARI_ESIGI = 70
@@ -66,9 +66,23 @@ export function konuDurumlari(veri: Veri, sorular: SoruOzeti[]): KonuDurumu[] {
     .sort((a, b) => (a.oran ?? 2) - (b.oran ?? 2) || a.konu.localeCompare(b.konu, 'tr'))
 }
 
-export const dersSorulari = (d: Ders) => d.kaynaklar.flatMap(k => k.uniteler.flatMap(u => u.testler.flatMap(t => t.sorular)))
+const kaynakSorulari = (d: Ders, sec: (k: Kaynak) => boolean) => d.kaynaklar.filter(sec).flatMap(k => k.uniteler.flatMap(u => u.testler.flatMap(t => t.sorular)))
+/** Ders başarısı, konu listesi ve karma deneme yalnızca özgün sorulardan hesaplanır; dış kaynak ayrı durur. Dersin tek kaynağı dışarıdansa o sayılır. */
+export const anaKaynaklar = (d: Ders) => { const a = d.kaynaklar.filter(k => !k.disKaynak); return a.length ? a : d.kaynaklar }
+export const dersSorulari = (d: Ders) => { const a = anaKaynaklar(d); return kaynakSorulari(d, k => a.includes(k)) }
+export type KonuGrubu = { anahtar: string; kaynak: Kaynak; unite: Unite; konular: { konu: string; sorular: SoruOzeti[] }[] }
+/** Müfredat konuları ünite ünite; ünite içinde katalogdaki müfredat sırasıyla. Listede olmayan konu sona kalır. */
+export function konuGruplari(d: Ders): KonuGrubu[] {
+  const yer = new Map(d.mufredat?.map((k, n) => [k, n])), no = (k: string) => yer.get(k) ?? Infinity
+  return anaKaynaklar(d).flatMap(kaynak => kaynak.uniteler.flatMap(unite => {
+    const g = new Map<string, SoruOzeti[]>()
+    for (const s of unite.testler.flatMap(t => t.sorular)) g.set(s.konu, [...(g.get(s.konu) ?? []), s])
+    const konular = [...g].map(([konu, sorular]) => ({ konu, sorular })).sort((a, b) => no(a.konu) === no(b.konu) ? 0 : no(a.konu) - no(b.konu))
+    return konular.length ? [{ anahtar: `${kaynak.id}/${unite.id}`, kaynak, unite, konular }] : []
+  }))
+}
 export const tumDersler = (k: Katalog) => k.alanlar.flatMap(a => a.dersler.map(ders => ({ alan: a, ders })))
-export const tumSorular = (k: Katalog) => tumDersler(k).flatMap(x => dersSorulari(x.ders))
+export const tumSorular = (k: Katalog) => tumDersler(k).flatMap(x => kaynakSorulari(x.ders, () => true)) // tekrar listesi dış kaynakları da kapsar
 
 export function karistir<T>(dizi: readonly T[], rastgele: () => number = Math.random): T[] {
   const a = [...dizi]

@@ -4,7 +4,7 @@ import type { DenemeTuru, Mod } from '../lib/tipler'
 import { denemeBaslat } from '../lib/depo'
 import { sorulariYukle } from '../lib/icerik'
 import { useKatalog } from '../Uygulama'
-import { TerimSoru } from './Terim'
+import { TerimliAd } from './Terim'
 
 export function useBaslik(b: string) { useEffect(() => { document.title = b ? `${b} | Yeterlilik` : 'Yeterlilik' }, [b]) }
 
@@ -41,7 +41,7 @@ export function Satir({ ad, alt, ek, sag, to, onClick }: { ad: string; alt?: Rea
   return (
     <div className="satir tiklanir">
       {to !== undefined ? <Link className="ortu" to={to} aria-label={ad} /> : <button className="ortu" aria-label={ad} onClick={onClick} />}
-      <span className="satir-ad">{ad}<TerimSoru metin={ad} />{ek}{alt && <small>{alt}</small>}</span>{sag}
+      <span className="satir-ad"><TerimliAd metin={ad} />{ek}{alt && <small>{alt}</small>}</span>{sag}
     </div>
   )
 }
